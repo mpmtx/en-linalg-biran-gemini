@@ -23,8 +23,25 @@
 \doublehyphendemerits=10000
 \finalhyphendemerits=5000
 \tolerance=1500
+\hbadness=1500 % report underfull lines only when they exceed the tolerance allowed above
 \emergencystretch=3em
 \hfuzz=0.25ex
+\babelhyphenation[english]{
+  mono-mor-phism mono-mor-phisms
+  endo-mor-phism endo-mor-phisms
+  iso-mor-phism iso-mor-phisms
+  auto-mor-phism auto-mor-phisms
+  homo-mor-phism homo-mor-phisms
+  ortho-nor-mal ortho-nor-mal-i-ty
+  diag-o-nal-iz-able diag-o-nal-iz-abil-i-ty
+  trig-o-nal-iz-able trig-o-nal-iz-abil-i-ty
+  sesqui-lin-ear sesqui-lin-ear-i-ty
+  anti-lin-ear anti-lin-ear-i-ty
+  eigen-val-ue eigen-val-ues
+  eigen-vec-tor eigen-vec-tors
+  eigen-space eigen-spaces
+  nil-po-tent nil-po-ten-cy
+}
 
 % ==========================================
 % CORE PACKAGES
@@ -36,6 +53,8 @@
                         % while keeping distinct names for cleveref
 \usepackage{mathtools}
 \usepackage{etoolbox}
+\usepackage{booktabs}
+\usepackage{faktor}
 \usepackage[dvipsnames, x11names]{xcolor}
 \usepackage[top=15mm, bottom=15mm, includehead, includefoot,
             headheight=9mm, headsep=3.5mm, footskip=9mm,
@@ -161,10 +180,12 @@
 \colorlet{TocSubsubColor}{gray}
 \colorlet{TocLabelColor}{ThemePurple!85!black}
 
-% --- EMPHASIS STYLE OVERRIDE ---
-\DeclareTextFontCommand{\emph}{\sffamily\bfseries\color{TextEmphColor}}
-\RenewDocumentCommand{\textbf}{m}{{\sffamily\bfseries\color{TextBoldColor}#1}}
-\setlist[enumerate]{font=\color{EnumerateBullet}\colorlet{TextBoldColor}{EnumerateBullet}\bfseries}
+% --- EMPHASIS & AUTOMATIC BOLD MATH IN BOLD TEXT ---
+\DeclareTextFontCommand{\emph}{\sffamily\bfseries\boldmath\color{TextEmphColor}}
+\RenewDocumentCommand{\textbf}{m}{{\sffamily\bfseries\boldmath\color{TextBoldColor}#1}}
+\makeatletter
+\g@addto@macro\bfseries{\ifmmode\else\boldmath\fi}
+\makeatother
 
 % ==========================================
 % HYPERLINKS & CLEVEREF  (hyperref must come before cleveref)
@@ -176,10 +197,53 @@
   filecolor=FileColor,
   urlcolor=LinkColor,
   citecolor=LinkColor,
-  bookmarksopen=true
+  bookmarksopen=true,
+  bookmarksnumbered=true,
+  pdftitle={Linear Algebra I/II -- Lecture Notes \& Transcript},
+  pdfauthor={Prof. Dr. Paul Biran (ETH Zurich)}
 }
 \usepackage{bookmark}   % tolerates skipped heading levels (e.g. \chapter -> \subsection)
 \usepackage[nameinlink, capitalize]{cleveref}
+
+% PDF bookmarks cannot expand \cref or coloured quote/meta macros; resolve \cref from
+% cleveref's aux data (as in the Algebra I book) and strip formatting wrappers cleanly.
+\makeatletter
+\newcommand{\linalg@pdfref}[1]{%
+  \ifcsname r@#1@cref\endcsname
+    \expandafter\@firstoftwo
+  \else
+    \expandafter\@secondoftwo
+  \fi
+  {\expandafter\expandafter\expandafter\linalg@pdfref@i\csname r@#1@cref\endcsname\@nil}%
+  {??}}
+\def\linalg@pdfref@i#1#2\@nil{\linalg@pdfref@ii#1\@nil}
+\def\linalg@pdfref@ii[#1][#2][#3]#4\@nil{\csname Cref@#1@name\endcsname\space#4}
+\pdfstringdefDisableCommands{%
+  \let\cref\linalg@pdfref
+  \let\Cref\linalg@pdfref
+  \def\qt#1{\textquotedblleft#1\textquotedblright}%
+  \renewcommand{\newterm}[2][]{\textquotedblleft#2\textquotedblright}%
+  \def\inlinemetanote#1{[#1]}%
+  \def\Sp{Sp}%
+  \def\Hom{Hom}%
+  \def\End{End}%
+  \def\Img{Im}%
+  \def\ColS{Cols}%
+  \def\RowS{Rows}%
+  \def\GL{GL}%
+  \def\Orth{O}%
+  \def\Unit{U}%
+  \def\SOrth{SO}%
+  \def\SUnit{SU}%
+  \def\Fib{Fib}%
+  \def\Tr{Tr}%
+  \def\rank{rank}%
+  \def\sgn{sgn}%
+  \def\id{id}%
+  \def\chr{char}%
+  \def\transp{^T}%
+}
+\makeatother
 
 % ==========================================
 % INDEX
@@ -298,13 +362,45 @@
 % An entry that starts with maths needs that sort key, or makeindex files it
 % under "$", ahead of the letters.
 % \newcommand{\newterm}[1]{\textcolor{BrickRed}{``}\textcolor{TextBoldColor}{\textit{#1}}\textcolor{BrickRed}{''}}
-\newcommand{\newterm}[2][]{%
+\newif\ifinsideqt
+\insideqtfalse
+\DeclareRobustCommand{\newterm}[2][]{%
   \ifstrempty{#1}{\defterm{#2}}{\defterm{#1}}%
-  \textcolor{QuoteRed}{``}\textcolor{TextBoldColor}{\textit{#2}}\textcolor{QuoteRed}{''}%
+  \begingroup
+  \ifinsideqt
+    \textcolor{TextBoldColor}{``#2''}%
+  \else
+    \textcolor{QuoteRed}{``}\textcolor{TextBoldColor}{\textit{%
+      \begingroup
+      \insideqttrue
+      \colorlet{QuoteRed}{.}%
+      #2%
+      \endgroup
+    }}\textcolor{QuoteRed}{''}%
+  \fi
+  \endgroup
 }
 \newcommand{\germanterm}[1]{\textcolor{QuoteRed}{\glqq}\textcolor{TextBoldColor}{\textit{#1}}\textcolor{QuoteRed}{\grqq}}
-\newcommand{\qt}[1]{\textit{\textcolor{QuoteRed}{``}#1\textcolor{QuoteRed}{''}}}
-\newcommand{\inlinemetanote}[1]{\textit{[\textcolor{TextMetaNote}{#1}]}}
+\DeclareRobustCommand{\qt}[1]{%
+  \ifinsideqt
+    ``#1''%
+  \else
+    \begingroup
+    \insideqttrue
+    \textit{\textcolor{QuoteRed}{``}{\insideqttrue\colorlet{QuoteRed}{.}#1}\textcolor{QuoteRed}{''}}%
+    \endgroup
+  \fi
+}
+\DeclareRobustCommand{\inlinemetanote}[1]{%
+  \textcolor{TextMetaNote}{%
+    \insideqttrue
+    \colorlet{QuoteRed}{TextMetaNote}%
+    \colorlet{TextBoldColor}{TextMetaNote}%
+    \colorlet{TextEmphColor}{TextMetaNote}%
+    \footnotesize\itshape[#1]%
+  }%
+}
+\let\inlinematenote\inlinemetanote
 
 % Redefine \bigbreak to ensure the following paragraph is not indented
 \let\oldbigbreak\bigbreak
@@ -313,7 +409,8 @@
 % ==========================================
 % HEADING FORMATTING & SPACING
 % ==========================================
-\usepackage[explicit]{titlesec}
+\usepackage[explicit, nobottomtitles*]{titlesec}
+\renewcommand{\bottomtitlespace}{3.5\baselineskip}
 \usepackage{titletoc}
 
 % Headings hang into the left margin, staggered by level.
@@ -328,7 +425,7 @@
 {}                           % Empty standard label
 {0ex}                        % Separation
 % #1 is the title. Suffix is \large (smaller) and un-bolded
-{#1 {\large\mdseries\color{ChapNumberText}(Chapter \thechapter)}}
+{#1 {\large\mdseries\unboldmath\color{ChapNumberText}(Chapter \thechapter)}}
 [{\color{ChapLine}\rule{\textwidth}{0.8pt}}]
 
 \titleformat{name=\chapter,numberless}[block]
@@ -346,7 +443,7 @@
 {\normalfont\sffamily\Large\bfseries\color{SecTitleColor}}
 {}
 {0ex}
-{#1 {\large\mdseries\color{SecNumberColor}(Section \thechapter.\alph{section})}}
+{#1 {\large\mdseries\unboldmath\color{SecNumberColor}(Section \thechapter.\alph{section})}}
 
 \titleformat{name=\section,numberless}
 {\normalfont\sffamily\Large\bfseries\color{SecTitleColor}}
@@ -377,10 +474,14 @@
 {#1}
 
 % 4. Space-efficient Heading Spacing (in line distances, see "Vertical rhythm"; before:
-% 3.2ex/1.3ex, 2.7ex/1.1ex, 2.2ex/0.9ex)
-\titlespacing*{\section}{\secouthang}{1.093\textline plus 0.273\textline minus 0.068\textline}{0.444\textline plus 0.068\textline}
-\titlespacing*{\subsection}{\subsecouthang}{0.923\textline plus 0.273\textline minus 0.068\textline}{0.376\textline plus 0.068\textline}
-\titlespacing*{\subsubsection}{\subsubsecouthang}{0.752\textline plus 0.273\textline minus 0.068\textline}{0.308\textline plus 0.068\textline}
+% 3.2ex/1.3ex, 2.7ex/1.1ex, 2.2ex/0.9ex). A heading immediately following another heading
+% adds no extra before-skip so consecutive headings stay grouped together.
+\makeatletter
+\newcommand{\headingbefore}[1]{\if@nobreak 0pt\else #1\fi}
+\makeatother
+\titlespacing*{\section}{\secouthang}{\headingbefore{1.093\textline plus 0.273\textline minus 0.068\textline}}{0.444\textline plus 0.068\textline}
+\titlespacing*{\subsection}{\subsecouthang}{\headingbefore{0.923\textline plus 0.273\textline minus 0.068\textline}}{0.376\textline plus 0.068\textline}
+\titlespacing*{\subsubsection}{\subsubsecouthang}{\headingbefore{0.752\textline plus 0.273\textline minus 0.068\textline}}{0.308\textline plus 0.068\textline}
 
 % ==========================================
 % TABLE OF CONTENTS TYPOGRAPHY & COLORS
@@ -463,44 +564,24 @@
 % ==========================================
 % THEOREM CONFIGURATION
 % ==========================================
-% ==========================================
-% THEOREM CONFIGURATION
-% ==========================================
-% 1. Theorems, Lemmata, Propositions, Corollaries (\faGem)
-\newtheoremstyle{purplethm}%
-{\customenvspace}{\customenvspace}{\normalfont}{}{\color{EnvTheorem}\sffamily\bfseries}{:}{0.5em}%
-% {\textcolor{EnvTheorem}{\faAward}\hspace{0.4em}%
-{\textcolor{EnvTheorem}{\faGem}\hspace{0.4em}%
- \thmname{\textcolor{EnvTheorem}{\sffamily\bfseries#1}}\thmnumber{\sffamily\bfseries\ #2}%
- \thmnote{\ \textcolor{EnvTheorem}{\bfseries(}{\normalfont\sffamily\itshape#3}\textcolor{EnvTheorem}{\bfseries)}}}
+\colorlet{EnvImportantRemark}{ListAmber}
 
-% 2. Definitions (\faBookOpen)
-\newtheoremstyle{defthm}%
-{\customenvspace}{\customenvspace}{\normalfont}{}{\color{EnvTheorem}\sffamily\bfseries}{:}{0.5em}%
-{\textcolor{EnvTheorem}{\faBookOpen}\hspace{0.4em}%
- \thmname{\textcolor{EnvTheorem}{\sffamily\bfseries#1}}\thmnumber{\sffamily\bfseries\ #2}%
- \thmnote{\ \textcolor{EnvTheorem}{\bfseries(}{\normalfont\sffamily\itshape#3}\textcolor{EnvTheorem}{\bfseries)}}}
+% \NewIconThmStyle{<style>}{<color>}{<icon>} (after the Algebra I book / ta-notes)
+\newcommand{\NewIconThmStyle}[3]{%
+  \newtheoremstyle{#1}%
+  {\customenvspace}{\customenvspace}{\normalfont}{}{\color{#2}\sffamily\bfseries}{:}{0.5em}%
+  {\textcolor{#2}{#3}\hspace{0.4em}%
+   \thmname{\textcolor{#2}{\sffamily\bfseries##1}}\thmnumber{\sffamily\bfseries\ ##2}%
+   \thmnote{\ \textcolor{#2}{\bfseries(}{\normalfont\unboldmath\sffamily\itshape##3}\textcolor{#2}{\bfseries)}}}%
+}
 
-% 3. Questions & Answers (\faQuestionCircle)
-\newtheoremstyle{questionthm}%
-{\customenvspace}{\customenvspace}{\normalfont}{}{\color{MidnightBlue}\sffamily\bfseries}{:}{0.5em}%
-{\textcolor{MidnightBlue}{\faQuestionCircle}\hspace{0.4em}%
- \thmname{\textcolor{MidnightBlue}{\sffamily\bfseries#1}}\thmnumber{\sffamily\bfseries\ #2}%
- \thmnote{\ \textcolor{MidnightBlue}{\bfseries(}{\normalfont\sffamily\itshape#3}\textcolor{MidnightBlue}{\bfseries)}}}
-
-% 4. Remarks & Notes (\faInfoCircle)
-\newtheoremstyle{remarkthm}%
-{\customenvspace}{\customenvspace}{\normalfont}{}{\color{ThemeGreen}\sffamily\bfseries}{:}{0.5em}%
-{\textcolor{ThemeGreen}{\faInfoCircle}\hspace{0.4em}%
- \thmname{\textcolor{ThemeGreen}{\sffamily\bfseries#1}}\thmnumber{\sffamily\bfseries\ #2}%
- \thmnote{\ \textcolor{ThemeGreen}{\bfseries(}{\normalfont\sffamily\itshape#3}\textcolor{ThemeGreen}{\bfseries)}}}
-
-% 5. Examples & Exercises (\faLightbulb)
-\newtheoremstyle{examplethm}%
-{\customenvspace}{\customenvspace}{\normalfont}{}{\color{EnvTheorem}\sffamily\bfseries}{:}{0.5em}%
-{\textcolor{EnvTheorem}{\faLightbulb}\hspace{0.4em}%
- \thmname{\textcolor{EnvTheorem}{\sffamily\bfseries#1}}\thmnumber{\sffamily\bfseries\ #2}%
- \thmnote{\ \textcolor{EnvTheorem}{\bfseries(}{\normalfont\sffamily\itshape#3}\textcolor{EnvTheorem}{\bfseries)}}}
+\NewIconThmStyle{purplethm}{EnvTheorem}{\faGem}
+\NewIconThmStyle{defthm}{EnvTheorem}{\faBookOpen}
+\NewIconThmStyle{questionthm}{MidnightBlue}{\faQuestionCircle}
+\NewIconThmStyle{answerthm}{MidnightBlue}{\faCommentDots}
+\NewIconThmStyle{remarkthm}{ThemeGreen}{\faInfoCircle}
+\NewIconThmStyle{importantremarkthm}{EnvImportantRemark}{\faExclamationTriangle}
+\NewIconThmStyle{examplethm}{EnvTheorem}{\faLightbulb}
 
 % amsthm takes the paragraph skip away above a statement and leaves it below; the patch adds it
 % above too, so a statement has the same gap on both sides (2026-11-23, as in the Algebra I
@@ -596,16 +677,14 @@
 
 \theoremstyle{questionthm}
 \newtheorem{question}{Question}[chapter]
+
+\theoremstyle{answerthm}
 \newtheorem{answer}{Answer}[chapter]
 
 % 6. AI-Note (\faRobot)
 \definecolor{GoldOrange}{HTML}{C26B00}
 \colorlet{EnvAINote}{GoldOrange}
-\newtheoremstyle{ainotethm}%
-{\customenvspace}{\customenvspace}{\normalfont}{}{\color{EnvAINote}\sffamily\bfseries}{:}{0.5em}%
-{\textcolor{EnvAINote}{\faRobot}\hspace{0.4em}%
- \thmname{\textcolor{EnvAINote}{\sffamily\bfseries#1}}\thmnumber{\sffamily\bfseries\ #2}%
- \thmnote{\ \textcolor{EnvAINote}{\bfseries(}{\normalfont\sffamily\itshape#3}\textcolor{EnvAINote}{\bfseries)}}}
+\NewIconThmStyle{ainotethm}{EnvAINote}{\faRobot}
 
 % Note-like environments carry numbers too, each on a counter of its own and
 % reset per chapter, so that \cref works on them and inserting one never
@@ -616,9 +695,11 @@
 \newtheorem{notation}{Notation}[chapter]
 \newtheorem{remark}{Remark}[chapter]
 \newtheorem{summary}{Summary}[chapter]
-\newtheorem{importantremark}{Important remark}[chapter]
 \newtheorem{goals}{Goals}[chapter]
 \newtheorem{conclusion}{Conclusion}[chapter]
+
+\theoremstyle{importantremarkthm}
+\newtheorem{importantremark}{Important remark}[chapter]
 
 \theoremstyle{ainotethm}
 \newtheorem*{ainote}{AI-Note}
@@ -747,7 +828,8 @@
 % PROOF ENVIRONMENT (with pen nib icon & shadowed Q.E.D. / Solved box)
 % ==========================================
 \newcommand{\qedbox}{%
-  \tikz[baseline=(Q.base)]\node[draw=ProofTint, fill=ProofQEDBg, line width=1pt, rounded corners=2pt, inner xsep=4pt, inner ysep=2pt, font=\sffamily\bfseries\small, text=ProofQEDText, drop shadow={shadow xshift=0.5ex, shadow yshift=-0.5ex, fill=ProofTint, opacity=0.4}] (Q) {Q.E.D.};%
+  \tikz[baseline=(Q.base)]{\node[draw=ProofTint, fill=ProofQEDBg, line width=1pt, rounded corners=2pt, inner xsep=4pt, inner ysep=2pt, font=\sffamily\bfseries\small, text=ProofQEDText, drop shadow={shadow xshift=0.5ex, shadow yshift=-0.5ex, fill=ProofTint, opacity=0.4}] (Q) {Q.E.D.};%
+    \path ([xshift=0.5ex+0.5pt, yshift=-0.5ex-0.5pt]Q.south east) ([xshift=-0.5pt, yshift=0.5pt]Q.north west);}%
 }
 
 % The closing marker for a solution that proves nothing -- a computation, a multiple-choice
@@ -756,7 +838,8 @@
 % happen. Same box, same colour, same shadow as \qedbox, so the two read as one family; the
 % tick and the word are the whole difference. Reached through `exercisesolution*' below.
 \newcommand{\solvedbox}{%
-  \tikz[baseline=(S.base)]\node[draw=ProofTint, fill=ProofQEDBg, line width=1pt, rounded corners=2pt, inner xsep=4pt, inner ysep=2pt, font=\sffamily\bfseries\small, text=ProofQEDText, drop shadow={shadow xshift=0.5ex, shadow yshift=-0.5ex, fill=ProofTint, opacity=0.4}] (S) {\faCheck\hspace{0.35em}Solved};%
+  \tikz[baseline=(S.base)]{\node[draw=ProofTint, fill=ProofQEDBg, line width=1pt, rounded corners=2pt, inner xsep=4pt, inner ysep=2pt, font=\sffamily\bfseries\small, text=ProofQEDText, drop shadow={shadow xshift=0.5ex, shadow yshift=-0.5ex, fill=ProofTint, opacity=0.4}] (S) {\faCheck\hspace{0.35em}Solved};%
+    \path ([xshift=0.5ex+0.5pt, yshift=-0.5ex-0.5pt]S.south east) ([xshift=-0.5pt, yshift=0.5pt]S.north west);}%
 }
 \renewcommand{\qedsymbol}{\qedbox}
 
@@ -779,9 +862,12 @@
 % paragraph follows it after an ordinary paragraph break, and the text after the Q.E.D. box
 % goes on after an ordinary paragraph break (2026-11-23, as in the Algebra I book; before:
 % 2.2ex above, 0.8ex under the title, 2ex after the box, 1ex less right after a heading).
+% \@endparpenalty=\@M keeps a proof that ends with a list or centred display from stranding its
+% Q.E.D. / Solved box alone at the top of the next page.
 \makeatletter
 \renewenvironment{proof}[1][\proofname]{%
   \par\if@nobreak\else\addvspace{\customenvspace}\fi
+  \@endparpenalty=\@M
   \pushQED{\proofqed}%
   \noindent\textcolor{ProofTint}{\faPenNib}\hspace{0.5em}%
   {\normalfont\sffamily\bfseries\color{ProofTint}#1:}%
@@ -792,6 +878,13 @@
   {\parfillskip=0pt\par}%
 }
 \makeatother
+
+% Unpacks multi-step calculations with the statement block gap (as in the Algebra I book).
+\newenvironment{steps}[1][Explanation]{%
+  \par\addvspace{\customenvspace}\noindent\textbf{\textcolor{ProofTint}{\faListUl\ \ #1:}}%
+}{%
+  \par\addvspace{\customenvspace}%
+}
 
 % Two spellings, differing ONLY in the closing marker -- same heading, same pen-nib icon,
 % same spacing:
@@ -823,19 +916,13 @@
 % ==========================================
 % TRAILING NOTES ON AN EXERCISE / EXAMPLE  (\faTag Info, \faLightbulb Hint, \faCheckCircle Solution)
 % ==========================================
-\newlength{\exnoteindent}
-\setlength{\exnoteindent}{2.5em}
-
 % Each note follows the line above it after an ordinary line break, with no paragraph gap,
-% and the text after the last one goes on as after any line (2026-11-23, as in the Algebra I
-% book; before: 1.2ex above a note, 0.4ex below it).
+% and is set ragged-right so multi-line hints read cleanly (as in the Algebra I book, 2026-11-23).
 % #1 colour, #2 icon, #3 label
 \newcommand{\exnoteopen}[3]{%
   \par\nobreak\vspace{-\parskip}%
   \begingroup
-  \centering
-  \addtolength{\leftskip}{\exnoteindent}%
-  \addtolength{\rightskip}{\exnoteindent}%
+  \raggedright
   \small\color{#1}%
   #2\hspace{0.4em}{\normalfont\sffamily\bfseries #3:}\ \itshape\ignorespaces
 }
@@ -901,11 +988,14 @@
 \DeclareMathOperator{\adj}{adj}
 \DeclareMathOperator{\diag}{diag}
 \DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\chr}{char}
 \DeclareMathOperator{\Rea}{Re}   % real part; \Re is taken by the fraktur symbol
 \DeclareMathOperator{\Ima}{Im}   % imaginary part of a complex number. Deliberately
                                  % distinct from \Img, which is the image of a map:
                                  % both print "Im", but the two are unrelated and
                                  % keeping the sources apart makes greps honest.
+\ifdefined\abs\else\DeclarePairedDelimiter\abs{\lvert}{\rvert}\fi
+\ifdefined\norm\else\DeclarePairedDelimiter\norm{\lVert}{\rVert}\fi
 
 % Matrix groups. Declared as operators so that "O", "U", "SO", "SU" stay upright
 % and are never mistaken for the italic variables O, U (which this text also uses
@@ -975,8 +1065,21 @@
   \extramarks{#1}{#1}%
 }
 
+% Contents pages show "Contents" in the header only (report's \tableofcontents sets both marks,
+% which otherwise duplicated "CONTENTS" in the footer on every TOC page).
+\makeatletter
+\let\linalg@tableofcontents\tableofcontents
+\renewcommand{\tableofcontents}{\begingroup\def\@mkboth##1##2{\markboth{##1}{}}\linalg@tableofcontents\endgroup}
+\makeatother
+
+% Never split a footnote mid-sentence across pages.
+\interfootnotelinepenalty=10000
+
 \begin{document}
 
+% The title page and the first TOC page are both page 1; disable pageanchor on the title page
+% so hyperref does not emit a duplicate name{page.1} destination warning.
+\hypersetup{pageanchor=false}
 \begin{titlepage}
 \thispagestyle{empty}
 \begin{tikzpicture}[remember picture, overlay]
@@ -1022,6 +1125,7 @@
 \end{minipage}
 \vspace*{0.5cm}
 \end{titlepage}
+\hypersetup{pageanchor=true}
 % TOC entry spacing is now handled by the \titlecontents blocks in the preamble.
 \tableofcontents % This generates the TOC
 \hypersetup{linkcolor=LinkColor} % restore after the per-level TOC link colours
