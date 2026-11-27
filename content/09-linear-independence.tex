@@ -133,8 +133,8 @@ Determine whether each of the following sets of vectors is linearly independent 
 \begin{enumerate}
     \item The set $\{(1, 0, 0), (0, 2, t), (2, 4, t^2)\} \subseteq \mathbb{R}^3$ for a parameter $t \in \mathbb{R}$.
     \item The set of columns of an upper triangular matrix $A \in \M_{n \times n}(\mathbb{R})$ whose diagonal entries all satisfy $A_{ii} \ne 0$ for all $1 \le i \le n$.
-    \item The pair $\{f, g\} \subseteq \mathrm{Abb}(\mathbb{R}, \mathbb{R})$ given by $f(x) = \sin(x)$ and $g(x) = \cos(x)$.
-    \item The pair $\{f, g\} \subseteq \mathrm{Abb}(\mathbb{R}, \mathbb{R})$ given by $f(x) = e^{rx}$ and $g(x) = e^{sx}$ for fixed distinct constants $r, s \in \mathbb{R}$.
+    \item The pair $\{f, g\} \subseteq \mathbb{R}^{\mathbb{R}}$ given by $f(x) = \sin(x)$ and $g(x) = \cos(x)$.
+    \item The pair $\{f, g\} \subseteq \mathbb{R}^{\mathbb{R}}$ given by $f(x) = e^{rx}$ and $g(x) = e^{sx}$ for fixed distinct constants $r, s \in \mathbb{R}$.
 \end{enumerate}
 \exinfo{This exercise is Problem 2 of Problem Sheet 7, Linear Algebra I, Autumn Semester 2025.}
 \exsol{sol:linear_independence_various_contexts}
@@ -238,7 +238,7 @@ For each $a \in \mathbb{R}_{\ge 0}$, consider the rational function
 \[
 \varphi_a \colon \mathbb{R}_{>0} \longrightarrow \mathbb{R}, \qquad x \longmapsto \frac{1}{a + x}.
 \]
-Prove that the uncountable family $\{\varphi_a\}_{a \in \mathbb{R}_{\ge 0}} \subseteq \mathrm{Abb}(\mathbb{R}_{>0}, \mathbb{R})$ is linearly independent over $\mathbb{R}$.
+Prove that the uncountable family $\{\varphi_a\}_{a \in \mathbb{R}_{\ge 0}} \subseteq \mathbb{R}^{\mathbb{R}_{>0}}$ is linearly independent over $\mathbb{R}$.
 \exhint[Official Hint]{Clear denominators to obtain a polynomial equation, and recall that a non-zero polynomial has only finitely many roots.}
 \exinfo{This exercise is Problem 6 of Problem Sheet 7, Linear Algebra I, Autumn Semester 2025.}
 \exsol{sol:rational_functions_independent}

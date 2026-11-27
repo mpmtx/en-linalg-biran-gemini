@@ -275,6 +275,17 @@ This proves $k = k'$.
 The proofs for $\ell$ and $n - (k + \ell)$ are similar.
 \end{proof}
 
+% Creator: Opus 5.5
+\begin{ainote}[The Proofs for $\ell$ and $n - (k + \ell)$]
+For $\ell$, apply the argument for $k$ to the symmetric bilinear form $-B$ and to the basis $(v_{k+1}, \dots, v_{k+\ell}, v_1, \dots, v_k, v_{k+\ell+1}, \dots, v_n)$, which is $\mathcal{C}$ reordered. The matrix of $-B$ in this basis is $\blockdiag(I_\ell, -I_k, 0)$, so the argument shows $\ell = \max \{ \dim U \mid -B|_{U \times U} \text{ is positive definite} \}$.
+
+For the third identity, write $z = x_1 v_1 + \dots + x_n v_n \in V$. By linearity of $B$ in the second argument, $B(z, v) = 0$ for all $v \in V$ if and only if $B(z, v_j) = 0$ for all $1 \le j \le n$. Since $[B]_{\mathcal{C}} = \blockdiag(I_k, -I_\ell, 0)$, we have $B(z, v_j) = x_j$ for $1 \le j \le k$, $B(z, v_j) = -x_j$ for $k < j \le k + \ell$, and $B(z, v_j) = 0$ for $j > k + \ell$. Hence,
+\[
+\{ z \in V \mid B(z, v) = 0 \text{ for all } v \in V \} = \Sp(v_{k+\ell+1}, \dots, v_n),
+\]
+which has dimension $n - (k + \ell)$, because $v_{k+\ell+1}, \dots, v_n$ belong to the basis $\mathcal{C}$.
+\end{ainote}
+
 % Extractor: Opus 5
 \begin{exercise}[Rescaling a Basis Leaves a Basis]
 \label{exc:scaled_family_is_basis}

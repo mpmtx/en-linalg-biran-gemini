@@ -450,7 +450,7 @@ The statement is \textbf{true}: such a matrix $A \in \M_{n \times n}(\mathbb{R})
 % Solution: Gemini / Official Hybrid (Problem Sheet 20, Exercise 2)
 \begin{exercisesolution}[Solution to \cref{exc:degree_minimal_poly_bounded_by_rank}]
 \label{sol:degree_minimal_poly_bounded_by_rank}
-Let $W := \operatorname{im}(T_A) \subseteq K^n$, so $\dim W = \rank(A) = r$.
+Let $W := \Img(T_A) \subseteq K^n$, so $\dim W = \rank(A) = r$.
 Since $T_A(W) \subseteq W$, the restriction $F := T_A|_W \in \End(W)$ is a well-defined endomorphism on the $r$-dimensional space $W$.
 By the Cayley-Hamilton theorem (\cref{thm:cayley_hamilton}) applied to $F$, the characteristic polynomial $P_F(x) \in K[x]$ is a monic polynomial of degree $r$ such that $P_F(F) = 0$.
 This means $P_F(T_A)(w) = 0$ for all $w \in W$.

@@ -370,8 +370,8 @@ The order of quantifiers is non-commutative. Consider $X$ (ETH students), $Y$ (c
 \begin{remark}[Shorthand Notation]
 In practice, we often condense multiple quantifiers of the same type:
 \begin{itemize}
-    \item $\exists x \in X, \exists y \in X \implies \exists x,y \in X$
-    \item $\forall x \in X, \forall y \in X \implies \forall x,y \in X$
+    \item \qt{$\exists x \in X, \, \exists y \in X$} $\rightsquigarrow$ \qt{$\exists x, y \in X$},
+    \item \qt{$\forall x \in X, \, \forall y \in X$} $\rightsquigarrow$ \qt{$\forall x, y \in X$}.
 \end{itemize}
 \end{remark}
 
@@ -405,7 +405,7 @@ $\exists! x \in \mathbb{R} : x^2 = 4$ is False (since $x = \pm 2$). However, $\e
 
 \begin{exercisesolution}[Proof of \cref{prop:contrapositive} and of \cref{exer:de_morgan}]
 \label{sol:contrapositive}
-Each of the four claims is settled by writing out the truth table and checking that the two columns in question agree row by row. That is what an equivalence of statements amounts to, by \cref{def:equivalence}.
+Each of the four claims (the contrapositive and the three equivalences of part \textbf{(a)} of \cref{exer:de_morgan}; part \textbf{(b)} is deduced from them at the end) is settled by writing out the truth table and checking that the two columns in question agree row by row. That is what an equivalence of statements amounts to, by \cref{def:equivalence}.
 
 \textbf{The contrapositive.} Comparing the third column with the sixth:
 \[
@@ -422,7 +422,7 @@ A & B & A \implies B & \neg B & \neg A & \neg B \implies \neg A \\
 \]
 The two columns are identical, which proves \cref{prop:contrapositive}. The single row where they could have differed is the second, and there both are False for the same reason: a true premise with a false conclusion.
 
-\textbf{Double negation.} Here two rows suffice:
+\textbf{Double negation (part \textbf{(a)(i)}).} Here two rows suffice:
 \[
 \begin{array}{|c|c|c|}
 \hline
@@ -435,7 +435,7 @@ A & \neg A & \neg(\neg A) \\
 \]
 The first and third columns agree, so $\neg(\neg A) \iff A$.
 
-\textbf{The first De Morgan law.} Comparing the fourth column with the seventh:
+\textbf{The first De Morgan law (part \textbf{(a)(iii)}).} Comparing the fourth column with the seventh:
 \[
 \begin{array}{|c|c|c|c|c|c|c|}
 \hline
@@ -449,7 +449,7 @@ A & B & A \wedge B & \neg(A \wedge B) & \neg A & \neg B & \neg A \vee \neg B \\
 \end{array}
 \]
 
-\textbf{The second De Morgan law.} Comparing the fourth column with the seventh:
+\textbf{The second De Morgan law (part \textbf{(a)(ii)}).} Comparing the fourth column with the seventh:
 \[
 \begin{array}{|c|c|c|c|c|c|c|}
 \hline
@@ -464,6 +464,21 @@ A & B & A \vee B & \neg(A \vee B) & \neg A & \neg B & \neg A \wedge \neg B \\
 \]
 
 \textbf{In words.} The first law says that for \qt{$A$ and $B$} to fail it is necessary and sufficient that \emph{at least one} of the two fails. The second says that for \qt{$A$ or $B$} to fail it is necessary and sufficient that \emph{both} fail, which is where the inclusive reading of \qt{or} recorded in \cref{rem:inclusive_or} makes itself felt: were \qt{or} exclusive, the second law would be false in the top row.
+
+% Creator: Opus 5.5 (part (b), after the official solution of Problem Sheet 1, Exercise 2)
+\textbf{The De Morgan laws for sets (part \textbf{(b)}).}
+\inlinemetanote{Uses later theory. Union, intersection and the complement $A^c = U \setminus A$ are defined in ch.~3, in the Definition on \cpageref{def:set_operations}.}
+Both identities follow from part \textbf{(a)}, applied for each $x \in U$ to the statements \qt{$x \in A$} and \qt{$x \in B$}:
+\begin{align*}
+(A \cup B)^c &= \{x \in U \mid \neg(x \in A \vee x \in B)\} = \{x \in U \mid \neg(x \in A) \wedge \neg(x \in B)\} \\
+&= \{x \in U \mid x \notin A\} \cap \{x \in U \mid x \notin B\} = A^c \cap B^c,
+\end{align*}
+where the second equality is \textbf{(a)(ii)}, and likewise, with \textbf{(a)(iii)} in the second step,
+\begin{align*}
+(A \cap B)^c &= \{x \in U \mid \neg(x \in A \wedge x \in B)\} = \{x \in U \mid \neg(x \in A) \vee \neg(x \in B)\} \\
+&= \{x \in U \mid x \notin A\} \cup \{x \in U \mid x \notin B\} = A^c \cup B^c.
+\end{align*}
+% Creator: Opus 5
 
 Two remarks worth carrying forward. First, the De Morgan laws are the statement-level version of \cref{prop:negating_quantifiers}: a universal quantifier is a long conjunction and an existential one a long disjunction, so negating either turns it into the other, exactly as here. Second, the contrapositive is the shape of every proof by contraposition in this book, of which the proof of \cref{prop:eigen_injective} in ch. 21 is a typical example.
 \end{exercisesolution}

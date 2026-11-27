@@ -116,16 +116,28 @@ and therefore, $T^*Te_j = e_j$ (by \cref{lem:basic_properties_inner_prod} \textb
 
 Finally, $T^* \circ T = \id_V$ shows that $T$ is injective, and since $V$ is finite-di\-men\-sional, $T$ is an isomorphism by \cref{cor:equal_dim_iso}. Consequently, $T^* = T^* \circ T \circ T^{-1} = T^{-1}$, and therefore, $T \circ T^* = \id_V$, which proves \textbf{(e)}.
 
-The remaining implications are left as exercises, as Prof. Biran indicates.
+The remaining implications are left as exercises, as Prof. Biran indicates (see \cref{exc:isometry_remaining_implications}).
 \end{proof}
 
 % Creator: Opus 5
 \begin{ainote}
 In the handwritten notes, this proof is labeled as proving \textbf{(d)} $\implies$ \textbf{(e)}. However, the first part actually proves \textbf{(d)} $\implies$ \textbf{(f)} (which is $T^* \circ T = \id_V$), from which \textbf{(e)} is then deduced. We have clarified the steps here.
 \end{ainote}
+
+% Extractor: Opus 5.5
+\begin{exercise}[The Remaining Implications of the Characterization of Isometries]
+\label{exc:isometry_remaining_implications}
+This is the part of the proof of \cref{thm:isometry_equivalences} that Prof. Biran leaves as an exercise. Prove the implications \textbf{(a)} $\implies$ \textbf{(b)}, \textbf{(c)} $\implies$ \textbf{(d)} and \textbf{(e)} $\implies$ \textbf{(g)} $\implies$ \textbf{(f)} $\implies$ \textbf{(a)}, and the equivalence \textbf{(e)} $\iff$ \textbf{(h)}. Together with the implications proved above, they make all eight statements equivalent.
+\exinfo{This exercise is taken from Prof.~Biran's handwritten lecture notes.}
+\exsol{sol:isometry_remaining_implications}
+\end{exercise}
 % Extractor: Gemini 3.1 Pro
 
-\section{Orthogonal and Unitary Matrices}
+% The notes give this heading and the classification below headings of their own,
+% but they go on numbering the results 25.a.3, ..., 25.a.10, and the source has no
+% 25.b at all. Hence subsections: as \section they printed as "Section 25.b" and
+% "Section 25.c", contradicting every theorem number inside them (cf. ch. 23.a).
+\subsection{Orthogonal and Unitary Matrices}
 
 \noindent
 Back to matrices. Recall that:
@@ -211,7 +223,7 @@ This is the claim Prof. Biran circles with \qt{Exc.} Prove the three statements 
 \end{exercise}
 % Extractor: Gemini 3.1 Pro
 
-\section{Classification of the Elements of \texorpdfstring{$\Orth(2)$, $\Orth(3)$}{O(2), O(3)}, etc.}
+\subsection{Classification of the Elements of \texorpdfstring{$\Orth(2)$, $\Orth(3)$}{O(2), O(3)}, etc.}
 
 % Lemma. (25.a.6)
 \begin{lemma}[Eigenvalues of Orthogonal Matrices]
@@ -510,6 +522,27 @@ where $\theta = (\theta' + \pi) \pmod{2\pi}$.
 % Creator: Gemini 3.1 Pro
 \subsection{Solutions to the Exercises}
 \label{sec:solutions_isometries}
+
+% Creator: Opus 5.5
+\begin{exercisesolution}[Proof of \cref{exc:isometry_remaining_implications}]
+\label{sol:isometry_remaining_implications}
+Throughout, $V$ is finite-di\-men\-sional, say $\dim V = n$, and $T \in \End(V)$.
+
+\textbf{(a)} $\implies$ \textbf{(b)}: For every $v \in V$, $\|Tv\|^2 = \langle Tv, Tv \rangle = \langle v, v \rangle = \|v\|^2$, and since norms are non-negative, $\|Tv\| = \|v\|$.
+
+\textbf{(c)} $\implies$ \textbf{(d)}: By \cref{cor:orthonormal_basis_exists}, $V$ has an orthonormal basis $\mathcal{B} = (e_1, \dots, e_n)$. By \textbf{(c)}, $Te_1, \dots, Te_n$ is an orthonormal system, hence linearly independent by \cref{thm:properties_orthogonal_systems} \textbf{(a)}. As a list of $n = \dim V$ linearly independent vectors, it is a basis of $V$ by \cref{thm:basis_equivalent_characterizations}, and therefore an orthonormal basis.
+
+\textbf{(e)} $\implies$ \textbf{(g)}: Assume $T \circ T^* = \id_V$. If $T^* v = 0$, then $v = T(T^* v) = 0$, so $T^*$ is injective, and since $V$ is finite-di\-men\-sional, $T^*$ is an isomorphism by \cref{cor:equal_dim_iso}. Composing $T \circ T^* = \id_V$ with $(T^*)^{-1}$ from the right gives $T = (T^*)^{-1}$. Hence, $T$ is invertible and $T^{-1} = T^*$.
+
+\textbf{(g)} $\implies$ \textbf{(f)}: $T^* \circ T = T^{-1} \circ T = \id_V$.
+
+\textbf{(f)} $\implies$ \textbf{(a)}: For all $v, w \in V$, the defining property \eqref{eq:adjoint_property} of the adjoint gives $\langle Tv, Tw \rangle = \langle v, T^*(Tw) \rangle = \langle v, w \rangle$.
+
+With the implications proved in the text, this closes the cycle \textbf{(a)} $\implies$ \textbf{(c)} $\implies$ \textbf{(d)} $\implies$ \textbf{(e)} $\implies$ \textbf{(g)} $\implies$ \textbf{(f)} $\implies$ \textbf{(a)}, and \textbf{(b)} joins it through \textbf{(a)} $\iff$ \textbf{(b)}.
+
+\textbf{(e)} $\iff$ \textbf{(h)}: The equivalence \textbf{(a)} $\iff$ \textbf{(f)} now holds for every endomorphism of $V$, in particular for $T^*$. Since $(T^*)^* = T$ (\cref{lem:properties_adjoint_map} \textbf{(d)}), it says that $T^*$ is an isometry if and only if $T \circ T^* = (T^*)^* \circ T^* = \id_V$, which is \textbf{(e)}.
+\end{exercisesolution}
+% Creator: Gemini 3.1 Pro
 
 \begin{exercisesolution}[Proof of \cref{prop:orth_unitary_matrix_rep}]
 \label{sol:orth_unitary_matrix_rep}

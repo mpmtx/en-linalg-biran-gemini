@@ -485,7 +485,7 @@ None of the four is hard, and each rests on a result already available. Points \
 \label{sec:solutions_spectral_theorems}
 
 \begin{exercisesolution}[Proof of \cref{exc:gram_schmidt_keeps_triangular}]
-\label{sol:gram_schmidt_keeps_triangular}~\\
+\label{sol:gram_schmidt_keeps_triangular}
 Let $\mathcal{C} := (u_1, \dots, u_n)$ be a basis for $V$ such that the representation matrix $[T]_{\mathcal{C}}^{\mathcal{C}}$ is upper triangular. This means that for any $1 \leq k \leq n$, the vector $T(u_k)$ is a linear combination of $u_1, \dots, u_k$. In other words, $T(u_k) \in \Sp(u_1, \dots, u_k)$. Consequently, the subspace $W_k := \Sp(u_1, \dots, u_k)$ is $T$-invariant, meaning $T(W_k) \subseteq W_k$.
 
 Applying the Gram-Schmidt orthogonalization process to the basis $\mathcal{C}$ produces an orthonormal basis $\mathcal{B} := (v_1, \dots, v_n)$ with the property that for every $1 \leq k \leq n$, the spans are preserved: $\Sp(v_1, \dots, v_k) = \Sp(u_1, \dots, u_k) = W_k$. 
@@ -494,7 +494,7 @@ Now, consider the matrix $[T]_{\mathcal{B}}^{\mathcal{B}}$. The $k$-th column of
 \end{exercisesolution}
 
 \begin{exercisesolution}[Proof of \cref{exc:self_adjoint_matrix_criterion}]
-\label{sol:self_adjoint_matrix_criterion} ~\\
+\label{sol:self_adjoint_matrix_criterion}
 Let $T \in \End(V)$.
 First, suppose $T$ is self adjoint, so $T = T^*$. Let $\mathcal{B}$ be an arbitrary orthonormal basis for $V$. By the properties of representation matrices for adjoint maps in orthonormal bases (\cref{prop:matrix_representation_adjoint}), we have $[T^*]_{\mathcal{B}}^{\mathcal{B}} = \left([T]_{\mathcal{B}}^{\mathcal{B}}\right)^*$. Since $T = T^*$, we substitute to get $[T]_{\mathcal{B}}^{\mathcal{B}} = \left([T]_{\mathcal{B}}^{\mathcal{B}}\right)^*$, which means the matrix $[T]_{\mathcal{B}}^{\mathcal{B}}$ is self adjoint.
 

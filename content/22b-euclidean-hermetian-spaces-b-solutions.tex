@@ -12,7 +12,7 @@ Let $U = \Sp(v_1, v_2) \subseteq \mathbb{R}^3$ with $v_1 = (1, 1, 1)\transp$ and
     w_2 &= \frac{1}{\sqrt{2}}\begin{pmatrix} -1 \\ 1 \\ 0 \end{pmatrix}.
     \end{align*}
     Thus $\mathcal{C}_U = (w_1, w_2)$ is an orthonormal basis for $U$.
-    For $U^\perp$, a normal vector is given by the cross product $v_1 \times v_2 = (-1, -1, 2)\transp$. Normalizing gives:
+    For $U^\perp$, solving $\langle x, v_1 \rangle = x_1 + x_2 + x_3 = 0$ and $\langle x, v_2 \rangle = 2x_2 + x_3 = 0$ gives $x_3 = -2x_2$ and $x_1 = x_2$, so $U^\perp = \Sp\bigl((-1, -1, 2)\transp\bigr)$. Normalizing gives:
     \[
     w_3 = \frac{1}{\sqrt{6}}\begin{pmatrix} -1 \\ -1 \\ 2 \end{pmatrix}.
     \]
@@ -94,7 +94,10 @@ c_5 &= \frac{693\left(\pi^4 - 105\pi^2 + 945\right)}{8\pi^{10}} && \approx \phan
 \exinfo{Hybrid Solution (Gemini 3.7 Flash / Official Problem Sheet 24, Exercise 4). Computes degree 5 polynomial least-squares approximation of $\sin(x)$ on $[-\pi, \pi]$ via normal equations.}
 \end{exercisesolution*}
 
-% Official Solution (Problem Sheet 23, Exercise 5)
+% Solution: Gemini / Official Hybrid (Problem Sheet 23, Exercise 5)
+% The two test-function steps of part (b) follow the official solution (tent
+% functions); added by Opus 5.5. The earlier text extended f by 0 to [0, 1],
+% which is discontinuous unless f(1/2) = 0, and gave no reason for h = 0 on (1/2, 1].
 \begin{exercisesolution*}[Solution to \cref{exc:infinite_dim_orthogonal_complements}]
 \label{sol:infinite_dim_orthogonal_complements}
 \begin{enumerate}[label=\textbf{(\alph*)}]
@@ -112,16 +115,25 @@ c_5 &= \frac{693\left(\pi^4 - 105\pi^2 + 945\right)}{8\pi^{10}} && \approx \phan
     \begin{itemize}
         \item For any $g \in C[0, 1]$ supported in $(1/2, 1]$, we have $\int_0^{1/2} g(x)\,dx = 0$, so $g \in U_2$.
         Hence $\int_{1/2}^1 h(x) g(x)\,dx = \langle h, g \rangle = 0$ for all such $g$, which implies $h(x) = 0$ on $(1/2, 1]$.
-        \item For any $f \in C[0, 1/2]$ with $\int_0^{1/2} f(x)\,dx = 0$, extending $f$ by $0$ to $[0, 1]$ gives an element of $U_2$, so $\int_0^{1/2} h(x) f(x)\,dx = 0$.
-        This implies that $h$ must be a constant $C$ on $[0, 1/2]$.
+        Indeed, suppose $h(x_0) \ne 0$ for some $x_0 \in (1/2, 1)$, say $h(x_0) > 0$ (otherwise replace $h$ by $-h$). By continuity, there is $n \in \mathbb{N}$ with $[x_0 - \frac{1}{n}, x_0 + \frac{1}{n}] \subset (1/2, 1)$ and $h(x) > \frac{1}{2} h(x_0)$ on this interval. The tent $g(x) := \max\bigl(0, \, 1 - n|x - x_0|\bigr)$ is such a function, yet
+        \[
+        \langle h, g \rangle = \int_{x_0 - 1/n}^{x_0 + 1/n} h(x) g(x)\,dx \ge \frac{h(x_0)}{2} \int_{x_0 - 1/n}^{x_0 + 1/n} g(x)\,dx = \frac{h(x_0)}{2n} > 0.
+        \]
+        So $h = 0$ on $(1/2, 1)$, and $h(1) = 0$ by continuity.
+        \item Fix $a < b$ in $(0, 1/2)$, and let $n \in \mathbb{N}$ be so large that $[a - \frac{1}{n}, a + \frac{1}{n}]$ and $[b - \frac{1}{n}, b + \frac{1}{n}]$ are disjoint subintervals of $(0, 1/2)$. The continuous function
+        \[
+        f_n(x) := n \max\bigl(0, \, 1 - n|x - a|\bigr) - n \max\bigl(0, \, 1 - n|x - b|\bigr)
+        \]
+        vanishes on $[1/2, 1]$ and is the difference of two tents of integral $1$, so $\int_0^{1/2} f_n(x)\,dx = 0$ and $f_n \in U_2$. Hence, $0 = \langle h, f_n \rangle = I_a(n) - I_b(n)$, where $I_c(n) := \int_{c - 1/n}^{c + 1/n} n\bigl(1 - n|x - c|\bigr) h(x)\,dx$. Since the weight $n(1 - n|x - c|)$ is non-negative with integral $1$ over $[c - \frac{1}{n}, c + \frac{1}{n}]$, we have $|I_c(n) - h(c)| \le \max_{|x - c| \le 1/n} |h(x) - h(c)|$, which tends to $0$ as $n \to \infty$ by continuity of $h$. Letting $n \to \infty$ gives $h(a) = h(b)$.
+        This implies that $h$ must be a constant $C$ on $(0, 1/2)$, and by continuity on $[0, 1/2]$.
         \item Since $h \in C[0, 1]$ is continuous at $x = 1/2$, we must have $C = \lim_{x \to (1/2)^+} h(x) = 0$.
     \end{itemize}
     Thus $h(x) = 0$ for all $x \in [0, 1]$, proving that $U_2^\perp = \{0\}$. \qedhere
 \end{enumerate}
-\exinfo{Official Solution (Problem Sheet 23, Exercise 5). Constructs dense subspaces with trivial orthogonal complements in $\ell^2$ and $C[0,1]$.}
+\exinfo{Hybrid Solution (Gemini / Official Problem Sheet 23, Exercise 5). Constructs dense subspaces with trivial orthogonal complements in $\ell^2$ and $C[0,1]$.}
 \end{exercisesolution*}
 
-% Official Solution (Problem Sheet 21, Single/Multiple Choice)
+% Official Solution (Problem Sheet 23, Single/Multiple Choice)
 \begin{exercisesolution}[Solution to \cref{exc:orthogonality_unitary_true_false}]
 \label{sol:orthogonality_unitary_true_false}
 \begin{enumerate}[label=\textbf{(\alph*)}]
@@ -151,7 +163,7 @@ c_5 &= \frac{693\left(\pi^4 - 105\pi^2 + 945\right)}{8\pi^{10}} && \approx \phan
         \item $U + V$ is not unitary in general: for $U = V = I_n$, $U + V = 2I_n$, which satisfies $(2I_n)^*(2I_n) = 4I_n \ne I_n$. \qedhere
     \end{itemize}
 \end{enumerate}
-\exinfo{Official Solution (Problem Sheet 21, Single/Multiple Choice). Assesses truth values of triangle equality, orthogonality relations, and unitary subgroup properties.}
+\exinfo{Official Solution (Problem Sheet 23, Single/Multiple Choice). Assesses truth values of triangle equality, orthogonality relations, and unitary subgroup properties.}
 \end{exercisesolution}
 
 % Official Solution (Problem Sheet 23, Exercise 3)

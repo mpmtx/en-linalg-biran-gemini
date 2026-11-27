@@ -163,6 +163,21 @@ This proves the theorem (under the assumption that $\rank A = n$).
 For the general case, see the script, chapter 7.5.
 \end{proof}
 
+% Creator: Opus 5.5
+\begin{ainote}[The Proof for Arbitrary Rank]
+The argument above extends to every $A \in \M_{m \times n}(K)$, of any rank $k := \rank A$, once the kernel of $T_A$ is handled separately. Put $B := A^* A \in \M_{n \times n}(K)$ as before. Then $B^* = B$, and for every $v \in K^n$,
+\[
+\langle Bv, v \rangle = \langle A^* A v, v \rangle = \langle Av, Av \rangle = \|Av\|^2 \ge 0.
+\]
+In particular, $Bv = 0$ implies $\|Av\|^2 = 0$, that is, $Av = 0$, while $Av = 0$ implies $Bv = A^*(Av) = 0$. Hence, $\ker T_B = \ker T_A$, and \cref{thm:rank_nullity} gives $\rank B = n - \dim \ker T_B = n - \dim \ker T_A = k$.
+By \cref{thm:spectral_thm_matrices}, there is $Q \in \Orth(n)$ (resp.\ $\Unit(n)$), with columns $q_1, \dots, q_n$, such that $Q^{-1} B Q = \diag(\eta_1, \dots, \eta_n)$. Each $\eta_j = \langle B q_j, q_j \rangle = \|A q_j\|^2$ is real and non-negative, and exactly $k$ of them are non-zero, since this diagonal matrix is similar to $B$ and so has rank $\rank B = k$. Reordering the columns of $Q$, we may assume $\eta_1, \dots, \eta_k > 0$ and $\eta_{k+1} = \dots = \eta_n = 0$.
+For $1 \le j \le k$, put $\lambda_j := +\sqrt{\eta_j} > 0$ and $c_j := \frac{1}{\lambda_j} A q_j \in K^m$. For $1 \le i, j \le k$,
+\[
+\langle c_j, c_i \rangle = \frac{1}{\lambda_i \lambda_j} \langle A q_j, A q_i \rangle = \frac{1}{\lambda_i \lambda_j} \langle B q_j, q_i \rangle = \frac{\eta_j}{\lambda_i \lambda_j} \delta_{ij} = \delta_{ij},
+\]
+so $c_1, \dots, c_k$ is an orthonormal system in $K^m$. Extend it to an orthonormal basis $c_1, \dots, c_m$ of $K^m$ (\cref{exc:extend_orthonormal_system}), and let $P \in \Orth(m)$ (resp.\ $\Unit(m)$) be the matrix with these columns. Now $A q_j = \lambda_j c_j$ for $1 \le j \le k$, and $A q_j = 0$ for $k < j \le n$ because $\|A q_j\|^2 = \eta_j = 0$. Comparing columns, $AQ = PD$, where $D$ is the matrix of \cref{thm:singular_value_decomposition} built from $\lambda_1, \dots, \lambda_k$, and therefore, $A = P D Q^{-1}$.
+\end{ainote}
+
 
 % Creator: Opus 5
 \begin{ainote}

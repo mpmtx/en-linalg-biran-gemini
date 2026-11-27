@@ -89,10 +89,10 @@ Let $A \in \M_{n \times n}(\mathbb{R})$ be a symmetric matrix ($A\transp = A$).
     \[
     \langle Df, g \rangle = -\langle f, Dg \rangle = \langle f, -Dg \rangle.
     \]
-    Therefore, $D^* = -D$. Since $D^* = -D \ne D$ (for non-constant functions), $D$ is skew-adjoint, not self-adjoint.
+    Therefore, $D^* = -D$ (in the sense of the defining relation $\langle Df, g \rangle = \langle f, D^* g \rangle$ for all $f, g \in V$, as in \cref{exc:adjoint_existence_finite_dim}: $V$ is infinite-di\-men\-sional, so the existence of $D^*$ is part of the claim, and such a map is unique by \cref{lem:basic_properties_inner_prod} \textbf{(c)}). Since $D^* = -D \ne D$ (for non-constant functions), $D$ is skew-adjoint, not self-adjoint.
 
     \item \textbf{Self-adjointness of $\Delta = -D^2$:}
-    Using the product rule for adjoints:
+    Using the product rule for adjoints (valid here although $V$ is infinite-di\-men\-sional, since both adjoints exist: $\langle (D \circ D) f, g \rangle = \langle Df, D^* g \rangle = \langle f, D^*(D^* g) \rangle$ for all $f, g \in V$):
     \[
     \Delta^* = (-D^2)^* = -(D \circ D)^* = -(D^* \circ D^*) = -((-D) \circ (-D)) = -D^2 = \Delta.
     \]

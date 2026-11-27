@@ -129,7 +129,7 @@ Thus, $D$ is an alternating $3$-linear function of the columns.
 \exinfo{Official Solution (Problem Sheet 16, Exercise 5). Demonstrates the alternating trilinear property of the $3 \times 3$ Laplace expansion.}
 \end{exercisesolution}
 
-% Solution: Gemini / Official Hybrid (Problem Sheet 16, Lecture)
+% Solution: Gemini / Official Hybrid (Problem Sheet 17, Exercise 7)
 \begin{exercisesolution}[Solution to \cref{exc:triangular_matrix_determinant}]
 \label{sol:triangular_matrix_determinant}
 Let $A \in \M_{n \times n}(K)$ be an upper triangular matrix ($A_{ij} = 0$ for all $i > j$).
@@ -149,10 +149,10 @@ The only non-zero term is $\sigma = \id$, which yields:
 \det(A) = \sgn(\id) \prod_{i=1}^n A_{ii} = A_{11} A_{22} \cdots A_{nn}.
 \]
 For a lower triangular matrix, transposing gives an upper triangular matrix with the same diagonal, so $\det(A) = \det(A\transp) = A_{11} \cdots A_{nn}$.
-\exinfo{Hybrid Solution (Gemini 3.7 Flash / Official Problem Sheet 16). Proves the determinant of a triangular matrix is the product of its diagonal entries.}
+\exinfo{Hybrid Solution (Gemini 3.7 Flash / Official Problem Sheet 17, Exercise 7). Proves the determinant of a triangular matrix is the product of its diagonal entries.}
 \end{exercisesolution}
 
-% Solution: Gemini / Official Hybrid (Problem Sheet 16, Combinatorics)
+% Solution: Gemini / Official Hybrid (Problem Sheet 17, Exercise 6)
 \begin{exercisesolution*}[Solution to \cref{exc:symmetric_group_s4_and_alternating}]
 \label{sol:symmetric_group_s4_and_alternating}
 \begin{enumerate}[label=\textbf{(\alph*)}]
@@ -187,7 +187,7 @@ For a lower triangular matrix, transposing gives an upper triangular matrix with
     |A_n| = \frac{|S_n|}{2} = \frac{n!}{2}. \qedhere
     \]
 \end{enumerate}
-\exinfo{Hybrid Solution (Gemini 3.7 Flash / Official Problem Sheet 16). Classifies permutations in $S_4$, writes the 24-term Leibniz formula, and proves $|A_n| = n!/2$.}
+\exinfo{Hybrid Solution (Gemini 3.7 Flash / Official Problem Sheet 17, Exercise 6). Classifies permutations in $S_4$, writes the 24-term Leibniz formula, and proves $|A_n| = n!/2$.}
 \end{exercisesolution*}
 
 % Solution: Gemini / Official Hybrid (Problem Sheet 17, Exercise 10)
@@ -456,7 +456,7 @@ Let $V_n(x_1, \dots, x_n) = \det(x_i^{j-1})_{1 \le i, j \le n}$. We proceed by i
     \item \textbf{Induction step:}
     Assume the formula holds for $n-1$. For the $n \times n$ matrix, perform column operations from right to left:
     \[
-    C_j \longrightarrow C_j - x_1 C_{j-1} \qquad \text{for } j = n, n-1, \dots, 2.
+    C_j - x_1 C_{j-1} \longrightarrow C_j \qquad \text{for } j = n, n-1, \dots, 2.
     \]
     This clears all entries of the first row except the top-left $1$:
     \[

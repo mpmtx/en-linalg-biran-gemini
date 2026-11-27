@@ -1,4 +1,4 @@
-\section{Solutions}
+\subsection{Solutions to the Exercises}
 \label{sec:solutions_dimension}
 
 % Official Solution (Problem Sheet 8, Exercise 1)
@@ -130,7 +130,10 @@ Let $E_{ij} \in \M_{n \times n}(\mathbb{R})$ denote the standard elementary matr
         n_1 + 2(-n_3) + n_3 + 2n_3 = n_1 + n_3 = 0 \implies n_1 = -n_3.
     \]
     Setting $n_3 := -1$ gives $n_1 = 1$, $n_2 = 1$, and $n_4 = -1$, yielding the normal vector $n = (1, 1, -1, -1)\transp$. We readily check that $\langle n, v_3 \rangle = 1(1) + 1(4) - 1(2) - 1(3) = 0$.
-    
+
+    % Added by Opus 5.5: why W is all of H, not just contained in it.
+    Let $H := \{x \in \mathbb{R}^4 \mid x_1 + x_2 - x_3 - x_4 = 0\}$, a linear subspace by \cref{thm:solution_set_subspace}. By construction $v_1, v_2, v_4 \in H$, and $v_3 \in H$ by the check just made, so $W \subseteq H$; on the other hand, $(1, 0, 0, 0)\transp \notin H$, so $H \ne \mathbb{R}^4$. By \cref{prop:subspace_dimension_constraints}, $3 = \dim W \le \dim H < \dim \mathbb{R}^4 = 4$, which forces $\dim H = 3 = \dim W$, and hence, again by \cref{prop:subspace_dimension_constraints} (applied to $W \subseteq H$), $W = H$.
+
     Therefore, the subspace $W$ is precisely the solution set of the single equation
     \[
         x_1 + x_2 - x_3 - x_4 = 0.

@@ -177,7 +177,7 @@ Therefore, $M_\alpha$ is invertible if and only if $\alpha \in \mathbb{Q} \setmi
 % Solution: Gemini / Official Hybrid (Problem Sheet 13, Exercise 6)
 \begin{exercisesolution}[Solution to \cref{exc:bruhat_decomposition}]
 \label{sol:bruhat_decomposition}
-Let $A \in \GL_n(K)$ and let $\mathcal{B} \subseteq \GL_n(K)$ denote the set of invertible upper triangular matrices, which is a subgroup by \cref{lemma:triangular_multiplication_closure}. It suffices to produce $U, U' \in \mathcal{B}$ and a permutation matrix $P$ with $U A U' = P$: then $B := U^{-1}$ and $B' := (U')^{-1}$ lie in $\mathcal{B}$ and $A = B P B'$.
+Let $A \in \GL_n(K)$ and let $\mathcal{B} \subseteq \GL_n(K)$ denote the set of invertible upper triangular matrices (which is closed under multiplication by \cref{lemma:triangular_multiplication_closure}, and contains every upper triangular elementary matrix and its inverse by \cref{lemma:elementary_matrix_inverses}). It suffices to produce $U, U' \in \mathcal{B}$ and a permutation matrix $P$ with $U A U' = P$: then $B := U^{-1}$ and $B' := (U')^{-1}$ lie in $\mathcal{B}$ and $A = B P B'$.
 
 Everything rests on which elementary operations are available. By \cref{lemma:row_operations_matrix_multiplication}, left multiplication by $Q_{ij}(\alpha) = I_n + \alpha E_{ij}$ performs $R_i + \alpha R_j \to R_i$, and that matrix is upper triangular exactly when $i < j$. So, the admissible \emph{row} operations are: \emph{add a multiple of a lower row to a higher one}, and scale a row. Dually, right multiplication by $Q_{pq}(\beta)$ performs the column operation $C_q + \beta C_p \to C_q$, upper triangular exactly when $p < q$: the admissible \emph{column} operations \emph{add a multiple of a further-left column to a further-right one}. Note that no row or column \emph{swaps} are available; that is precisely what the permutation matrix $P$ will absorb.
 
@@ -215,6 +215,7 @@ Let
 \[
 A = \begin{pmatrix} 1 & x & 1 \\ 3 & 3 & x \\ 0 & 3 & 1 \end{pmatrix} \in \M_{3 \times 3}(\mathbb{R}).
 \]
+\inlinemetanote{Uses later theory. The determinant, its Laplace expansion and the criterion \qt{$A$ is invertible if and only if $\det A \ne 0$} are \cref{cor:cofactor_expansion,thm:inverse_adjoint} in ch.~20. The row reduction given afterwards needs none of this.}
 We compute the determinant of $A$ by expanding along the first column:
 \begin{align*}
 \det(A) &= 1 \cdot \det\begin{pmatrix} 3 & x \\ 3 & 1 \end{pmatrix} - 3 \cdot \det\begin{pmatrix} x & 1 \\ 3 & 1 \end{pmatrix} + 0 \\

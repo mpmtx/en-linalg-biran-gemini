@@ -1,4 +1,4 @@
-\section{Solutions}\label{sec:solutions_maps}
+\subsection{Solutions to the Exercises}\label{sec:solutions_maps}
 
 % Official Solution (Problem Sheet 2, Exercise 5)
 \begin{exercisesolution}[Solution to \cref{exc:left_right_inverses}]
@@ -8,7 +8,7 @@
     \[
     g_1 = g_1 \circ \id_Y = g_1 \circ (f \circ g_2) = (g_1 \circ f) \circ g_2 = \id_X \circ g_2 = g_2.
     \]
-    Thus, $g_1 = g_2$. Since this unique map $g := g_1 = g_2$ satisfies both $g \circ f = \id_X$ and $f \circ g = \id_Y$, it is by definition the two-sided inverse of $f$, denoted $f^{-1}$. The existence of a two-sided inverse guarantees that $f$ is bijective.
+    Thus, $g_1 = g_2$. Since this unique map $g := g_1 = g_2$ satisfies both $g \circ f = \id_X$ and $f \circ g = \id_Y$, it is by definition the two-sided inverse of $f$, denoted $f^{-1}$. The existence of a two-sided inverse guarantees that $f$ is bijective (injective since $f(x_1) = f(x_2)$ implies $x_1 = g(f(x_1)) = g(f(x_2)) = x_2$, and surjective since every $y \in Y$ satisfies $y = f(g(y))$).
 
     \item Consider the projection map onto the first coordinate:
     \[

@@ -323,7 +323,9 @@ Let $V$ be a finite-di\-men\-sional vector space over $K$, and let $\mathcal{B} 
   Let $\ell \in W^*$, meaning $\ell \colon W \to K$ is linear. Clearly, $\ell \circ T \colon V \to K$ is a linear map because both $T$ and $\ell$ are linear, so $T^*(\ell) := \ell \circ T \in V^*$. This shows that $T^* \colon W^* \to V^*$ has its target indeed in $V^*$, as claimed.
 
   We will show now that $T^*$ is a linear map. Let $\ell \in W^*$, and let $\alpha \in K$. We have that $T^*(\alpha \ell) \in V^*$ is the map:
-  $$T^*(\alpha \ell)(v) = ((\alpha \ell) \circ T)(v) = (\alpha \ell)(T(v)) = \alpha \ell(T(v)) = \alpha \cdot (\ell \circ T)(v) = \alpha (T^* \ell)(v).$$
+  \[
+  T^*(\alpha \ell)(v) = ((\alpha \ell) \circ T)(v) = (\alpha \ell)(T(v)) = \alpha \ell(T(v)) = \alpha \cdot (\ell \circ T)(v) = \alpha (T^* \ell)(v).
+  \]
   So, $T^*(\alpha \ell) = \alpha \cdot T^*(\ell)$. Similarly, one shows that $T^*(\ell_1 + \ell_2) = T^*(\ell_1) + T^*(\ell_2)$.
 \end{proof}
 
@@ -847,7 +849,7 @@ Similarly, we can extend this intuition to $\mathbb{R}^3$, as illustrated in \cr
 \end{itemize}
 
 \begin{remark}
-  The crucial insight is that an equivalence class $[v] = v + U = \{v + u \mid u \in U\}$ is not merely a single vector, but a translate of the subspace $U$. Consequently, the ``shape'' or dimension of $[v]$ is identical to the dimension of $U$. Specifically:
+  The crucial insight is that an equivalence class $[v] = v + U = \{v + u \mid u \in U\}$ is not merely a single vector, but a translate of the subspace $U$. Consequently, the \qt{shape} or dimension of $[v]$ is identical to the dimension of $U$. Specifically:
   \begin{itemize}
     \item If $U$ is a line, then every $[v]$ is a line parallel to $U$.
     \item If $U$ is a plane, then every $[v]$ is a plane parallel to $U$.
@@ -1104,7 +1106,7 @@ Let $V$ be a vector space over $K$, and let $U \subseteq V$ be a subspace. Let $
 \label{exc:basis_of_quotient_space_r5}
 Consider the linear subspace
 \[
-U := \operatorname{span}\left( \begin{pmatrix} 2 \\ 2 \\ 2 \\ 2 \\ 2 \end{pmatrix}, \begin{pmatrix} 1 \\ 2 \\ 2 \\ 2 \\ 2 \end{pmatrix}, \begin{pmatrix} 1 \\ 1 \\ 2 \\ 2 \\ 2 \end{pmatrix} \right) \subseteq V := \mathbb{R}^5.
+U := \Sp\left( \begin{pmatrix} 2 \\ 2 \\ 2 \\ 2 \\ 2 \end{pmatrix}, \begin{pmatrix} 1 \\ 2 \\ 2 \\ 2 \\ 2 \end{pmatrix}, \begin{pmatrix} 1 \\ 1 \\ 2 \\ 2 \\ 2 \end{pmatrix} \right) \subseteq V := \mathbb{R}^5.
 \]
 Determine a subset of the standard basis $(e_1, e_2, e_3, e_4, e_5)$ of $\mathbb{R}^5$ whose image under the canonical quotient map $\pi \colon V \to V/U$ forms a basis of the quotient space $V/U$.
 \exhint[Hint (Y. St\"aubli)]{Recall that $V/U \cong U'$ for any complement $U'$ of $U$. Find which standard basis vectors can be selected to form a complement of $U$ in $\mathbb{R}^5$.}

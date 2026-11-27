@@ -1162,7 +1162,7 @@ While the minimal polynomial guarantees that an operator satisfies \textit{some}
   \[
   \deg(m_A) \le r + 1.
   \]
-  \exhint[Hint (Y. St\"aubli)]{Let $W := \operatorname{im}(T_A) \subseteq K^n$, so $\dim W = r$. Since $T_A(W) \subseteq W$, the restriction $F := T_A|_W \in \End(W)$ is well-defined. By the Cayley-Hamilton theorem applied to $F$, there is a monic polynomial $q(x) \in K[x]$ of degree $r = \dim W$ such that $q(F) = 0$, meaning $q(T_A)(w) = 0$ for all $w \in W$. For any $v \in K^n$, $T_A(v) \in W$, so $q(T_A)(T_A(v)) = 0$. Thus, the polynomial $p(x) := x q(x)$, which has degree $r + 1$, satisfies $p(A) = 0$. Since the minimal polynomial $m_A(x)$ divides $p(x)$, $\deg(m_A) \le \deg(p) = r + 1$.}
+  \exhint[Hint (Y. St\"aubli)]{Let $W := \Img(T_A) \subseteq K^n$, so $\dim W = r$. Since $T_A(W) \subseteq W$, the restriction $F := T_A|_W \in \End(W)$ is well-defined. By the Cayley-Hamilton theorem applied to $F$, there is a monic polynomial $q(x) \in K[x]$ of degree $r = \dim W$ such that $q(F) = 0$, meaning $q(T_A)(w) = 0$ for all $w \in W$. For any $v \in K^n$, $T_A(v) \in W$, so $q(T_A)(T_A(v)) = 0$. Thus, the polynomial $p(x) := x q(x)$, which has degree $r + 1$, satisfies $p(A) = 0$. Since the minimal polynomial $m_A(x)$ divides $p(x)$, $\deg(m_A) \le \deg(p) = r + 1$.}
   \exinfo{This exercise is Problem 2 of Problem Sheet 20, Linear Algebra II, Spring Semester 2026, ETH Zurich (Lecturer: Prof. P. Biran).}
 \exsol{sol:degree_minimal_poly_bounded_by_rank}
 \end{exercise}

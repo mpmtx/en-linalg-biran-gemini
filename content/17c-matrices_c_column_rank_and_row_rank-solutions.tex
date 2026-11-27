@@ -1,4 +1,4 @@
-\section{Solutions}\label{sec:solutions_column_and_row_rank}
+\subsection{Solutions to the Exercises}\label{sec:solutions_column_and_row_rank}
 
 % Official Solution (Problem Sheet 12, Exercise 1)
 \begin{exercisesolution}[Solution to \cref{exc:rank_one_all_ones_matrix}]
@@ -94,7 +94,7 @@ Thus, all five statements are equivalent to $\rank(M) = n$.
     \item \textbf{Matrix $A = (k \cdot \ell)_{1 \le k, \ell \le n}$:}
     The $k$-th row of $A$ is $R_k = (k \cdot 1, k \cdot 2, \dots, k \cdot n) = k \cdot (1, 2, \dots, n)$.
     Every row is a scalar multiple of the non-zero vector $R_1 = (1, 2, \dots, n)$.
-    Therefore, $\operatorname{Row}(A) = \Sp(R_1)$, so:
+    Therefore, $\RowS(A) = \Sp(R_1)$, so:
     \[
     \rank(A) = 1 \qquad \text{for all } n \ge 1.
     \]
@@ -117,14 +117,20 @@ Thus, all five statements are equivalent to $\rank(M) = n$.
     \]
 
     \item \textbf{Matrix $C = \left(\binom{k+\ell}{k}\right)_{0 \le k, \ell \le n-1}$:}
-    The entries are binomial coefficients $C_{k\ell} = \binom{k+\ell}{k}$.
-    Using Pascal's identity $\binom{k+\ell}{k} - \binom{(k-1)+\ell}{k-1} = \binom{(k-1)+\ell}{k}$, we perform row operations $R_k - R_{k-1} \to R_k$ starting from the bottom row $k = n-1$ up to $k = 1$.
-    Repeating this reduction iteratively transforms $C$ into an upper triangular matrix with all diagonal entries equal to $1$.
-    Equivalently, $C$ admits an explicit $L U$ decomposition $C = L L\transp$ where $L$ is the unipotent lower triangular Pascal matrix with ones on the diagonal.
-    Therefore, $\det(C) = 1 \ne 0$, which proves that $C$ is invertible for all $n \ge 1$.
-    Hence:
+    % Restored from the official solution by Opus 5.5. The earlier text claimed the
+    % row reduction ends in a unipotent triangular matrix without showing it, and
+    % concluded with det(C) = 1, a ch. 20 result, unflagged.
+    Write $C_n$ for this matrix, to keep track of its size; its entries are $\binom{k+\ell}{k} = \binom{k+\ell}{\ell}$. We prove $\rank(C_n) = n$ by induction on $n \ge 1$. For $n = 1$, $C_1 = (1)$ has rank $1$.
+    For $n \ge 2$, first perform the row operations $R_k - R_{k-1} \to R_k$ from the bottom up ($k = n-1, n-2, \dots, 1$, with rows and columns indexed from $0$ to $n-1$): row $0$ stays $(1, 1, \dots, 1)$, while for $k \ge 1$ the $(k, \ell)$-entry becomes $\binom{k+\ell}{\ell} - \binom{k+\ell-1}{\ell}$, which is $0$ for $\ell = 0$.
+    Next, subtract from each column the one to its left, starting from the right (column $\ell$ is replaced by column $\ell$ minus column $\ell - 1$, for $\ell = n-1, n-2, \dots, 1$). Row $0$ becomes $(1, 0, \dots, 0)$, column $0$ stays $(1, 0, \dots, 0)\transp$, and for $k, \ell \ge 1$ the $(k, \ell)$-entry becomes, by Pascal's identity $\binom{m}{r} = \binom{m-1}{r} + \binom{m-1}{r-1}$,
+    \begin{align*}
+        &\left[\binom{k+\ell}{\ell} - \binom{k+\ell-1}{\ell}\right] - \left[\binom{k+\ell-1}{\ell-1} - \binom{k+\ell-2}{\ell-1}\right] \\
+        &\qquad = \binom{k+\ell-1}{\ell-1} - \binom{k+\ell-2}{\ell-2}
+        = \binom{k+\ell-2}{\ell-1}
+    \end{align*}
+    (where $\binom{k-1}{-1} := 0$ for $\ell = 1$, as Pascal's identity requires). With $k' := k - 1$ and $\ell' := \ell - 1$, this is $\binom{k'+\ell'}{\ell'}$ for $0 \le k', \ell' \le n - 2$, so the lower right $(n-1) \times (n-1)$ block is precisely $C_{n-1}$. Elementary row operations do not change the row space (\cref{prop:row_space_invariance}), and by the same argument column operations do not change the column space, so by \cref{thm:rank_equality} neither changes the rank. Hence, by the induction hypothesis,
     \[
-    \rank(C) = n \qquad \text{for all } n \ge 1. \qedhere
+        \rank(C_n) = \rank \begin{pmatrix} 1 & 0 \\ 0 & C_{n-1} \end{pmatrix} = 1 + \rank(C_{n-1}) = 1 + (n - 1) = n. \qedhere
     \]
 \end{enumerate}
 \exinfo{Official Solution (Problem Sheet 12, Exercise 6). Determines the explicit rank of three $n \times n$ rational matrix families: outer products, arithmetic progressions, and Pascal matrices.}

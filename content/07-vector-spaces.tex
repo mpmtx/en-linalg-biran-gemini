@@ -458,7 +458,7 @@ $K^S$ is a vector space over $K$.
 
 \begin{exercise}[Even and Odd Functions as Linear Subspaces]
 \label{exc:even_odd_function_subspaces}
-Let $K$ be a field with $1 + 1 \ne 0$, and consider the function space $V := K^K = \mathrm{Abb}(K, K)$ endowed with pointwise addition and scalar multiplication. Define the subsets:
+Let $K$ be a field with $1 + 1 \ne 0$, and consider the function space $V := K^K$ (\cref{ex:function_space}) endowed with pointwise addition and scalar multiplication. Define the subsets:
 \begin{align*}
 V_{\mathrm{even}} &:= \{f \colon K \to K \mid f(-x) = f(x) \;\forall x \in K\}, \\
 V_{\mathrm{odd}} &:= \{f \colon K \to K \mid f(-x) = -f(x) \;\forall x \in K\}.
@@ -660,9 +660,9 @@ For $K[x]$ one extra word is needed, and it is the only difference between the f
 
 \begin{exercisesolution}[Proof of \cref{exc:subspace_axioms}]
 \label{sol:subspace_axioms}
-Let $U \subseteq V$ be a linear subspace and let $u, v, w \in U$ and $a, b \in K$. All eight axioms are statements about elements of $U$, and every element of $U$ is an element of $V$, where the axioms already hold. For the seven axioms that are pure identities, \textbf{(V1)} and \textbf{(V3)} through \textbf{(V8)}, there is therefore nothing to check beyond one point: that both sides of the identity are elements of $U$ at all. That is exactly what \textbf{(LSS2)} and \textbf{(LSS3)} of \cref{def:linear_subspace} provide, since each side is built from $u, v, w$ by additions and scalar multiplications.
+Let $U \subseteq V$ be a linear subspace and let $u, v, w \in U$ and $a, b \in K$. All eight axioms are statements about elements of $U$, and every element of $U$ is an element of $V$, where the axioms already hold. For the six axioms that are pure identities, \textbf{(V1)} and \textbf{(V4)} through \textbf{(V8)}, there is therefore nothing to check beyond one point: that both sides of the identity are elements of $U$ at all. That is exactly what \textbf{(LSS2)} and \textbf{(LSS3)} of \cref{def:linear_subspace} provide, since each side is built from $u, v, w$ by additions and scalar multiplications.
 
-Two of them do assert existence and so deserve a word. For \textbf{(V2)}, the proof of \cref{lem:subspace_is_vector_space} above shows that the zero of $V$ lies in $U$ and serves as a zero there. For \textbf{(V4)}, given $u \in U$ the element $(-1) \cdot u$ lies in $U$ by \textbf{(LSS3)}, and it satisfies $u + (-1) \cdot u = 0_V$ by \cref{lem:vector_space_basics}, so it is an additive inverse of $u$ inside $U$.
+Two of them do assert existence and so deserve a word. For \textbf{(V2)}, the proof of \cref{lem:subspace_is_vector_space} above shows that the zero of $V$ lies in $U$ and serves as a zero there. For \textbf{(V3)}, given $u \in U$ the element $(-1) \cdot u$ lies in $U$ by \textbf{(LSS3)}, and it satisfies $u + (-1) \cdot u = 0_V$ by \cref{lem:vector_space_basics}, so it is an additive inverse of $u$ inside $U$.
 
 The moral is worth keeping: a subspace inherits every identity for free, and the only things ever in question are closure and the presence of $0$. This is why \cref{lem:subspace_criterion} can compress the whole check into two conditions.
 \end{exercisesolution}

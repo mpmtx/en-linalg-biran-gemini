@@ -15,8 +15,8 @@ The set $V = \mathbb{R} \cup \{\infty\} \cup \{-\infty\}$ with the given operati
     \]
     Since $0 \ne \infty$, we have $(\infty + \infty) + (-\infty) \ne \infty + (\infty + (-\infty))$, so addition is not associative.
 
-    \item \textbf{Failure of Scalar Distributivity \textbf{(V7)}:}
-    Axiom \textbf{(V7)} requires $(a + b) \cdot v = a \cdot v + b \cdot v$ for all $a, b \in \mathbb{R}$ and $v \in V$. Choose $a = 2$, $b = -1$, and $v = \infty$. Then:
+    \item \textbf{Failure of Scalar Distributivity \textbf{(V8)}:}
+    Axiom \textbf{(V8)} requires $(a + b) \cdot v = a \cdot v + b \cdot v$ for all $a, b \in \mathbb{R}$ and $v \in V$. Choose $a = 2$, $b = -1$, and $v = \infty$. Then:
     \[
     (a + b) \cdot v = (2 - 1) \cdot \infty = 1 \cdot \infty = \infty,
     \]
@@ -24,7 +24,7 @@ The set $V = \mathbb{R} \cup \{\infty\} \cup \{-\infty\}$ with the given operati
     \[
     a \cdot v + b \cdot v = 2 \cdot \infty + (-1) \cdot \infty = \infty + (-\infty) = 0.
     \]
-    Since $\infty \ne 0$, axiom \textbf{(V7)} fails.
+    Since $\infty \ne 0$, axiom \textbf{(V8)} fails.
 \end{enumerate}
 Therefore, $V$ fails to be a vector space over $\mathbb{R}$.
 \exinfo{Official Solution (Problem Sheet 5, Exercise 4). Checks failure of vector space axioms for extended real numbers.}
@@ -44,7 +44,7 @@ We examine the three candidate definitions of scalar multiplication on $(\mathbb
     \[
     1 \odot \begin{pmatrix} x_1 \\ x_2 \end{pmatrix} = \begin{pmatrix} e x_1 \\ e x_2 \end{pmatrix} \ne \begin{pmatrix} x_1 \\ x_2 \end{pmatrix}.
     \]
-    It also fails scalar distributivity \textbf{(V7)} because $(\lambda + \mu) \odot v$ would have components $e^{\lambda+\mu} x_i$, whereas $(\lambda \odot v) \oplus (\mu \odot v)$ has components $(e^\lambda x_i)(e^\mu x_i) = e^{\lambda+\mu} x_i^2$.
+    It also fails scalar distributivity \textbf{(V8)} because $(\lambda + \mu) \odot v$ would have components $e^{\lambda+\mu} x_i$, whereas $(\lambda \odot v) \oplus (\mu \odot v)$ has components $(e^\lambda x_i)(e^\mu x_i) = e^{\lambda+\mu} x_i^2$.
 
     \item $\lambda \odot \left(\begin{smallmatrix} x_1 \\ x_2 \end{smallmatrix}\right) := \left(\begin{smallmatrix} x_1^{\lambda} \\ x_2^{\lambda} \end{smallmatrix}\right)$:
     This definition turns $(\mathbb{R}_{>0}^2, \oplus, \odot)$ into a valid vector space over $\mathbb{R}$:
@@ -53,8 +53,8 @@ We examine the three candidate definitions of scalar multiplication on $(\mathbb
         \item \textbf{Zero Vector and Inverses:} The zero vector is $0_V = (1, 1)$, since $(x_1, x_2) \oplus (1, 1) = (x_1 \cdot 1, x_2 \cdot 1) = (x_1, x_2)$. The additive inverse of $(x_1, x_2)$ is $(x_1^{-1}, x_2^{-1})$.
         \item \textbf{Axiom \textbf{(V5)}:} $\lambda \odot (\mu \odot x) = \lambda \odot (x_1^\mu, x_2^\mu) = ((x_1^\mu)^\lambda, (x_2^\mu)^\lambda) = (x_1^{\lambda\mu}, x_2^{\lambda\mu}) = (\lambda\mu) \odot x$.
         \item \textbf{Axiom \textbf{(V6)}:} $1 \odot x = (x_1^1, x_2^1) = (x_1, x_2) = x$.
-        \item \textbf{Axiom \textbf{(V7)}:} $(\lambda + \mu) \odot x = (x_1^{\lambda+\mu}, x_2^{\lambda+\mu}) = (x_1^\lambda x_1^\mu, x_2^\lambda x_2^\mu) = (x_1^\lambda, x_2^\lambda) \oplus (x_1^\mu, x_2^\mu) = (\lambda \odot x) \oplus (\mu \odot x)$.
-        \item \textbf{Axiom \textbf{(V8)}:} $\lambda \odot (x \oplus y) = \lambda \odot (x_1 y_1, x_2 y_2) = ((x_1 y_1)^\lambda, (x_2 y_2)^\lambda) = (x_1^\lambda y_1^\lambda, x_2^\lambda y_2^\lambda) = (x_1^\lambda, x_2^\lambda) \oplus (y_1^\lambda, y_2^\lambda) = (\lambda \odot x) \oplus (\lambda \odot y)$.
+        \item \textbf{Axiom \textbf{(V7)}:} $\lambda \odot (x \oplus y) = \lambda \odot (x_1 y_1, x_2 y_2) = ((x_1 y_1)^\lambda, (x_2 y_2)^\lambda) = (x_1^\lambda y_1^\lambda, x_2^\lambda y_2^\lambda) = (x_1^\lambda, x_2^\lambda) \oplus (y_1^\lambda, y_2^\lambda) = (\lambda \odot x) \oplus (\lambda \odot y)$.
+        \item \textbf{Axiom \textbf{(V8)}:} $(\lambda + \mu) \odot x = (x_1^{\lambda+\mu}, x_2^{\lambda+\mu}) = (x_1^\lambda x_1^\mu, x_2^\lambda x_2^\mu) = (x_1^\lambda, x_2^\lambda) \oplus (x_1^\mu, x_2^\mu) = (\lambda \odot x) \oplus (\mu \odot x)$.
     \end{itemize}
 \end{enumerate}
 Therefore, \textbf{candidate (3)} is the unique choice that yields a valid vector space (which is isomorphic to the standard $\mathbb{R}^2$ via the componentwise logarithm map $\ln \colon \mathbb{R}_{>0}^2 \to \mathbb{R}^2$).
@@ -73,7 +73,7 @@ Therefore, \textbf{candidate (3)} is the unique choice that yields a valid vecto
     x_2 - 2x_3 = 0.
     \end{cases}
     \]
-    By \cref{thm:solution_set_subspace}, the solution set of any homogeneous linear system is a linear subspace. Alternatively, $S_1 = \{\lambda(2, 2, 1) \mid \lambda \in \mathbb{R}\} = \operatorname{span}\{(2, 2, 1)\}$, which contains $0$ and is closed under addition and scalar multiplication. Thus, $S_1$ is a \textbf{linear subspace}.
+    By \cref{thm:solution_set_subspace}, the solution set of any homogeneous linear system is a linear subspace. Alternatively, $S_1 = \{\lambda(2, 2, 1) \mid \lambda \in \mathbb{R}\} = \Sp\{(2, 2, 1)\}$, which contains $0$ and is closed under addition and scalar multiplication. Thus, $S_1$ is a \textbf{linear subspace}.
 
     \item \textbf{The subset $S_2 \subseteq \mathbb{R}^2$:}
     \begin{itemize}
@@ -84,7 +84,7 @@ Therefore, \textbf{candidate (3)} is the unique choice that yields a valid vecto
         Thus $S_2 = \{(0, 0)\} = \{0_{\mathbb{R}^2}\}$, which is the trivial subspace. Hence, $S_2$ \textbf{is a subspace} over $\mathbb{R}$.
         \item \textbf{Over $\mathbb{F}_2$:} In the field $\mathbb{F}_2 = \{0, 1\}$, every element satisfies $a^2 = a$ and $a^4 = a$. Therefore, the equation becomes $x_1 + x_2 = 0 \iff x_1 = x_2$. The solution set in $\mathbb{F}_2^2$ is
         \[
-        S_2 = \{(0, 0), (1, 1)\} = \operatorname{span}_{\mathbb{F}_2}\{(1, 1)\},
+        S_2 = \{(0, 0), (1, 1)\} = \Sp_{\mathbb{F}_2}\{(1, 1)\},
         \]
         which is a $1$-dimensional \textbf{linear subspace} of $\mathbb{F}_2^2$.
     \end{itemize}
@@ -110,7 +110,7 @@ Therefore, \textbf{candidate (3)} is the unique choice that yields a valid vecto
     \item \textbf{Subspace.} The set is defined by the homogeneous linear system $\begin{cases} 3x_1 + 5x_2 + 3x_3 = 0 \\ 2x_2 + x_3 = 0 \end{cases}$. By \cref{thm:solution_set_subspace}, its solution set is a linear subspace of $\mathbb{R}^3$.
     \item \textbf{Not a subspace.} The zero vector $(0,0,0)$ satisfies $0 + 0 + 0 = 0 \ne 3$, so $0 \notin S$.
     \item \textbf{Not a subspace.} The zero vector does not satisfy $0 > 0$, so $0 \notin S$. Moreover, $(1, 0) \in S$ but $(-1) \cdot (1, 0) = (-1, 0) \notin S$ since $-1 \ngtr 0$.
-    \item \textbf{Subspace.} The set is $\{x(0, 1, 2, 3) \mid x \in \mathbb{R}\} = \operatorname{span}\{(0, 1, 2, 3)\}$, which is a 1-dimensional line through the origin in $\mathbb{R}^4$.
+    \item \textbf{Subspace.} The set is $\{x(0, 1, 2, 3) \mid x \in \mathbb{R}\} = \Sp\{(0, 1, 2, 3)\}$, which is a 1-dimensional line through the origin in $\mathbb{R}^4$.
     \item \textbf{Not a subspace.} Taking $x = 1$ gives $u = (1, 1, 1, 1) \in S$, and taking $x = -1$ gives $v = (1, -1, 1, -1) \in S$. Their sum is $u + v = (2, 0, 2, 0)$. If $(2, 0, 2, 0) \in S$, there must exist $x \in \mathbb{R}$ such that $x = 0$ (fourth component) and $x^4 = 2$ (first component), which is impossible since $0^4 = 0 \ne 2$. Thus, $S$ is not closed under addition.
 \end{enumerate}
 \exinfo{Official Solution (Problem Sheet 5, Multiple Choice Question 1). Tests closure axioms for candidate subsets in $\mathbb{R}^n$.}
@@ -134,7 +134,7 @@ The union $V_1 \cup V_2 \cup V_3$ is \textbf{sometimes} a linear subspace of $V$
     which is the entire space $V$, and therefore a linear subspace.
 
     \item \textbf{Example where it is NOT a subspace:}
-    Let $K = \mathbb{R}$ and $V = \mathbb{R}^2$. Let $V_1 = \operatorname{span}\{(1,0)\}$, $V_2 = \operatorname{span}\{(0,1)\}$, and $V_3 = \operatorname{span}\{(1,1)\}$. None is contained in another.
+    Let $K := \mathbb{R}$ and $V := \mathbb{R}^2$. Let $V_1 := \Sp\{(1,0)\}$, $V_2 := \Sp\{(0,1)\}$, and $V_3 := \Sp\{(1,1)\}$. None is contained in another.
     The vectors $u = (1, 0) \in V_1$ and $v = (1, 1) \in V_3$ both belong to the union $V_1 \cup V_2 \cup V_3$, but their sum $u + v = (2, 1)$ does not lie on the $x$-axis ($V_1$), the $y$-axis ($V_2$), or the diagonal line $y = x$ ($V_3$). Thus, $u + v \notin V_1 \cup V_2 \cup V_3$, showing that the union is not closed under addition.
 \end{itemize}
 \exinfo{Hybrid Solution (Gemini 3.7 Flash / Official Problem Sheet 5, Exercise 6). Compares union of three subspaces over $\mathbb{F}_2$ with $\mathbb{R}$.}
@@ -174,7 +174,7 @@ The union $V_1 \cup V_2 \cup V_3$ is \textbf{sometimes} a linear subspace of $V$
         \item \textbf{Case 3: $m = -2$.}
         The second row becomes $(0 \quad 0 \mid 0)$, and the first row gives $x - 2y = -3$, i.e., $x = 2y - 3$. Setting $y = t \in \mathbb{R}$, we obtain
         \[
-        S = \{(-3 + 2t, \, t) \mid t \in \mathbb{R}\} = \begin{pmatrix} -3 \\ 0 \end{pmatrix} + \operatorname{span}\left\{\begin{pmatrix} 2 \\ 1 \end{pmatrix}\right\}.
+        S = \{(-3 + 2t, \, t) \mid t \in \mathbb{R}\} = \begin{pmatrix} -3 \\ 0 \end{pmatrix} + \Sp\left\{\begin{pmatrix} 2 \\ 1 \end{pmatrix}\right\}.
         \]
     \end{itemize}
 
@@ -269,14 +269,14 @@ We verify the eight vector space axioms \textbf{(V1)}--\textbf{(V8)} for $(\math
     A \mathbin{\triangle} \emptyset = (A \cup \emptyset) \setminus (A \cap \emptyset) = A \setminus \emptyset = A.
     \]
 
-    \item \textbf{Commutativity of Addition:}
-    $A \mathbin{\triangle} B = (A \cup B) \setminus (A \cap B) = (B \cup A) \setminus (B \cap A) = B \mathbin{\triangle} A$.
-
     \item \textbf{Additive Inverse:}
     Every element is its own additive inverse:
     \[
     A \mathbin{\triangle} A = (A \cup A) \setminus (A \cap A) = A \setminus A = \emptyset.
     \]
+
+    \item \textbf{Commutativity of Addition:}
+    $A \mathbin{\triangle} B = (A \cup B) \setminus (A \cap B) = (B \cup A) \setminus (B \cap A) = B \mathbin{\triangle} A$.
 
     \item \textbf{Associativity of Scalar Multiplication:}
     We verify $\lambda \cdot (\mu \cdot A) = (\lambda \mu) \cdot A$ for all $\lambda, \mu \in \mathbb{F}_2$:
@@ -288,6 +288,13 @@ We verify the eight vector space axioms \textbf{(V1)}--\textbf{(V8)} for $(\math
     \item \textbf{Unit Element:}
     $1 \cdot A = A$ by the definition of the scalar multiplication.
 
+    \item \textbf{Distributivity in Vectors:}
+    We check $\lambda \cdot (A \mathbin{\triangle} B) = (\lambda \cdot A) \mathbin{\triangle} (\lambda \cdot B)$ for $\lambda \in \mathbb{F}_2$:
+    \begin{itemize}
+        \item If $\lambda = 0$: $0 \cdot (A \mathbin{\triangle} B) = \emptyset = \emptyset \mathbin{\triangle} \emptyset = (0 \cdot A) \mathbin{\triangle} (0 \cdot B)$.
+        \item If $\lambda = 1$: $1 \cdot (A \mathbin{\triangle} B) = A \mathbin{\triangle} B = (1 \cdot A) \mathbin{\triangle} (1 \cdot B)$.
+    \end{itemize}
+
     \item \textbf{Distributivity in Scalars:}
     We check $(\lambda + \mu) \cdot A = (\lambda \cdot A) \mathbin{\triangle} (\mu \cdot A)$ for $\lambda, \mu \in \mathbb{F}_2$:
     \begin{itemize}
@@ -297,13 +304,6 @@ We verify the eight vector space axioms \textbf{(V1)}--\textbf{(V8)} for $(\math
         \item $\lambda = 1, \mu = 1$: in $\mathbb{F}_2$, $1 + 1 = 0$, so $(1+1)\cdot A = 0 \cdot A = \emptyset$. On the other hand, $(1\cdot A) \mathbin{\triangle} (1\cdot A) = A \mathbin{\triangle} A = \emptyset$.
     \end{itemize}
     In all cases, equality holds.
-
-    \item \textbf{Distributivity in Vectors:}
-    We check $\lambda \cdot (A \mathbin{\triangle} B) = (\lambda \cdot A) \mathbin{\triangle} (\lambda \cdot B)$ for $\lambda \in \mathbb{F}_2$:
-    \begin{itemize}
-        \item If $\lambda = 0$: $0 \cdot (A \mathbin{\triangle} B) = \emptyset = \emptyset \mathbin{\triangle} \emptyset = (0 \cdot A) \mathbin{\triangle} (0 \cdot B)$.
-        \item If $\lambda = 1$: $1 \cdot (A \mathbin{\triangle} B) = A \mathbin{\triangle} B = (1 \cdot A) \mathbin{\triangle} (1 \cdot B)$.
-    \end{itemize}
 \end{enumerate}
 Hence, $(\mathcal{P}(X), \bigtriangleup, \cdot, \emptyset)$ is a vector space over $\mathbb{F}_2$.
 \exinfo{Official Solution (Problem Sheet 5, Exercise 5). Verifies the 8 vector space axioms for the power set $\mathcal{P}(X)$ over $\mathbb{F}_2$.}
