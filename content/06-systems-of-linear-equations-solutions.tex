@@ -16,12 +16,13 @@ Their augmented matrices in row-reduced echelon form are:
 (A_1 \mid b_1) = \begin{pmatrix} 1 & 0 & \big| & 0 \\ 0 & 0 & \big| & 1 \end{pmatrix} \qquad\text{and}\qquad (A_2 \mid b_2) = \begin{pmatrix} 0 & 1 & \big| & 0 \\ 0 & 0 & \big| & 1 \end{pmatrix}.
 \]
 These two matrices are not row equivalent because the only non-zero row in the coefficient part of $(A_1 \mid b_1)$ is $(1, 0)$, whereas in $(A_2 \mid b_2)$ it is $(0, 1)$. Since both matrices are in row-reduced echelon form (\cref{def:row_reduced_echelon}), they represent different row spaces and cannot be transformed into one another by elementary row operations.
+\inlinemetanote{Uses later theory. The row space of a matrix is \cref{def:matrix_subspaces} in ch.~13, and \cref{prop:row_space_invariance} there is what says that an elementary row operation leaves it unchanged.}
 
 \textbf{Counterexample 2 (Different Number of Equations):}
 The system $(x_1 = 0)$ with augmented matrix $(1 \mid 0) \in \M_{1 \times 2}(\mathbb{R})$ and the system $\begin{cases} x_1 = 0 \\ x_1 = 0 \end{cases}$ with augmented matrix $\left(\begin{smallmatrix} 1 & 0 \\ 1 & 0 \end{smallmatrix}\right) \in \M_{2 \times 2}(\mathbb{R})$ both have the unique solution $x_1 = 0$. However, matrices of different dimensions cannot be row equivalent.
 
 \begin{remark}
-If one restricts attention to \emph{consistent} linear systems with the same number of variables and equations whose coefficient matrices have the same dimensions, then the converse does hold: any consistent system has a unique reduced row echelon form completely determined by the affine subspace of solutions.
+If one restricts attention to \emph{consistent} linear systems with the same number of variables and equations whose coefficient matrices have the same dimensions, then the converse does hold: any consistent system has a unique reduced row echelon form completely determined by the affine subspace of solutions (the uniqueness of the reduced row echelon form is not proved in this book, and neither counterexample above uses it).
 \end{remark}
 \exinfo{Hybrid Solution (Gemini 3.7 Flash / Official Problem Sheet 4, Exercise 4). Examines row equivalence vs solution set equality for inconsistent and non-square systems.}
 \end{exercisesolution}

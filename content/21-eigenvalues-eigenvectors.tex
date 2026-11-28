@@ -583,6 +583,66 @@ Let $A \in \M_{n \times n}(K)$ and $P_A(x) = c_n x^n + c_{n-1} x^{n-1} + \dots +
 \end{exercise}
 
 \subsection{A quick digression about polynomials...}
+
+% Creator: Opus 5
+% B-02 of the full-book review. Chapter 7 (ex:polynomial_space) makes K[x] a vector space
+% and defines the degree, but never the product of two polynomials. The division with
+% remainder Prof. Biran performs in the next line, the degree formula used in ch. 12 and
+% later in this chapter, and the splitting of divisors used throughout ch. 28 are all
+% taken for granted. They are collected here, in ai environments, so that none of
+% Prof. Biran's numbers moves.
+\begin{aidefinition}[Product of Polynomials]
+\label{aidef:polynomial_product}
+Let $f(x) = a_0 + a_1 x + \dots + a_n x^n$ and $g(x) = b_0 + b_1 x + \dots + b_m x^m$ be polynomials in $K[x]$. Their \newterm[product of polynomials]{product} is
+\[
+    f(x) \cdot g(x) := \sum_{k=0}^{n+m} c_k x^k, \qquad c_k := \sum_{\substack{i + j = k \\ 0 \le i \le n, \ 0 \le j \le m}} a_i b_j .
+\]
+We say that $g$ \newterm[divisor]{divides} $f$, and write $g \mid f$, if $f = g \cdot h$ for some $h \in K[x]$.
+\end{aidefinition}
+
+\begin{aiproposition}[Degree, Division with Remainder, and the Divisors of a Split Polynomial]
+\label{aiprop:polynomial_division}
+Let $K$ be a field.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item If $f, g \in K[x]$ are both non-zero, then $f \cdot g \ne 0$ and $\deg(f \cdot g) = \deg f + \deg g$. Consequently, a non-zero factor may be cancelled: if $h \ne 0$ and $h \cdot f = h \cdot g$, then $f = g$.
+    \item \textbf{(Division with remainder.)} Let $f, g \in K[x]$ with $g \ne 0$. Then there are unique $q, r \in K[x]$ with
+    \[
+        f = q \cdot g + r \qquad\text{and}\qquad \deg r < \deg g .
+    \]
+    \item Let $\lambda_1, \dots, \lambda_s \in K$ be pairwise distinct, let $m_1, \dots, m_s \ge 1$, and put $p(x) := \prod_{i=1}^{s} (\lambda_i - x)^{m_i}$. If $d \in K[x]$ divides $p$, then
+    \[
+        d(x) = c \cdot \prod_{i=1}^{s} (\lambda_i - x)^{k_i} \qquad\text{for some } c \in K \setminus \{0\} \text{ and } 0 \le k_i \le m_i .
+    \]
+    In particular, for $\lambda \ne \mu$ the polynomials $(\lambda - x)^m$ and $(\mu - x)^{m'}$ have no common divisor of degree $\ge 1$.
+\end{enumerate}
+\end{aiproposition}
+
+\begin{proof}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Write $f = a_0 + \dots + a_n x^n$ with $a_n \ne 0$ and $g = b_0 + \dots + b_m x^m$ with $b_m \ne 0$, so that $\deg f = n$ and $\deg g = m$. In \cref{aidef:polynomial_product} the only pair $(i, j)$ with $i + j = n + m$, $i \le n$ and $j \le m$ is $(n, m)$, so the coefficient of $x^{n+m}$ in $f \cdot g$ is $a_n b_m$, and no higher power of $x$ occurs at all. By \cref{lem:no_zero_divisors}, $a_n b_m \ne 0$. Hence $f \cdot g \ne 0$ and $\deg(f \cdot g) = n + m$. For the cancellation, $h \cdot f = h \cdot g$ gives $h \cdot (f - g) = 0$ with $h \ne 0$, and by what was just shown this forces $f - g = 0$.
+
+    \item \textbf{Existence,} by induction on $\deg f$. If $f = 0$ or $\deg f < \deg g$, take $q := 0$ and $r := f$. Otherwise put $d := \deg f$ and $e := \deg g$, so $d \ge e$, and let $a_d$ and $b_e$ be the leading coefficients of $f$ and $g$. The polynomial
+    \[
+        \widetilde{f} := f - a_d b_e^{-1} x^{d-e} \cdot g
+    \]
+    has its coefficient of $x^d$ equal to $a_d - a_d b_e^{-1} b_e = 0$, so $\deg \widetilde{f} < d$, and the induction hypothesis gives $\widetilde{f} = \widetilde{q} \cdot g + r$ with $\deg r < e$. Then $f = (\widetilde{q} + a_d b_e^{-1} x^{d-e}) \cdot g + r$, as required. \textbf{Uniqueness:} if $q g + r = q' g + r'$ with $\deg r, \deg r' < \deg g$, then $(q - q') \cdot g = r' - r$. Were $q \ne q'$, the left-hand side would have degree $\deg(q - q') + \deg g \ge \deg g$ by \textbf{(a)}, while the right-hand side has degree $< \deg g$. So, $q = q'$ and then $r = r'$.
+
+    \item Induction on $n := m_1 + \dots + m_s = \deg p$. If $n = 0$, the product is empty, $p = 1$, and $d \mid 1$ forces $\deg d = 0$ by \textbf{(a)}, so $d$ is a non-zero constant and every $k_i = 0$.
+
+    Let $n \ge 1$ and write $p = d \cdot e$. First, a remark used twice: if $h \in K[x]$ satisfies $h(\lambda_1) = 0$, then dividing $h$ by $x - \lambda_1$ as in \textbf{(b)} gives $h = q \cdot (x - \lambda_1) + r$ with $r$ constant, and evaluating at $\lambda_1$ gives $r = h(\lambda_1) = 0$; hence $h = (\lambda_1 - x) \cdot (-q)$. Write
+    \[
+        p = (\lambda_1 - x) \cdot p', \qquad p' := (\lambda_1 - x)^{m_1 - 1} \prod_{i=2}^{s} (\lambda_i - x)^{m_i}, \qquad \deg p' = n - 1 .
+    \]
+    Now $0 = p(\lambda_1) = d(\lambda_1) \, e(\lambda_1)$, so by \cref{lem:no_zero_divisors} one of the two factors vanishes at $\lambda_1$.
+
+    If $d(\lambda_1) = 0$, the remark gives $d = (\lambda_1 - x) \cdot d_1$, and cancelling $(\lambda_1 - x)$ from $(\lambda_1 - x) p' = (\lambda_1 - x) d_1 e$, which \textbf{(a)} permits, leaves $p' = d_1 \cdot e$. By the induction hypothesis $d_1 = c \prod_i (\lambda_i - x)^{k_i}$ with $k_1 \le m_1 - 1$ and $k_i \le m_i$ for $i \ge 2$, so $d = c \, (\lambda_1 - x)^{k_1 + 1} \prod_{i \ge 2} (\lambda_i - x)^{k_i}$ with $k_1 + 1 \le m_1$.
+
+    If instead $e(\lambda_1) = 0$, the same remark gives $e = (\lambda_1 - x) \cdot e_1$, and cancelling as before leaves $p' = d \cdot e_1$. The induction hypothesis applied to $p'$ writes $d$ in the required form with exponents bounded by those of $p'$, which are bounded by those of $p$.
+
+    For the last sentence, a common divisor $d$ of $(\lambda - x)^m$ and $(\mu - x)^{m'}$ is at once of the form $c (\lambda - x)^{k}$ and of the form $c' (\mu - x)^{k'}$. Its value at $\lambda$ is $c' (\mu - \lambda)^{k'} \ne 0$, since $\mu \ne \lambda$, so $k = 0$ and $d$ is constant. \qedhere
+\end{enumerate}
+\end{proof}
+
 Let $0 \ne p(x) \in K[x]$ and $\lambda \in K$. By dividing $p(x)$ by $(x-\lambda)$, we can write:
 \begin{equation} \label{eq:poly_division}
   p(x) = (x-\lambda) \cdot q(x) + R,
@@ -1355,6 +1415,9 @@ taken over a finite set $\mathcal{I} \subseteq (\mathbb{Z}_{\ge 0})^r$ of multi-
   \[ \left. \frac{\partial^m f}{\partial x_1^{i_1} \dots \partial x_r^{i_r}} \right|_{x_1 = 0, \dots, x_r = 0} = c_{\underline{i}} \cdot i_1! \cdot \dots \cdot i_r!. \]
   Comparing with \eqref{eq:all_partials_vanish} and dividing by the non-zero real number $i_1! \dots i_r!$ yields $c_{\underline{i}} = 0$, as claimed.
 \end{proof}
+
+% Creator: Opus 5
+The proof is analytic, and the next exercise asks what that costs. The answer, on \cpageref{sol:multi_var_other_fields}, is that the statement is false over a finite field and true over every infinite one, where it also has a proof by induction on $r$ that uses no calculus at all.
 
 \begin{exercise}[Where the Argument Breaks over Other Fields]\label{ex:multi_var_other_fields}
   What fails in the proof of \cref{lemma:multi_var_poly} if we replace $\mathbb{R}[x_1, \dots, x_r]$ by $K[x_1, \dots, x_r]$, even for $r = 1$, with, for example, $K = \mathbb{F}_2$, or some other field, finite or infinite?

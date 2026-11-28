@@ -114,6 +114,7 @@ Let $E_{ij} \in \M_{n \times n}(\mathbb{R})$ denote the standard elementary matr
         \end{pmatrix}.
     \]
     There are $3$ non-zero pivot rows, so the column rank is $3$. Therefore, $\dim W = 3$.
+    \inlinemetanote{Uses later theory. The column rank is \cref{def:row_and_column_rank} in ch.~13, and the bracket $\langle \cdot, \cdot \rangle$ below is the standard scalar product of \cref{def:scalar_product_real} in ch.~22.a, here just the sum of the products of the coordinates.}
 
     \item Since $\dim W = 3$ inside $\mathbb{R}^4$, the subspace $W$ is a hyperplane and can be defined by a single homogeneous linear equation $n_1 x_1 + n_2 x_2 + n_3 x_3 + n_4 x_4 = 0$, where $n = (n_1, n_2, n_3, n_4)\transp \in \mathbb{R}^4 \setminus \{0\}$ is orthogonal to every vector in $W$.
     
@@ -232,6 +233,7 @@ For any non-zero polynomial $f \in K[X]$, the degree formula yields
 \[
     \deg(h) = \deg(g \cdot f) = \deg(g) + \deg(f) = 1 + \deg(f).
 \]
+\inlinemetanote{Uses later theory. The product of two polynomials and the degree formula $\deg(g \cdot f) = \deg g + \deg f$ are \cref{aidef:polynomial_product} and \cref{aiprop:polynomial_division} \textbf{(a)} in ch.~21; ch.~7 gives $K[X]$ only its vector space structure.}
 Therefore, $\deg(h) \le d$ is equivalent to $\deg(f) \le d - 1$. The subspace of polynomials of degree at most $d - 1$ is spanned by the standard monomial basis $\{1, X, X^2, \dots, X^{d-1}\}$. Writing $f(X) = \sum_{j=0}^{d-1} a_j X^j$ with coefficients $a_j \in K$, we obtain
 \[
     h(X) = g(X) \sum_{j=0}^{d-1} a_j X^j = \sum_{j=0}^{d-1} a_j X^j g(X).

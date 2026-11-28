@@ -188,7 +188,7 @@ Put $W_2 := \gEig_T(\lambda_r)$, and write $T_{W_1} := T|_{W_1}$ and $T_{W_2} :=
 
 Assume by contradiction that $\mathcal{U} := W_1 \cap W_2 \neq \{0\}$, so that $\dim \mathcal{U} \ge 1$. Each $\gEig_T(\lambda_i)$ is $T$-invariant by \cref{lem:kernel_poly_invariant}, and hence so are $W_1$, $W_2$ and $\mathcal{U}$. Put $T_{\mathcal{U}} := T|_{\mathcal{U}}$.
 
-By \cref{lem:char_poly_on_generalized_eigenspace},
+By \cref{lem:char_poly_on_generalized_eigenspace} (for $W_1$, applied one summand at a time: taking a basis of $W_1$ adapted to the direct sum $W_1 = \bigoplus_{i=1}^{r-1} \gEig_T(\lambda_i)$ makes $[T_{W_1}]$ block diagonal with the $[T_{\lambda_i}]$ as its blocks, so its characteristic polynomial is the product of theirs by \cref{prop:block_matrix}),
 \[
     P_{T_{W_1}}(x) = (\lambda_1 - x)^{m_1} \cdots (\lambda_{r-1} - x)^{m_{r-1}}, \qquad P_{T_{W_2}}(x) = (\lambda_r - x)^{m_r}.
 \]
@@ -444,7 +444,7 @@ To see why $P_{N'}(x)$ divides $P_N(x)$, extend $e_1, \dots, e_k$ to a basis $\m
 \]
 where the top left block has size $k \times k$, which implies $P_N(x) = P_{N|_W}(x) \cdot P_{N'}(x)$.
 
-Now, $\dim V/W = \dim V - \dim W = n - k < n$ by \cref{prop:dim_quotient}. We may therefore apply the induction hypothesis to $N' \in \End(V/W)$. We obtain a basis $\mathcal{B}' = (u_1, \dots, u_\ell)$ of $V/W$, where $\ell = n-k$, such that $[N']_{\mathcal{B}'}^{\mathcal{B}'}$ is in Jordan Normal Form. We can write $u_i = [f_i]$ with $f_i \in V$, for $i = 1, \dots, \ell$. Note that
+Now, $\dim V/W = \dim V - \dim W = n - k < n$ by \cref{prop:dim_quotient}. We may therefore apply the induction hypothesis to $N' \in \End(V/W)$. We obtain a basis $\mathcal{B}' = (u_1, \dots, u_\ell)$ of $V/W$, where $\ell = n-k$, such that $[N']_{\mathcal{B}'}^{\mathcal{B}'}$ is in Jordan Normal Form. We can write $u_i = [f_i]$ with $f_i \in V$, for $i = 1, \dots, \ell$. Note that (by the same independence-and-dimension check as in \cref{exc:B3_is_a_basis}, with $\dim V = k + \ell$)
 \[
     \mathcal{B}_2 := (e_1, \dots, e_k, f_1, \dots, f_\ell)
 \]
@@ -518,6 +518,11 @@ The elements of $\mathcal{B}_3$ are linearly independent, and hence form a basis
 
 Now continue in the same way with the next blocks after $J_{0,m}$, if there are any, until we obtain a basis $\mathcal{B}$ such that $[N]_{\mathcal{B}}^{\mathcal{B}}$ is in Jordan Normal Form.
 \end{proof}
+
+% Creator: Opus 5
+\begin{ainote}
+The last sentence of the proof is worth unpacking, because it is not obvious that clearing one block leaves the blocks already cleared alone. Repeating the step for a later block replaces its vectors $f_r$, with $r > m$, by $f_r - w_r$ for suitable $w_r \in W = \Sp(e_1, \dots, e_k)$. Two things stay as they were. The starred entries above $J_{0,m}$, which have just been made zero, are not touched, because $[N']_{\mathcal{B}'}^{\mathcal{B}'}$ is already in Jordan Normal Form on $V/W$ and is therefore block diagonal there: $N f_r$ lies in $\Sp(f_{m+1}, \dots, f_\ell) + W$ and so has coefficient zero on $e_{k+1}, \dots, e_{k+m}$. And the correction itself adds nothing in those rows either, since $N w_r \in W = \Sp(e_1, \dots, e_k)$. So, each block can be cleared in turn, and after finitely many steps every starred entry outside the Jordan blocks is gone.
+\end{ainote}
 
 \begin{exercise}[The Induced Map on the Quotient is Nilpotent]
 \label{exc:induced_map_nilpotent}

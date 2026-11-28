@@ -246,7 +246,7 @@ Selecting $e_4, e_5 \in \mathbb{R}^5$, the matrix with columns $(e_1, e_2, (0,0,
 0 & 0 & 1 & 0 & 1
 \end{pmatrix},
 \]
-which is lower triangular with determinant $1 \ne 0$, hence invertible.
+which is lower triangular with determinant $1 \ne 0$, hence invertible (no determinant is needed here: the two operations $R_4 - R_3 \to R_4$ and $R_5 - R_3 \to R_5$ already turn the matrix into $I_5$, so it is invertible by \cref{thm:matrix_inversion_algorithm}).
 Therefore, $\Sp(e_4, e_5)$ is a complement to $U$, and the subset of the standard basis is:
 \[
 (e_4, e_5), \qquad \text{with quotient basis } \big(\pi(e_4), \pi(e_5)\big) = \big([e_4], [e_5]\big).

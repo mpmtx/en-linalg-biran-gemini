@@ -249,15 +249,17 @@ A_n := \{ x \mid x \in \mathbb{Z}, \ x \ge 1, \text{ and } n^2 \text{ divides } 
 \]
 Thus, $A_2 = \{4, 8, 12, \dots\}$, $A_3 = \{9, 18, 27, \dots\}$, and so on. Then
 \[
-\bigcup_{n \in \mathcal{A}} A_n = \{ a \in \mathbb{Z} \mid \exists k, r \in \mathbb{Z}, \ k, r \ge 1, \text{ such that } a = k^2 \cdot r \},
+% Creator: Opus 5 (the scan writes k, r >= 1; corrected to k >= 2, recorded in the ainote below)
+\bigcup_{n \in \mathcal{A}} A_n = \{ a \in \mathbb{Z} \mid \exists k, r \in \mathbb{Z}, \ k \ge 2, \ r \ge 1, \text{ such that } a = k^2 \cdot r \},
 \qquad
 \bigcap_{n \in \mathcal{A}} A_n = \emptyset .
 \]
 The union is drawn in \cref{fig:indexed_family}. The intersection is empty because no integer $x \ge 1$ is divisible by $n^2$ for \textit{every} $n$: any such $x$ would exceed every bound.
 \end{example}
 
+% Creator: Opus 5
 \begin{ainote}
-As written in the notes, the condition describing the union allows $k = 1$, and with $k = 1$ the equation $a = k^2 \cdot r$ is satisfied by \textit{every} $a \ge 1$. Taken literally the right-hand side would therefore be all of $\{a \in \mathbb{Z} \mid a \ge 1\}$, which is not the union of the $A_n$. Since the index set is $\mathcal{A} = \{2, 3, \dots\}$, the intended condition is $k \ge 2$, so that
+The notes write the condition with $k, r \ge 1$, and the bound on $k$ has been raised to $k \ge 2$ above. With $k = 1$ the equation $a = k^2 \cdot r$ is satisfied by \textit{every} $a \ge 1$, so the right-hand side would be all of $\{a \in \mathbb{Z} \mid a \ge 1\}$ rather than the union of the $A_n$, whose index set is $\mathcal{A} = \{2, 3, \dots\}$. With $k \ge 2$,
 \[
 \bigcup_{n \in \mathcal{A}} A_n = \{ a \in \mathbb{Z} \mid a \ge 1 \text{ and } a \text{ is divisible by the square of some } k \ge 2 \},
 \]

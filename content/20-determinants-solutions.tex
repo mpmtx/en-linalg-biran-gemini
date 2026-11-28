@@ -3,7 +3,7 @@
 \label{sol:invertibility_nilpotency_2x2}
 \begin{enumerate}[label=\textbf{(\alph*)}]
     \item \textbf{Invertibility condition:}
-    Let $A = \left(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\right)$.
+    Let $A = \left(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\right)$. (This is \cref{prop:inv_2x2}, which opens the chapter; the argument is repeated here so that the solution stands on its own.)
     \begin{itemize}
         \item If $ad - bc \ne 0$, the matrix $B = \frac{1}{ad-bc} \left(\begin{smallmatrix} d & -b \\ -c & a \end{smallmatrix}\right)$ satisfies $AB = BA = I_2$, so $A$ is invertible.
         \item Conversely, if $A$ is invertible, there exists $A^{-1} \in \M_{2 \times 2}(K)$ such that $A A^{-1} = I_2$. Taking determinants gives $\det(A) \det(A^{-1}) = \det(I_2) = 1$, which forces $\det(A) = ad - bc \ne 0$.
@@ -11,6 +11,7 @@
 
     \item \textbf{Nilpotency condition:}
     We compute the characteristic polynomial of $A$ in $K[t]$:
+    \inlinemetanote{Uses later theory. Only the name is later: the characteristic polynomial is \cref{def:char_poly} in ch.~21, where it is $P_A(x) := \det(A - x I_n)$, which differs from $\det(t I_2 - A)$ below by the factor $(-1)^2 = 1$. The computation itself is a $2 \times 2$ determinant.}
     \begin{align*}
     \det(tI_2 - A) &= \det \begin{pmatrix} t - a & -b \\ -c & t - d \end{pmatrix} = (t - a)(t - d) - bc \\
     &= t^2 - (a + d)t + (ad - bc) = t^2 - (\Tr A)t + \det A.
@@ -155,6 +156,14 @@ For a lower triangular matrix, transposing gives an upper triangular matrix with
 % Solution: Gemini / Official Hybrid (Problem Sheet 17, Exercise 6)
 \begin{exercisesolution*}[Solution to \cref{exc:symmetric_group_s4_and_alternating}]
 \label{sol:symmetric_group_s4_and_alternating}
+% Added by Opus 5: the chapter writes transpositions as $\theta$ and never introduces
+% cycle notation or $A_n$, both of which the solution below uses throughout.
+Two pieces of notation are needed, neither of which the chapter has introduced. For distinct indices $i_1, \dots, i_k$, the \newterm[cycle]{$k$-cycle} $(i_1\,i_2\,\dots\,i_k)$ is the permutation sending $i_1 \mapsto i_2 \mapsto \dots \mapsto i_k \mapsto i_1$ and fixing every other index; for $k = 2$ this is exactly a transposition. Since $(i_1\,i_2\,\dots\,i_k) = (i_1\,i_2) \circ (i_2\,i_3) \circ \dots \circ (i_{k-1}\,i_k)$ is a composition of $k - 1$ transpositions, \cref{lem:sgn_multiplicative} gives $\sgn\bigl((i_1\,i_2\,\dots\,i_k)\bigr) = (-1)^{k-1}$. The even permutations form the subset
+\[
+    A_n := \{ \sigma \in S_n \mid \sgn(\sigma) = +1 \} \subseteq S_n,
+\]
+called the \newterm{alternating group}.
+
 \begin{enumerate}[label=\textbf{(\alph*)}]
     \item The group $S_4$ contains $4! = 24$ permutations, classified by cycle structure:
     \begin{itemize}

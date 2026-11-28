@@ -39,7 +39,7 @@ Let $V = \M_{n \times n}(\mathbb{R})$ and $\langle A, B \rangle := \Tr(A\transp 
 % Solution: Gemini / Official Hybrid (Problem Sheet 24, Exercise 1)
 \begin{exercisesolution}[Solution to \cref{exc:properties_adjoint_matrix_rules}]
 \label{sol:properties_adjoint_matrix_rules}
-Let $A, B \in \M_{n \times m}(K)$ and $C \in \M_{m \times p}(K)$.
+Let $A, B \in \M_{n \times m}(K)$ and $C \in \M_{m \times p}(K)$. (The same rules, stated for the adjoint of a linear map instead of a matrix, reappear as \cref{prop:properties_adjoint_matrix} in ch.~23.a. Everything below is proved from the definition of $A^*$, so nothing from that chapter is used here.)
 \begin{enumerate}[label=\textbf{(\alph*)}]
     \item \textbf{Additivity:}
     $\big((A + B)^*\big)_{ij} = \overline{(A + B)_{ji}} = \overline{A_{ji} + B_{ji}} = \overline{A_{ji}} + \overline{B_{ji}} = (A^*)_{ij} + (B^*)_{ij} = (A^* + B^*)_{ij}$.
@@ -126,7 +126,7 @@ which is $0$ at $a = \pm\sqrt{7}$ and negative beyond, so positive definiteness 
 % Solution: Gemini / Official Hybrid (Problem Sheet 22, Exercise 4)
 \begin{exercisesolution}[Solution to \cref{exc:gram_matrix_properties}]
 \label{sol:gram_matrix_properties}
-Let $A \in \M_{n \times n}(\mathbb{R})$.
+Let $A \in \M_{n \times n}(\mathbb{R})$. (Problem Sheet~23 returns to $A\transp A$ for a symmetric $A$ in ch.~24, \cref{exc:symmetric_matrix_orthogonal_eigenvectors}, just before the real Spectral Theorem.)
 \begin{enumerate}[label=\textbf{(\alph*)}]
     \item $(A\transp A)\transp = A\transp (A\transp)\transp = A\transp A$, so $A\transp A$ is symmetric.
 
@@ -251,7 +251,7 @@ Substituting these into the angle formula yields:
 % Official Solution (Problem Sheet 23, Exercise 1)
 \begin{exercisesolution}[Solution to \cref{exc:extend_orthonormal_system_sheet23}]
 \label{sol:extend_orthonormal_system_sheet23}
-Let $S = (u_1, \dots, u_k)$ be an orthonormal system in a finite-di\-men\-sional Euclidean space $V$ with $n := \dim V$.
+Let $S = (u_1, \dots, u_k)$ be an orthonormal system in a finite-di\-men\-sional Euclidean space $V$ with $n := \dim V$. (Prof.\ Biran sets the same statement as an exercise of his own in ch.~22.b, \cref{exc:extend_orthonormal_system}; the two solutions take the same route.)
 By \cref{thm:properties_orthogonal_systems} \textbf{(a)}, $S$ is linearly independent.
 By the Steinitz exchange lemma (\cref{lem:strong_steinitz}), we can extend $S$ to a basis $\mathcal{B} = (u_1, \dots, u_k, v_{k+1}, \dots, v_n)$ of $V$.
 We apply the Gram-Schmidt orthogonalization process (\cref{thm:gram_schmidt}) to $\mathcal{B}$.
