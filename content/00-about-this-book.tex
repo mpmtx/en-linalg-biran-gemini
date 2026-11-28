@@ -1,0 +1,98 @@
+% Creator: Opus 5
+% Frontmatter page (B-10.9 of the full-book review): what the book is, where each of its
+% three layers comes from, why Part II starts at Chapter 18 (B-09), and the conventions a
+% reader needs before Chapter 1. No statement here is numbered, so nothing in the book moves.
+\chapter*{About This Book}
+\addcontentsline{toc}{chapter}{About This Book}
+\markboth{About This Book}{}
+\extramarks{}{}
+
+This book is a transcription of Linear Algebra I and II as Prof.\ Dr.\ Paul Biran taught the
+two courses at ETH Z\"urich in the academic year 2025/2026. Its source is his handwritten
+lecture notes, and the shape of the book is his: the chapters and their lettered sections
+follow the notes, and his numbering of statements is kept, so a result cited here as 17.e.2
+is the one he numbered 17.e.2. The book is not official course material, it has not been
+reviewed by the lecturer or his assistants, and it was produced with the help of language
+models. The notice on the title page says what that means for a reader.
+
+\section*{Three Layers, and How to Tell Them Apart}
+
+Everything here comes from one of three places, and the book is built so that a reader can
+always see which.
+
+\begin{description}
+    \item[Prof.\ Biran's lecture notes.] The definitions, statements, proofs and examples of
+    the two courses, in his order, with his notation and, wherever the notes number a
+    statement, with his number. Where the notes state a result without proving it, the result
+    keeps its place and the omission is said out loud rather than quietly filled.
+
+    \item[The official ETH problem sheets.] Problem Sheets 1 to 28 of the two semesters,
+    with their official solutions. Every exercise taken from a sheet carries an Info tag
+    naming the sheet and the problem it is, and every hint names its origin: the official
+    sheet, Y.~St\"aubli's companion tip sheets, or Prof.\ Biran's own notes. Exercises that
+    Prof.\ Biran set in the lecture notes themselves are marked as his.
+
+    \item[Additions made here.] Mathematics that is in neither the notes nor the sheets
+    stands in an environment of its own, headed AI-Definition, AI-Proposition, AI-Example,
+    AI-Exercise and so on, and commentary of the same origin stands in an AI-Note. These run
+    on counters of their own and never consume a number that belongs to the course, so a
+    reader who wants the lectures alone can skip every one of them and lose nothing that was
+    taught. They exist to close gaps: a prerequisite the lectures assumed, a step a proof
+    compressed, a worked case where the notes give only the general statement.
+\end{description}
+
+\section*{The Two Parts}
+
+Part~I is Linear Algebra~I, the autumn semester of 2025, and Part~II is Linear Algebra~II,
+the spring semester of 2026. That division is the course's own, and it does not fall between
+two chapters. Section~18.a, on $\Hom(V, W)$ and dual spaces, was still covered at the end of
+the autumn semester, and Problem Sheet~14, its sheet, was handed in during the break; the
+spring semester then opened with the direct sums and quotient spaces of Sections~18.b
+and~18.c and revisited 18.a on its first sheet. Chapter~18 is kept whole and placed at the
+head of Part~II, which is the closest a division by chapters can come to the semester break.
+
+\section*{Prerequisites}
+
+The linear algebra is self-contained: every result the book uses is proved in it, stated in
+it, or named where it is used. A few facts come from the parallel analysis courses, and each
+is named in the sentence that leans on it. They are the behaviour of limits, in the proof
+that the continuous functions on $[0, 1]$ form a subspace (\cref{ex:continuous_subspace});
+the Intermediate Value Theorem, wherever a real polynomial of odd degree is given a real
+root; and the Fundamental Theorem of Algebra (\cref{thm:fta}), which Prof.\ Biran states
+and leaves to a later course to prove.
+
+\section*{Conventions}
+
+\begin{description}
+    \item[Representation matrices.] For a linear map $T \colon V \to W$ with a basis
+    $\mathcal{B}$ of the domain and a basis $\mathcal{C}$ of the codomain, the representation
+    matrix is written $[T]_{\mathcal{C}}^{\mathcal{B}}$: the basis on top is the one the
+    vector comes in, the basis below is the one the result comes out in. The two match up
+    diagonally in a composition, $[S \circ T]_{\mathcal{E}}^{\mathcal{B}} =
+    [S]_{\mathcal{E}}^{\mathcal{C}} \cdot [T]_{\mathcal{C}}^{\mathcal{B}}$, which is the
+    reason for the order.
+
+    \item[Bases.] Bases are written in calligraphic letters, $\mathcal{B}$, $\mathcal{C}$,
+    $\mathcal{E}$, and are ordered: the order of the vectors is what makes coordinates
+    well defined.
+
+    \item[Definitions.] A colon on the equals sign, as in $r := \rank(A)$, means that the
+    left-hand side is being introduced. A plain $=$ is an assertion about two quantities that
+    already exist.
+
+    \item[Elementary row operations.] These are written as Prof.\ Biran writes them, with the
+    row that changes named first inside the sum and again after the arrow: $R_j + c \cdot R_i
+    \to R_j$ for adding a multiple of one row to another, $c \cdot R_i \to R_i$ with
+    $c \ne 0$ for scaling, and $R_i \leftrightarrow R_j$ for a swap. The operation is hung
+    over the arrow between the two matrices it connects.
+
+    \item[Numbering.] Statements are numbered by chapter, section letter and position, as in
+    15.a.4, and chapters whose notes have no sections drop the letter. Remarks, notations,
+    examples, exercises and the AI-environments each run on a counter of their own, so
+    inserting one never moves a theorem.
+
+    \item[Exercises.] Every exercise ends with a link to its worked solution, and every
+    solution closes with a box that says what kind of solution it is: Q.E.D.\ where the task
+    was to prove, show or justify something, and a tick where it was to compute, determine or
+    describe something.
+\end{description}

@@ -431,6 +431,20 @@
 {#1}
 [{\color{ChapLine}\rule{\textwidth}{0.8pt}}]
 
+% 1b. Part pages: "PART I" over the part title, in the chapter headings' visual language.
+% The book carries the ETH course division, Linear Algebra I and II. The semester boundary
+% does not fall between two chapters: Section 18.a (Hom and dual spaces) was still taught in
+% the autumn semester, and the spring semester opened with 18.b and 18.c. Part II therefore
+% starts at Chapter 18, and the frontmatter page "About This Book" records the overlap.
+\titleformat{name=\part}[display]
+{\normalfont\sffamily\Huge\bfseries\boldmath\color{ChapTitleText}\centering}
+{\large\mdseries\unboldmath\color{ChapNumberText}\MakeUppercase{\partname}\ \thepart}
+{0.752\textline}
+{#1}
+[{\vspace{0.752\textline}\color{ChapLine}\rule{\textwidth}{0.8pt}}]
+
+\titlespacing*{\part}{0pt}{0.28\textheight}{0pt}
+
 % 2. Space-efficient Chapter Headings
 \titlespacing*{\chapter}{\chapouthang}{-2.392\textline}{0.752\textline}
 
@@ -486,6 +500,13 @@
 \contentsmargin{4.7ex}
 
 % Staggered indentation per level; dotted leaders in the faint header colour.
+% Parts carry no page number of their own: the chapter under them gives the page.
+\titlecontents{part}[0ex]
+  {\addvspace{4.6ex}\hypersetup{linkcolor=TocChapColor}\sffamily\bfseries\Large\color{TocChapColor}}
+  {\color{ChapNumberText}\MakeUppercase{\partname}\ \thecontentslabel\hspace{1.5ex}\color{TocChapColor}}
+  {\color{ChapNumberText}\MakeUppercase{\partname}\ \color{TocChapColor}}
+  {}
+
 \titlecontents{chapter}[0ex]
   {\addvspace{3.7ex}\hypersetup{linkcolor=TocChapColor}\sffamily\bfseries\large\color{TocChapColor}}
   {\color{ChapNumberText}\MakeUppercase{\chaptername}\ \thecontentslabel\hspace{1.9ex}\color{TocChapColor}}
@@ -530,7 +551,7 @@
 }
 
 \setlist[enumerate,1]{
-  label=(\alph*),
+  label=\textbf{(\alph*)},
   ref=(\alph*),
   leftmargin=2.5em
 }
@@ -1191,7 +1212,13 @@
 \hypersetup{linkcolor=LinkColor} % restore after the per-level TOC link colours
 \cleardoublepage
 
+% Frontmatter: the three layers of the book, the two parts, and the conventions.
+\input{content/00-about-this-book.tex}
+
 % Include content
+% The two parts are the two semesters. Section 18.a was still taught in the autumn, so the
+% break does not fall between chapters; "About This Book" records the overlap.
+\part{Linear Algebra I}
 \input{content/01-fibonacci.tex}
 \input{content/02-logic.tex}
 \input{content/03-set-theory.tex}
@@ -1212,15 +1239,16 @@
 \input{content/17b-matrices_b_change_of_basis.tex}
 \input{content/17c-matrices_c_column_rank_and_row_rank.tex}
 \input{content/17d-matrices_d_more_on_matrices_and_lineq.tex}
-\input{content/17e-matrices_e_elemntary_row_operations_revisited.tex}
+\input{content/17e-matrices_e_elementary_row_operations_revisited.tex}
+\part{Linear Algebra II}
 \input{content/18-vs-out-of-old-ones.tex}
 \input{content/19-misc.tex}
 \input{content/20-determinants.tex}
 \input{content/21-eigenvalues-eigenvectors.tex}
-\input{content/22a-euclidean-hermetian-spaces-a.tex}
-\input{content/22b-euclidean-hermetian-spaces-b.tex}
+\input{content/22a-euclidean-hermitian-spaces-a.tex}
+\input{content/22b-euclidean-hermitian-spaces-b.tex}
 \input{content/23a-dual-spaces-inner-products-a.tex}
-\input{content/24-spectral-thoerem.tex}
+\input{content/24-spectral-theorem.tex}
 \input{content/25-isometries.tex}
 \input{content/26-singular-value-decomposition.tex}
 \input{content/27-bilinear-and-quadratic-forms.tex}
