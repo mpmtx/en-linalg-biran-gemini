@@ -272,10 +272,11 @@
 %   pdflatex -jobname=spacing-test '\def\textlinespread{1.3}\input{en-linalg-2}'
 % The multiples come from the earlier pt/ex values (1ex = 0.342 L), so the pages look as before.
 %
-%   line break                         0                (hint, info and solution lines; the
-%                                                       title "Proof:" and its first line)
+%   line break                         0                (between hint, info and solution lines;
+%                                                       the title "Proof:" and its first line)
 %   paragraph                          0.238 L          \parskip (\customparskip, 3pt); also after
-%                                                       the Q.E.D. box
+%                                                       the Q.E.D. box, and above the first note
+%                                                       of a statement
 %   block: statement, proof            0.683 L + 0.238 L  \customenvspace (2ex) plus \parskip,
 %                                                       the same above and below a statement
 %   display formula                    0.286 L          (short: 0.119 L above, 0.190 L below)
@@ -929,29 +930,57 @@
 % ==========================================
 % TRAILING NOTES ON AN EXERCISE / EXAMPLE  (\faTag Info, \faLightbulb Hint, \faCheckCircle Solution)
 % ==========================================
-% Each note follows the line above it after an ordinary line break, with no paragraph gap,
-% and is set ragged-right so multi-line hints read cleanly (as in the Algebra I book, 2026-11-23).
+% The notes are set ragged-right, in small type at the line distance of the text, and spaced as
+% in the Algebra I book (2026-11-29): the first note of a statement or solution sits a paragraph
+% gap below the text, the list or the display before it, and a note right after another note
+% follows it after a simple line break. Either way a note stays with the line before it.
+% The book takes the first gap from a blank line in its source (its README rule 8). Here the
+% macros give it without one, so the content files need no blank lines: a note that does not
+% directly follow another note ends the paragraph before it, as a blank line would (after a list
+% or a centred block too), and the next paragraph, the note, starts after the paragraph gap.
+% Each note looks at the next token (\exnote@peek): if it is another note, that note follows
+% after a simple line break. A blank line between two notes is a \par token, so a note after a
+% blank line keeps the paragraph gap, as in the book. (2026-11-23 to 2026-11-29: every note
+% followed the line before it after a line break, at the line distance of the small type.)
 % #1 colour, #2 icon, #3 label
+\makeatletter
+\newif\ifexnote@next % the next token is another note, with no blank line in between
 \newcommand{\exnoteopen}[3]{%
-  \par\nobreak\vspace{-\parskip}%
+  \ifexnote@next
+    \nobreak\vspace{-\parskip}% right after a note: a simple line break
+  \else
+    \par\nobreak% the first note: the paragraph before it ends here; the paragraph gap follows
+  \fi
+  \exnote@nextfalse
   \begingroup
   \raggedright
-  \small\color{#1}%
+  \small\setlength{\baselineskip}{\textline}\color{#1}%
   #2\hspace{0.4em}{\normalfont\sffamily\bfseries #3:}\ \itshape\ignorespaces
 }
 \newcommand{\exnoteclose}{%
   \par
   \endgroup
 }
+\newcommand{\exnote@peek}{%
+  \@ifnextchar\exinfo{\exnote@nexttrue}{%
+    \@ifnextchar\exhint{\exnote@nexttrue}{%
+      \@ifnextchar\exsol{\exnote@nexttrue}{\exnote@nextfalse}}}}
 
+% The environments stay for hand use. The commands call \exnoteopen directly rather than through
+% \begin, so that \exnote@peek runs after the note's group and sets its flag at the level of the
+% statement.
 \newenvironment{exerciseinfo}{\exnoteopen{TextMetaNote}{\faTag}{Info}}{\exnoteclose}
-\newcommand{\exinfo}[1]{\begin{exerciseinfo}#1\end{exerciseinfo}}
+\newcommand{\exinfo}[1]{%
+  \exnoteopen{TextMetaNote}{\faTag}{Info}#1\exnoteclose
+  \exnote@peek}
 
 % \faLightbulb[regular] -- outline bulb icon for the hint
 \newenvironment{exercisehint}[1][Hint]{%
   \exnoteopen{HintTint}{\faLightbulb[regular]}{#1}%
 }{\exnoteclose}
-\newcommand{\exhint}[2][Hint]{\begin{exercisehint}[#1]#2\end{exercisehint}}
+\newcommand{\exhint}[2][Hint]{%
+  \exnoteopen{HintTint}{\faLightbulb[regular]}{#1}#2\exnoteclose
+  \exnote@peek}
 
 % \faCheckCircle[regular] -- outline checkmark circle for forward link to worked solution
 \newenvironment{exercisesol}[1][Solution]{%
@@ -959,7 +988,10 @@
 }{\exnoteclose}
 \let\exercisesolutionlink\exercisesol
 \let\endexercisesolutionlink\endexercisesol
-\newcommand{\exsol}[2][Solution]{\begin{exercisesol}[#1]\hyperref[#2]{See solution on \cpageref{#2}}\end{exercisesol}}
+\newcommand{\exsol}[2][Solution]{%
+  \exnoteopen{SolTint}{\faCheckCircle[regular]}{#1}\hyperref[#2]{See solution on \cpageref{#2}}\exnoteclose
+  \exnote@peek}
+\makeatother
 
 % --- MATH OPERATORS ---
 \newcommand{\M}{\mathcal{M}}

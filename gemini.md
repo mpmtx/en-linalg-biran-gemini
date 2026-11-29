@@ -202,12 +202,14 @@ You are authorized to improve the prose and apply the established "House Style" 
 }
 
 % --- TRAILING NOTES ON AN EXERCISE / EXAMPLE ---
+% The spacing is automatic: the first note gets the paragraph gap, a note right after a note a
+% line break. No blank line is needed before or between the notes.
 \newenvironment{exerciseinfo}{\exnoteopen{TextMetaNote}{\faTag}{Info}}{\exnoteclose}
-\newcommand{\exinfo}[1]{\begin{exerciseinfo}#1\end{exerciseinfo}}
+\newcommand{\exinfo}[1]{\exnoteopen{TextMetaNote}{\faTag}{Info}#1\exnoteclose\exnote@peek}
 \newenvironment{exercisehint}[1][Hint]{\exnoteopen{HintTint}{\faLightbulb[regular]}{#1}}{\exnoteclose}
-\newcommand{\exhint}[2][Hint]{\begin{exercisehint}[#1]#2\end{exercisehint}}
+\newcommand{\exhint}[2][Hint]{\exnoteopen{HintTint}{\faLightbulb[regular]}{#1}#2\exnoteclose\exnote@peek}
 \newenvironment{exercisesol}[1][Solution]{\exnoteopen{SolTint}{\faCheckCircle[regular]}{#1}}{\exnoteclose}
-\newcommand{\exsol}[2][Solution]{\begin{exercisesol}[#1]\hyperref[#2]{See solution on \cpageref{#2}}\end{exercisesol}}
+\newcommand{\exsol}[2][Solution]{\exnoteopen{SolTint}{\faCheckCircle[regular]}{#1}\hyperref[#2]{See solution on \cpageref{#2}}\exnoteclose\exnote@peek}
 
 % \newterm also writes the index entry; the optional argument overrides it.
 \newcommand{\defterm}[1]{\index{#1|textbf}}
