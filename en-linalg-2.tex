@@ -875,10 +875,13 @@
 }
 
 % A proof starts after the block gap of a statement (right after a heading, after the heading's
-% own space, as a statement does), the title stands on a line of its own and the first
-% paragraph follows it after an ordinary paragraph break, and the text after the Q.E.D. box
-% goes on after an ordinary paragraph break (2026-11-23, as in the Algebra I book; before:
-% 2.2ex above, 0.8ex under the title, 2ex after the box, 1ex less right after a heading).
+% own space, as a statement does). The title stands on a line of its own, and the first line
+% follows it after a simple line break, at the line distance of the text, without the paragraph
+% skip (2026-11-29, as in the Algebra I book; from 2026-11-23 to then, an ordinary paragraph
+% break). A list, display or box that opens the proof keeps its own space above: \addvspace
+% takes the negative skip back. The text after the Q.E.D. box goes on after an ordinary
+% paragraph break (before 2026-11-23: 2.2ex above, 0.8ex under the title, 2ex after the box,
+% 1ex less right after a heading).
 % \@endparpenalty=\@M keeps a proof that ends with a list or centred display from stranding its
 % Q.E.D. / Solved box alone at the top of the next page.
 \makeatletter
@@ -888,7 +891,7 @@
   \pushQED{\proofqed}%
   \noindent\textcolor{ProofTint}{\faPenNib}\hspace{0.5em}%
   {\normalfont\sffamily\bfseries\color{ProofTint}#1:}%
-  \par\nobreak
+  \par\nobreak\vspace{-\parskip}
   \@afterindentfalse\@afterheading
 }{%
   \popQED
