@@ -128,3 +128,136 @@ Let $E_1, E_2 \subset \mathbb{R}^3$ be two-dimensional subspaces.
 \end{enumerate}
 \exinfo{Official Solution (Problem Sheet 26, Exercise 6). Classifies rotations in $\SOrth(3)$ mapping a 2D subspace to itself and between two given 2D planes.}
 \end{exercisesolution*}
+
+% Solution: Official / Hybrid (Problem Sheet 27, Exercise 4)
+% Integrated by Opus 5 with B-05. Parts (a) and (c) are already contained in
+% prop:classification_so3, so the official arguments are given alongside the citation
+% rather than in place of it; part (b) is the one piece the chapter does not have.
+\begin{exercisesolution}[Solution to \cref{exc:so3_axis_angle_general}]
+\label{sol:so3_axis_angle_general}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item This is the first assertion of \cref{prop:classification_so3}. The official solution argues directly, and the argument is worth recording, since it does not use the classification.
+
+    Read $A$ as a complex matrix and let $\lambda \in \mathbb{C}$ be an eigenvalue with eigenvector $v \in \mathbb{C}^3 \setminus \{0\}$. Since $A$ is real with $A\transp A = I_3$, the standard Hermitian product of \cref{def:hermitian_product_complex} gives
+    \[
+        \langle Av, Av \rangle = \overline{(Av)}\transp (Av) = \overline{v}\transp \overline{A}\transp A v = \overline{v}\transp A\transp A v = \overline{v}\transp v = \langle v, v \rangle ,
+    \]
+    while $\langle Av, Av \rangle = \langle \lambda v, \lambda v \rangle = |\lambda|^2 \langle v, v \rangle$. As $\langle v, v \rangle > 0$, this forces $|\lambda| = 1$.
+
+    The characteristic polynomial $P_A(x)$ has real coefficients and degree $3$, so its non-real roots come in conjugate pairs and at least one eigenvalue is real; by the above it is $1$ or $-1$. Suppose no eigenvalue equals $1$. Then every real eigenvalue equals $-1$, and there are two cases. If the other two eigenvalues are a non-real conjugate pair $\mu, \overline{\mu}$, then
+    \[
+        \det(A) = (-1) \cdot \mu \overline{\mu} = (-1) \cdot |\mu|^2 = -1 ,
+    \]
+    contradicting $\det(A) = 1$. If instead all three eigenvalues are real, they are all $-1$, and $\det(A) = (-1)^3 = -1$, the same contradiction. Hence $1$ is an eigenvalue of $A$.
+
+    \item The axis of rotation is the eigenspace $\Eig_A(1) = \ker(A - I_3)$. Since $A \ne I_3$, the normal form of \cref{prop:classification_so3} has $\theta \ne 0$, so the fixed space is exactly the line $\Sp(v_1)$; by the Rank-Nullity Theorem (\cref{thm:rank_nullity}), $\rank(A - I_3) = 2$. Write the rows of $A - I_3$ as
+    \[
+        r_1 := (a_{11} - 1, \ a_{12}, \ a_{13}), \qquad
+        r_2 := (a_{21}, \ a_{22} - 1, \ a_{23}), \qquad
+        r_3 := (a_{31}, \ a_{32}, \ a_{33} - 1),
+    \]
+    and assume first that $r_1$ and $r_2$ are linearly independent. Put
+    \[
+        u := \begin{pmatrix}
+            a_{12} a_{23} - a_{13}(a_{22} - 1) \\
+            a_{13} a_{21} - (a_{11} - 1) a_{23} \\
+            (a_{11} - 1)(a_{22} - 1) - a_{12} a_{21}
+        \end{pmatrix} .
+    \]
+    Multiplying out gives $\langle r_1, u \rangle = 0$ and $\langle r_2, u \rangle = 0$: in each case the six products cancel in pairs. Moreover $u \ne 0$, because the three coordinates of $u$ are, up to sign, the three $2 \times 2$ minors of the matrix with rows $r_1$ and $r_2$, and these vanish simultaneously only when that matrix has rank at most $1$. (If, say, $a_{11} - 1 \ne 0$, the vanishing of the second and third coordinates expresses $a_{23}$ and $a_{22} - 1$ as the same multiple $a_{21}/(a_{11}-1)$ of $a_{13}$ and $a_{12}$, so $r_2$ is a multiple of $r_1$; the other cases are symmetric.) Finally, $\rank(A - I_3) = 2$ makes $r_3$ a linear combination of $r_1$ and $r_2$, so $\langle r_3, u \rangle = 0$ as well. All three rows annihilate $u$, that is, $(A - I_3) u = 0$, and therefore
+    \[
+        \Eig_A(1) = \Sp(u)
+    \]
+    is the axis of rotation. If $r_1$ and $r_2$ happen to be linearly dependent, two of the three rows are independent because the rank is $2$, and the same formula applied to that pair gives the axis.
+    \inlinemetanote{The vector $u$ is the cross product $r_1 \times r_2$ of vector calculus, which this book does not develop. It is used here only as an abbreviation for the three determinants written out above, and every step of the verification is carried out directly.}
+
+    \item By \cref{prop:classification_so3} there is an orthonormal basis $\mathcal{B}$ with
+    \[
+        [T_A]_{\mathcal{B}}^{\mathcal{B}} = \begin{pmatrix} 1 & 0 \\ 0 & R_\theta \end{pmatrix}, \qquad R_\theta = \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix} .
+    \]
+    Similar matrices have the same trace by \cref{lem:properties_trace} \textbf{(b)}, so
+    \[
+        \Tr(A) = 1 + \cos\theta + \cos\theta = 1 + 2\cos\theta ,
+    \]
+    which is the assertion. Equivalently, in the complex picture of part \textbf{(a)} the three eigenvalues are $1$, $e^{i\theta}$ and $e^{-i\theta}$, and $e^{i\theta} + e^{-i\theta} = 2\cos\theta$.
+\end{enumerate}
+\exinfo{Hybrid Solution (Official Problem Sheet 27, Exercise 4, with \cref{prop:classification_so3} of this chapter). Determines the rotation axis of a matrix in $\SOrth(3)$ explicitly from its entries and the rotation angle from its trace.}
+\end{exercisesolution}
+
+% Official Solution (Problem Sheet 27, Exercise 5)
+% Integrated by Opus 5 with B-05.
+\begin{exercisesolution}[Solution to \cref{exc:so3_trace_bounds}]
+\label{sol:so3_trace_bounds}
+All three parts rest on the identity $\Tr(A) = 1 + 2\cos\theta$ of \cref{exc:so3_axis_angle_general} \textbf{(c)}, where $\theta \in [0, 2\pi)$ is the angle of the rotation $T_A$. For $A = I_3$ the identity holds with $\theta = 0$, so it is available for every $A \in \SOrth(3)$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Since $-1 \le \cos\theta \le 1$, we get $-1 = 1 + 2(-1) \le 1 + 2\cos\theta \le 1 + 2 \cdot 1 = 3$, that is, $-1 \le \Tr(A) \le 3$.
+
+    \item If $\Tr(A) = 3$, then $1 + 2\cos\theta = 3$, so $\cos\theta = 1$ and $\theta = 0$. The normal form of \cref{prop:classification_so3} then reads $[T_A]_{\mathcal{B}}^{\mathcal{B}} = I_3$, so $T_A = \id_{\mathbb{R}^3}$ and hence $A = I_3$. Conversely, $\Tr(I_3) = 3$.
+
+    \item If $\Tr(A) = -1$, then $1 + 2\cos\theta = -1$, so $\cos\theta = -1$ and $\theta = \pi$, which says that $T_A$ is a rotation by the angle $\pi$. Conversely, a rotation by $\pi$ has $\Tr(A) = 1 + 2\cos\pi = 1 - 2 = -1$.
+\end{enumerate}
+\exinfo{Official Solution (Problem Sheet 27, Exercise 5). Bounds the trace of a rotation of $\mathbb{R}^3$ and reads off the two extreme cases.}
+\end{exercisesolution}
+
+% Solution: Official / Hybrid (Problem Sheet 27, Exercise 6)
+% Integrated by Opus 5 with B-05. The figure is the one in the official solution,
+% redrawn in TikZ.
+\begin{exercisesolution}[Solution to \cref{exc:composition_two_reflections}]
+\label{sol:composition_two_reflections}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item A reflection in a plane through the origin is an orthogonal endomorphism: in an orthonormal basis adapted to $P_i$, in which the two vectors spanning $P_i$ come first, its matrix is $\diag(1, 1, -1)$, which is orthogonal with determinant $-1$. By \cref{prop:group_properties} the composition of two orthogonal endomorphisms is orthogonal, and by \cref{thm:det_multiplicative},
+    \[
+        \det(T) = \det(\sigma_2) \cdot \det(\sigma_1) = (-1) \cdot (-1) = 1 .
+    \]
+    So, $T \in \SOrth(3)$, that is, $T$ is orthogonal and orientation preserving.
+
+    \item Let $v \in L = P_1 \cap P_2$. A reflection fixes every vector of its plane, so $\sigma_1(v) = v$ because $v \in P_1$, and $\sigma_2(v) = v$ because $v \in P_2$. Hence
+    \[
+        T(v) = \sigma_2(\sigma_1(v)) = \sigma_2(v) = v .
+    \]
+    Since $P_1 \ne P_2$ are distinct planes through the origin, $L$ is a line, and $T$ fixes it pointwise.
+
+    \item Everything happens on the plane $L^{\perp}$, which is two-dimensional and, by part \textbf{(b)} together with the fact that an orthogonal map preserves orthogonal complements, is mapped to itself by $T$. Choose an orthonormal basis $(e_1, e_2, e_3)$ of $\mathbb{R}^3$ with
+    \[
+        L = \Sp(e_3), \qquad L^{\perp} = \Sp(e_1, e_2), \qquad P_1 \cap L^{\perp} = \Sp(e_1) .
+    \]
+    Then $P_1 = \Sp(e_1, e_3)$, so the unit normal of $P_1$ is $e_2$, and
+    \[
+        \sigma_1(e_1) = e_1, \qquad \sigma_1(e_2) = -e_2, \qquad \sigma_1(e_3) = e_3 .
+    \]
+    Write $f := \cos\theta \cdot e_1 + \sin\theta \cdot e_2$ for the unit vector of $L^{\perp}$ at angle $\theta$ from $e_1$, so that $P_2 = \Sp(f, e_3)$; the normals $e_2$ of $P_1$ and $-\sin\theta \cdot e_1 + \cos\theta \cdot e_2$ of $P_2$ then enclose the angle $\theta$, as required. The reflection $\sigma_2$ fixes $f$ and $e_3$ and negates the normal of $P_2$, so on $L^{\perp}$, in the basis $(e_1, e_2)$,
+    \[
+        S_1 := \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}, \qquad
+        S_2 := \begin{pmatrix} \cos 2\theta & \sin 2\theta \\ \sin 2\theta & -\cos 2\theta \end{pmatrix},
+    \]
+    where $S_2$ is obtained by rotating $L^{\perp}$ by $-\theta$, reflecting in $\Sp(e_1)$ and rotating back, that is, $S_2 = R_\theta S_1 R_{-\theta}$, and the product is multiplied out with the identities $\cos^2\theta - \sin^2\theta = \cos 2\theta$ and $2 \sin\theta \cos\theta = \sin 2\theta$. Therefore
+    \[
+        S_2 S_1 = \begin{pmatrix} \cos 2\theta & \sin 2\theta \\ \sin 2\theta & -\cos 2\theta \end{pmatrix} \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix} = \begin{pmatrix} \cos 2\theta & -\sin 2\theta \\ \sin 2\theta & \cos 2\theta \end{pmatrix} = R_{2\theta} .
+    \]
+    In the basis $(e_3, e_1, e_2)$ the map $T$ therefore has the matrix $\left(\begin{smallmatrix} 1 & 0 \\ 0 & R_{2\theta} \end{smallmatrix}\right)$, which is exactly the normal form of \cref{prop:classification_so3}: $T$ is the rotation about the axis $L = P_1 \cap P_2$ through the angle $2\theta$.
+\end{enumerate}
+
+Seen face on in the plane $L^{\perp}$, with the axis $L$ pointing out of the page, the two planes meet $L^{\perp}$ in two lines enclosing the angle $\theta$, and $T$ turns every vector by $2\theta$:
+
+\begin{center}
+  \begin{tikzpicture}[scale=1.9, >=stealth]
+    \def\th{30}
+    % the plane L^perp, seen face on
+    \draw[->, HeaderFooterFaint] (-1.25,0) -- (1.35,0) node[right] {$e_1$};
+    \draw[->, HeaderFooterFaint] (0,-1.05) -- (0,1.25) node[above] {$e_2$};
+    % the two lines of intersection
+    \draw[thick, ThemeGreen] (-1.2,0) -- (1.2,0) node[below right, inner sep=1pt] {$P_1 \cap L^{\perp}$};
+    \draw[thick, ThemeGreen] ({-1.2*cos(\th)},{-1.2*sin(\th)}) -- ({1.2*cos(\th)},{1.2*sin(\th)}) node[above right, inner sep=1pt] {$P_2 \cap L^{\perp}$};
+    % a vector and its image
+    \draw[->, very thick, MidnightBlue] (0,0) -- ({cos(-20)},{sin(-20)}) node[below right] {$v$};
+    \draw[->, very thick, MidnightBlue] (0,0) -- ({cos(40)},{sin(40)}) node[above right] {$T(v)$};
+    % angles
+    \draw[ThemeGreen] (0.62,0) arc (0:\th:0.62);
+    \node[ThemeGreen] at ({0.78*cos(\th/2)},{0.78*sin(\th/2)}) {$\theta$};
+    \draw[MidnightBlue] ({0.42*cos(-20)},{0.42*sin(-20)}) arc (-20:40:0.42);
+    \node[MidnightBlue] at ({0.56*cos(10)},{0.56*sin(10)}) {$2\theta$};
+    \fill (0,0) circle (0.022);
+  \end{tikzpicture}
+\end{center}
+\exinfo{Hybrid Solution (Official Problem Sheet 27, Exercise 6, with the normal form \cref{prop:classification_so3}). Identifies the composition of two plane reflections in $\mathbb{R}^3$ as the rotation about the line of intersection by twice the angle between the planes.}
+\end{exercisesolution}

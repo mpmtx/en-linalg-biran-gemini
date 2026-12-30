@@ -518,6 +518,54 @@ where $\theta = (\theta' + \pi) \pmod{2\pi}$.
 (Note that $-R_{\theta'} = R_\pi \circ R_{\theta'} = R_{\theta' + \pi}$).
 \end{proof}
 
+% --- Problem Sheet 27, Problems 4 to 6 (B-05 of the full-book review) ---------------
+% Integrated by Opus 5. Sheet 27 is one of the two sheets that had not been worked into
+% the book; its problems 4 to 6 belong here, with the isometries of R^3, and problems 1
+% to 3 are in ch. 27 with the bilinear forms.
+
+\begin{exercise}[The Axis and the Angle of an Arbitrary Rotation]
+  \label{exc:so3_axis_angle_general}
+  Let
+  \[
+      A = \begin{pmatrix} a_{11} & a_{12} & a_{13} \\ a_{21} & a_{22} & a_{23} \\ a_{31} & a_{32} & a_{33} \end{pmatrix} \in \SOrth(3), \qquad A \ne I_3 .
+  \]
+  \begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Show that $1$ is an eigenvalue of $A$.
+    \item Determine explicitly a vector that generates the axis of rotation of $A$, written out in the entries $a_{ij}$.
+    \item Let $\theta \in [0, \pi]$ be the angle of rotation belonging to $A$. Show that
+    \[
+        \cos \theta = \frac{\Tr(A) - 1}{2} .
+    \]
+  \end{enumerate}
+  \exhint[Hint (Y. St\"aubli)]{\textbf{(b)} The axis is the eigenspace for the eigenvalue $1$, that is, $\ker(A - I_3)$. Since $A \ne I_3$, that kernel is one-dimensional, so the axis is determined up to a scalar, and the vectors in it are exactly the vectors orthogonal to the rows of $A - I_3$.}
+  \exinfo{This exercise is Problem 4 of Problem Sheet 27, Linear Algebra II, Spring Semester 2026, ETH Zurich (Lecturer: Prof. P. Biran).}
+\exsol{sol:so3_axis_angle_general}
+\end{exercise}
+
+\begin{exercise}[The Trace of a Rotation]
+  \label{exc:so3_trace_bounds}
+  Let $A \in \SOrth(3)$, that is, $A\transp A = I_3$ and $\det(A) = 1$.
+  \begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Prove that $-1 \le \Tr(A) \le 3$.
+    \item Show that $\Tr(A) = 3$ if and only if $A = I_3$.
+    \item Show that $\Tr(A) = -1$ if and only if $A$ is a rotation by the angle $\pi$.
+  \end{enumerate}
+  \exinfo{This exercise is Problem 5 of Problem Sheet 27, Linear Algebra II, Spring Semester 2026, ETH Zurich (Lecturer: Prof. P. Biran). The official solution derives all three parts from \cref{exc:so3_axis_angle_general} \textbf{(c)}.}
+\exsol{sol:so3_trace_bounds}
+\end{exercise}
+
+\begin{exercise}[The Composition of Two Reflections]
+  \label{exc:composition_two_reflections}
+  Let $P_1, P_2 \subseteq \mathbb{R}^3$ be two distinct planes through the origin and, for $i = 1, 2$, let $\sigma_i \colon \mathbb{R}^3 \to \mathbb{R}^3$ be the reflection in the plane $P_i$. Let $\theta \in (0, \pi/2]$ be the angle between the two planes, by which is meant the angle between their normal vectors.
+  \begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Show that the composition $T := \sigma_2 \circ \sigma_1$ is orthogonal and orientation preserving, that is, $\det(T) = 1$.
+    \item Show that every vector of the line $L := P_1 \cap P_2$ is fixed by $T$.
+    \item Prove that $T$ is a rotation about the axis $L$, and determine its angle explicitly in terms of $\theta$.
+  \end{enumerate}
+  \exhint[Hint (Y. St\"aubli)]{\textbf{(a)} Orientation preserving means $\det(T) = 1$; why? \textbf{(b)} Each $\sigma_i$ fixes every vector of $P_i$. \textbf{(c)} Choose an orthonormal basis $(e_1, e_2, e_3)$ with $L = \Sp(e_3)$ and $L^{\perp} = \Sp(e_1, e_2)$, where $e_1$ spans $L^{\perp} \cap P_1$. In that basis both reflections fix $e_3$ and their action on $L^{\perp}$ can be written out explicitly; the composition should come out as the rotation of $L^{\perp}$ by $2\theta$.}
+  \exinfo{This exercise is Problem 6 of Problem Sheet 27, Linear Algebra II, Spring Semester 2026, ETH Zurich (Lecturer: Prof. P. Biran).}
+\exsol{sol:composition_two_reflections}
+\end{exercise}
 
 % Creator: Gemini 3.1 Pro
 \subsection{Solutions to the Exercises}

@@ -587,6 +587,68 @@ This is the implication Prof. Biran leaves with \qt{Exc. Similar ideas.} Prove t
 \exsol{sol:positive_definite_equivalent_characterizations}
 \end{exercise}
 % Extractor: Gemini 3.1 Pro
+% --- Problem Sheet 27, Problems 1 to 3 (B-05 of the full-book review) ---------------
+% Integrated by Opus 5. Problems 4 to 6 of the same sheet are in ch. 25, with the
+% isometries of R^3. Problem 1 is repeated verbatim as Problem 1 of Sheet 28, which is
+% recorded in its \exinfo rather than by integrating the same problem twice.
+
+\begin{exercise}[Orthogonal Diagonalization of a Symmetric Matrix]
+  \label{exc:orthogonal_diagonalization_sheet27}
+  Consider the real matrix
+  \[
+      A := \begin{pmatrix} 14 & -13 & 8 \\ -13 & 14 & 8 \\ 8 & 8 & -7 \end{pmatrix} \in \M_{3 \times 3}(\mathbb{R}).
+  \]
+  Find a matrix $P \in \Orth(3)$ such that $P^{-1} A P$ is diagonal.
+  \exhint[Hint (Y. St\"aubli)]{You only have to find the eigenvectors and make sure that they are orthonormal.}
+  \exinfo{This exercise is Problem 1 of Problem Sheet 27, Linear Algebra II, Spring Semester 2026, ETH Zurich (Lecturer: Prof. P. Biran). It is set a second time, word for word, as Problem 1 of Problem Sheet 28.}
+\exsol{sol:orthogonal_diagonalization_sheet27}
+\end{exercise}
+
+\begin{exercise}[Minkowski Space and the Relativistic Football Theorem \faHeart]
+  \label{exc:minkowski_space}
+  For a fixed parameter $c > 0$, define the symmetric bilinear form $s \colon \mathbb{R}^4 \times \mathbb{R}^4 \to \mathbb{R}$ by
+  \[
+      s(v, v') := x x' + y y' + z z' - c \, t t' , \qquad v = (x, y, z, t)\transp, \quad v' = (x', y', z', t')\transp ,
+  \]
+  and normalize $c = 1$ from here on. The space $M := (\mathbb{R}^4, s)$ is called \newterm{Minkowski space}, and $c$ is the speed of light. A linear map $F \colon M \to M$ is called an isometry of $M$, or a \newterm{Lorentz transformation}, if
+  \[
+      s\bigl(F(v), F(w)\bigr) = s(v, w) \qquad \text{for all } v, w \in \mathbb{R}^4 .
+  \]
+  \begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Show that every isometry of $M$ is bijective.
+    \item Show that the following endomorphisms are isometries of $M$:
+    \begin{enumerate}[label=\textbf{(\roman*)}]
+        \item left multiplication by $\left(\begin{smallmatrix} T & 0 \\ 0 & \pm 1 \end{smallmatrix}\right)$, for every $T \in \Orth(3)$;
+        \item a Lorentz boost in the $x$-direction with speed $\beta < c = 1$, that is, left multiplication by
+        \[
+            B := \begin{pmatrix} \gamma & 0 & 0 & -\beta\gamma \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ -\beta\gamma & 0 & 0 & \gamma \end{pmatrix},
+            \qquad \gamma := \frac{1}{\sqrt{1 - \beta^2}}
+        \]
+        (the speed is written $\beta$ rather than $v$, which here names a vector).
+    \end{enumerate}
+    \item The subset $\{x \in M \mid s(x, x) = 0\}$ is called the \newterm{light cone} of $M$. Prove the \qt{relativistic football theorem}: every linear isometry $\varphi$ of $M$ with $\det(\varphi) = 1$ has an eigenvector in the light cone.
+  \end{enumerate}
+  \exhint[Hint (Y. St\"aubli)]{\textbf{(c)} is very hard. \textbf{(a)} Show that $F$ has trivial kernel, for instance by using, for $v = \sum_i x_i e_i$, that $\pm x_i = s(v, e_i) = \dots$ \textbf{(b)} Just compute.}
+  \exinfo{This exercise is Problem 2 of Problem Sheet 27, Linear Algebra II, Spring Semester 2026, ETH Zurich (Lecturer: Prof. P. Biran). For $c \to \infty$ the light cone approaches the subspace $\{t = 0\}$ and the statement reduces to the classical case.}
+\exsol{sol:minkowski_space}
+\end{exercise}
+
+\begin{exercise}[The Trace Form on Complex Square Matrices]
+  \label{exc:trace_form_matrices}
+  Let $n \ge 1$ and let $V := \M_{n \times n}(\mathbb{C})$.
+  \begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Show that
+    \[
+        f(A, B) := n \Tr(A B) - \Tr(A) \Tr(B)
+    \]
+    defines a bilinear form on $V$. Is $f(A, B) = f(B, A)$ for all $A, B$?
+    \item Call a bilinear form $g$ on a vector space $W$ \newterm{degenerate} if there is some $w \in W \setminus \{0\}$ with $g(w, w') = 0$ for all $w' \in W$, and \newterm{non-degenerate} otherwise. Show that $f$ is degenerate. Let $V_1 \subseteq V$ be the subspace of matrices of trace $0$ and let $f_1$ be the restriction of $f$ to $V_1$. Show that $f_1$ is non-degenerate.
+    \item Let $V_2$ be the set of all $A \in V$ with $\Tr(A) = 0$ and $A^* = -A$, where $A^* = \overline{A}\transp$, and let $f_2$ be the restriction of $f$ to $V_2$. Show that $f_2$ is negative definite, that is, $f_2(A, A) < 0$ for every $A \in V_2 \setminus \{0\}$.
+  \end{enumerate}
+  \exhint[Hint (Y. St\"aubli)]{\textbf{(b)} Find a matrix $A \ne 0$ with $f(A, B) = 0$ for every $B$. For $f_1$ you then have to show that an $A \in V_1$ with $f_1(A, B) = 0$ for every $B \in V_1$ must be $0$. \textbf{(c)} Compute $f_2(A, A)$ directly.}
+  \exinfo{This exercise is Problem 3 of Problem Sheet 27, Linear Algebra II, Spring Semester 2026, ETH Zurich (Lecturer: Prof. P. Biran).}
+\exsol{sol:trace_form_matrices}
+\end{exercise}
 
 % Creator: Gemini 3.1 Pro
 \subsection{Solutions to the Exercises}
