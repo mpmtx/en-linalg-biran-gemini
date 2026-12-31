@@ -5,342 +5,180 @@
 \setcounter{theorem}{0}
 \setcounter{chapter}{10}
 
-\chapter{Bases of a Vector Space (Part B)}
+\chapter{The Basis Theorem and Dimension}\label{ch:basis_theorem}
+
+Space is three-di\-men\-sional, and a plane is two-di\-men\-sional. What does this mean precisely, and what is the dimension of other vector spaces, for example of spaces of polynomials or matrices? The answer is that the \emph{dimension} of a vector space is the number of elements of a basis.
+
+For this definition to make sense, we need two facts: the vector space must have a basis, and all its bases must have the same number of elements. Both facts are part of the basis theorem, the main result of this chapter. The proof is based on the exchange theorem of Steinitz.
 
 % Start the section counter at `b' so the heading reads "Section 11.b" and
 % agrees with the 11.b.n theorem numbers and with the source note 11.basis.b.
 \setcounter{section}{1}
-\section{The Dimension Theorem}
+\section{The Dimension of a Vector Space}
 
-\subsection{The Strong Exchange Lemma}
+Throughout this chapter, $V$ is a vector space over a field $K$.
 
-Before we establish the main theorem of this chapter, we formalize a stronger version of the Steinitz Exchange Theorem (Lemma D from the previous section). We proved that an independent list cannot be larger than a spanning list. However, the exact mechanism of the proof actually guarantees something even more powerful: we can precisely substitute the independent vectors into the spanning set.
+\subsection{The Strong Form of the Exchange Theorem}
 
-\begin{lemma}[Lemma D': Strong Steinitz Exchange]
+In the proof of \cref{thm:steinitz}, we have shown more than the inequality $m \le n$. We write this down, because we will need it later.
+
+\begin{lemma}[Strong Form of the Steinitz Exchange Theorem]
 \label{lem:strong_steinitz}
 \defterm{Steinitz exchange theorem}
-Let $V$ be a vector space over $K$, and suppose that $V = \Sp(v_1, \dots, v_n)$ for some list of vectors $v_1, \dots, v_n \in V$. Let $u_1, \dots, u_m \in V$ be a linearly independent list. 
-
-Then $m \le n$, and moreover, one can delete exactly $m$ vectors from the spanning list $v_1, \dots, v_n$ such that the remaining $n-m$ vectors, together with all the vectors $u_1, \dots, u_m$, still span $V$.
+Let $v_1, \dots, v_n$ be a list that generates $V$, and let $u_1, \dots, u_m$ be a linearly independent list of vectors in $V$. Then $m \le n$, and we can remove $m$ vectors from the list $v_1, \dots, v_n$ such that the remaining vectors $w_1, \dots, w_{n-m}$ satisfy
 \[
-\Sp(u_1, \dots, u_m, v'_1, \dots, v'_{n-m}) = V
+\Sp(u_1, \dots, u_m, w_1, \dots, w_{n-m}) = V.
 \]
-(where the $v'$ vectors are the survivors of the original spanning list).
 \end{lemma}
 
 \begin{proof}
-The fact that $m \le n$ was already proven in Lemma D. To prove the \qt{moreover} part, we simply apply the exact step-by-step substitution procedure described in the proof of Lemma D. 
-For steps $j = 1, 2, \dots, m$, we sequentially add $u_j$ to the list, behind the vectors $u_1, \dots, u_{j-1}$ already inserted. At each step the list has $n+1$ vectors and still spans $V$, so it is dependent (Lemma C), and we forcefully eject a redundant $v_k$ vector (Lemma B), which preserves the span and brings the length back to $n$. The ejected vector is never one of the $u$'s, by \cref{lem:drop_index_beyond_head}; this is the general step recorded on \cpageref{rem:steinitz_general_step}. After $m$ steps, we have injected all $m$ independent vectors and deleted exactly $m$ of the original spanning vectors. The resulting mixed list still spans $V$. See also \cpageref{rem:steinitz_stronger_form}, where the same statement is drawn out of the proof of Lemma D directly.
+This is the statement $(\ast)$ in the proof of \cref{thm:steinitz} for $j = m$. We insert $u_1, \dots, u_m$ one after the other. In each step, we remove one of the vectors $v_1, \dots, v_n$, and the list still generates $V$.
 \end{proof}
 
-\subsection{The Existence and Uniqueness of Dimension}
-
-We are now ready to state and prove the foundational theorem of finite-di\-men\-sional vector spaces. It guarantees that bases always exist and that they provide an absolute, rigid measure of the \qt{size} of a vector space.
+\subsection{The Basis Theorem}
 
 \begin{theorem}[The Basis Theorem]
 \label{thm:basis_theorem}
 \defterm{basis theorem}
-Let $V$ be a finite-di\-men\-sional vector space over $K$. Then $V$ has a basis with finitely many elements. 
-
-Moreover, \textbf{every} basis of $V$ is finite, and any two bases of $V$ have exactly the same number of elements.
+Let $V$ be a finite-di\-men\-sional vector space.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item $V$ has a finite basis.
+    \item Every basis of $V$ is finite.
+    \item Any two bases of $V$ have the same number of elements.
+\end{enumerate}
 \end{theorem}
 
-\begin{remark}[Infinite Dimensional Spaces]
-This theorem is actually true even if $V$ is not finite-di\-men\-sional (this is known as the \qt{Hamel Basis Theorem} and requires Zorn's Lemma). However, in this course, we will only prove the theorem for finite-di\-men\-sional spaces. The infinite-di\-men\-sional case is rigorously covered in advanced algebra courses (e.g., \textit{Grundstrukturen} in the 2nd semester).
-\end{remark}
+For the proof of \textbf{(a)}, we need a method to find a basis. We begin with a finite generating list and remove the superfluous vectors. The following lemma tells us when we are done.
 
-\begin{exercise}[Countable Bases and Independent Subsets]
-\label{exc:countable_basis_independent_subsets}
-Let $V$ be a vector space over a field $K$ that admits a countable basis $\mathcal{B} = \{v_1, v_2, \dots\}$. Show that every linearly independent subset $S \subseteq V$ is at most countable (i.e., finite or countable).
-\exinfo{This exercise is Problem 5 of Problem Sheet 7, Linear Algebra I, Autumn Semester 2025.}
-\exsol{sol:countable_basis_independent_subsets}
-\end{exercise}
-
-\subsection{Preparation: Two Lemmas}
-
-For the proof of the theorem we need some preparation. The first lemma is the converse reading of the redundancy lemma of the previous chapter: there, a dependent list was shown to contain a vector lying in the span of its predecessors; here, a list in which \emph{no} vector lies in the span of its predecessors is shown to be independent.
-
-\begin{lemma}[Lemma E: No Predecessor Span Means Independent]
+\begin{lemma}[A Criterion for Linear Independence]
 \label{lem:no_predecessor_span}
-Let $w_1, \dots, w_\ell \in V$ and assume that
+Let $w_1, \dots, w_\ell \in V$ be vectors with
 \[
 w_j \notin \Sp(w_1, \dots, w_{j-1}) \qquad \text{for all } 1 \le j \le \ell.
 \]
-Then the list $w_1, \dots, w_\ell$ is linearly independent.
+Then $w_1, \dots, w_\ell$ are linearly independent.
 \end{lemma}
 
 \begin{proof}
-If $w_1, \dots, w_\ell$ were linearly dependent, then by \cref{lem:targeted_redundancy} there would exist an index $1 \le j \le \ell$ with $w_j \in \Sp(w_1, \dots, w_{j-1})$, contradicting the assumption.
+If the vectors were linearly dependent, then we would have $w_j \in \Sp(w_1, \dots, w_{j-1})$ for some $j$ by \cref{lem:targeted_redundancy}.
 \end{proof}
 
-The second lemma is the one that actually produces a basis. Note that it extracts the basis from \emph{within} the given spanning list, rather than merely asserting that one exists somewhere.
-
-\begin{lemma}[Lemma F: Every Finite Spanning List Contains a Basis]
+\begin{lemma}[Every Finite Generating List Contains a Basis]
 \label{lem:spanning_list_contains_basis}
-Suppose that $\Sp(v_1, \dots, v_n) = V$. Then there exists a subset of $\{v_1, \dots, v_n\}$ which is a basis for $V$.
+Suppose that $\Sp(v_1, \dots, v_n) = V$. Then we can remove vectors from the list $v_1, \dots, v_n$ such that the remaining vectors form a basis of $V$.
 \end{lemma}
 
 \begin{proof}
-The proof is algorithmic and is based on $n$ steps. At each step we consider another vector from the list $v_1, \dots, v_n$ and decide whether or not to drop it from the list. At step number $j$ we consider $v_j$:
+We go through the list from left to right. For $j = 1, \dots, n$, we remove $v_j$ if $v_j \in \Sp(v_1, \dots, v_{j-1})$, and we keep it otherwise. For $j = 1$, this means that we remove $v_1$ only if $v_1 = 0_V$. Let $w_1, \dots, w_m$ be the vectors that we keep, in their original order.
 
-\begin{description}
-    \item[Step 1.] If $v_1 = 0_V$ we drop $v_1$ from the list. If $v_1 \ne 0_V$ we keep it.
-    \item[Step $j$, for $2 \le j \le n$.] If $v_j \in \Sp(v_1, \dots, v_{j-1})$ we drop $v_j$. Otherwise we keep it.
-\end{description}
+\textbf{The vectors $w_1, \dots, w_m$ generate $V$.} Let $U := \Sp(w_1, \dots, w_m)$. We show one after the other that $v_1, v_2, \dots, v_n$ lie in $U$. Suppose that we already know this for $v_1, \dots, v_{j-1}$. If we keep $v_j$, then $v_j$ is one of the vectors $w_1, \dots, w_m$, so it lies in $U$. If we remove $v_j$, then it lies in $\Sp(v_1, \dots, v_{j-1})$, and this span is contained in $U$. In the end, we obtain $V = \Sp(v_1, \dots, v_n) \subseteq U$.
 
-(The two steps apply one and the same test. For $j = 1$ the vectors preceding $v_1$ form the empty list, so $\Sp(v_1, \dots, v_{j-1}) = \Sp(\emptyset) = \{0_V\}$ by \cref{rem:span_of_empty_set}, and \qt{$v_1 \in \Sp(\emptyset)$} says exactly \qt{$v_1 = 0_V$}. This is the degenerate case treated in the solution to \cref{exc:redundancy_j_equals_one}.)
-
-After performing the $n$ steps above we obtain a new, possibly shorter, list
-\[
-v_{i_1}, v_{i_2}, \dots, v_{i_m}, \qquad \text{where } 1 \le i_1 < i_2 < \dots < i_m \le n.
-\]
-
-We claim that $\Sp(v_{i_1}, \dots, v_{i_m}) = V$. Indeed, in any of the steps $1 \le j \le n$ we dropped the vector $v_j$ only if $v_j \in \Sp(v_1, \dots, v_{j-1})$, and by \cref{lem:targeted_redundancy} such a vector may be dropped without changing the span. (That lemma produces one particular index $j$, whereas here the index is whichever one the step is at; but the two-inclusion argument proving its second assertion uses only the property $v_j \in \Sp(v_1, \dots, v_{j-1})$ and never how $j$ was found, so it applies to every index having that property.) Therefore,
-\[
-\Sp(v_{i_1}, \dots, v_{i_m}) = \Sp(v_1, \dots, v_n) = V.
-\]
-
-We also claim that $v_{i_1}, \dots, v_{i_m}$ is linearly independent. Indeed, for every $1 \le k \le m$ the vector $v_{i_k}$ survived its step, which means
-\[
-v_{i_k} \notin \Sp(v_1, v_2, \dots, v_{i_k - 1}),
-\]
-and since $v_{i_1}, \dots, v_{i_{k-1}}$ are all taken from among $v_1, \dots, v_{i_k - 1}$, so that $\Sp(v_{i_1}, \dots, v_{i_{k-1}}) \subseteq \Sp(v_1, \dots, v_{i_k - 1})$ by \cref{lem:span_is_smallest} \textbf{(b)}, this gives in particular
-\[
-v_{i_k} \notin \Sp(v_{i_1}, v_{i_2}, \dots, v_{i_{k-1}}).
-\]
-By \cref{lem:no_predecessor_span}, the list $v_{i_1}, v_{i_2}, \dots, v_{i_m}$ is linearly independent.
-
-Together with the fact that $\Sp(v_{i_1}, \dots, v_{i_m}) = V$, we get that $v_{i_1}, \dots, v_{i_m}$ is a basis for $V$.
+\textbf{The vectors $w_1, \dots, w_m$ are linearly independent.} We have kept $w_k$, so $w_k$ does not lie in the span of the vectors that come before it in the original list. In particular, $w_k \notin \Sp(w_1, \dots, w_{k-1})$. Since this holds for every $k$, the claim follows from \cref{lem:no_predecessor_span}.
 \end{proof}
 
-\subsection{Proof of the Basis Theorem}
-
-Because this theorem is so monumental, we will break its proof down into three distinct, manageable statements.
-
-\subsubsection*{Statement 1: V has a finite basis.}
-
-\begin{proof}
-Because we assumed $V$ is finite-di\-men\-sional, there must exist some finite list of vectors that spans $V$. Let us call this spanning set $S = \{w_1, \dots, w_k\}$. If $S$ is already linearly independent, it is a basis, and we are done.
-
-If $S$ is linearly dependent, we can extract a basis from it using the following systematic reduction algorithm (often called a \qt{Redundancy Filter}):
-
-\begin{center}
-\resizebox{0.9\textwidth}{!}{
-    \begin{tikzpicture}[scale=1,
-        node distance=1.5cm,
-        box/.style={draw, thick, rounded corners, align=center, inner sep=2ex},
-        arrow/.style={->, thick, >=stealth}
-    ]
-        \node[box, fill=blue!10] (start) {\textbf{Spanning List} \\ $w_1, w_2, \dots, w_k$};
-        
-        \node[box, fill=yellow!10, below=1cm of start] (check) {Read left to right. \\ Is $w_j \in \Sp(w_1, \dots, w_{j-1})$?};
-        
-        \node[box, fill=red!10, left=1cm of check, yshift=-1.5cm] (drop) {\textbf{Yes:} Drop $w_j$. \\ (Span is preserved by Lemma B)};
-        \node[box, fill=green!10, right=1cm of check, yshift=-1.5cm] (keep) {\textbf{No:} Keep $w_j$.};
-        
-        \node[box, fill=blue!10, below=4cm of start] (final) {\textbf{Final Output} \\ A linearly independent list \\ that still spans $V$ (A Basis!)};
-        
-        \draw[arrow] (start) -- (check);
-        \draw[arrow] (check) -- node[above left] {Redundant} (drop);
-        \draw[arrow] (check) -- node[above right] {Independent} (keep);
-        \draw[arrow] (drop) |- (final);
-        \draw[arrow] (keep) |- (final);
-    \end{tikzpicture}
-}
-\end{center}
-
-Specifically:
-\begin{enumerate}
-    \item If the zero vector $0_V$ is in the list, drop it.
-    \item Read the list from left to right. If a vector $w_j$ is a linear combination of its strictly preceding vectors (i.e., $w_j \in \Sp(w_1, \dots, w_{j-1})$), drop it.
-\end{enumerate}
-By Lemma B (\cref{lem:targeted_redundancy}), dropping this redundant vector does not change the span of the list. We repeat this until we have checked every vector. The remaining list still spans $V$. Furthermore, by \cref{lem:no_predecessor_span}, it must be linearly independent, because we systematically deleted every vector that could be written as a combination of the vectors preceding it. Thus, the remaining list is a finite basis. This is precisely the algorithm of \cref{lem:spanning_list_contains_basis}, applied to the spanning list $w_1, \dots, w_k$.
-\end{proof}
-
-\subsubsection*{Statement 2: Every basis of V is finite.}
-
-\begin{proof}
-We prove this by contradiction. Suppose there exists a basis $\mathcal{A}$ of $V$ that is \textit{not} a finite set. 
-
-From Statement 1, we know that $V$ definitely possesses at least one finite basis. Let us call this finite basis $S = \{v_1, \dots, v_n\}$. The size of this finite basis is exactly $n$.
-
-Because $\mathcal{A}$ is infinite, it contains infinitely many linearly independent vectors. Therefore, we can arbitrarily select $n + 100$ distinct vectors from $\mathcal{A}$. Let us call them $u_1, \dots, u_{n+100}$.
-Because they belong to a basis, this chosen list of $n+100$ vectors is strictly linearly independent (a subset of an independent set is independent, by \cref{lem:subsets_of_independent_sets}).
-
-We now have two lists:
+\begin{example}[From a Generating List to a Basis]
+\label{ex:extracting_a_basis}
+The following five vectors generate $\mathbb{R}^3$:
+\[
+v_1 = (1, 1, 0), \quad v_2 = (2, 2, 0), \quad v_3 = (0, 1, 1), \quad v_4 = (1, 2, 1), \quad v_5 = (0, 0, 1).
+\]
+We go through the list from left to right.
 \begin{itemize}
-    \item A spanning list $S$ containing exactly $n$ elements.
-    \item An independent list containing $n+100$ elements.
+    \item We keep $v_1$, because $v_1 \ne 0$.
+    \item We remove $v_2$, because $v_2 = 2 v_1$.
+    \item We keep $v_3$, because it is not a multiple of $v_1$.
+    \item We remove $v_4$, because $v_4 = v_1 + v_3$.
+    \item We keep $v_5$. In every linear combination $\alpha v_1 + \beta v_3 = (\alpha, \, \alpha + \beta, \, \beta)$, the second entry is the sum of the other two, and this is not true for $v_5$.
 \end{itemize}
+Hence, $v_1, v_3, v_5$ is a basis of $\mathbb{R}^3$.
+\end{example}
 
-By the Steinitz Exchange Theorem (Lemma D, \cref{thm:steinitz}), the number of elements in any independent list must be less than or equal to the number of elements in any spanning list. Therefore, we must have:
-\[
-n + 100 \le n
-\]
-This implies $100 \le 0$, which is a blatant mathematical contradiction! Thus, our initial assumption must be wrong. Every basis of $V$ must be finite.
-\end{proof}
+\begin{proof}[Proof of \cref{thm:basis_theorem}]
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Since $V$ is finite-di\-men\-sional, there is a finite list of vectors that generates $V$. By \cref{lem:spanning_list_contains_basis}, it contains a basis.
 
-\subsubsection*{Statement 3: Any two bases have the same cardinality.}
+    \item By \textbf{(a)}, $V$ has a finite basis $v_1, \dots, v_n$. Suppose that another basis $S$ of $V$ has more than $n$ elements. Then we choose $n + 1$ different elements of $S$. They are linearly independent, and $v_1, \dots, v_n$ generate $V$. By \cref{thm:steinitz}, we obtain $n + 1 \le n$, which is a contradiction. Hence, every basis of $V$ has at most $n$ elements, and in particular, it is finite.
 
-\begin{proof}
-Let $\mathcal{A}$ and $\mathcal{B}$ be two arbitrary bases of $V$. By Statement 2, we know that both $\mathcal{A}$ and $\mathcal{B}$ must be finite sets. Let $|\mathcal{A}|$ denote the number of elements in $\mathcal{A}$, and $|\mathcal{B}|$ denote the number of elements in $\mathcal{B}$.
-
-Because they are bases, both sets are simultaneously independent and spanning. This allows us to apply Lemma D twice in alternating directions:
-
-\begin{center}
-\begin{tikzpicture}[
-    node distance=1.5cm,
-    box/.style={draw, thick, rounded corners, align=center, inner sep=2ex},
-    arrow/.style={->, thick, >=stealth}
-]
-    \node[box, fill=gray!10] (A) {\textbf{Basis $\mathcal{A}$}};
-    \node[box, fill=gray!10, right=4cm of A] (B) {\textbf{Basis $\mathcal{B}$}};
-    
-    \draw[arrow] (A.north east) to[bend left=20] node[midway, above] {Independent in Spanning} node[midway, below] {$|\mathcal{A}| \le |\mathcal{B}|$} (B.north west);
-    
-    \draw[arrow] (B.south west) to[bend left=20] node[midway, below] {Independent in Spanning} node[midway, above] {$|\mathcal{B}| \le |\mathcal{A}|$} (A.south east);
-\end{tikzpicture}
-\end{center}
-
-\begin{enumerate}
-    \item Because $\mathcal{A}$ is linearly independent and $\mathcal{B}$ spans $V$, Lemma D (\cref{thm:steinitz}) dictates that $|\mathcal{A}| \le |\mathcal{B}|$.
-    \item Reversing their roles, because $\mathcal{B}$ is linearly independent and $\mathcal{A}$ spans $V$, Lemma D dictates that $|\mathcal{B}| \le |\mathcal{A}|$.
+    \item Let $S$ and $T$ be two bases of $V$ with $m$ and $n$ elements. Since $S$ is linearly independent and $T$ generates $V$, we have $m \le n$ by \cref{thm:steinitz}. We can exchange the roles of $S$ and $T$, so we also have $n \le m$. Hence, $m = n$. \qedhere
 \end{enumerate}
-
-Since $|\mathcal{A}| \le |\mathcal{B}|$ and $|\mathcal{B}| \le |\mathcal{A}|$, it must be that $|\mathcal{A}| = |\mathcal{B}|$. All bases contain exactly the same number of elements.
 \end{proof}
 
-\subsection{The Concept of Dimension}
+\begin{remark}[Infinite-Dimensional Vector Spaces]
+\label{rem:infinite_dimensional_bases}
+In fact, \emph{every} vector space has a basis, even if it is not finite-di\-men\-sional. The proof uses the axiom of choice, usually in the form of Zorn's lemma, and we do not give it in this book. It only shows that a basis exists. It does not tell us, for example, what a basis of the space $K^\infty$ of all sequences looks like.
+\end{remark}
 
-Because the number of elements in a basis is a rigid, absolute invariant of the vector space, we can finally define the space's dimension.
+\subsection{Dimension}
 
 \begin{definition}[Dimension]
 \label{def:dimension}
-\defterm{dimension}
-Let $V$ be a finite-di\-men\-sional vector space over $K$. We define the \textbf{dimension} of $V$ to be the number of elements in any basis of $V$: if $\mathcal{B}$ is a basis of $V$ and $n$ is the number of its elements, we set
-\[
-\dim V := n \in \mathbb{Z}_{\ge 0}.
-\]
-
-If $V$ is not finite-di\-men\-sional, we write $\dim V = \infty$.
+Let $V$ be a finite-di\-men\-sional vector space over $K$. The \newterm{dimension} of $V$ is the number of elements of a basis of $V$. We denote it by $\dim V$. If $V$ is not finite-di\-men\-sional, we write $\dim V = \infty$.
 \end{definition}
 
-\begin{importantremark}
-\label{rem:dimension_well_defined}
-$\dim V$ is \textbf{well defined}: the definition does not depend on the specific choice of a basis for $V$. This is exactly what Statement 3 of \cref{thm:basis_theorem} buys us. Without it, the phrase \qt{the number of elements in any basis} would not name a single number, and the definition above would be empty.
-\end{importantremark}
+By \cref{thm:basis_theorem} \textbf{(c)}, it does not matter which basis we choose. We say that the dimension is \emph{well-defined}.
+
+\begin{example}[Dimensions of Some Vector Spaces]
+\label{ex:dimensions}
+We count the elements of the bases from \cref{ex:standard_bases,ex:other_bases}.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item $\dim K^n = n$, because the standard basis is $e_1, \dots, e_n$.
+    \item $\dim K[x]_d = d + 1$, because the basis $1, x, x^2, \dots, x^d$ has $d + 1$ elements.
+    \item $\dim \M_{m \times n}(K) = m \cdot n$, because there are $m \cdot n$ matrices $E_{k\ell}$.
+    \item $\dim \Fib = 2$, because $\mathcal{F}_{1,0}$ and $\mathcal{F}_{0,1}$ form a basis.
+    \item $\dim K[x] = \infty$, because $K[x]$ is infinite-di\-men\-sional by \cref{exc:polynomial_space_infinite_dim}.
+\end{enumerate}
+\end{example}
 
 \begin{remark}[The Zero Space]
 \label{rem:dimension_of_zero_space}
-Consider the zero vector space $V = \{0_V\}$. It has exactly two subsets, $\emptyset$ and $\{0_V\}$, and both of them span it: $\Sp(\{0_V\}) = \{0_V\} = V$, and $\Sp(\emptyset) = \{0_V\} = V$ as well, by \cref{rem:span_of_empty_set}. Of the two, however, $\{0_V\}$ is linearly dependent, since a list containing the zero vector never is (\cref{lem:independence_basics} \textbf{(d)}). The only linearly independent subset that spans $V$ is therefore the empty set $\emptyset$, which is independent by \cref{rem:empty_list_independent}.
-Therefore, the basis of the zero space is $\emptyset$. Because the empty set contains $0$ elements, we have:
-\[
-\dim \{0_V\} = 0
-\]
+The vector space $\{0_V\}$ has the basis $\emptyset$, because the empty set is linearly independent and $\Sp(\emptyset) = \{0_V\}$, see \cref{rem:empty_list_independent,rem:span_of_empty_set}. The empty set has no elements, so $\dim \{0_V\} = 0$.
 \end{remark}
 
-\subsection{Examples of Dimensions}
-
-Now that we have formally defined dimension, we can readily determine the dimensions of our familiar vector spaces by simply counting the elements in their standard bases.
-
-\begin{example}[The Coordinate Space]
-The standard basis for $K^n$ is $\{e_1, \dots, e_n\}$. Because this set contains exactly $n$ elements, we have:
-\[
-\dim K^n = n
-\]
+\begin{example}[The Field Matters]
+\label{ex:dimension_depends_on_field}
+We can regard $\mathbb{C}$ as a vector space over $\mathbb{C}$. It has the basis $1$, so its dimension is $1$. We can also regard $\mathbb{C}$ as a vector space over $\mathbb{R}$, if we only allow real scalars. Every complex number can be written in exactly one way as $a \cdot 1 + b \cdot i$ with $a, b \in \mathbb{R}$. Hence, $1, i$ is a basis, and the dimension is $2$. If it is not clear which field we mean, we write it as an index: $\dim_{\mathbb{C}} \mathbb{C} = 1$ and $\dim_{\mathbb{R}} \mathbb{C} = 2$.
 \end{example}
 
-\begin{example}[Bounded Polynomials]
-The standard basis for the space of polynomials of degree $\le d$ is $\{1, x, x^2, \dots, x^d\}$. Be careful when counting here! Because we start at $x^0 = 1$, this set contains $d+1$ elements. Thus:
-\[
-\dim K[x]_d = d + 1
-\]
+\begin{example}[Functions on a Finite Set]
+\label{ex:dimension_function_space}
+Let $S = \{s_1, \dots, s_n\}$ be a set with $n$ elements. For $1 \le i \le n$, let $f_i \in K^S$ be the function with $f_i(s_i) = 1$ and $f_i(s_j) = 0$ for all $j \ne i$. By the next exercise, $f_1, \dots, f_n$ is a basis of $K^S$. Hence, the dimension of $K^S$ is the number of elements of $S$.
 \end{example}
 
-\begin{example}[Matrices]
-The standard basis for the matrix space $\M_{m \times n}(K)$ consists of the individual single-entry matrices $E_{i,j}$. Since there are $m$ rows and $n$ columns, there are exactly $m \cdot n$ such matrices. Thus:
-\[
-\dim \M_{m \times n}(K) = m \cdot n
-\]
-\end{example}
-
-\begin{example}[Function Spaces]
-Let $S$ be a \emph{finite} set. Recall from \cref{ex:function_space} that the space of all functions from $S$ to $K$, denoted as $K^S := \{f \mid f: S \to K\}$, forms a vector space over $K$.
-
-The dimension of this space matches the cardinality of the underlying set $S$:
-\[
-\dim K^S = |S|
-\]
-
-\begin{exercise}[Basis for the Space of Functions on a Finite Set]
+\begin{exercise}[A Basis of $K^S$]
 \label{exc:basis_of_function_space}
-If $S$ is a finite set, say $S = \{s_1, \dots, s_n\}$, can you construct an explicit basis for $K^S$? \\
-\textit{(Hint: Try to define a family of functions $f_i$ where each function outputs $1$ for exactly one specific element $s_i$, and $0$ for all other elements).}
-\exinfo{This exercise is taken from Prof.~Biran's handwritten lecture notes.}
+Show that the functions $f_1, \dots, f_n$ in \cref{ex:dimension_function_space} form a basis of $K^S$.
 \exsol{sol:basis_of_function_space}
 \end{exercise}
 
-\begin{remark}
+\begin{remark}[Functions on an Infinite Set]
 \label{rem:infinite_function_space}
-When the domain $S$ is an infinite set, the space $K^S$ is infinite-di\-men\-sional. In this case, we unfortunately do not have a \qt{nice} or easily describable basis for it, and the formula above no longer applies: by \cref{def:dimension} we simply write $\dim K^S = \infty$. It is worth seeing why the obvious candidate fails. The functions $f_s$ of the exercise above are still linearly independent for infinite $S$, but they no longer span $K^S$, because a linear combination is a \emph{finite} sum and so can only produce functions that vanish outside a finite set. \Cref{exc:k_infinity_independent} is exactly this phenomenon for $S = \mathbb{Z}_{\ge 0}$.
+If $S$ is an infinite set, then $\dim K^S = \infty$. For every $s \in S$, let $f_s \in K^S$ be the function with the value $1$ at $s$ and the value $0$ everywhere else. For different elements $s_1, \dots, s_n \in S$, the functions $f_{s_1}, \dots, f_{s_n}$ are linearly independent. Since $S$ is infinite, we can choose $n$ as large as we want, so no finite list generates $K^S$ by \cref{thm:steinitz}. The functions $f_s$ do not form a basis of $K^S$, because every linear combination of them is non-zero at only finitely many elements of $S$. We have already seen this for sequences in \cref{exc:k_infinity_independent}.
 \end{remark}
-\end{example}
 
-% Creator: Opus 5
-\subsection{Solutions to the Exercises}
-\label{sec:solutions_bases_part_b}
-
-\begin{exercisesolution*}[Solution to \cref{exc:basis_of_function_space}]
-\label{sol:basis_of_function_space}
-Let $S = \{s_1, \dots, s_n\}$ be finite, and follow the hint: for each $1 \le i \le n$ define $f_i \in K^S$ by
+\begin{exercise}[Functions on $\mathbb{F}_5$]
+\label{exc:basis_f5_functions_subspace}
+Let $V := \mathbb{F}_5^{\mathbb{F}_5}$ be the vector space of all functions $\mathbb{F}_5 \to \mathbb{F}_5$, and let
 \[
-f_i(s_j) :=
-\begin{cases}
-1 & \text{if } j = i, \\
-0 & \text{if } j \ne i.
-\end{cases}
+U := \{f \in V \mid f(0) + f(1) + f(2) + f(3) + f(4) = 0\}.
 \]
-We claim that $\mathcal{B} := \{f_1, \dots, f_n\}$ is a basis of $K^S$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Show that $U$ is a linear subspace of $V$.
+    \item Find a basis of $U$.
+    \item Determine the dimension of $U$.
+\end{enumerate}
+\exinfo{Problem Sheet 7, Problem 4.}
+\exsol{sol:basis_f5_functions_subspace}
+\end{exercise}
 
-\textbf{Spanning.} Let $f \in K^S$ be any function and put $a_i := f(s_i) \in K$. For every $1 \le j \le n$,
-\[
-\left( \sum_{i=1}^{n} a_i f_i \right)(s_j) = \sum_{i=1}^{n} a_i f_i(s_j) = a_j = f(s_j),
-\]
-because every term with $i \ne j$ vanishes. The two functions therefore agree at every element of $S$, and so they are equal by \cref{def:equality_of_functions}. Hence, $f = \sum_{i=1}^{n} a_i f_i \in \Sp(\mathcal{B})$.
+\begin{exercise}[Vector Spaces with a Countable Basis]
+\label{exc:countable_basis_independent_subsets}
+Let $V$ be a vector space that has a basis of the form $\{v_1, v_2, v_3, \dots\}$. Show that the elements of every linearly independent subset $S \subseteq V$ can be written as a finite or infinite sequence. In other words, show that $S$ is finite or \emph{countable}.
+\exinfo{Problem Sheet 7, Problem 5.}
+\exsol{sol:countable_basis_independent_subsets}
+\end{exercise}
 
-\textbf{Independence.} Suppose $a_1 f_1 + \dots + a_n f_n$ is the zero function. Evaluating at $s_j$ and using the same computation gives $a_j = 0$, and this for every $1 \le j \le n$. So, the only linear combination producing the zero function is the trivial one.
-
-Note also that the $f_i$ are pairwise distinct, since $f_i(s_i) = 1 \ne 0 = f_j(s_i)$ whenever $i \ne j$, so $\mathcal{B}$ really has $n$ elements and not fewer. By \cref{def:dimension},
-\[
-\dim K^S = n = |S|,
-\]
-which is the formula stated in the example. The construction is the same one that gives the standard basis $e_1, \dots, e_n$ of $K^n$: taking $S = \{1, 2, \dots, n\}$ turns $f_i$ into $e_i$.
-\end{exercisesolution*}
+\begin{lookback}
+Every finite-di\-men\-sional vector space has a basis, and all its bases have the same number of elements. This number is the dimension. To find a basis, we can begin with a generating list and remove the superfluous vectors. The dimension is a single number, but it contains much information about the vector space. In the next chapter, we will see, for example, that $n$ linearly independent vectors in an $n$-di\-men\-sional vector space always form a basis.
+\end{lookback}
 
 \input{content/11-bases-part-b-solutions.tex}
-
-\begin{ainote}
-Two lemmas prepare the Basis Theorem, and the first of them,
-\cref{lem:no_predecessor_span}, closes a gap that is easy to walk past. The
-filter that extracts a basis from a spanning list only ever tests a vector
-against the ones \emph{preceding} it, whereas
-\cref{prop:dependence_is_redundancy} speaks of a vector lying in the span of
-\emph{all} the others. Those are different conditions, and it is the first that
-the extraction argument needs; \cref{lem:spanning_list_contains_basis} is where
-the two are finally brought together.
-
-Two cautions about what the exchange procedure of \cref{lem:strong_steinitz}
-does and does not maintain. Ejecting a redundant $v_k$ preserves the span and
-returns the length to $n$; it says nothing about independence, which may
-perfectly well still fail, and does whenever the original spanning list was
-itself redundant. What is maintained is that the $u$'s standing at the head are
-independent, and that is exactly what lets
-\cref{lem:drop_index_beyond_head} keep the ejected vector among the $v$'s.
-
-And the example on function spaces holds only for finite $S$. For infinite $S$
-the space $K^S$ is not finite-di\-men\-sional, so \cref{def:dimension} assigns it
-$\infty$ and the equation $\dim K^S = |S|$ does not typecheck: the functions
-$f_s$ stay independent but stop spanning, a linear combination being a finite
-sum. The remark following the example carries that case.
-\end{ainote}
-

@@ -12,7 +12,7 @@
 % A tag holds until the next tag.
 % ---------------------------------------------------------------------------
 
-\chapter{Determinants}
+\chapter{Determinants}\label{ch:determinants}
 
 % Extractor: Gemini 3.1 Pro
 \section{Introduction and Motivation}
@@ -34,7 +34,6 @@ In linear algebra, determining whether a matrix is invertible is a fundamental p
 % Extractor: Opus 5
   \begin{exercise}[Dependence of Two Columns]\label{exc:lin_dep_2x2}
     Check that the columns of $A$ being linearly dependent means that either the first column is a scalar multiple of the second, $\left(\begin{smallmatrix} a \\ c \end{smallmatrix}\right) = \lambda \left(\begin{smallmatrix} b \\ d \end{smallmatrix}\right)$ for some $\lambda \in K$, or the second is a scalar multiple of the first, $\left(\begin{smallmatrix} b \\ d \end{smallmatrix}\right) = \tau \left(\begin{smallmatrix} a \\ c \end{smallmatrix}\right)$ for some $\tau \in K$.
-  \exinfo{This exercise is taken from Prof.~Biran's handwritten lecture notes.}
   \exsol{sol:lin_dep_2x2}
 \end{exercise}
 
@@ -70,7 +69,7 @@ Let $A = \left(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\right) \in \
     as polynomials in the polynomial ring $K[t]$.
 \end{enumerate}
 \exhint[Hint (Y. St\"aubli)]{(a) For the forward implication, use the explicit adjugate formula for $A^{-1}$; for the reverse implication, use the multiplicativity of the determinant $\det(AB) = \det(A)\det(B)$. (b) First show that $\det(tI_2 - A) = t^2 - (\Tr A)t + \det A$, where $\Tr(A) = a + d$, and compare coefficients.}
-\exinfo{This exercise is Problem 2 of Problem Sheet 16, Linear Algebra II, Spring Semester 2026.}
+\exinfo{Problem Sheet 16, Problem 2.}
 \exsol{sol:invertibility_nilpotency_2x2}
 \end{exercise}
 
@@ -120,7 +119,7 @@ D(A) := A(j_1, k_1) A(j_2, k_2) \cdots A(j_n, k_n).
 \]
 Prove that $D$ is $n$-linear (as a function of the rows of $A$) if and only if the row indices $j_1, \dots, j_n$ are pairwise distinct.
 \exhint[Hint (Y. St\"aubli)]{If two row indices are equal, say $j_1 = j_2$, show that scaling that row by $c \in K$ scales the product by $c^2$ rather than $c$ (explain why $K \subseteq \mathbb{C}$ prevents $c^2 = c$ for all $c$, in contrast to finite fields like $\mathbb{F}_2$). If all $j_i$ are distinct, each row appears exactly once in the product, so $n$-linearity holds directly.}
-\exinfo{This exercise is Problem 4 of Problem Sheet 16, Linear Algebra II, Spring Semester 2026.}
+\exinfo{Problem Sheet 16, Problem 4.}
 \exsol{sol:monomial_matrix_multilinear}
 \end{exercise}
 
@@ -159,7 +158,7 @@ Each of the following expressions defines a function $D \colon \M_{3 \times 3}(\
     \item $D(A) = 1$.
 \end{enumerate}
 \exhint[Hint (Y. St\"aubli)]{Here, $3$-linear with respect to the rows is meant. For those functions that fail to be $3$-linear, provide an explicit counterexample to linearity in some row.}
-\exinfo{This exercise is Problem 3 of Problem Sheet 16, Linear Algebra II, Spring Semester 2026.}
+\exinfo{Problem Sheet 16, Problem 3.}
 \exsol{sol:multilinear_candidates_3x3}
 \end{exercise}
 
@@ -173,7 +172,7 @@ Each of the following expressions defines a function $D \colon \M_{3 \times 3}(\
 \label{exc:det_2x2_alternating_bilinear}
 Show that the determinant of a $2 \times 2$ matrix, $\det \left(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\right) = ad - bc$, is an alternating $2$-linear function with respect to both its rows and its columns.
 \exhint[Hint (Y. St\"aubli)]{Using the explicit formula $\det A = ad - bc$, verify that $\det$ is linear in each column (holding the other fixed) and linear in each row (holding the other fixed), and show that $\det A = 0$ whenever the two columns (or the two rows) are equal.}
-\exinfo{This exercise is Problem 1 of Problem Sheet 16, Linear Algebra II, Spring Semester 2026.}
+\exinfo{Problem Sheet 16, Problem 1.}
 \exsol{sol:det_2x2_alternating_bilinear}
 \end{exercise}
 
@@ -298,7 +297,7 @@ D(A) := A_{11} \det \begin{pmatrix} A_{22} & A_{23} \\ A_{32} & A_{33} \end{pmat
 \]
 Show directly that $D$ is an alternating and $3$-linear function as a function of the columns of $A$.
 \exhint[Hint (Y. St\"aubli)]{Verify column linearity by expanding the $2 \times 2$ determinants and checking linearity in each of the three column vectors; verify the alternating property by checking that $D(A) = 0$ whenever two columns of $A$ coincide.}
-\exinfo{This exercise is Problem 5 of Problem Sheet 16, Linear Algebra II, Spring Semester 2026.}
+\exinfo{Problem Sheet 16, Problem 5.}
 \exsol{sol:laplace_expansion_3x3_alternating_trilinear}
 \end{exercise}
 
@@ -430,7 +429,7 @@ By the alternating property of $D$, performing the transpositions necessary to s
   \det(A) = A_{11} A_{22} \cdots A_{nn}.
   \]
   \exhint[Hint (Y. St\"aubli)]{Use the Leibniz formula $\det A = \sum_{\sigma \in S_n} \sgn(\sigma) A(1,\sigma(1)) \cdots A(n,\sigma(n))$. For an upper triangular matrix ($A_{ij} = 0$ for $i > j$), show that if $\sigma \neq \id$, there must exist an index $i \in \{1, \dots, n\}$ such that $\sigma(i) < i$, which forces the corresponding factor in the product to be zero. A similar argument applies to lower triangular matrices.}
-  \exinfo{This exercise is Problem 7 of Problem Sheet 17, Linear Algebra II, Spring Semester 2026, ETH Zurich (Lecturer: Prof. P. Biran).}
+  \exinfo{Problem Sheet 17, Problem 7.}
 \exsol{sol:triangular_matrix_determinant}
 \end{exercise}
 
@@ -442,7 +441,6 @@ Denote by $S_n$ the set of permutations $\sigma : \{1, \dots, n\} \to \{1, \dots
 \begin{exercise}[The Order of the Symmetric Group]
   \label{exc:size_of_Sn}
   Show that $|S_n| = n!$.
-\exinfo{This exercise is taken from Prof.~Biran's handwritten lecture notes.}
 \exsol{sol:size_of_Sn}
 \end{exercise}
 
@@ -472,7 +470,7 @@ Denote by $S_n$ the set of permutations $\sigma : \{1, \dots, n\} \to \{1, \dots
     \item How many even permutations are contained in $S_n$ for an arbitrary integer $n \ge 1$?
   \end{enumerate}
   \exhint[Hint (Y. St\"aubli)]{\textbf{(a)} Permutations of the same cycle structure have the same sign (e.g., $4$-cycles have sign $-1$, products of two disjoint transpositions have sign $+1$, $3$-cycles have sign $+1$, single transpositions have sign $-1$, and the identity has sign $+1$). List all $4! = 24$ permutations grouped by cycle type to write down the $24$ terms. \textbf{(b)} The case $n=1$ is trivial. For $n \ge 2$, fix a transposition $\tau \in S_n$ (e.g., $\tau = (1\;2)$) and show that the map $\sigma \mapsto \tau \circ \sigma$ is a bijection between the set of even permutations and the set of odd permutations.}
-  \exinfo{This exercise is Problem 6 of Problem Sheet 17, Linear Algebra II, Spring Semester 2026, ETH Zurich (Lecturer: Prof. P. Biran).}
+  \exinfo{Problem Sheet 17, Problem 6.}
 \exsol{sol:symmetric_group_s4_and_alternating}
 \end{exercise}
 
@@ -526,7 +524,7 @@ Denote by $S_n$ the set of permutations $\sigma : \{1, \dots, n\} \to \{1, \dots
     \det(A e_{\sigma(1)}, \dots, A e_{\sigma(n)}) = \sgn(\sigma) \det(A).
     \]
   \end{lemma*}}
-  \exinfo{This exercise is Problem 10 of Problem Sheet 17, Linear Algebra II, Spring Semester 2026, ETH Zurich (Lecturer: Prof. P. Biran).}
+  \exinfo{Problem Sheet 17, Problem 10.}
 \exsol{sol:multiplicativity_via_leibniz}
 \end{exercise}
 
@@ -540,7 +538,7 @@ Denote by $S_n$ the set of permutations $\sigma : \{1, \dots, n\} \to \{1, \dots
     \item For every non-zero real number $\lambda$, $\det(\lambda A) = \lambda \det(A)$.
     \item $\det(A + B) = \det(A) + \det(B)$.
   \end{enumerate}
-  \exinfo{This exercise is Multiple Choice Question 1 of Problem Sheet 17, Linear Algebra II, Spring Semester 2026, ETH Zurich (Lecturer: Prof. P. Biran).}
+  \exinfo{Problem Sheet 17, Multiple Choice Question 1.}
 \exsol{sol:general_determinant_properties_mc}
 \end{exercise}
 
@@ -553,7 +551,7 @@ Denote by $S_n$ the set of permutations $\sigma : \{1, \dots, n\} \to \{1, \dots
     \item For every $n \ge 0$, the determinant $\det : \M_{n \times n}(K) \to K$ is a linear map.
     \item For every $n > 0$, the determinant mapping $\det : \M_{n \times n}(K) \to K$ is surjective.
   \end{enumerate}
-  \exinfo{This exercise is Single Choice Question 2 of Problem Sheet 17, Linear Algebra II, Spring Semester 2026, ETH Zurich (Lecturer: Prof. P. Biran).}
+  \exinfo{Problem Sheet 17, Single Choice Question 2.}
 \exsol{sol:determinant_properties_linearity_sc}
 \end{exercise}
 
@@ -653,7 +651,7 @@ Because the determinant acts symmetrically on rows and columns, we can perform c
     is also divisible by $106$.
   \end{enumerate}
   \exhint[Hint (Y. St\"aubli)]{\textbf{(a)} These are the fundamental computational rules for determinants under elementary row operations; see \cref{thm:row_operations}. \textbf{(b)} Perform the elementary row operations $1000 R_1 + R_4 \to R_4$, $100 R_2 + R_4 \to R_4$ and $10 R_3 + R_4 \to R_4$ to obtain the fourth row $(2014, 1484, 3710, 6996)$, and observe that a common factor in any row can be factored out of the determinant.}
-  \exinfo{This exercise is Problem 2 of Problem Sheet 17, Linear Algebra II, Spring Semester 2026, ETH Zurich (Lecturer: Prof. P. Biran).}
+  \exinfo{Problem Sheet 17, Problem 2.}
 \exsol{sol:row_operations_and_determinant_divisibility}
 \end{exercise}
 
@@ -666,7 +664,7 @@ Because the determinant acts symmetrically on rows and columns, we can perform c
     \item Transposing the matrix.
     \item Replacing the matrix by a similar matrix.
   \end{enumerate}
-  \exinfo{This exercise is Single Choice Question 3 of Problem Sheet 17, Linear Algebra II, Spring Semester 2026, ETH Zurich (Lecturer: Prof. P. Biran).}
+  \exinfo{Problem Sheet 17, Single Choice Question 3.}
 \exsol{sol:invariance_under_matrix_operations_sc}
 \end{exercise}
 
@@ -679,7 +677,7 @@ Because the determinant acts symmetrically on rows and columns, we can perform c
     \item $\det \left(\begin{smallmatrix} a & b \\ c+2a & d+2b \end{smallmatrix}\right) = 4$.
     \item $\det \left(\begin{smallmatrix} a & b \\ 3c & 3d \end{smallmatrix}\right) = 12$.
   \end{enumerate}
-  \exinfo{This exercise is Multiple Choice Question 2 of Problem Sheet 17, Linear Algebra II, Spring Semester 2026, ETH Zurich (Lecturer: Prof. P. Biran).}
+  \exinfo{Problem Sheet 17, Multiple Choice Question 2.}
 \exsol{sol:row_transformations_2x2_mc}
 \end{exercise}
 
@@ -715,7 +713,6 @@ Calculating the determinant of a large matrix by expanding all permutations is c
 \begin{exercise}[The Other Block Shape]
   \label{exc:block_lower}
   Show that $\det \left(\begin{smallmatrix} A & 0 \\ B & C \end{smallmatrix}\right) = \det(A) \cdot \det(C)$, where $A \in \M_{r \times r}(K)$, $C \in \M_{s \times s}(K)$, and $B \in \M_{s \times r}(K)$. (Hint: Use column operations to reduce $B$ to zero, or consider the transpose of the matrix and apply \cref{prop:block_matrix}.)
-\exinfo{This exercise is taken from Prof.~Biran's handwritten lecture notes.}
 \exsol{sol:block_lower}
 \end{exercise}
 
@@ -726,7 +723,7 @@ Calculating the determinant of a large matrix by expanding all permutations is c
   \det \begin{pmatrix} A & B \\ C & D \end{pmatrix} = \det(A D - C B).
   \]
   \exhint[Official Hint]{Multiply the given block matrix from the left by $\left(\begin{smallmatrix} I_n & 0 \\ -C & A \end{smallmatrix}\right)$. Use the block matrix determinant formula $\det \left(\begin{smallmatrix} X & 0 \\ Y & Z \end{smallmatrix}\right) = \det(X) \det(Z)$ and the multiplicativity of the determinant, together with the commutativity relation $A C = C A$, to conclude.}
-  \exinfo{This exercise is Problem 9 of Problem Sheet 17, Linear Algebra II, Spring Semester 2026, ETH Zurich (Lecturer: Prof. P. Biran).}
+  \exinfo{Problem Sheet 17, Problem 9.}
 \exsol{sol:block_matrix_commuting_blocks}
 \end{exercise}
 
@@ -794,7 +791,7 @@ Calculating the determinant of a large matrix by expanding all permutations is c
   \end{pmatrix}.
   \]
   \exhint[Hint (Y. St\"aubli)]{Use elementary row operations (Gaussian elimination) to reduce each matrix to triangular form, keeping track of any row swaps and row scalings.}
-  \exinfo{This exercise is Problem 3 of Problem Sheet 17, Linear Algebra II, Spring Semester 2026, ETH Zurich (Lecturer: Prof. P. Biran).}
+  \exinfo{Problem Sheet 17, Problem 3.}
 \exsol{sol:determinants_via_gaussian_elimination}
 \end{exercise}
 
@@ -812,7 +809,7 @@ Calculating the determinant of a large matrix by expanding all permutations is c
   \]
   \textit{Remark.} Products of this form are called \emph{Vandermonde determinants}, and the matrix is known as the \emph{Vandermonde matrix}.
   \exhint[Hint (Y. St\"aubli)]{Use induction on $n$. Subtract the first row from each of the subsequent rows, factor out $(x_i - x_1)$ from the $i$-th row for each $i \ge 2$, and use the identity $x_i^m - x_1^m = (x_i - x_1) \sum_{k=0}^{m-1} x_i^k x_1^{m-1-k}$ along with column operations to reduce the remaining $(n-1) \times (n-1)$ determinant to the Vandermonde determinant of order $n-1$.}
-  \exinfo{This exercise is Problem 8 of Problem Sheet 17, Linear Algebra II, Spring Semester 2026, ETH Zurich (Lecturer: Prof. P. Biran).}
+  \exinfo{Problem Sheet 17, Problem 8.}
 \exsol{sol:vandermonde_determinant}
 \end{exercise}
 
@@ -843,7 +840,7 @@ Recall that if $D$ is a determinant function on $\M_{(n-1) \times (n-1)}(K)$, th
   \]
   over the field $\mathbb{R}$ and over the finite field $\mathbb{F}_5$. Is $B$ invertible over each of these fields?
   \exhint[Hint (Y. St\"aubli)]{Compute the determinant using Laplace expansion, for instance along rows or columns containing many zero entries.}
-  \exinfo{This exercise is Problem 1 of Problem Sheet 17, Linear Algebra II, Spring Semester 2026, ETH Zurich (Lecturer: Prof. P. Biran).}
+  \exinfo{Problem Sheet 17, Problem 1.}
 \exsol{sol:determinant_5x5_laplace}
 \end{exercise}
 
@@ -861,7 +858,7 @@ Recall that if $D$ is a determinant function on $\M_{(n-1) \times (n-1)}(K)$, th
   \]
   Prove that $\det(A_n) = n+1$ for all $n \ge 1$.
   \exhint[Hint (Y. St\"aubli)]{Use induction on $n$. Expand the determinant along the first row (or column) to establish the recurrence relation $\det(A_n) = 2 \det(A_{n-1}) - \det(A_{n-2})$. Since this relates $\det(A_n)$ to two preceding terms, verify two base cases ($n=1$ and $n=2$).}
-  \exinfo{This exercise is Problem 4 of Problem Sheet 17, Linear Algebra II, Spring Semester 2026, ETH Zurich (Lecturer: Prof. P. Biran).}
+  \exinfo{Problem Sheet 17, Problem 4.}
 \exsol{sol:tridiagonal_toeplitz_determinant}
 \end{exercise}
 
@@ -878,7 +875,7 @@ Recall that if $D$ is a determinant function on $\M_{(n-1) \times (n-1)}(K)$, th
     \item $x = -1$
     \item $x = 1$
   \end{enumerate}
-  \exinfo{This exercise is Single Choice Question 1 of Problem Sheet 17, Linear Algebra II, Spring Semester 2026, ETH Zurich (Lecturer: Prof. P. Biran).}
+  \exinfo{Problem Sheet 17, Single Choice Question 1.}
 \exsol{sol:parameter_for_3x3_determinant_sc}
 \end{exercise}
 
@@ -944,7 +941,7 @@ using $(\adj A)_{ji} = C_{ij}$ from the Definition on \cpageref{def:classical_ad
     \item $\adj(A\transp) = (\adj A)\transp$.
   \end{enumerate}
   \exhint[Hint (Y. St\"aubli)]{Perform direct algebraic calculations using the explicit entries of $A$ and $\adj A$.}
-  \exinfo{This exercise is Problem 5 of Problem Sheet 17, Linear Algebra II, Spring Semester 2026, ETH Zurich (Lecturer: Prof. P. Biran).}
+  \exinfo{Problem Sheet 17, Problem 5.}
 \exsol{sol:properties_2x2_adjugate}
 \end{exercise}
 

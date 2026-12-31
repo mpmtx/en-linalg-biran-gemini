@@ -29,7 +29,6 @@
     \end{itemize}
     Therefore, $A^2 = 0 \iff \det(tI_2 - A) = t^2$. \qedhere
 \end{enumerate}
-\exinfo{Official Solution (Problem Sheet 16, Exercise 2). Proves the $2 \times 2$ determinant invertibility and nilpotency conditions.}
 \end{exercisesolution}
 
 % Official Solution (Problem Sheet 16, Exercise 4)
@@ -59,7 +58,6 @@ Let $D(A) = A(j_1, k_1) A(j_2, k_2) \cdots A(j_n, k_n)$ where $j_i, k_i \in \{1,
     The polynomial $t^m - t = 0$ has at most $m$ roots in $K$, so $c^m = c$ cannot hold for all $c \in K$ (for example, taking $c = 2$ gives $2^m \ne 2$ since $m \ge 2$).
     This contradiction shows that the row indices $j_1, \dots, j_n$ must be pairwise distinct. \qedhere
 \end{itemize}
-\exinfo{Official Solution (Problem Sheet 16, Exercise 4). Characterizes multilinearity of monomial expressions in matrix entries.}
 \end{exercisesolution}
 
 % Official Solution (Problem Sheet 16, Exercise 3)
@@ -84,7 +82,6 @@ Let $D(A) = A(j_1, k_1) A(j_2, k_2) \cdots A(j_n, k_n)$ where $j_i, k_i \in \{1,
     \item $D(A) = 1$ (\textbf{Not $3$-linear}):
     Scaling row $1$ by $c = 0$ gives $D(0, R_2, R_3) = 1 \ne 0 \cdot D(A) = 0$. \qedhere
 \end{enumerate}
-\exinfo{Official Solution (Problem Sheet 16, Exercise 3). Identifies which functions on $3 \times 3$ matrices are 3-linear.}
 \end{exercisesolution*}
 
 % Official Solution (Problem Sheet 16, Exercise 1)
@@ -103,7 +100,6 @@ Let $A = \left(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\right) \in \
     Fixing column $1$, $(b, d) \mapsto ad - bc = -c \cdot b + a \cdot d$ is linear in column $2$.
     If the two columns are equal, then $(a, c) = (b, d)$, that is, $b = a$ and $d = c$, so $\det A = ad - bc = ac - ac = 0$, and $\det$ is alternating in columns. \qedhere
 \end{itemize}
-\exinfo{Official Solution (Problem Sheet 16, Exercise 1). Proves the $2 \times 2$ determinant is an alternating bilinear function in rows and columns.}
 \end{exercisesolution}
 
 % Official Solution (Problem Sheet 16, Exercise 5)
@@ -127,7 +123,6 @@ D(A) = A_{11}(A_{22}A_{33} - A_{23}A_{32}) - A_{12}(A_{21}A_{33} - A_{23}A_{31})
     \end{itemize}
 \end{itemize}
 Thus, $D$ is an alternating $3$-linear function of the columns.
-\exinfo{Official Solution (Problem Sheet 16, Exercise 5). Demonstrates the alternating trilinear property of the $3 \times 3$ Laplace expansion.}
 \end{exercisesolution}
 
 % Solution: Gemini / Official Hybrid (Problem Sheet 17, Exercise 7)
@@ -150,7 +145,6 @@ The only non-zero term is $\sigma = \id$, which yields:
 \det(A) = \sgn(\id) \prod_{i=1}^n A_{ii} = A_{11} A_{22} \cdots A_{nn}.
 \]
 For a lower triangular matrix, transposing gives an upper triangular matrix with the same diagonal, so $\det(A) = \det(A\transp) = A_{11} \cdots A_{nn}$.
-\exinfo{Hybrid Solution (Gemini 3.7 Flash / Official Problem Sheet 17, Exercise 7). Proves the determinant of a triangular matrix is the product of its diagonal entries.}
 \end{exercisesolution}
 
 % Solution: Gemini / Official Hybrid (Problem Sheet 17, Exercise 6)
@@ -196,7 +190,6 @@ called the \newterm{alternating group}.
     |A_n| = \frac{|S_n|}{2} = \frac{n!}{2}. \qedhere
     \]
 \end{enumerate}
-\exinfo{Hybrid Solution (Gemini 3.7 Flash / Official Problem Sheet 17, Exercise 6). Classifies permutations in $S_4$, writes the 24-term Leibniz formula, and proves $|A_n| = n!/2$.}
 \end{exercisesolution*}
 
 % Solution: Gemini / Official Hybrid (Problem Sheet 17, Exercise 10)
@@ -218,7 +211,6 @@ Substituting this back gives:
 \[
 \det(AB) = \det(A) \sum_{\sigma \in S_n} \sgn(\sigma) \prod_{j=1}^n B(\sigma(j), j) = \det(A) \det(B\transp) = \det(A) \det(B). \qedhere
 \]
-\exinfo{Hybrid Solution (Gemini 3.7 Flash / Official Problem Sheet 17, Exercise 10). Derives determinant multiplicativity directly from column Leibniz expansion.}
 \end{exercisesolution}
 
 % Official Solution (Problem Sheet 17, Multiple Choice Question 1)
@@ -232,7 +224,6 @@ Substituting this back gives:
     \item \textbf{(e) False:} The determinant is multilinear, not linear; for example $\det(I_2 + I_2) = \det(2I_2) = 4 \ne 1 + 1 = 2$.
 \end{itemize}
 The correct statements are \textbf{(a), (b), and (c)}.
-\exinfo{Official Solution (Problem Sheet 17, Multiple Choice Question 1). Evaluates general determinant properties including multiplicativity and scaling.}
 \end{exercisesolution*}
 
 % Official Solution (Problem Sheet 17, Single Choice Question 2)
@@ -246,7 +237,6 @@ The remaining statements are all true:
     \item \textbf{(d)} is true since $\det(\diag(\lambda, 1, \dots, 1)) = \lambda$ for any $\lambda \in K$.
 \end{itemize}
 Therefore, the false statement is \textbf{(c)}.
-\exinfo{Official Solution (Problem Sheet 17, Single Choice Question 2). Tests understanding of non-linearity and fundamental properties of the determinant.}
 \end{exercisesolution*}
 
 % Official Solution (Problem Sheet 17, Exercise 2)
@@ -284,7 +274,6 @@ Therefore, the false statement is \textbf{(c)}.
     \]
     Thus $\det(M)$ is divisible by $106$. \qedhere
 \end{enumerate}
-\exinfo{Official Solution (Problem Sheet 17, Exercise 2). Connects elementary row operations to determinant scaling and proves 106-divisibility without calculation.}
 \end{exercisesolution}
 
 % Official Solution (Problem Sheet 17, Single Choice Question 3)
@@ -298,7 +287,6 @@ The other operations strictly preserve the determinant:
     \item \textbf{(d)} $\det(P^{-1}AP) = \det(A)$ (\cref{cor:det_endomorphism}).
 \end{itemize}
 Therefore, the correct answer is \textbf{(a)}.
-\exinfo{Official Solution (Problem Sheet 17, Single Choice Question 3). Tests invariance of determinants under transposition, similarity, and row operations.}
 \end{exercisesolution*}
 
 % Official Solution (Problem Sheet 17, Multiple Choice Question 2)
@@ -312,7 +300,6 @@ Given $\det \left(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\right) = 
     \item \textbf{(d) Correct:} Scaling the second row by $3$ scales the determinant by $3$, giving $3 \times 4 = 12$.
 \end{itemize}
 The correct statements are \textbf{(b), (c), and (d)}.
-\exinfo{Official Solution (Problem Sheet 17, Multiple Choice Question 2). Evaluates determinant effects of row operations on a $2 \times 2$ matrix.}
 \end{exercisesolution*}
 
 % Official Solution (Problem Sheet 17, Exercise 9)
@@ -337,7 +324,6 @@ Since $\det A \ne 0$, dividing both sides by $\det(A)$ yields:
 \[
 \det \begin{pmatrix} A & B \\ C & D \end{pmatrix} = \det(AD - CB). \qedhere
 \]
-\exinfo{Official Solution (Problem Sheet 17, Exercise 9). Proves block determinant identity $\det(M) = \det(AD - CB)$ when $AC = CA$ and $A$ is invertible.}
 \end{exercisesolution}
 
 % Official Solution (Problem Sheet 17, Exercise 3)
@@ -452,7 +438,6 @@ Since $\det A \ne 0$, dividing both sides by $\det(A)$ yields:
     \det(C) = (-1) \cdot \big(2 \cdot 1 \cdot 2 \cdot 1 \cdot (-6)\big) = (-1) \cdot (-24) = 24. \qedhere
     \]
 \end{enumerate}
-\exinfo{Official Solution (Problem Sheet 17, Exercise 3). Computes determinants of three $4 \times 4$ and $5 \times 5$ matrices using Gaussian elimination.}
 \end{exercisesolution*}
 
 % Official Solution (Problem Sheet 17, Exercise 8)
@@ -494,7 +479,6 @@ Let $V_n(x_1, \dots, x_n) = \det(x_i^{j-1})_{1 \le i, j \le n}$. We proceed by i
     V_n(x_1, \dots, x_n) = \left(\prod_{j=2}^n (x_j - x_1)\right) \left(\prod_{2 \le i < j \le n} (x_j - x_i)\right) = \prod_{1 \le i < j \le n} (x_j - x_i). \qedhere
     \]
 \end{itemize}
-\exinfo{Official Solution (Problem Sheet 17, Exercise 8). Proves the Vandermonde determinant formula by induction using column operations.}
 \end{exercisesolution}
 
 % Official Solution (Problem Sheet 17, Exercise 1)
@@ -553,7 +537,6 @@ Thus:
     \item Over $\mathbb{R}$: $\det(B) = 55 \ne 0$, so $B$ is \textbf{invertible} over $\mathbb{R}$.
     \item Over $\mathbb{F}_5$: $\det(B) = 55 \equiv 0 \pmod 5$, so $B$ is \textbf{not invertible} over $\mathbb{F}_5$. \qedhere
 \end{itemize}
-\exinfo{Official Solution (Problem Sheet 17, Exercise 1). Computes $5 \times 5$ determinant via Laplace expansion and analyzes invertibility over $\mathbb{R}$ and $\mathbb{F}_5$.}
 \end{exercisesolution*}
 
 % Official Solution (Problem Sheet 17, Exercise 4)
@@ -583,7 +566,6 @@ Therefore, $(D_n)_{n \ge 1}$ is an arithmetic progression:
 \[
 D_n = D_1 + (n-1) \cdot 1 = 2 + n - 1 = n + 1 \qquad \text{for all } n \ge 1. \qedhere
 \]
-\exinfo{Official Solution (Problem Sheet 17, Exercise 4). Derives and solves a second-order linear recurrence relation for tridiagonal Toeplitz determinants.}
 \end{exercisesolution}
 
 % Official Solution (Problem Sheet 17, Single Choice Question 1)
@@ -602,7 +584,6 @@ We solve the equation $(x-1)^2 = 1$:
 x - 1 = \pm 1 \implies x = 2 \quad \text{or} \quad x = 0.
 \]
 Among the given options, $x = 2$ is \textbf{(b)}.
-\exinfo{Official Solution (Problem Sheet 17, Single Choice Question 1). Solves parametric $3 \times 3$ determinant equation via triangular row reduction.}
 \end{exercisesolution*}
 
 % Official Solution (Problem Sheet 17, Exercise 5)
@@ -631,5 +612,4 @@ Let $A = \left(\begin{smallmatrix} A_{11} & A_{12} \\ A_{21} & A_{22} \end{small
     \adj(A\transp) = \begin{pmatrix} A_{22} & -A_{21} \\ -A_{12} & A_{11} \end{pmatrix} = \begin{pmatrix} A_{22} & -A_{12} \\ -A_{21} & A_{11} \end{pmatrix}\transp = (\adj A)\transp. \qedhere
     \]
 \end{enumerate}
-\exinfo{Official Solution (Problem Sheet 17, Exercise 5). Verifies the adjugate inverse identity, determinant formula, and transpose compatibility for $2 \times 2$ matrices.}
 \end{exercisesolution}

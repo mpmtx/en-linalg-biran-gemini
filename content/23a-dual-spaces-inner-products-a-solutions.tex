@@ -30,7 +30,6 @@ Let $(V, \langle \cdot, \cdot \rangle)$ be a finite-di\-men\-sional Euclidean ve
     \]
     Thus $[\langle \cdot, \cdot \rangle^*]_{\mathcal{B}^*} = G^{-1}$. \qedhere
 \end{enumerate}
-\exinfo{Hybrid Solution (Gemini 3.7 Flash / Official Problem Sheet 23, Exercise 6). Establishes existence, uniqueness, and inverse Gram representation of the dual inner product.}
 \end{exercisesolution}
 
 % Solution: Gemini / Official Hybrid (Problem Sheet 24, Exercise 5)
@@ -56,7 +55,6 @@ Let $(V, \langle \cdot, \cdot \rangle)$ be a finite-di\-men\-sional Euclidean ve
 
     \item This does not contradict \cref{thm:dual_space_inner_product_isomorphism} because that theorem requires the vector space $V$ to be finite-di\-men\-sional, whereas $C[-1, 1]$ is infinite-di\-men\-sional. \qedhere
 \end{enumerate}
-\exinfo{Hybrid Solution (Gemini 3.7 Flash / Official Problem Sheet 24, Exercise 5). Shows failure of Riesz representation on infinite-di\-men\-sional $C[-1, 1]$ via delta evaluation.}
 \end{exercisesolution}
 
 % Solution: Gemini / Official Hybrid (Problem Sheet 25, Exercise 5)
@@ -88,7 +86,6 @@ Let $(V, \langle \cdot, \cdot \rangle)$ be a finite-di\-men\-sional Euclidean ve
     Testing with the standard basis vectors $a = e_k = (\delta_{ki})_{i=1}^\infty \in V$ gives $c_k = \langle e_k, c \rangle = f(e_k) = 1$ for all $k \in \mathbb{N}$.
     Thus $c = (1, 1, 1, \dots)$, which has infinitely many non-zero entries and hence does not belong to $V$. Thus, no adjoint $f^*$ exists. \qedhere
 \end{enumerate}
-\exinfo{Hybrid Solution (Gemini 3.7 Flash / Official Problem Sheet 25, Exercise 5). Proves adjoint map existence via Riesz representation and provides infinite-di\-men\-sional counterexample.}
 \end{exercisesolution}
 
 % Official Solution (Problem Sheet 24, Exercise 6)
@@ -119,7 +116,6 @@ Let $(V, \langle \cdot, \cdot \rangle)$ be a finite-di\-men\-sional Euclidean ve
     If $G$ has $k$ connected components $C_1, \dots, C_k$, a basis of $\ker(\Delta)$ is given by the indicator functions $(\mathbf{1}_{C_1}, \dots, \mathbf{1}_{C_k})$.
     Therefore, $\dim\ker(\Delta) = m_g(\Delta; 0) = k$, the number of connected components. \qedhere
 \end{enumerate}
-\exinfo{Official Solution (Problem Sheet 24, Exercise 6). Computes graph derivative adjoint, establishes graph Laplacian formula, and connects zero eigenspace to connected components.}
 \end{exercisesolution}
 
 % Solution: Gemini / Official Hybrid (Problem Sheet 25, Exercise 1)
@@ -142,7 +138,6 @@ Let $V$ be a finite-di\-men\-sional inner product space, $T \in \End(V)$, and $U
     Since $\dim V < \infty$, \cref{cor:bidual_orthogonal_complement} gives $(U^\perp)^\perp = U$, and by \cref{lem:properties_adjoint_map} \textbf{(d)}, $(T^*)^* = T$.
     Hence $U$ is $T$-invariant. \qedhere
 \end{itemize}
-\exinfo{Hybrid Solution (Gemini 3.7 Flash / Official Problem Sheet 25, Exercise 1). Characterizes invariant subspaces of the adjoint map via orthogonal complements.}
 \end{exercisesolution}
 
 % Solution: Gemini / Official Hybrid (Problem Sheet 25, Exercise 2)
@@ -164,5 +159,4 @@ Expanding $h = g_1 - g_2$:
 \[
 f \circ (g_1 - g_2) = 0 \implies f \circ g_1 = f \circ g_2. \qedhere
 \]
-\exinfo{Hybrid Solution (Gemini 3.7 Flash / Official Problem Sheet 25, Exercise 2). Proves $f^* \circ f \circ g_1 = f^* \circ f \circ g_2 \implies f \circ g_1 = f \circ g_2$ using positivity of norm.}
 \end{exercisesolution}

@@ -12,7 +12,7 @@
 % ---------------------------------------------------------------------------
 
 % Extractor: Gemini 3.1 Pro
-\chapter{Orthogonal and Unitary Maps / Isometries}
+\chapter{Orthogonal and Unitary Maps / Isometries}\label{ch:isometries}
 
 \section{Linear Isometries}
 
@@ -128,7 +128,6 @@ In the handwritten notes, this proof is labeled as proving \textbf{(d)} $\implie
 \begin{exercise}[The Remaining Implications of the Characterization of Isometries]
 \label{exc:isometry_remaining_implications}
 This is the part of the proof of \cref{thm:isometry_equivalences} that Prof. Biran leaves as an exercise. Prove the implications \textbf{(a)} $\implies$ \textbf{(b)}, \textbf{(c)} $\implies$ \textbf{(d)} and \textbf{(e)} $\implies$ \textbf{(g)} $\implies$ \textbf{(f)} $\implies$ \textbf{(a)}, and the equivalence \textbf{(e)} $\iff$ \textbf{(h)}. Together with the implications proved above, they make all eight statements equivalent.
-\exinfo{This exercise is taken from Prof.~Biran's handwritten lecture notes.}
 \exsol{sol:isometry_remaining_implications}
 \end{exercise}
 % Extractor: Gemini 3.1 Pro
@@ -160,7 +159,6 @@ This is left as an exercise, see \cref{exc:orth_unitary_matrix_rep}.
 \begin{exercise}[Isometries versus Orthogonal and Unitary Matrices]
 \label{exc:orth_unitary_matrix_rep}
 This is the step Prof. Biran marks with \qt{Exc.} in the proof of \cref{prop:orth_unitary_matrix_rep}. Let $\mathcal{B}$ be an orthonormal basis for $V$ and let $T \in \End(V)$. Show that $T$ is orthogonal (resp. unitary) if and only if $[T]_{\mathcal{B}}^{\mathcal{B}} \in \Orth(n)$ (resp. $[T]_{\mathcal{B}}^{\mathcal{B}} \in \Unit(n)$). (The point is that $\mathcal{B}$ is orthonormal, so that \cref{prop:matrix_representation_adjoint} applies and turns the adjoint map $T^*$ into the conjugate transpose of the representation matrix.)
-\exinfo{This exercise is taken from Prof.~Biran's handwritten lecture notes.}
 \exsol{sol:orth_unitary_matrix_rep}
 \end{exercise}
 % Extractor: Gemini 3.1 Pro
@@ -218,7 +216,6 @@ This is left as an exercise, see \cref{exc:group_properties}.
 \begin{exercise}[The Four Sets are Groups]
 \label{exc:group_properties}
 This is the claim Prof. Biran circles with \qt{Exc.} Prove the three statements of \cref{prop:group_properties} for each of $\Orth(n)$, $\SOrth(n)$, $\Unit(n)$, and $\SUnit(n)$. Together with the associativity of matrix multiplication, they say precisely that each of these four sets is a group, and hence a subgroup of $\GL_n(\mathbb{R})$ resp. $\GL_n(\mathbb{C})$.
-\exinfo{This exercise is taken from Prof.~Biran's handwritten lecture notes.}
 \exsol{sol:group_properties}
 \end{exercise}
 % Extractor: Gemini 3.1 Pro
@@ -452,7 +449,6 @@ which is a diagonal matrix carrying $-1$ on its diagonal. Since $A$ and $[T_A]_{
 \begin{exercise}[Equivalence of Eigenvalue Conditions for \texorpdfstring{$\SOrth(3)$}{SO(3)} Rotations]
 \label{exc:why_only_real_eigenvalue}
 Prof. Biran annotates the parenthesis in \cref{prop:classification_so3} \textbf{(b)} with a \qt{why?}. Justify it: for $A \in \SOrth(3)$, show that $-1$ is not an eigenvalue of $A$ if and only if $1$ is the only real eigenvalue of $A$.
-\exinfo{This exercise is taken from Prof.~Biran's handwritten lecture notes.}
 \exsol{sol:why_only_real_eigenvalue}
 \end{exercise}
 
@@ -469,7 +465,7 @@ Prof. Biran annotates the parenthesis in \cref{prop:classification_so3} \textbf{
   \exhint[Hint (Y. St\"aubli)]{(a) Compute $A\transp A = I_3$ and evaluate $\det(A) = 1$ using the Sarrus rule or expansion along a row.
   (b) The rotation axis corresponds to the eigenspace $\Eig_A(1) = \ker(A - I_3)$. Solving $(A - I_3)v = 0$ gives $\Eig_A(1) = \Sp\big((-3, 1, -1)\transp\big)$, so the normalized axis vector is $v_1 = \frac{1}{\sqrt{11}}(-3, 1, -1)\transp$ (or its negative).
   By \cref{prop:classification_so3}, $A$ is orthogonally similar to $\diag(1, R_\theta)$, so $\Tr(A) = 1 + 2\cos\theta$. From the matrix, $\Tr(A) = \frac{1}{3}(2 - 2 - 2) = -\frac{2}{3}$. Thus, $1 + 2\cos\theta = -\frac{2}{3} \implies \cos\theta = -\frac{5}{6}$, giving $\theta = \arccos(-5/6) \approx 146.44^\circ$.}
-  \exinfo{This exercise is Problem 2 of Problem Sheet 26, Linear Algebra II, Spring Semester 2026, ETH Zurich (Lecturer: Prof. P. Biran).}
+  \exinfo{Problem Sheet 26, Problem 2.}
 \exsol{sol:rotation_matrix_axis_angle}
 \end{exercise}
 
@@ -482,7 +478,7 @@ Prof. Biran annotates the parenthesis in \cref{prop:classification_so3} \textbf{
   For which orthogonal endomorphisms $f$ does equality hold?
   \exhint[Hint (Y. St\"aubli)]{Let $\mathcal{B}$ be an orthonormal basis of $V$. Then $A := [f]_{\mathcal{B}}^{\mathcal{B}} \in \Orth(n)$. By the real classification of isometries (or passing to $\mathbb{C}$), the eigenvalues of $A$ are complex numbers $\lambda_j$ with $|\lambda_j| = 1$. Thus, $|\Tr(f)| = |\sum_{j=1}^n \lambda_j| \le \sum_{j=1}^n |\lambda_j| = n$ by the triangle inequality.
   Equality $|\Tr(f)| = n$ holds if and only if all eigenvalues $\lambda_j$ lie on the same ray in $\mathbb{C}$ and have modulus $1$, which forces $\lambda_1 = \dots = \lambda_n = 1$ (so $f = \id_V$) or $\lambda_1 = \dots = \lambda_n = -1$ (so $f = -\id_V$).}
-  \exinfo{This exercise is Problem 5 of Problem Sheet 26, Linear Algebra II, Spring Semester 2026, ETH Zurich (Lecturer: Prof. P. Biran).}
+  \exinfo{Problem Sheet 26, Problem 5.}
 \exsol{sol:trace_orthogonal_endomorphism}
 \end{exercise}
 
@@ -491,7 +487,7 @@ Prof. Biran annotates the parenthesis in \cref{prop:classification_so3} \textbf{
   Let $E_1, E_2 \subset \mathbb{R}^3$ be two-dimensional subspaces. Describe the set of all rotations $T \in \SOrth(3)$ such that $T(E_1) = E_2$ in terms of orthonormal bases of $E_1$ and $E_2$.
   \exhint[Official Hint]{First consider $E_1 = E_2 = \Sp(e_1, e_2)$. Since $T \in \SOrth(3)$ preserves orthogonal complements, $T(\Sp(e_3)) = \Sp(e_3)$, so $T(e_3) = \pm e_3$. If $T(e_3) = e_3$, then $T|_{E_1} \in \SOrth(2)$ is a 2D rotation $R_\theta$. If $T(e_3) = -e_3$, $\det(T) = 1$ forces $\det(T|_{E_1}) = -1$, so $T|_{E_1}$ is a reflection in $E_1$.
   For general $E_1, E_2$, choose rotations $M_1, M_2 \in \SOrth(3)$ mapping $\Sp(e_1, e_2)$ to $E_1$ and $E_2$ respectively. Then all rotations taking $E_1$ to $E_2$ are of the form $T = M_2 \circ D \circ M_1^{-1}$, where $D \in \SOrth(3)$ stabilizes $\Sp(e_1, e_2)$.}
-  \exinfo{This exercise is Problem 6 of Problem Sheet 26, Linear Algebra II, Spring Semester 2026, ETH Zurich (Lecturer: Prof. P. Biran).}
+  \exinfo{Problem Sheet 26, Problem 6.}
 \exsol{sol:so3_rotations_subspaces}
 \end{exercise}
 % Extractor: Gemini 3.1 Pro
@@ -538,7 +534,7 @@ where $\theta = (\theta' + \pi) \pmod{2\pi}$.
     \]
   \end{enumerate}
   \exhint[Hint (Y. St\"aubli)]{\textbf{(b)} The axis is the eigenspace for the eigenvalue $1$, that is, $\ker(A - I_3)$. Since $A \ne I_3$, that kernel is one-dimensional, so the axis is determined up to a scalar, and the vectors in it are exactly the vectors orthogonal to the rows of $A - I_3$.}
-  \exinfo{This exercise is Problem 4 of Problem Sheet 27, Linear Algebra II, Spring Semester 2026, ETH Zurich (Lecturer: Prof. P. Biran).}
+  \exinfo{Problem Sheet 27, Problem 4.}
 \exsol{sol:so3_axis_angle_general}
 \end{exercise}
 
@@ -550,7 +546,7 @@ where $\theta = (\theta' + \pi) \pmod{2\pi}$.
     \item Show that $\Tr(A) = 3$ if and only if $A = I_3$.
     \item Show that $\Tr(A) = -1$ if and only if $A$ is a rotation by the angle $\pi$.
   \end{enumerate}
-  \exinfo{This exercise is Problem 5 of Problem Sheet 27, Linear Algebra II, Spring Semester 2026, ETH Zurich (Lecturer: Prof. P. Biran). The official solution derives all three parts from \cref{exc:so3_axis_angle_general} \textbf{(c)}.}
+  \exinfo{Problem Sheet 27, Problem 5.}
 \exsol{sol:so3_trace_bounds}
 \end{exercise}
 
@@ -563,7 +559,7 @@ where $\theta = (\theta' + \pi) \pmod{2\pi}$.
     \item Prove that $T$ is a rotation about the axis $L$, and determine its angle explicitly in terms of $\theta$.
   \end{enumerate}
   \exhint[Hint (Y. St\"aubli)]{\textbf{(a)} Orientation preserving means $\det(T) = 1$; why? \textbf{(b)} Each $\sigma_i$ fixes every vector of $P_i$. \textbf{(c)} Choose an orthonormal basis $(e_1, e_2, e_3)$ with $L = \Sp(e_3)$ and $L^{\perp} = \Sp(e_1, e_2)$, where $e_1$ spans $L^{\perp} \cap P_1$. In that basis both reflections fix $e_3$ and their action on $L^{\perp}$ can be written out explicitly; the composition should come out as the rotation of $L^{\perp}$ by $2\theta$.}
-  \exinfo{This exercise is Problem 6 of Problem Sheet 27, Linear Algebra II, Spring Semester 2026, ETH Zurich (Lecturer: Prof. P. Biran).}
+  \exinfo{Problem Sheet 27, Problem 6.}
 \exsol{sol:composition_two_reflections}
 \end{exercise}
 

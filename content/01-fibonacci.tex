@@ -14,144 +14,96 @@
 % original transcription.
 % ---------------------------------------------------------------------------
 
-\chapter{The Fibonacci Sequence}
-\stepcounter{section}
-\subsection{Introduction and Generalization}
+\chapter{The Fibonacci Sequence}\label{ch:fibonacci}
 
-We begin our study with the classical Fibonacci sequence, a sequence of numbers that naturally emerges in various mathematical and biological contexts.
+What is the hundredth Fibonacci number? The rule of the sequence says that every term is the sum of the two terms before it, so ninety-nine additions give the answer. In this chapter, we look for something better: a formula that produces the $n$-th term directly.
+
+For the rest of this book, the way to this formula matters more than the formula itself. Instead of studying one sequence, we study all sequences that obey the same rule. We can add them, rescale them and shift them, and the formula comes out of these three operations. This is linear algebra at work: \qt{vector space}, \qt{basis}, \qt{linear map} and \qt{eigenvector} are the general notions behind the steps of this chapter. Later chapters define them one by one. Here, we meet all of them in a single example.
+
+\stepcounter{section}
+\subsection{From One Sequence to Many}
 
 \begin{definition}[The Fibonacci Sequence]
 \label{def:classical_fibonacci}
-The \newterm{Fibonacci sequence} is an infinite sequence of integers $a_0, a_1, a_2, a_3, \dots, a_n, \dots$ defined by the following recurrence relation:
+The \newterm[Fibonacci sequence!classical]{classical Fibonacci sequence} is the sequence of integers $a_0, a_1, a_2, \dots$ given by
 \begin{equation} \label{eq:standard_fib_recurrence}
-\begin{cases}
-a_0 := 0 \\
-a_1 := 1 \\
-a_n := a_{n-1} + a_{n-2} & \text{for } n \ge 2
-\end{cases}
+    \begin{cases}
+      a_0 := 0, \\
+      a_1 := 1, \\
+      a_n := a_{n-1} + a_{n-2} & \text{for } n \ge 2.
+    \end{cases}
 \end{equation}
 \end{definition}
 
 \begin{remark}
-This sequence was introduced to Western mathematics by Leonardo Fibonacci, a medieval mathematician from Pisa (1170--1250), to model the growth of rabbit populations. Computing the first few terms, we easily find:
+The sequence is named after Leonardo of Pisa (about 1170 to 1250), called Fibonacci, who used it to describe the growth of a population of rabbits. Its first terms are
 \[
-a_0 = 0, \quad a_1 = 1, \quad a_2 = 1, \quad a_3 = 2, \quad a_4 = 3, \quad a_5 = 5, \quad a_6 = 8, \quad a_7 = 13, \quad a_8 = 21, \dots
+a_0 = 0, \quad a_1 = 1, \quad a_2 = 1, \quad a_3 = 2, \quad a_4 = 3, \quad a_5 = 5, \quad a_6 = 8, \quad a_7 = 13, \quad a_8 = 21, \quad \dots
 \]
 \end{remark}
 
-A natural, central question arises: Is there a closed, explicit formula for the general term $a_n$? To answer this, let us briefly look at other well-known mathematical sequences for comparison:
-\begin{enumerate}
-    \item \textbf{Arithmetic Sequence:} Defined by $a_0 := a$ and $a_n := a_{n-1} + d$ for $n \ge 1$. The explicit formula for the general term is given by $a_n = a + n \cdot d$.
-    \item \textbf{Geometric Sequence:} Defined by $a_0 := a$ and $a_n := a_{n-1} \cdot q$ for $n \ge 1$. The explicit formula is given by $a_n = a \cdot q^n$.
+Is there an explicit formula for the general term $a_n$? For two other well-known types of sequences, the answer is yes, although they are also given by a rule that leads from one term to the next:
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item An \textbf{arithmetic sequence} starts with $a_0 := a$ and adds the same number $d$ in every step, so $a_n := a_{n-1} + d$ for $n \ge 1$. Its general term is $a_n = a + n \cdot d$.
+    \item A \textbf{geometric sequence} starts with $a_0 := a$ and multiplies by the same number $q$ in every step, so $a_n := a_{n-1} \cdot q$ for $n \ge 1$. Its general term is $a_n = a \cdot q^n$.
 \end{enumerate}
 
-Clearly, the recurrence relation for the Fibonacci sequence is fundamentally different. To find a formula for $a_n$, it is highly beneficial to step back and generalize the problem.
+The Fibonacci rule is of a different kind, because each term depends on the two terms before it. To find a formula for $a_n$, we first make the problem more general: we keep the rule, but allow any two numbers as the first two terms.
 
 \begin{definition}[Generalized Fibonacci Sequence]
 \label{def:generalized_fibonacci}
-Let $a_0, a_1 \in \mathbb{R}$ be given initial real numbers. We define a sequence $\mathcal{A}$ to be a \newterm{Fibonacci sequence} if it satisfies the relation:
+A sequence $\mathcal{A} = (a_0, a_1, a_2, \dots)$ of real numbers is called a \newterm{Fibonacci sequence} if
 \begin{equation} \label{eq:generalized_fib_recurrence}
-\begin{cases}
-\alpha_0 := a_0 \\
-\alpha_1 := a_1 \\
-\alpha_n := \alpha_{n-1} + \alpha_{n-2} & \text{for } n \ge 2
-\end{cases}
+    a_n = a_{n-1} + a_{n-2} \qquad \text{for all } n \ge 2.
 \end{equation}
-We denote such a sequence uniquely determined by its starting values as $\mathcal{F}_{a_0, a_1}$. Furthermore, we denote the collection (or space) of all such generalized Fibonacci sequences by $\Fib$.
+Such a sequence is determined by its first two terms, and these can be any real numbers. We write $\mathcal{F}_{a_0, a_1}$ for the Fibonacci sequence that starts with $a_0$ and $a_1$, and $\Fib$ for the set of all Fibonacci sequences.
 \end{definition}
 
-Notice that our original, classical Fibonacci sequence is precisely $\mathcal{F}_{0, 1}$. 
+For example, $\mathcal{F}_{2, 1} = (2, 1, 3, 4, 7, 11, 18, \dots)$, and the classical Fibonacci sequence is $\mathcal{F}_{0, 1}$.
 
 \subsection{The Algebraic Structure of \texorpdfstring{$\Fib$}{Fib}}
 
-The collection $\Fib$ possesses a very rich internal algebraic structure, which we will exploit to find our explicit formula.
+The set $\Fib$ is more than a collection of unrelated sequences: we can add two Fibonacci sequences and multiply a Fibonacci sequence by a number, and the result is a Fibonacci sequence again.
 
 \begin{proposition}[Closure Properties of $\Fib$] \label{prop:fib_closure}
-The collection of Fibonacci sequences, $\Fib$, is closed under term-wise addition and scalar multiplication. Specifically,
-\begin{enumerate}
+The set $\Fib$ is closed under term-wise addition and under multiplication by scalars, that is, by real numbers:
+\begin{enumerate}[label=\textbf{(\alph*)}]
     \item If $\mathcal{A}_1, \mathcal{A}_2 \in \Fib$, then $\mathcal{A}_1 + \mathcal{A}_2 \in \Fib$.
     \item If $\mathcal{A} \in \Fib$ and $\alpha \in \mathbb{R}$, then $\alpha \mathcal{A} \in \Fib$.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-We address each closure property:
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item Let $\mathcal{A}_1 = (a_0, a_1, a_2, \dots)$ and $\mathcal{A}_2 = (b_0, b_1, b_2, \dots)$ be two sequences in $\Fib$. We define their sum term-wise as $\mathcal{A}_1 + \mathcal{A}_2 := (c_0, c_1, c_2, \dots)$, where $c_n := a_n + b_n$. We must verify that the sequence $(c_n)$ obeys the Fibonacci recurrence relation, namely $c_n = c_{n-1} + c_{n-2}$ for $n \ge 2$. By algebraic manipulation, we find:
-\[
-c_{n-1} + c_{n-2} = (a_{n-1} + b_{n-1}) + (a_{n-2} + b_{n-2}) = (a_{n-1} + a_{n-2}) + (b_{n-1} + b_{n-2})
-\]
-Because both $\mathcal{A}_1$ and $\mathcal{A}_2$ are Fibonacci sequences, we can substitute $a_{n-1} + a_{n-2} = a_n$ and $b_{n-1} + b_{n-2} = b_n$. Therefore,
-\[
-c_{n-1} + c_{n-2} = a_n + b_n = c_n
-\]
-This shows that $\mathcal{F}_{a_0, a_1} + \mathcal{F}_{b_0, b_1} = \mathcal{F}_{a_0 + b_0, a_1 + b_1}$, and therefore, $\Fib$ is closed under addition.
+    \item Let $\mathcal{A}_1 = (a_0, a_1, a_2, \dots)$ and $\mathcal{A}_2 = (b_0, b_1, b_2, \dots)$ be two sequences in $\Fib$. Their sum is formed term by term, $\mathcal{A}_1 + \mathcal{A}_2 := (c_0, c_1, c_2, \dots)$ with $c_n := a_n + b_n$. We have to check that $c_n = c_{n-1} + c_{n-2}$ for all $n \ge 2$. Reordering the four summands gives
+    \[
+    c_{n-1} + c_{n-2} = (a_{n-1} + b_{n-1}) + (a_{n-2} + b_{n-2}) = (a_{n-1} + a_{n-2}) + (b_{n-1} + b_{n-2}).
+    \]
+    Since $\mathcal{A}_1$ and $\mathcal{A}_2$ are Fibonacci sequences, the two brackets on the right are $a_n$ and $b_n$. Therefore,
+    \[
+    c_{n-1} + c_{n-2} = a_n + b_n = c_n.
+    \]
+    The first two terms of the sum are $a_0 + b_0$ and $a_1 + b_1$, so we have shown that $\mathcal{F}_{a_0, a_1} + \mathcal{F}_{b_0, b_1} = \mathcal{F}_{a_0 + b_0, a_1 + b_1}$.
 
-    \item Let $\mathcal{A} = (a_0, a_1, a_2, \dots) \in \Fib$ and $\alpha \in \mathbb{R}$. We define $\alpha \mathcal{A} := (\alpha a_0, \alpha a_1, \alpha a_2, \dots)$. We need to check that $\alpha a_n = \alpha a_{n-1} + \alpha a_{n-2}$. This is true because $a_n = a_{n-1} + a_{n-2}$, and we simply multiply both sides by $\alpha$. In fact, we see that $\alpha \mathcal{F}_{a_0, a_1} = \mathcal{F}_{\alpha a_0, \alpha a_1}$, so $\Fib$ is closed under scalar multiplication.
+    \item Let $\mathcal{A} = (a_0, a_1, a_2, \dots) \in \Fib$ and $\alpha \in \mathbb{R}$. The multiple $\alpha \mathcal{A} := (\alpha a_0, \alpha a_1, \alpha a_2, \dots)$ is also formed term by term. Multiplying both sides of $a_n = a_{n-1} + a_{n-2}$ by $\alpha$ gives $\alpha a_n = \alpha a_{n-1} + \alpha a_{n-2}$, so $\alpha \mathcal{A}$ is a Fibonacci sequence, namely $\alpha \mathcal{F}_{a_0, a_1} = \mathcal{F}_{\alpha a_0, \alpha a_1}$.
 \end{enumerate}
 \end{proof}
 
+Using both properties one after the other, we can combine two Fibonacci sequences with arbitrary scalars. Such an expression is called a \emph{linear combination}.
+
 \begin{corollary}[Linear Combinations of Fibonacci Sequences]
 \label{cor:fib_linear_combination}
-By \cref{prop:fib_closure}, linear combinations of Fibonacci sequences are also Fibonacci sequences. That is, for any scalars $\alpha, \beta \in \mathbb{R}$, we have:
+Linear combinations of Fibonacci sequences are Fibonacci sequences. More precisely, for all scalars $\alpha, \beta \in \mathbb{R}$, we have
 \[
-\alpha \mathcal{F}_{a_0, a_1} + \beta \mathcal{F}_{b_0, b_1} = \mathcal{F}_{\alpha a_0 + \beta b_0, \alpha a_1 + \beta b_1}
+\alpha \mathcal{F}_{a_0, a_1} + \beta \mathcal{F}_{b_0, b_1} = \mathcal{F}_{\alpha a_0 + \beta b_0, \alpha a_1 + \beta b_1}.
 \]
 \end{corollary}
 
-\begin{remark}
-As a direct consequence of this structure, in order to find a general formula for \textit{any} sequence $\mathcal{F}_{a_0, a_1}$, it is enough to find explicit formulas for the two foundational sequences $\mathcal{F}_{1,0}$ and $\mathcal{F}_{0,1}$. This is because any sequence can be decomposed as:
+This simplifies our problem considerably. To know \emph{every} Fibonacci sequence, it is enough to know the two sequences $\mathcal{F}_{1,0}$ and $\mathcal{F}_{0,1}$, because
 \[
-\mathcal{F}_{a_0, a_1} = a_0 \cdot \mathcal{F}_{1,0} + a_1 \cdot \mathcal{F}_{0,1}
+\mathcal{F}_{a_0, a_1} = a_0 \cdot \mathcal{F}_{1,0} + a_1 \cdot \mathcal{F}_{0,1}.
 \]
-We will see later in the course that $\Fib$ represents a $2$-dimensional vector space. Every element in this space can be expressed by a linear combination of some two base elements (but $1$ element alone is not enough). What precisely constitutes a \qt{vector space} and \qt{dimension} will be formally defined later in the course. The corresponding picture is drawn in \cref{fig:fib_plane}.
-\end{remark}
-
-\begin{exercise}[Distinguishing Fibonacci Sequences by Random Samples]
-\label{exc:fib_dimension_two_samples}
-Let $F = (\alpha_0, \alpha_1, \alpha_2, \dots)$ and $G = (\beta_0, \beta_1, \beta_2, \dots)$ be two sequences in $\Fib$. The sequences themselves are not given explicitly, but for any natural number $i$, you can test whether $\alpha_i = \beta_i$. You can query as many distinct indices as you wish.
-
-\textbf{Claim:} It is sufficient to check equality at two distinct indices $i \ne j$ to determine with certainty whether $F = G$. Explain why this claim is true.
-\exinfo{This exercise is Problem 6 of Problem Sheet 1, Linear Algebra I, Autumn Semester 2025.}
-\exsol{sol:fib_dimension_two_samples}
-\end{exercise}
-
-\subsection{Deriving the Explicit Formula}
-
-Perhaps one of the sequences in $\Fib$ matches a form we already know? 
-
-First, we can rule out arithmetic sequences. Except for the trivial zero sequence $\mathcal{F}_{0,0}$, no Fibonacci sequence can be arithmetic. The reason is straightforward: for an arithmetic sequence, the difference between consecutive terms must be constant, meaning $a_n - a_{n-1} = d$. However, for a Fibonacci sequence, $a_n - a_{n-1} = a_{n-2}$. This difference grows and cannot remain constant. Thus, arithmetic sequences are unsuitable for this purpose.
-% Creator: Opus 5
-(Prof. Biran leaves the details of this as \cref{exc:ch1_list} \textbf{(d)}, and they are worth having, because the appeal to growth is not quite the argument: what the two displays give is that $a_{n-2} = d$ for every $n \ge 2$, that is, that the sequence is \emph{constant}, equal to $d$ throughout. A constant sequence obeys the Fibonacci recurrence exactly when $d = d + d$, which forces $d = 0$. No estimate of growth is needed, and the conclusion holds for negative and non-monotone sequences alike).
-
-Next, we ask: perhaps for some choice of $a_0, a_1$, the sequence $\mathcal{F}_{a_0, a_1}$ coincides with a geometric sequence? Let us try a geometric sequence of the form $\mathcal{G} = (1, q, q^2, q^3, \dots, q^n, \dots)$. 
-
-\begin{lemma}[Geometric Sequences Satisfying the Fibonacci Recurrence]
-\label{lem:geometric_fibonacci}
-A geometric sequence $\mathcal{G} = (1, q, q^2, \dots)$ with $q \ne 0$ is a Fibonacci sequence if and only if $q = \frac{1 \pm \sqrt{5}}{2}$.
-\end{lemma}
-
-\begin{proof}
-For $\mathcal{G}$ to be a Fibonacci sequence, it must satisfy the recurrence relation for all $n \ge 2$:
-\[
-q^n = q^{n-1} + q^{n-2}
-\]
-Since $q \ne 0$, we can divide the entire equation by $q^{n-2}$, which simplifies the condition to a quadratic equation:
-\[
-q^2 = q + 1 \implies q^2 - q - 1 = 0
-\]
-Applying the standard quadratic formula yields two possible solutions:
-\[
-q = \frac{1 \pm \sqrt{5}}{2}
-\]
-We denote these two specific roots as $\varphi := \frac{1 + \sqrt{5}}{2} \approx 1.618$ (the golden ratio) and $\psi := \frac{1 - \sqrt{5}}{2} \approx -0.618$. Consequently, we have discovered two purely geometric sequences that belong to $\Fib$:
-\[
-\mathcal{F}_{1, \varphi} = (1, \varphi, \varphi^2, \varphi^3, \dots, \varphi^n, \dots)
-\]
-\[
-\mathcal{F}_{1, \psi} = (1, \psi, \psi^2, \psi^3, \dots, \psi^n, \dots)
-\]
-\end{proof}
+We can therefore think of $\Fib$ as a plane, in which the sequence $\mathcal{F}_{a_0, a_1}$ is the point with the coordinates $a_0$ and $a_1$ (\cref{fig:fib_plane}). In the language of later chapters, $\Fib$ is a \emph{vector space} (\cref{ch:vector_spaces}) of \emph{dimension} two (\cref{ch:basis_theorem}): two suitable sequences are enough to produce all others, but one is not.
 
 \begin{figure}[ht!]
   \centering
@@ -187,28 +139,55 @@ We denote these two specific roots as $\varphi := \frac{1 + \sqrt{5}}{2} \approx
     \fill (0,0) circle (1.4pt);
     \node[below left, font=\scriptsize] at (0,0) {$\mathcal{F}_{0,0}$};
   \end{tikzpicture}
-  \caption{The space $\Fib$ drawn as a plane: a Fibonacci sequence is completely
-  determined by its two initial values, so the point $(a_0, a_1)$ \textit{is} the
-  sequence $\mathcal{F}_{a_0,a_1}$. Addition and rescaling of sequences become the
-  usual addition and rescaling of points, which is the content of
-  \cref{prop:fib_closure}, and the decomposition
-  $\mathcal{F}_{a_0,a_1} = a_0 \mathcal{F}_{1,0} + a_1 \mathcal{F}_{0,1}$ is just
-  reading off coordinates. The two coloured lines carry the geometric Fibonacci
-  sequences found in \cref{lem:geometric_fibonacci}; they will turn out to be the
-  natural axes of this plane.}
+  \caption{The space $\Fib$ drawn as a plane. A Fibonacci sequence is determined by its first two terms, so the point $(a_0, a_1)$ stands for the sequence $\mathcal{F}_{a_0,a_1}$. Adding and rescaling sequences means adding and rescaling points (\cref{prop:fib_closure}), and the coordinates of the point are the coefficients in $\mathcal{F}_{a_0,a_1} = a_0 \mathcal{F}_{1,0} + a_1 \mathcal{F}_{0,1}$. The two colored lines contain the geometric Fibonacci sequences, which we find in \cref{lem:geometric_fibonacci}.}
   \label{fig:fib_plane}
 \end{figure}
 
+\begin{exercise}[Distinguishing Fibonacci Sequences by Random Samples]
+\label{exc:fib_dimension_two_samples}
+Let $\mathcal{A} = (\alpha_0, \alpha_1, \alpha_2, \dots)$ and $\mathcal{B} = (\beta_0, \beta_1, \beta_2, \dots)$ be two sequences in $\Fib$. We do not know the sequences, but we may choose indices $i$ and ask for each of them whether $\alpha_i = \beta_i$.
+
+Show that two questions are enough: if $\alpha_i = \beta_i$ and $\alpha_j = \beta_j$ for two distinct indices $i \ne j$, then $\mathcal{A} = \mathcal{B}$.
+\exinfo{Problem Sheet 1, Problem 6.}
+\exsol{sol:fib_dimension_two_samples}
+\end{exercise}
+
+\subsection{Deriving the Explicit Formula}
+
+There are now many sequences in $\Fib$ to choose from. Perhaps one of them has a form for which we already know a formula.
+
+Arithmetic sequences do not help: the only arithmetic sequence in $\Fib$ is the zero sequence $\mathcal{F}_{0,0}$. Suppose that a Fibonacci sequence $(a_0, a_1, a_2, \dots)$ is arithmetic with difference $d$. Then $a_n - a_{n-1} = d$ for all $n \ge 1$, while the Fibonacci rule says that $a_n - a_{n-1} = a_{n-2}$ for all $n \ge 2$. Hence, every term of the sequence is equal to $d$. A constant sequence $(d, d, d, \dots)$ obeys the Fibonacci rule only if $d = d + d$, which means that $d = 0$.
+
+Geometric sequences are more promising. Let us look for one of the form $\mathcal{G} = (1, q, q^2, q^3, \dots)$.
+
+\begin{lemma}[Geometric Sequences Satisfying the Fibonacci Recurrence]
+\label{lem:geometric_fibonacci}
+Let $q \in \mathbb{R}$. The geometric sequence $(1, q, q^2, q^3, \dots)$ is a Fibonacci sequence if and only if $q^2 = q + 1$. This equation has exactly two solutions,
+\[
+\varphi := \frac{1 + \sqrt{5}}{2} \approx 1.618 \qquad \text{and} \qquad \psi := \frac{1 - \sqrt{5}}{2} \approx -0.618.
+\]
+\end{lemma}
+
+\begin{proof}
+If the sequence is a Fibonacci sequence, then its third term is the sum of the first two, that is, $q^2 = q + 1$. Conversely, suppose that $q^2 = q + 1$. Multiplying both sides by $q^{n-2}$ gives
+\[
+q^n = q^{n-1} + q^{n-2} \qquad \text{for all } n \ge 2,
+\]
+so the sequence obeys the Fibonacci rule. The equation $q^2 - q - 1 = 0$ has the solutions $\frac{1 \pm \sqrt{5}}{2}$ by the quadratic formula.
+\end{proof}
+
+Thus, $\Fib$ contains two geometric sequences that start with $1$, namely
+\[
+\mathcal{F}_{1, \varphi} = (1, \varphi, \varphi^2, \varphi^3, \dots) \qquad \text{and} \qquad \mathcal{F}_{1, \psi} = (1, \psi, \psi^2, \psi^3, \dots),
+\]
+and we know the $n$-th term of each of them. The number $\varphi$ is called the \newterm{golden ratio}.
+
 \begin{remark}
-The number $\varphi$ is one of the most persistent constants in mathematics. The
-defining relation $\varphi^2 = \varphi + 1$ can be rewritten as
-$\varphi = 1 + \tfrac{1}{\varphi}$, which says that removing a unit square from a
-$\varphi \times 1$ rectangle leaves a rectangle of exactly the same proportions.
-Iterating this observation produces the classical subdivision of a rectangle into
-squares whose side lengths are consecutive Fibonacci numbers, drawn in
-\cref{fig:golden_spiral}. The quarter circles inscribed into those squares fit
-together smoothly, and the resulting spiral grows by a factor of $\varphi$ per quarter
-turn.
+The golden ratio appears in many places in mathematics. Dividing $\varphi^2 = \varphi + 1$ by $\varphi$ gives
+\[
+\varphi = 1 + \frac{1}{\varphi}.
+\]
+This has a geometric meaning: if we cut a unit square off a rectangle with sides $\varphi$ and $1$, the remaining rectangle has the same proportions as the original one. The same construction with whole numbers leads to the rectangle in \cref{fig:golden_spiral}, which is divided into squares whose sides are consecutive Fibonacci numbers. The quarter circles in these squares fit together to a spiral, which grows by a factor close to $\varphi$ in every quarter turn.
 \end{remark}
 
 \begin{figure}[ht!]
@@ -241,75 +220,60 @@ turn.
     \draw[<->, gray!80] (13.9,0) -- (13.9,8)
       node[midway, text=black, fill=white, inner sep=1pt, font=\scriptsize] {$8 = a_6$};
   \end{tikzpicture}
-  \caption{Squares with consecutive Fibonacci side lengths $1, 1, 2, 3, 5, 8$ tile a
-  $13 \times 8$ rectangle, because $a_{n-1} + a_n = a_{n+1}$ is exactly the statement
-  that a square of side $a_n$ glued onto an $a_{n-1} \times a_n$ rectangle produces an
-  $a_n \times a_{n+1}$ rectangle. Since $a_{n+1}/a_n \to \varphi$, these rectangles
-  become ever closer to the golden rectangle.}
+  \caption{Squares with the consecutive Fibonacci numbers $1, 1, 2, 3, 5, 8$ as side lengths fill a $13 \times 8$ rectangle: gluing a square with side $a_n$ to a rectangle with sides $a_{n-1}$ and $a_n$ gives a rectangle with sides $a_n$ and $a_{n-1} + a_n = a_{n+1}$. The quotients $a_{n+1}/a_n$ approach $\varphi$, so the rectangles come closer and closer to the golden rectangle with sides $\varphi$ and $1$.}
   \label{fig:golden_spiral}
 \end{figure}
+
+Now we combine the two geometric sequences so that the result starts with $0$ and $1$.
 
 \begin{theorem}[Binet's Formula]
 \label{thm:binet_formula}
 \defterm{Binet's formula}
-The explicit formula for the $n$-th term of the classical Fibonacci sequence $\mathcal{F}_{0,1}$ is given by \newterm[Binet's formula]{Binet's Formula}:
+The $n$-th term of the classical Fibonacci sequence $\mathcal{F}_{0,1}$ is
 \[
-a_n = \frac{1}{\sqrt{5}} \left( \left(\frac{1+\sqrt{5}}{2}\right)^n - \left(\frac{1-\sqrt{5}}{2}\right)^n \right)
+a_n = \frac{1}{\sqrt{5}} \left( \left(\frac{1+\sqrt{5}}{2}\right)^n - \left(\frac{1-\sqrt{5}}{2}\right)^n \right).
 \]
 \end{theorem}
 
 \begin{proof}
-So far, by \cref{lem:geometric_fibonacci}, we have found formulas for two specific sequences, $\mathcal{F}_{1, \varphi}$ and $\mathcal{F}_{1, \psi}$. Our original goal is to find a formula for the classical sequence $\mathcal{F}_{0,1}$.
-
-We use the linearity principle established in \cref{cor:fib_linear_combination}. We seek scalars $\alpha, \beta \in \mathbb{R}$ such that:
+We look for scalars $\alpha, \beta \in \mathbb{R}$ with
 \[
-\alpha \cdot \mathcal{F}_{1, \varphi} + \beta \cdot \mathcal{F}_{1, \psi} = \mathcal{F}_{0,1}
+\alpha \cdot \mathcal{F}_{1, \varphi} + \beta \cdot \mathcal{F}_{1, \psi} = \mathcal{F}_{0,1}.
 \]
-Comparing the first two terms ($n=0$ and $n=1$) of these sequences yields a system of linear equations:
-\begin{equation}
+By \cref{cor:fib_linear_combination}, the left-hand side is the Fibonacci sequence with the first two terms $\alpha + \beta$ and $\alpha \varphi + \beta \psi$. A Fibonacci sequence is determined by its first two terms, so we only need
+\begin{equation*}
 \begin{cases}
-\alpha \cdot 1 + \beta \cdot 1 = 0 \\
-\alpha \cdot \varphi + \beta \cdot \psi = 1
+\alpha + \beta = 0, \\
+\alpha \varphi + \beta \psi = 1.
 \end{cases}
-\end{equation}
-From the first equation, we immediately deduce that $\beta = -\alpha$. Substituting this into the second equation gives:
+\end{equation*}
+The first equation says that $\beta = -\alpha$, and the second one becomes $\alpha (\varphi - \psi) = 1$. Since $\varphi - \psi = \sqrt{5}$, we obtain $\alpha = \frac{1}{\sqrt{5}}$ and $\beta = -\frac{1}{\sqrt{5}}$. The $n$-th term of $\mathcal{F}_{1, \varphi}$ is $\varphi^n$, and the $n$-th term of $\mathcal{F}_{1, \psi}$ is $\psi^n$, so
 \[
-\alpha \cdot \varphi - \alpha \cdot \psi = 1 \implies \alpha (\varphi - \psi) = 1
-\]
-Notice that the difference $\varphi - \psi = \sqrt{5}$. Therefore, $\alpha = 1/\sqrt{5}$ and $\beta = -1/\sqrt{5}$. This leads directly to:
-\[
-a_n = \frac{1}{\sqrt{5}} (\varphi^n - \psi^n) = \frac{1}{\sqrt{5}} \left( \left(\frac{1+\sqrt{5}}{2}\right)^n - \left(\frac{1-\sqrt{5}}{2}\right)^n \right)
+a_n = \frac{1}{\sqrt{5}} \left(\varphi^n - \psi^n\right) = \frac{1}{\sqrt{5}} \left( \left(\frac{1+\sqrt{5}}{2}\right)^n - \left(\frac{1-\sqrt{5}}{2}\right)^n \right). \qedhere
 \]
 \end{proof}
 
-\begin{exercise}[The Golden Ratio and Generalized Fibonacci Sequences]
+All Fibonacci numbers are integers, but the formula is full of square roots. They cancel for every $n$; for $n = 2$, for example, we have $\varphi^2 - \psi^2 = (\varphi - \psi)(\varphi + \psi) = \sqrt{5} \cdot 1$, and the formula gives $a_2 = 1$.
+
+\begin{exercise}[A Formula for Every Fibonacci Sequence]
 \label{exc:golden_ratio_part1}
-Recall that the classical Fibonacci sequence $\mathcal{F}_{0,1} = (a_0, a_1, \dots)$ satisfies the recurrence $a_n = a_{n-1} + a_{n-2}$ with initial values $a_0 = 0$ and $a_1 = 1$.
-\begin{enumerate}
-    \item Find an explicit closed formula for the sequence $\mathcal{F}_{1,0} = (b_0, b_1, \dots)$ with initial values $b_0 = 1$ and $b_1 = 0$.
-    \item Write an explicit formula for the general Fibonacci sequence $\mathcal{F}_{a,b}$ that depends only on the initial values $a, b$ and the index $n$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Find an explicit formula for the $n$-th term of $\mathcal{F}_{1,0}$.
+    \item Find an explicit formula for the $n$-th term of $\mathcal{F}_{a,b}$ in terms of $a$, $b$ and $n$.
 \end{enumerate}
-\exinfo{This exercise is Problem 1 of Problem Sheet 1, Linear Algebra I, Autumn Semester 2025.}
+\exinfo{Problem Sheet 1, Problem 1.}
 \exsol{sol:golden_ratio_part1}
 \end{exercise}
 
-\subsection{Where the Idea Came From: Symmetries of \texorpdfstring{$\Fib$}{Fib}}
+\subsection{Where the Idea Comes From: The Shift Map}
 
-The derivation of \cref{thm:binet_formula} is complete, but it rests on a step that
-looks like a lucky guess: why should one ever think of hunting for a \emph{geometric}
-sequence inside $\Fib$? The answer is not luck, and uncovering it introduces the single
-most important theme of this course.
+One step of the derivation looks like a lucky guess: why should anyone look for a \emph{geometric} sequence in $\Fib$? There is a good reason for it, and it leads to one of the main themes of this book.
 
 Let us look at maps
 \[
 T \colon \Fib \longrightarrow \Fib,
 \]
-also called functions, transformations or operators. Such a $T$ takes as input an
-arbitrary Fibonacci sequence $\mathcal{A}$ and returns as output another Fibonacci
-sequence $T(\mathcal{A})$. We have just seen in \cref{prop:fib_closure} that $\Fib$
-carries an algebraic structure: it is closed under addition and under multiplication
-by scalars. It is therefore natural to restrict attention to those maps that
-\emph{respect} this structure.
+that is, at rules which turn every Fibonacci sequence $\mathcal{A}$ into a Fibonacci sequence $T(\mathcal{A})$. Since we can add and rescale the elements of $\Fib$, the most important maps are those that respect these two operations.
 
 \begin{definition}[Linear Map on $\Fib$]
 \label{def:linear_map_fib}
@@ -322,50 +286,42 @@ T(\alpha \mathcal{A}) = \alpha \, T(\mathcal{A}) & \text{for all } \alpha \in \m
 \end{equation}
 \end{definition}
 
-There are many examples of such maps, though the first ones that come to mind are not
-very exciting:
-\begin{enumerate}
-    \item the identity $T := \id$, that is $T(\mathcal{A}) := \mathcal{A}$;
-    \item the rescaling $T(\mathcal{A}) := \gamma \cdot \mathcal{A}$ for a fixed $\gamma \in \mathbb{R}$.
+Two examples come to mind at once:
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item the identity $T := \id$, that is, $T(\mathcal{A}) := \mathcal{A}$;
+    \item the rescaling $T(\mathcal{A}) := \gamma \cdot \mathcal{A}$ with a fixed number $\gamma \in \mathbb{R}$.
 \end{enumerate}
-Neither of these takes any notice of the fact that the elements of $\Fib$ are
-\textit{sequences}. Here is another one, which does:
+Neither of them uses that the elements of $\Fib$ are \emph{sequences}. The next map does.
 
 \begin{definition}[The Shift Map]
 \label{def:shift_map}
 The \newterm{shift map} $S \colon \Fib \to \Fib$ is defined by
 \[
-S(a_0, a_1, a_2, \dots, a_n, \dots) := (a_1, a_2, \dots, a_n, \dots),
+S(a_0, a_1, a_2, a_3, \dots) := (a_1, a_2, a_3, \dots).
 \]
-that is, it simply forgets the first term of the sequence.
+It drops the first term of a sequence. The remaining sequence obeys the Fibonacci rule again, because the rule holds for any three consecutive terms of the original one.
 \end{definition}
 
 \begin{exercise}[Linearity of the Shift Operator]
 \label{exc:shift_is_linear}
 Check that $S$ is linear.
-\exinfo{This exercise is taken from Prof.~Biran's handwritten lecture notes.}
 \exsol{sol:shift_is_linear_b}
 \end{exercise}
 
-Mathematicians like to probe a map $T \colon X \to X$ by looking for its special, or
-extreme, values. Two such notions will accompany us for the rest of the course.
+To understand a map, it helps to look for elements on which it acts in a particularly simple way: elements that it does not change at all, and elements that it only rescales.
 
 \begin{definition}[Fixed Point and Eigenvector]
 \label{def:fixed_point_eigenvector}
-Let $X$ be a real vector space, such as $\Fib$, and let $T \colon X \to X$ be a map.
-An element $x_0 \in X$ is a \newterm{fixed point} of $T$ if $T(x_0) = x_0$. An
-element $y_0 \in X$ with $y_0 \ne 0$ is an \newterm{eigenvector} of $T$ if
-$T(y_0)$ is proportional to $y_0$, that is, if
-\[
-T(y_0) = \lambda \cdot y_0 \quad \text{for some } \lambda \in \mathbb{R}.
-\]
-The requirement $y_0 \ne 0$ is not decoration: without it the zero vector would
-satisfy $T(0) = \lambda \cdot 0$ for \emph{every} $\lambda$ and would count as an
-eigenvector for all of them at once. \Cref{def:eigenvalue_eigenvector} in ch. 21
-imposes the same requirement when the notion is taken up in general.
+Let $T \colon \Fib \to \Fib$ be a map.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item A sequence $\mathcal{A} \in \Fib$ is a \newterm{fixed point} of $T$ if $T(\mathcal{A}) = \mathcal{A}$.
+    \item A sequence $\mathcal{A} \in \Fib$ with $\mathcal{A} \ne \mathcal{F}_{0,0}$ is an \newterm{eigenvector} of $T$ if there is a number $\lambda \in \mathbb{R}$ with $T(\mathcal{A}) = \lambda \cdot \mathcal{A}$.
+\end{enumerate}
 \end{definition}
 
-Let us test both notions on $X = \Fib$ with $T = S$ the shift map.
+The zero sequence is excluded in \textbf{(b)} because a linear map sends it to itself, and $\mathcal{F}_{0,0} = \lambda \cdot \mathcal{F}_{0,0}$ holds for every $\lambda$: the zero sequence would be an eigenvector for all numbers $\lambda$ at once and would tell us nothing. \Cref{ch:eigenvalues} studies eigenvectors in general.
+
+What are the fixed points and the eigenvectors of the shift map?
 
 \begin{proposition}[Fixed Points of the Shift Map]
 \label{prop:fixed_points_shift}
@@ -373,80 +329,49 @@ The only fixed point of the shift map $S$ is the zero sequence $\mathcal{F}_{0,0
 \end{proposition}
 
 \begin{proof}
-Suppose $\mathcal{A} = (a_0, a_1, a_2, \dots)$ satisfies $S(\mathcal{A}) = \mathcal{A}$.
-Comparing the two sequences term by term gives
+Suppose that $\mathcal{A} = (a_0, a_1, a_2, \dots)$ satisfies $S(\mathcal{A}) = \mathcal{A}$. Comparing the two sequences term by term gives
 \[
-a_0 = a_1, \quad a_1 = a_2, \quad a_2 = a_3, \quad \dots
+a_1 = a_0, \quad a_2 = a_1, \quad a_3 = a_2, \quad \dots,
 \]
-and therefore $a_n = a_0$ for all $n$. Such a constant sequence is a Fibonacci
-sequence if and only if $a_0 = a_0 + a_0$, which forces $a_0 = 0$. Hence
-$\mathcal{A} = (0,0,0,\dots) = \mathcal{F}_{0,0}$.
+so $\mathcal{A}$ is constant. As we saw above, the only constant sequence in $\Fib$ is $\mathcal{F}_{0,0}$, and it is a fixed point.
 \end{proof}
 
-So, the fixed points of $S$ are not interesting. Let us weaken the requirement and ask
-for eigenvectors instead. This is exactly where the geometric sequences appear.
+Fixed points do not lead us any further. The eigenvectors do: they are exactly the geometric sequences.
 
 \begin{proposition}[Eigenvectors of the Shift Map]
 \label{prop:eigenvectors_shift}
-A sequence $\mathcal{A} \ne \mathcal{F}_{0,0}$ is an eigenvector of the shift map $S$
-if and only if $\mathcal{A}$ is a geometric sequence
-$\mathcal{A} = (a_0, a_0 \lambda, a_0 \lambda^2, \dots)$ with $a_0 \ne 0$ whose ratio
-$\lambda$ satisfies $\lambda^2 = \lambda + 1$. Consequently
-$\lambda \in \{\varphi, \psi\}$, while $a_0 \ne 0$ may be chosen freely.
+A sequence $\mathcal{A} \in \Fib$ with $\mathcal{A} \ne \mathcal{F}_{0,0}$ is an eigenvector of the shift map $S$ if and only if it is a geometric sequence
+\[
+\mathcal{A} = (a_0, \, a_0 \lambda, \, a_0 \lambda^2, \, a_0 \lambda^3, \, \dots) \qquad \text{with } a_0 \ne 0 \text{ and } \lambda \in \{\varphi, \psi\}.
+\]
+In this case, $S(\mathcal{A}) = \lambda \cdot \mathcal{A}$.
 \end{proposition}
 
 \begin{proof}
-Assume $S(\mathcal{A}) = \lambda \cdot \mathcal{A}$ for some $\lambda \in \mathbb{R}$.
-Written out, the left-hand side is $(a_1, a_2, \dots, a_{n+1}, \dots)$ and the
-right-hand side is $(\lambda a_0, \lambda a_1, \dots, \lambda a_n, \dots)$. Comparing
-entries yields
+Let $\mathcal{A} = (a_0, a_1, a_2, \dots)$ be an eigenvector of $S$, that is, $S(\mathcal{A}) = \lambda \cdot \mathcal{A}$ for some $\lambda \in \mathbb{R}$. The left-hand side is $(a_1, a_2, a_3, \dots)$, and the right-hand side is $(\lambda a_0, \lambda a_1, \lambda a_2, \dots)$. Comparing the terms, we find
 \[
-a_n = a_{n-1} \cdot \lambda \quad \text{for all } n \ge 1,
+a_n = \lambda \cdot a_{n-1} \qquad \text{for all } n \ge 1,
 \]
-and therefore
+and hence $\mathcal{A} = (a_0, a_0 \lambda, a_0 \lambda^2, a_0 \lambda^3, \dots)$. This is a geometric sequence, and $a_0 \ne 0$, because otherwise $\mathcal{A}$ would be the zero sequence. Since $\mathcal{A}$ is a Fibonacci sequence, we also have $a_2 = a_1 + a_0$, that is,
 \[
-\mathcal{A} = (a_0, \, a_0 \lambda, \, a_0 \lambda^2, \, a_0 \lambda^3, \, \dots, \, a_0 \lambda^n, \, \dots),
+a_0 \lambda^2 = a_0 \lambda + a_0.
 \]
-which is precisely a geometric sequence. Note that $a_0 \ne 0$, since otherwise every
-term would vanish and $\mathcal{A}$ would be $\mathcal{F}_{0,0}$, which we excluded.
+Dividing by $a_0 \ne 0$ gives $\lambda^2 = \lambda + 1$, the equation of \cref{lem:geometric_fibonacci}. Its solutions are $\varphi$ and $\psi$.
 
-It remains to determine which ratios $\lambda$ are admissible. Since $\mathcal{A}$ must
-in addition be a Fibonacci sequence, the relation $a_2 = a_1 + a_0$ has to hold, that is
-\[
-\underbrace{a_0 \cdot \lambda^2}_{=\, a_2} = \underbrace{a_0 \cdot \lambda}_{=\, a_1} + \, a_0 .
-\]
-Dividing by $a_0 \ne 0$ gives $\lambda^2 = \lambda + 1$, the very same quadratic
-equation we met in \cref{lem:geometric_fibonacci}. Its roots are $\varphi$ and $\psi$,
-and $a_0$ is not constrained at all. Conversely, every geometric sequence with ratio
-$\varphi$ or $\psi$ satisfies $S(\mathcal{A}) = \lambda \cdot \mathcal{A}$ by the same
-computation read backwards.
+Conversely, let $\lambda \in \{\varphi, \psi\}$ and $a_0 \ne 0$. By \cref{lem:geometric_fibonacci}, the sequence $(1, \lambda, \lambda^2, \dots)$ is in $\Fib$, and by \cref{prop:fib_closure}, so is its multiple $\mathcal{A} := (a_0, a_0 \lambda, a_0 \lambda^2, \dots)$. The shift map sends it to $(a_0 \lambda, a_0 \lambda^2, a_0 \lambda^3, \dots) = \lambda \cdot \mathcal{A}$, so $\mathcal{A}$ is an eigenvector.
 \end{proof}
 
-\begin{conclusion}[Geometric Sequences as Eigenvectors of the Shift Operator]
-Taking $a_0 = 1$, the two geometric sequences
-\[
-\mathcal{F}_{1, \varphi} = (1, \varphi, \varphi^2, \dots, \varphi^n, \dots)
-\qquad \text{and} \qquad
-\mathcal{F}_{1, \psi} = (1, \psi, \psi^2, \dots, \psi^n, \dots)
-\]
-are Fibonacci sequences \textit{and} they are eigenvectors of the shift operator $S$.
-The geometric sequences were therefore never a guess: they are forced upon us the
-moment we ask which sequences the shift map merely rescales.
-\end{conclusion}
+So, the geometric sequences were not a lucky guess. They are the sequences that the shift map only rescales, and anyone who looks for eigenvectors of the shift map finds them.
 
-It is worth restating this in the picture of \cref{fig:fib_plane}. Under the
-identification $\mathcal{F}_{a_0,a_1} \leftrightarrow (a_0, a_1)$, shifting a sequence
-discards $a_0$ and promotes $a_1$ and $a_2 = a_0 + a_1$ to the new initial pair, so
+The plane of \cref{fig:fib_plane} makes this visible. The shift map sends the sequence with the first two terms $a_0$ and $a_1$ to the sequence with the first two terms $a_1$ and $a_2 = a_0 + a_1$. Therefore, it moves the point $(a_0, a_1)$ to the point $(a_1, a_0 + a_1)$. In the notation of matrices, which \cref{ch:linear_systems} introduces, this reads
 \begin{equation} \label{eq:shift_in_coordinates}
-S\bigl( \mathcal{F}_{a_0, a_1} \bigr) = \mathcal{F}_{a_1, \, a_0 + a_1},
-\qquad \text{that is} \qquad
+S\left( \mathcal{F}_{a_0, a_1} \right) = \mathcal{F}_{a_1, \, a_0 + a_1},
+\qquad \text{or} \qquad
 \begin{pmatrix} a_0 \\ a_1 \end{pmatrix} \longmapsto
 \begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix}
 \begin{pmatrix} a_0 \\ a_1 \end{pmatrix}.
 \end{equation}
-The shift map thus acts on the plane $\Fib$ through a single fixed matrix, and
-\cref{prop:eigenvectors_shift} identifies the two lines that this matrix maps onto
-themselves, as drawn in \cref{fig:shift_eigenlines}.
+The shift map acts on the plane through one fixed matrix, and \cref{prop:eigenvectors_shift} finds the two lines that this matrix maps to themselves (\cref{fig:shift_eigenlines}).
 
 \begin{figure}[ht!]
   \centering
@@ -476,49 +401,29 @@ themselves, as drawn in \cref{fig:shift_eigenlines}.
     \node[ThemePurple, above left, font=\scriptsize] at (-0.48,2.12) {$S(\mathcal{A})$};
     \fill (0,0) circle (1.4pt);
   \end{tikzpicture}
-  \caption{The shift map $S$ acting on the plane $\Fib$ via
-  \eqref{eq:shift_in_coordinates}; images are drawn dashed. A generic sequence
-  $\mathcal{A}$ (purple) is thrown off its own direction. Only the two coloured lines
-  are preserved: on $\mathbb{R} \cdot \mathcal{F}_{1,\varphi}$ the map stretches by
-  $\varphi > 1$, while on $\mathbb{R} \cdot \mathcal{F}_{1,\psi}$ it reverses the
-  direction and contracts by
-  $|\psi| < 1$. These two lines are exactly the geometric Fibonacci sequences of
-  \cref{prop:eigenvectors_shift}.}
+  \caption{The shift map $S$ on the plane $\Fib$; the images are dashed. It changes the direction of a general sequence such as $\mathcal{A}$ (purple). Only the two colored lines are mapped to themselves: on $\mathbb{R} \cdot \mathcal{F}_{1,\varphi}$, the map stretches by the factor $\varphi > 1$, and on $\mathbb{R} \cdot \mathcal{F}_{1,\psi}$, it reverses the direction and shrinks by the factor $|\psi| < 1$. These two lines consist of the geometric Fibonacci sequences.}
   \label{fig:shift_eigenlines}
 \end{figure}
 
-\begin{remark}
-The contraction along the second line is the geometric reason behind the asymptotics
-established below. Writing an arbitrary Fibonacci sequence in terms of the two
-eigen-directions, the $\psi$-component is crushed towards $0$ under repeated shifting
-while the $\varphi$-component grows. Whatever sequence one starts from, its direction
-in the plane $\Fib$ converges to the line $\mathbb{R} \cdot \mathcal{F}_{1,\varphi}$.
-\end{remark}
+The picture also shows what happens when we shift again and again. We write a Fibonacci sequence as a sum of two parts, one on each colored line. With every shift, the part on the line of $\mathcal{F}_{1,\varphi}$ grows by the factor $\varphi$, and the part on the line of $\mathcal{F}_{1,\psi}$ shrinks. Unless the first part is zero, the direction of the sequence comes closer and closer to the line $\mathbb{R} \cdot \mathcal{F}_{1,\varphi}$.
 
-\subsection{The Upshot: Asymptotics and Matrix Form}
+\subsection{Growth and Matrix Form, beyond the lecture}
 
-\begin{ainote}
-This subsection has no counterpart in Prof.\ Biran's notes for Lecture 1A, which
-end with the exercises reproduced below. The closest-integer estimate, the matrix
-form and Cassini's identity are supplementary. They earn their place because the
-matrix $M$ returns in the chapters on eigenvalues, where diagonalizing it is
-precisely what turns the recursion into Binet's formula; but they should not be
-mistaken for lecture content.
-\end{ainote}
-
-The derivation above yields two profound observations regarding the growth and representation of the Fibonacci sequence.
-
-\begin{importantremark}
-Clearly, as $n$ grows, the term involving $\psi$ becomes negligible. Since $|\psi| = |\frac{1-\sqrt{5}}{2}| \approx 0.618 < 1$, it follows that $\psi^n \to 0$ as $n \to \infty$. Therefore, for large $n$, we have the approximation $a_n \approx \frac{1}{\sqrt{5}} \varphi^n$. In fact, because $\left| \frac{\psi^n}{\sqrt{5}} \right| < \frac{1}{2}$ for all $n \ge 0$, we arrive at the following precise conclusion:
-the number $a_n$ is the \textit{closest integer} to
+Binet's formula tells us how fast the Fibonacci numbers grow. Since $|\psi| \approx 0.618$ is smaller than $1$, the powers $\psi^n$ tend to $0$, and the term $\frac{1}{\sqrt{5}} \psi^n$ in the formula soon plays no role. In fact, it is small from the start: since $\sqrt{5} > 2$, we have
 \[
-\frac{1}{\sqrt{5}} \cdot \left(\frac{1+\sqrt{5}}{2}\right)^n.
+\left| \frac{\psi^n}{\sqrt{5}} \right| \le \frac{1}{\sqrt{5}} < \frac{1}{2} \qquad \text{for all } n \ge 0.
 \]
-Furthermore, this implies that the ratio of consecutive terms satisfies:
-\begin{equation}
-\lim_{n \to \infty} \frac{a_{n+1}}{a_n} = \varphi
-\end{equation}
-\end{importantremark}
+Therefore, the Fibonacci number $a_n$ is the integer closest to
+\[
+\frac{\varphi^n}{\sqrt{5}} = \frac{1}{\sqrt{5}} \cdot \left(\frac{1+\sqrt{5}}{2}\right)^n.
+\]
+For $n = 10$, this number is about $55.004$, and indeed $a_{10} = 55$.
+
+The quotients of consecutive Fibonacci numbers approach the golden ratio,
+\[
+\lim_{n \to \infty} \frac{a_{n+1}}{a_n} = \varphi,
+\]
+as \cref{fig:fib_ratio_to_phi} suggests. \Cref{exc:golden_ratio_part2} proves this.
 
 \begin{figure}[ht!]
   \centering
@@ -543,194 +448,52 @@ Furthermore, this implies that the ratio of consecutive terms satisfies:
                     (7,1.61538),(8,1.61905),(9,1.61765),(10,1.61818),(11,1.61798)}
       \fill[ThemePurple] \p circle (1.6pt);
   \end{tikzpicture}
-  \caption{The quotients $a_{n+1}/a_n$ of the classical Fibonacci sequence
-  $\mathcal{F}_{0,1}$. They oscillate around the golden ratio $\varphi$, alternately
-  overshooting and undershooting it, because the error term $\psi^n$ changes sign at
-  every step while its magnitude decays geometrically.}
+  \caption{The quotients $a_{n+1}/a_n$ of the classical Fibonacci sequence. They are alternately smaller and larger than the golden ratio $\varphi$, because $\psi^n$ changes its sign in every step, and the distance to $\varphi$ shrinks quickly.}
   \label{fig:fib_ratio_to_phi}
 \end{figure}
 
-\begin{exercise}[Asymptotic Ratio of Consecutive Fibonacci Numbers]
+\begin{exercise}[The Quotients of Consecutive Fibonacci Numbers]
 \label{exc:golden_ratio_part2}
-Let $\mathcal{F}_{0,1} = (F_0, F_1, F_2, \dots) \in \Fib$ be the classical Fibonacci sequence. Assuming that the limit
-\[
-L := \lim_{n \to \infty} \frac{F_n}{F_{n-1}}
-\]
-exists and is non-zero, compute its exact value.
-\exinfo{This exercise is Problem 3 of Problem Sheet 1, Linear Algebra I, Autumn Semester 2025. Taken from Dr.~Menny Akka Ginosar's notes on Fibonacci sequences.}
+Let $(a_0, a_1, a_2, \dots)$ be the classical Fibonacci sequence.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Suppose we already know that the limit
+    \[
+    L := \lim_{n \to \infty} \frac{a_{n+1}}{a_n}
+    \]
+    exists and is not zero. Compute $L$ from the Fibonacci rule.
+    \item Use \cref{thm:binet_formula} to show that the limit does exist.
+\end{enumerate}
+\exinfo{Problem Sheet 1, Problem 3, after Dr.~Menny Akka Ginosar's notes on Fibonacci sequences.}
 \exsol{sol:golden_ratio_part2}
 \end{exercise}
 
-Finally, we can represent the recurrence relation using the language of matrices. Defining a vector $v_n := \left(\begin{smallmatrix} a_{n+1} \\ a_n \end{smallmatrix}\right)$, the relation $a_{n+1} = a_n + a_{n-1}$ can be written as:
-\begin{equation}
-\begin{pmatrix} a_{n+1} \\ a_n \end{pmatrix} = \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} a_n \\ a_{n-1} \end{pmatrix} \implies v_n = \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}^n \begin{pmatrix} a_1 \\ a_0 \end{pmatrix}
-\end{equation}
-This formulation shows that the behavior of the sequence is entirely governed by the powers of the matrix $M := \left(\begin{smallmatrix} 1 & 1 \\ 1 & 0 \end{smallmatrix}\right)$. It is the shift map of \eqref{eq:shift_in_coordinates} written in the reversed coordinates $\left(\begin{smallmatrix} a_{n+1} \\ a_n \end{smallmatrix}\right)$, so by \cref{prop:eigenvectors_shift} its eigenvalues are again $\varphi$ and $\psi$.
-
-\begin{exercise}[Further Problems on Fibonacci Sequences and the Golden Ratio]
-\label{exc:ch1_list}
-\begin{enumerate}
-    \item \textbf{General Formula:} Find an explicit formula for the general Fibonacci sequence $\mathcal{F}_{a_0, a_1}$ that depends only on the initial values $a_0, a_1$ and the index $n$.
-    \item \textbf{The Shift Operator:} Let $S: \Fib \to \Fib$ be the shift map defined by $S(a_0, a_1, \dots) = (a_1, a_2, \dots)$. Formally, verify that $S$ is a \textit{linear map}.
-    \item \textbf{Golden Ratio Continued Fraction:} Consider $\varphi = \frac{1+\sqrt{5}}{2}$.
-        \[
-        \left.
-        \begin{aligned}
-        \varphi
-        = 1+\cfrac{1}{\,1+\cfrac{1}{\,1+\cfrac{1}{\,1+\cfrac{1}{\,1+\cdots}}}}
-        \end{aligned}
-        \qquad
-        \right\}
-        \qquad
-        \left.
-        \begin{aligned}
-        &\text{what is actually}\\
-        &\text{the meaning of}\\
-        &\text{this?}
-        \end{aligned}
-        \right.
-        \]
-    \item \textbf{Non-existence of Arithmetic Fibonacci Sequences:} Complete the details to show that no Fibonacci sequence $\mathcal{F}_{a_0, a_1}$ (except for the trivial zero sequence) can be an arithmetic sequence.
-    \item \textbf{Convergence:} For the classical Fibonacci sequence $\mathcal{F}_{0,1} = (a_0, a_1, a_2, \dots)$, calculate the limit
-    \[
-        \lim_{n \to \infty} \frac{a_n}{a_{n-1}},
-    \]
-    whose numerical behaviour is plotted in \cref{fig:fib_ratio_to_phi}.
-    \item \textbf{Cassini's Identity:} Show that $a_{n+1} a_{n-1} - a_n^2 = (-1)^n$ for all $n \ge 1$. \exhint[Hint (Prof. Biran)]{Use the determinant of the matrix $M^n$.}
-\end{enumerate}
-\exinfo{This exercise is taken from Prof.~Biran's handwritten lecture notes.}
-\exsol[Solution to \textbf{(a)}]{sol:ch1_list_a}
-\exsol[Solution to \textbf{(b)}]{sol:shift_is_linear_b}
-\exsol[Solution to \textbf{(c)}]{sol:ch1_list_c}
-\exsol[Solution to \textbf{(d)}]{sol:ch1_list_d}
-\exsol[Solution to \textbf{(e)}]{sol:ch1_list_e}
-\exsol[Solution to \textbf{(f)}]{sol:ch1_list_f}
+\begin{exercise}[The Golden Ratio as a Continued Fraction]
+\label{exc:ch1_continued_fraction}
+What is the meaning of the following equation, and why does it hold?
+\[
+\varphi = 1+\cfrac{1}{\,1+\cfrac{1}{\,1+\cfrac{1}{\,1+\cfrac{1}{\,1+\cdots}}}}
+\]
+\exsol{sol:ch1_continued_fraction}
 \end{exercise}
 
-% Creator: Opus 5
-\subsection{Solutions to the Exercises}
-\label{sec:solutions_fibonacci}
-
-\begin{exercisesolution}[Proof of \cref{exc:shift_is_linear}, also \cref{exc:ch1_list} \textbf{(b)}]
-\label{sol:shift_is_linear_b}
-Let $\mathcal{A} = (a_0, a_1, a_2, \dots)$ and $\mathcal{B} = (b_0, b_1, b_2, \dots)$ be in $\Fib$ and let $\alpha \in \mathbb{R}$. Both operations on $\Fib$ are term-wise, and the shift acts on each term separately, so the two axioms of \cref{def:linear_map_fib} are read off directly:
+Finally, the Fibonacci rule can be written with a matrix. We collect two consecutive terms in a column, $v_n := \left(\begin{smallmatrix} a_{n+1} \\ a_n \end{smallmatrix}\right)$. The rule $a_{n+1} = a_n + a_{n-1}$ then says that every step multiplies this column by the same matrix,
 \[
-    S(\mathcal{A} + \mathcal{B}) = S(a_0 + b_0, \, a_1 + b_1, \, \dots) = (a_1 + b_1, \, a_2 + b_2, \, \dots) = S(\mathcal{A}) + S(\mathcal{B}),
+v_n = \begin{pmatrix} a_{n+1} \\ a_n \end{pmatrix} = \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} a_n \\ a_{n-1} \end{pmatrix} = M v_{n-1} \qquad \text{with } M := \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix},
 \]
+so after $n$ steps, we have $v_n = M^n v_0$. This is the shift map of \eqref{eq:shift_in_coordinates} with the two coordinates in the opposite order. The question about the $n$-th Fibonacci number has become a question about the $n$-th power of a matrix, and the eigenvectors of \cref{prop:eigenvectors_shift} are the key to such powers. In \cref{ch:eigenvalues}, this idea answers the same question for many other matrices.
+
+\begin{exercise}[Cassini's Identity]
+\label{exc:ch1_cassini}
+Let $(a_0, a_1, a_2, \dots)$ be the classical Fibonacci sequence. Show that
 \[
-    S(\alpha \mathcal{A}) = S(\alpha a_0, \, \alpha a_1, \, \dots) = (\alpha a_1, \, \alpha a_2, \, \dots) = \alpha \, S(\mathcal{A}).
+a_{n+1} a_{n-1} - a_n^2 = (-1)^n \qquad \text{for all } n \ge 1.
 \]
-Both computations use \cref{prop:fib_closure} implicitly, in that the sequences $\mathcal{A} + \mathcal{B}$ and $\alpha \mathcal{A}$ are again in $\Fib$, so that $S$ may be applied to them at all.
-\end{exercisesolution}
+\exhint[Hint (Prof. Biran)]{Use induction on $n$. If determinants are known (\cref{ch:determinants}), there is also a short proof with the determinant of the matrix $M^n$.}
+\exsol{sol:ch1_cassini}
+\end{exercise}
 
-\begin{exercisesolution*}[Solution of \cref{exc:ch1_list} \textbf{(a)}]
-\label{sol:ch1_list_a}
-This is also Problem~1 of Problem Sheet~1, \cref{exc:golden_ratio_part1} \textbf{(b)}, whose solution is on \cpageref{sol:golden_ratio_part1}.
-We repeat the derivation of \cref{thm:binet_formula} with $\mathcal{F}_{0,1}$ replaced by an arbitrary $\mathcal{F}_{a_0, a_1}$. By \cref{cor:fib_linear_combination} we look for $\alpha, \beta \in \mathbb{R}$ with $\alpha \cdot \mathcal{F}_{1,\varphi} + \beta \cdot \mathcal{F}_{1,\psi} = \mathcal{F}_{a_0, a_1}$, and comparing the terms with $n = 0$ and $n = 1$ gives
-\[
-\begin{cases}
-    \alpha + \beta = a_0, \\
-    \alpha \varphi + \beta \psi = a_1.
-\end{cases}
-\]
-Substituting $\beta = a_0 - \alpha$ into the second equation gives $\alpha(\varphi - \psi) = a_1 - a_0 \psi$, and since $\varphi - \psi = \sqrt{5} \neq 0$,
-\[
-    \alpha = \frac{a_1 - a_0 \psi}{\sqrt{5}}, \qquad \beta = a_0 - \alpha = \frac{a_0 \varphi - a_1}{\sqrt{5}}.
-\]
-Reading off the $n$-th term, the general Fibonacci sequence $\mathcal{F}_{a_0, a_1} = (\alpha_0, \alpha_1, \alpha_2, \dots)$ satisfies
-\[
-    \alpha_n = \frac{1}{\sqrt{5}} \left( (a_1 - a_0 \psi) \, \varphi^n - (a_1 - a_0 \varphi) \, \psi^n \right) \qquad \text{for all } n \ge 0.
-\]
-Two checks. For $a_0 = 0$ and $a_1 = 1$ this collapses to $\frac{1}{\sqrt{5}}(\varphi^n - \psi^n)$, which is Binet's formula. For $a_0 = 1$ and $a_1 = 0$ it gives $\frac{1}{\sqrt{5}}(\varphi \psi^n - \psi \varphi^n)$, whose values at $n = 0$ and $n = 1$ are $\frac{\varphi - \psi}{\sqrt{5}} = 1$ and $\frac{\varphi\psi - \psi\varphi}{\sqrt{5}} = 0$, as they must be.
-\end{exercisesolution*}
-
-\begin{exercisesolution*}[Solution of \cref{exc:ch1_list} \textbf{(c)}]
-\label{sol:ch1_list_c}
-The displayed expression is not a finite computation, so it has to be given a meaning, and the standard one is as a limit. Define a sequence by
-\[
-    x_1 := 1, \qquad x_{n+1} := 1 + \frac{1}{x_n},
-\]
-so that $x_n$ is the continued fraction truncated after $n$ layers, and read the infinite fraction as $\lim_{n \to \infty} x_n$, provided that limit exists.
-
-Two things then have to be said. First, \emph{if} the limit $x$ exists, it is $\varphi$: every $x_n \ge 1$, so $x \ge 1 > 0$, and passing to the limit in the recursion gives $x = 1 + \frac{1}{x}$, that is, $x^2 = x + 1$. That is exactly the equation of \cref{lem:geometric_fibonacci}, whose roots are $\varphi$ and $\psi$; since $\psi < 0$ and $x > 0$, we get $x = \varphi$.
-
-Second, the limit does exist, and the reason is this chapter's own subject. Starting from $x_1 = 1 = a_2/a_1$, an induction gives
-\[
-    x_n = \frac{a_{n+1}}{a_n},
-\]
-because $1 + \frac{a_n}{a_{n+1}} = \frac{a_{n+1} + a_n}{a_{n+1}} = \frac{a_{n+2}}{a_{n+1}}$ by the recurrence. So, the convergents of the continued fraction are precisely the ratios of consecutive Fibonacci numbers, and part \textbf{(e)} below shows that these converge to $\varphi$.
-
-The meaning of the picture, then, is that the golden ratio is the number whose continued fraction expansion consists of nothing but $1$'s, and that its convergents are the Fibonacci quotients plotted in \cref{fig:fib_ratio_to_phi}.
-\end{exercisesolution*}
-
-\begin{exercisesolution}[Solution of \cref{exc:ch1_list} \textbf{(d)}]
-\label{sol:ch1_list_d}
-Let $\mathcal{F}_{a_0, a_1} = (\alpha_0, \alpha_1, \alpha_2, \dots)$ be a Fibonacci sequence which is also arithmetic, say with common difference $d$, so that $\alpha_n - \alpha_{n-1} = d$ for all $n \ge 1$. For $n \ge 2$ the Fibonacci recurrence gives $\alpha_n - \alpha_{n-1} = \alpha_{n-2}$, and comparing the two expressions yields
-\[
-    \alpha_{n-2} = d \qquad \text{for all } n \ge 2,
-\]
-that is, $\alpha_m = d$ for every $m \ge 0$: the sequence is constant. Now impose the recurrence once on this constant sequence: $d = \alpha_2 = \alpha_1 + \alpha_0 = d + d$, so $d = 0$ and $\mathcal{F}_{a_0,a_1} = \mathcal{F}_{0,0}$.
-
-Conversely, $\mathcal{F}_{0,0}$ is arithmetic, with $d = 0$. So, the zero sequence is the only arithmetic Fibonacci sequence, which is what the text asserts before \cref{lem:geometric_fibonacci}. Note that no growth estimate entered: the argument is finished by the single equation $d = d + d$, and it applies to sequences with negative terms just as well.
-\end{exercisesolution}
-
-\begin{exercisesolution*}[Solution of \cref{exc:ch1_list} \textbf{(e)}]
-\label{sol:ch1_list_e}
-Problem~3 of Problem Sheet~1, \cref{exc:golden_ratio_part2}, asks for the same limit, but may assume that it exists; that solution is on \cpageref{sol:golden_ratio_part2}.
-By \cref{thm:binet_formula}, for $n \ge 2$ (the quotient is undefined at $n = 1$, where $a_0 = 0$),
-\[
-    \frac{a_n}{a_{n-1}} = \frac{\varphi^n - \psi^n}{\varphi^{n-1} - \psi^{n-1}} = \varphi \cdot \frac{1 - (\psi/\varphi)^n}{1 - (\psi/\varphi)^{n-1}},
-\]
-where the second expression is obtained by dividing numerator and denominator by $\varphi^n$ and $\varphi^{n-1}$ respectively. Now $\left|\psi/\varphi\right| = \frac{|1 - \sqrt{5}|}{1 + \sqrt{5}} = \frac{\sqrt{5}-1}{\sqrt{5}+1} < 1$, so $(\psi/\varphi)^n \to 0$, and both the numerator and the denominator of the middle fraction tend to $1$. Note also that $a_{n-1} \neq 0$ for $n \ge 2$, so the quotient is defined. Consequently
-\[
-    \lim_{n \to \infty} \frac{a_n}{a_{n-1}} = \varphi = \frac{1 + \sqrt{5}}{2}.
-\]
-The oscillation visible in \cref{fig:fib_ratio_to_phi} is the sign of $(\psi/\varphi)^n$, which alternates, while its magnitude decays geometrically.
-\end{exercisesolution*}
-
-\begin{exercisesolution}[Solution of \cref{exc:ch1_list} \textbf{(f)}]
-\label{sol:ch1_list_f}
-\inlinemetanote{Uses later theory. The argument takes determinants and uses that the determinant is multiplicative, both from ch.\ 20. The dependency is inherited from the exercise rather than introduced here: Prof.~Biran's own hint is to use $\det(M^n)$. For a $2 \times 2$ matrix, $\det \left(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\right) = ad - bc$ and multiplicativity can both be checked by direct expansion, so nothing below is circular.}
-
-Write $M := \left(\begin{smallmatrix} 1 & 1 \\ 1 & 0 \end{smallmatrix}\right)$ as in the text. We first claim that
-\[
-    M^n = \begin{pmatrix} a_{n+1} & a_n \\ a_n & a_{n-1} \end{pmatrix} \qquad \text{for all } n \ge 1,
-\]
-where $(a_n)$ is the classical Fibonacci sequence $\mathcal{F}_{0,1}$. For $n = 1$ the right-hand side is $\left(\begin{smallmatrix} a_2 & a_1 \\ a_1 & a_0 \end{smallmatrix}\right) = \left(\begin{smallmatrix} 1 & 1 \\ 1 & 0 \end{smallmatrix}\right) = M$. Assuming the claim for $n$,
-\begin{align*}
-    M^{n+1} = M^n \cdot M
-    &= \begin{pmatrix} a_{n+1} & a_n \\ a_n & a_{n-1} \end{pmatrix} \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix} \\
-    &= \begin{pmatrix} a_{n+1} + a_n & a_{n+1} \\ a_n + a_{n-1} & a_n \end{pmatrix}
-     = \begin{pmatrix} a_{n+2} & a_{n+1} \\ a_{n+1} & a_n \end{pmatrix},
-\end{align*}
-using the recurrence twice, which is the claim for $n+1$.
-
-Now take determinants. The determinant is multiplicative, so $\det(M^n) = (\det M)^n$, and $\det M = 1 \cdot 0 - 1 \cdot 1 = -1$. Reading the determinant off the claim instead gives $a_{n+1} a_{n-1} - a_n^2$. Equating the two,
-\[
-    a_{n+1} a_{n-1} - a_n^2 = (-1)^n \qquad \text{for all } n \ge 1,
-\]
-which is Cassini's identity. For instance, $n = 6$ gives $a_7 a_5 - a_6^2 = 13 \cdot 5 - 8^2 = 65 - 64 = 1 = (-1)^6$.
-\end{exercisesolution}
-
-\begin{ainote}
-This is the only chapter that answers a question rather than building a theory,
-and everything in it is one move: replace a question about the single number
-$a_n$ by a question about the whole space $\Fib$ of sequences like it. That space
-is closed under addition and scaling (\cref{prop:fib_closure}), so a formula for
-two convenient sequences yields one for all of them. The convenient ones are the
-geometric sequences, and \cref{prop:eigenvectors_shift} says why they were not a
-lucky guess: they are exactly the sequences the shift map rescales. Every later
-chapter repeats the move with \qt{vector space}, \qt{basis}, \qt{linear map} and
-\qt{eigenvector} in place of the ad-hoc words used here.
-
-One caution about the text. The argument ruling out arithmetic Fibonacci
-sequences appeals to the difference $a_{n-2}$ \qt{growing}, which is not what
-makes it work: the displayed identities say the sequence is \emph{constant}, and
-a constant sequence obeys the recurrence only when $d = d + d$. No growth
-estimate enters, and the conclusion covers sequences with negative terms. This is
-\cref{exc:ch1_list} \textbf{(d)}; the details are in the solutions above.
-\end{ainote}
+\begin{lookback}
+We replaced a question about one number $a_n$ by a question about the whole space $\Fib$. This space is closed under addition and rescaling, so a formula for two of its sequences gives a formula for all of them. The two sequences for which a formula is easy to find are the geometric ones, and they are the eigenvectors of the shift map. The same steps return throughout this book in general form: vector spaces (\cref{ch:vector_spaces}), bases (\cref{ch:bases}), linear maps (\cref{ch:linear_maps}) and eigenvectors (\cref{ch:eigenvalues}). \Cref{ch:misc} looks at the Fibonacci sequences once more with these tools at hand.
+\end{lookback}
 
 \input{content/01-fibonacci-solutions.tex}
-
-

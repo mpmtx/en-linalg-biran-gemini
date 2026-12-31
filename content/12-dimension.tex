@@ -2,7 +2,7 @@
 \setcounter{theorem}{0}
 \setcounter{chapter}{11} % Sets chapter counter so the current chapter is 12
 
-\chapter{Dimension and Subspaces}
+\chapter{Dimension and Subspaces}\label{ch:dimension}
 In this chapter, we synthesize the fundamental results regarding finite-di\-men\-sional vector spaces and explore the relationship between a space and its subspaces through the lens of dimensionality.
 
 \begin{summary}[Properties of Finite-Dimensional Spaces]
@@ -118,7 +118,7 @@ Compute the dimension and find an explicit basis for each of the following vecto
     \]
     \item The space of matrices $A \in \M_{n \times n}(\mathbb{F}_2)$ such that the sum of the columns of $A$ is the zero vector in $\mathbb{F}_2^n$.
 \end{enumerate}
-\exinfo{This exercise is Problem 1 of Problem Sheet 8, Linear Algebra I, Autumn Semester 2025.}
+\exinfo{Problem Sheet 8, Problem 1.}
 \exsol{sol:matrix_subspaces_dimension_bases}
 \end{exercise}
 
@@ -137,7 +137,7 @@ v_4 = \begin{pmatrix} 0 \\ 2 \\ 1 \\ 1 \end{pmatrix}.
     \item Find all possible subsets of $\{v_1, v_2, v_3, v_4\}$ that form a basis of $W$. How many such bases are there?
 \end{enumerate}
 \exhint[Official Hint]{For part \textbf{(b)}, if $\dim W = 3$, find a non-zero normal vector $n = (n_1, n_2, n_3, n_4)\transp \in \mathbb{R}^4$ orthogonal to all $w \in W$ (i.e., $\sum_{i=1}^4 n_i w_i = 0$ for all $w \in W$). Then $W$ is described by the single equation $n_1 x_1 + n_2 x_2 + n_3 x_3 + n_4 x_4 = 0$.}
-\exinfo{This exercise is Problem 2 of Problem Sheet 8, Linear Algebra I, Autumn Semester 2025.}
+\exinfo{Problem Sheet 8, Problem 2.}
 \exsol{sol:subspace_dimension_equations_basis_selection}
 \end{exercise}
 
@@ -157,7 +157,7 @@ Determine an explicit basis and the dimension of each of the following vector sp
     \item The space $V := \{(z, w) \in \mathbb{C}^2 \mid z + iw = 0\}$ viewed as a vector space over $\mathbb{C}$.
     \item The same space $V = \{(z, w) \in \mathbb{C}^2 \mid z + iw = 0\}$ viewed as a vector space over $\mathbb{R}$.
 \end{enumerate}
-\exinfo{This exercise is Problem 3 of Problem Sheet 8, Linear Algebra I, Autumn Semester 2025.}
+\exinfo{Problem Sheet 8, Problem 3.}
 \exsol{sol:bases_dimensions_various_spaces}
 \end{exercise}
 
@@ -167,7 +167,7 @@ Let $K$ be a field, fix the polynomial $g(X) := X + 5 \in K[X]$, and let $d \ge 
 \[
 W := \{h \in K[X] \mid \deg(h) \le d \text{ and } \exists f \in K[X] \text{ such that } h = g \cdot f\} \subseteq K[X]_d.
 \]
-\exinfo{This exercise is Problem 4 of Problem Sheet 8, Linear Algebra I, Autumn Semester 2025.}
+\exinfo{Problem Sheet 8, Problem 4.}
 \exsol{sol:polynomials_linear_factor_dimension}
 \end{exercise}
 
@@ -178,7 +178,7 @@ Determine an explicit basis and compute the dimension of the real vector space
 V := \left\{ f \colon \mathbb{R} \to \mathbb{R} \;\middle|\; f \text{ is twice differentiable and } f'' + f = 0 \right\}.
 \]
 \exhint[Official Hint]{Recall from analysis that the only continuous solution to the initial value problem $y'' + y = 0$ with $y(0) = 0$ and $y'(0) = 0$ is the identically zero function $y \equiv 0$. Consider evaluating functions and their first derivatives at $0$.}
-\exinfo{This exercise is Problem 5 of Problem Sheet 8, Linear Algebra I, Autumn Semester 2025.}
+\exinfo{Problem Sheet 8, Problem 5.}
 \exsol{sol:harmonic_ode_solution_space}
 \end{exercise}
 
@@ -188,7 +188,7 @@ Suppose that $\{v_1, \dots, v_m\}$ is a linearly independent subset of a vector 
 \[
 \dim \Sp(v_1 + w, v_2 + w, \dots, v_m + w) \ge m - 1.
 \]
-\exinfo{This exercise is Problem 4 of Problem Sheet 9, Linear Algebra I, Autumn Semester 2025.}
+\exinfo{Problem Sheet 9, Problem 4.}
 \exsol{sol:shifted_span_dimension}
 \end{exercise}
 
@@ -204,7 +204,7 @@ be a sequence of nested linear subspaces.
     \item Is this necessarily true if $V$ is infinite-di\-men\-sional?
     \item Assume that $V$ is infinite-di\-men\-sional and that $\dim U_n \ge 1$ for all $n \in \mathbb{N}$. What can you say about $\bigcap_{n=0}^\infty U_n$? Can this intersection be $\{0\}$?
 \end{enumerate}
-\exinfo{This exercise is Problem 6 of Problem Sheet 9, Linear Algebra I, Autumn Semester 2025.}
+\exinfo{Problem Sheet 9, Problem 6.}
 \exsol{sol:descending_chains_subspaces}
 \end{exercise}
 

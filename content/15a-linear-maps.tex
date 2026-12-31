@@ -2,7 +2,7 @@
 \setcounter{theorem}{0}
 
 \setcounter{chapter}{14} % Sets chapter counter so the current chapter is 15
-\chapter{Linear Maps}
+\chapter{Linear Maps}\label{ch:linear_maps}
 
 % ---------------------------------------------------------------------------
 % Provenance of the prose in this file.
@@ -42,7 +42,6 @@ Prove that a map $T: V \to W$ is linear if and only if for all $\alpha_1, \alpha
 \[
 T(\alpha_1 v_1 + \alpha_2 v_2) = \alpha_1 T(v_1) + \alpha_2 T(v_2).
 \]
-\exinfo{This exercise is taken from Prof.~Biran's handwritten lecture notes.}
 \exsol{sol:linearity_criterion}
 \end{exercise}
 
@@ -57,7 +56,7 @@ S(v) & \text{if } v \in U, \\
 \end{cases}
 \]
 Is $T$ a linear map? Justify your answer.
-\exinfo{This exercise is Problem 2 of Problem Sheet 10, Linear Algebra I, Autumn Semester 2025.}
+\exinfo{Problem Sheet 10, Problem 2.}
 \exsol{sol:extending_linear_map_by_zero}
 \end{exercise}
 
@@ -71,7 +70,7 @@ Show that every additive map is automatically $\mathbb{Q}$-linear, so that
 \[
 \Hom_{\mathbb{Q}}(V, W) = \{f \colon V \to W \mid f \text{ is additive}\}.
 \]
-\exinfo{This exercise is Problem 7 of Problem Sheet 10, Linear Algebra I, Autumn Semester 2025.}
+\exinfo{Problem Sheet 10, Problem 7.}
 \exsol{sol:additive_maps_over_rationals}
 \end{exercise}
 
@@ -117,7 +116,7 @@ Let $b, c \in \mathbb{R}$ and let $\mathbb{R}[x]$ denote the space of polynomial
 T(p) := \left( 3p(4) + 5p'(6) + b p(1)p(2), \; \int_{-1}^2 x^3 p(x) \, dx + c (p(0))^2 \right)\transp.
 \]
 Show that $T$ is linear if and only if $b = c = 0$.
-\exinfo{This exercise is Problem 2 of Problem Sheet 9, Linear Algebra I, Autumn Semester 2025.}
+\exinfo{Problem Sheet 9, Problem 2.}
 \exsol{sol:polynomial_integral_eval_linear_map}
 \end{exercise}
 
@@ -129,7 +128,7 @@ Which of the following maps are linear?
     \item $f \colon \mathbb{R}^2 \to \mathbb{R}^3, \quad (x, y) \mapsto (x + y, 2xy, 0)$;
     \item $f \colon K^3 \to K^2, \quad (x, y, z) \mapsto (\alpha x + \beta y + \gamma z, \; \delta x + \varepsilon y + \eta z)$ for fixed constants $\alpha, \beta, \gamma, \delta, \varepsilon, \eta \in K$.
 \end{enumerate}
-\exinfo{This exercise is Multiple Choice Question 1 of Problem Sheet 9, Linear Algebra I, Autumn Semester 2025.}
+\exinfo{Problem Sheet 9, Multiple Choice Question 1.}
 \exsol{sol:identifying_linear_maps_mc}
 \end{exercise}
 
@@ -144,7 +143,7 @@ Which of the following linear maps is given by $x \mapsto A \cdot x$?
     \item $f \colon \mathbb{R}^2 \to \mathbb{R}^3, \quad f(x, y) = (2x + y, x, 2y)\transp$;
     \item $f \colon \mathbb{R}^3 \to \mathbb{R}^2, \quad f(x, y, z) = (2x + y, x + 2z)\transp$.
 \end{enumerate}
-\exinfo{This exercise is Multiple Choice Question 2 of Problem Sheet 9, Linear Algebra I, Autumn Semester 2025.}
+\exinfo{Problem Sheet 9, Multiple Choice Question 2.}
 \exsol{sol:matrix_map_mc}
 \end{exercise}
 
@@ -347,7 +346,6 @@ Let $T: V \to W$ be a linear map. Show that:
     \item if $W' \subseteq W$ is a linear subspace, then $T^{-1}(W') \subseteq V$ is a linear subspace, where $T^{-1}(W') := \{v \in V \mid T(v) \in W'\}$;
     \item both statements are generalisations of \cref{prop:kernel_image}. Explain why.
 \end{enumerate}
-\exinfo{This exercise is taken from Prof.~Biran's handwritten lecture notes.}
 \exsol{sol:images_preimages_subspaces}
 \end{exercise}
 
@@ -365,7 +363,7 @@ Let $f \colon V \to W$ be a linear map of vector spaces over $K$.
     \dim f^{-1}(W') = \dim \ker(f) + \dim\big(\Img(f) \cap W'\big).
     \]
 \end{enumerate}
-\exinfo{This exercise is Problem 5 of Problem Sheet 10, Linear Algebra I, Autumn Semester 2025.}
+\exinfo{Problem Sheet 10, Problem 5.}
 \exsol{sol:preimage_subspace_dimension_formula}
 \end{exercise}
 
@@ -442,7 +440,6 @@ Let $a, b \in K$ and $v_1, v_2 \in V$. Then
 \begin{exercise}[Isomorphism is an Equivalence Relation]
 \label{exc:iso_equivalence_relation}
 Show that $\cong$, that is, being isomorphic, defines an equivalence relation on the set of vector spaces over $K$.
-\exinfo{This exercise is taken from Prof.~Biran's handwritten lecture notes.}
 \exsol{sol:iso_equivalence_relation}
 \end{exercise}
 
@@ -677,7 +674,7 @@ Let $V, W$ be vector spaces over a field $K$ and let $T \colon V \to W$ be an is
     \item $T$ maps every spanning set of $V$ to a spanning set of $W$;
     \item $T$ maps every basis of $V$ to a basis of $W$.
 \end{enumerate}
-\exinfo{This exercise is Problem 6 of Problem Sheet 10, Linear Algebra I, Autumn Semester 2025.}
+\exinfo{Problem Sheet 10, Problem 6.}
 \exsol{sol:isomorphisms_preserve_structures}
 \end{exercise}
 
@@ -688,7 +685,7 @@ Let $V$ be a one-dimensional vector space over a field $K$, and let $T \in \Hom_
     \item Show that there exists a unique scalar $\lambda \in K$ such that $T(v) = \lambda v$ for all $v \in V$.
     \item Explain why any isomorphism $V \to K$ depends essentially on a choice of a basis of $V$, whereas there is a natural (canonical) isomorphism $\Hom_K(V, V) \cong K$ that does not depend on any choice of basis.
 \end{enumerate}
-\exinfo{This exercise is Problem 1 of Problem Sheet 10, Linear Algebra I, Autumn Semester 2025.}
+\exinfo{Problem Sheet 10, Problem 1.}
 \exsol{sol:one_dim_endomorphism_canonical_iso}
 \end{exercise}
 
@@ -696,7 +693,7 @@ Let $V$ be a one-dimensional vector space over a field $K$, and let $T \in \Hom_
 \label{exc:functionals_same_kernel_proportional}
 Let $V$ be a vector space over a field $K$. Suppose that $T_1, T_2 \in \Hom_K(V, K)$ are two linear functionals such that $\ker(T_1) = \ker(T_2)$. Show that there exists a scalar $c \in K$ such that $T_1 = c T_2$.
 \exhint[Official Hint]{If the common kernel is $V$, both maps are zero. If not, consider a one-dimensional complement of the kernel and use \cref{exc:one_dim_endomorphism_canonical_iso}.}
-\exinfo{This exercise is Problem 6 of Problem Sheet 11, Linear Algebra I, Autumn Semester 2025.}
+\exinfo{Problem Sheet 11, Problem 6.}
 \exsol{sol:functionals_same_kernel_proportional}
 \end{exercise}
 
@@ -707,7 +704,7 @@ Let $V$ be a vector space. A linear endomorphism $P \colon V \to V$ is called a 
     \item Show that for every projection $P$, its image $\Img(P)$ is a linear complement of its kernel $\ker(P)$ in $V$ (\cref{def:complement}), so that $V = \ker(P) \oplus \Img(P)$.
     \item Conversely, show that for any linear subspaces $W_1, W_2 \subseteq V$ such that $W_1$ is a complement of $W_2$ in $V$ ($V = W_1 \oplus W_2$, see \cref{def:complement}), there exists a unique projection $P \colon V \to V$ with $\ker(P) = W_1$ and $\Img(P) = W_2$.
 \end{enumerate}
-\exinfo{This exercise is Problem 4 of Problem Sheet 10, Linear Algebra I, Autumn Semester 2025.}
+\exinfo{Problem Sheet 10, Problem 4.}
 \exsol{sol:projections_and_complements}
 \end{exercise}
 
@@ -718,7 +715,7 @@ Suppose $V$ is a finite-di\-men\-sional vector space over $K$, and let $S, T, U 
 S \circ T \circ U = \id_V.
 \]
 Show that $T$ is invertible and that its inverse is given by $T^{-1} = U \circ S$.
-\exinfo{This exercise is Problem 2 of Problem Sheet 12, Linear Algebra I, Autumn Semester 2025.}
+\exinfo{Problem Sheet 12, Problem 2.}
 \exsol{sol:invertibility_three_map_composition}
 \end{exercise}
 
@@ -730,7 +727,7 @@ Let $V$ be a finite-di\-men\-sional vector space over a field $K$. Prove or disp
     \item For every endomorphism $f \colon V \to V$, its image $\Img(f)$ is a linear complement of its kernel $\ker(f)$ in $V$.
     \item There does not exist any linear map $T \colon \mathbb{R}^5 \to \mathbb{R}^5$ such that $\rank(T) = \dim \ker(T)$.
 \end{enumerate}
-\exinfo{This exercise is Problem 4 of Problem Sheet 12, Linear Algebra I, Autumn Semester 2025.}
+\exinfo{Problem Sheet 12, Problem 4.}
 \exsol{sol:endomorphism_properties_true_false}
 \end{exercise}
 
@@ -752,7 +749,7 @@ Let $T: V \to W$ and $S: W \to U$ be linear maps, where $U$, $V$ and $W$ are fin
     \item if $S$ is injective, then $\rank(S \circ T) = \rank(T)$;
     \item if $T$ is surjective, then $\rank(S \circ T) = \rank(S)$.
 \end{enumerate}
-\exinfo{This exercise is Problem 3 of Problem Sheet 10, Linear Algebra I, Autumn Semester 2025.}
+\exinfo{Problem Sheet 10, Problem 3.}
 \exsol{sol:rank_of_composition}
 \end{exercise}
 

@@ -14,17 +14,20 @@
 % original transcription.
 % ---------------------------------------------------------------------------
 
-\chapter{Maps}
+\chapter{Maps}\label{ch:maps}
 
-\subsection{Functions and their Domains}
+A map connects two sets: it assigns to every element of the first set an element of the second one. Most of linear algebra is about such connections. When we ask whether an equation $f(x) = b$ has a solution, and whether there is more than one, we ask about a property of the map $f$.
 
-\begin{definition}[Map / Function]
+This chapter introduces the general notions: the image of a map, injective and surjective maps, the inverse map and the composition of maps. Later, from \cref{ch:linear_maps} on, we study the maps that respect addition and scalar multiplication.
+
+\subsection{Maps and Their Domains}
+
+\begin{definition}[Map]
 \label{def:map}
-\defterm{map}\defterm{function}
-Let $X$ and $Y$ be sets. A map $f: X \to Y$ (also called a function or transformation) is an assignment that assigns to every element $x \in X$ a uniquely defined element $f(x) \in Y$. 
+Let $X$ and $Y$ be sets. A \newterm{map} (or \newterm{function}) $f \colon X \to Y$ assigns to every element $x \in X$ exactly one element $f(x) \in Y$. The set $X$ is called the \newterm{domain} of $f$, and the set $Y$ is called the \newterm{codomain} (or target) of $f$. The element $f(x)$ is called the \newterm[value of a map]{value} of $f$ at $x$.
 \end{definition}
 
-In accordance with this definition, we can visually distinguish between valid and invalid assignments. A function must assign exactly one output to each input in its domain.
+The words \qt{every} and \qt{exactly one} are important, as \cref{fig:what_is_a_map} shows.
 
 \begin{figure}[ht!]
   \centering
@@ -40,7 +43,7 @@ In accordance with this definition, we can visually distinguish between valid an
       \draw[->, thick, ThemeGreen] (0.25,-1) -- (2.75,-0.5);
       \node at (1.5,2.4) {$f$};
     \end{tikzpicture}
-    \caption{O.K.}
+\caption{a map}
     \label{fig:map_ok}
   \end{subfigure}%
   \hfill%
@@ -58,7 +61,7 @@ In accordance with this definition, we can visually distinguish between valid an
       \draw[->, thick] (0.25,-1) -- (2.75,-1.4);
       \node at (1.5,2.4) {$f$};
     \end{tikzpicture}
-    \caption{NOT O.K.}
+\caption{not a map}
     \label{fig:map_two_values}
   \end{subfigure}%
   \hfill%
@@ -75,121 +78,133 @@ In accordance with this definition, we can visually distinguish between valid an
       \draw[ThemeAccent, thick] (0,-1) circle (5.5pt);
       \node at (1.5,2.4) {$f$};
     \end{tikzpicture}
-    \caption{NOT O.K.}
+\caption{not a map}
     \label{fig:map_undefined}
   \end{subfigure}
-  \caption{Which assignments are maps. In \cref{fig:map_ok} every element of $X$ has exactly one arrow leaving it. In \cref{fig:map_two_values} the top element of $X$ is assigned two different values, so the value is not \textit{uniquely defined}. In \cref{fig:map_undefined} the circled element of $X$ is assigned no value at all, so $f$ is not defined on \textit{every} element of $X$.}
+\caption{Only the first of these assignments is a map. In \cref{fig:map_two_values}, the top element of $X$ has two values. In \cref{fig:map_undefined}, the circled element of $X$ has no value.}
   \label{fig:what_is_a_map}
 \end{figure}
-
-Informally, a map turns inputs into outputs:
-\[
-\text{Input} \in X \; \xrightarrow{\ f\ } \; \text{output} \in Y .
-\]
-
-$X$ is called the \textit{domain of definition} of $f$. 
-$Y$ is called the \textit{target} (or target domain) of $f$.
 
 \begin{definition}[Equality of Functions]
 \label{def:equality_of_functions}
 \defterm{equality of functions}
-Two functions $f: X \to Y$ and $g: X' \to Y'$ are equal if they have the same domain of definition ($X' = X$), the same target ($Y' = Y$), and for all $x \in X$, we have $f(x) = g(x)$.
+Two maps $f \colon X \to Y$ and $g \colon X' \to Y'$ are equal if they have the same domain, $X = X'$, the same codomain, $Y = Y'$, and the same values, that is, $f(x) = g(x)$ for all $x \in X$.
 \end{definition}
 
-Sometimes a function is given by a formula, and sometimes it is not. Be careful: providing just a formula is often mathematically insufficient.
+Hence, a formula alone does not describe a map. We also have to say what the domain and the codomain are.
 
-\begin{example}[Specifying Domain and Target]
-\textbf{Bad notation:} $f(x) = x^2$. (What are the domain and target?)
-
-\textbf{O.K. notation:} Let $X := \{x \in \mathbb{R} \mid 0 \le x\}$. Define $f: X \to \mathbb{R}$ by $f(x) = x^2$.
+\begin{example}[Specifying Domain and Codomain]
+The formula $f(x) = x^2$ does not tell us for which $x$ it is meant. Let $X := \{x \in \mathbb{R} \mid x \ge 0\}$. Then
+\[
+f \colon X \to \mathbb{R}, \qquad f(x) := x^2,
+\]
+is a map. The map $g \colon \mathbb{R} \to \mathbb{R}$ with $g(x) := x^2$ has the same formula, but it is a different map, because its domain is larger.
 \end{example}
 
-\begin{example}[Student Database Function]
-Let $X = \{x \in \mathbb{Z} \mid x \ge 0\}$ and let $Y$ be the set of family names. We might try to define a map $g: X \to Y$ by setting $g(x)$ to be the family name of the student at ETH whose student number is $x$.
+A map does not have to be given by a formula at all.
 
-This $g$ is \textbf{not} defined! What is $g(0)$? What is $g(10^{10})$? There are no students with these IDs. 
+\begin{example}[A Student Database]
+Let $X := \{x \in \mathbb{Z} \mid x \ge 0\}$, and let $Y$ be the set of all family names. We would like to define a map $g \colon X \to Y$ by saying that $g(x)$ is the family name of the student with the student number $x$. This does not work, because $g$ would have no value at most numbers $x$: there is no student with the number $0$ or $10^{10}$, for example.
 
-To fix this, we could define $Y' = Y \cup \{\text{ERROR!}\}$ and introduce a rigorous function $h: X \to Y'$ given by:
+We can repair this by enlarging the codomain. Let $Y' := Y \cup \{\text{error}\}$ and define $h \colon X \to Y'$ by
 \[
-h(x) = 
-\begin{cases} 
-\text{family name} & \text{if a student with student no. } x \text{ exists} \\
-\text{ERROR!} & \text{otherwise}
+h(x) :=
+\begin{cases}
+\text{the family name of the student with the number } x & \text{if there is such a student}, \\
+\text{error} & \text{otherwise}.
 \end{cases}
 \]
 \end{example}
 
-\begin{remark}
-\textbf{Notation:} We frequently use the barred arrow ($\mapsto$) to denote how individual elements are mapped. For example, $f: X \to Y, X \ni x \mapsto f(x) \in Y$. 
-Concretely: $f: \mathbb{R} \to \mathbb{R}, \mathbb{R} \ni x \mapsto x^5 \in \mathbb{R}$.
-\end{remark}
+\begin{notation}
+The arrow $\mapsto$ describes what happens to a single element. For example,
+\[
+f \colon \mathbb{R} \to \mathbb{R}, \qquad x \mapsto x^5,
+\]
+is the map with $f(x) = x^5$ for all $x \in \mathbb{R}$.
+\end{notation}
 
 \subsection{Images and Restrictions}
 
 \begin{definition}[Image of a Map]
 \label{def:image_of_map}
-\defterm{image of a map}
-Let $f: X \to Y$ be a map. The \textit{image} of $f$ is the set:
+The \newterm[image of a map]{image} of a map $f \colon X \to Y$ is the set of all its values,
 \[
-f(X) := \{y \in Y \mid \exists x \in X \text{ such that } f(x) = y\}
+f(X) := \{y \in Y \mid \text{there is an } x \in X \text{ with } f(x) = y\} = \{f(x) \mid x \in X\}.
 \]
-(sometimes written as $\text{image}(f)$). Clearly, $f(X) \subseteq Y$.
+It is a subset of the codomain $Y$ and is also denoted by $\Img(f)$.
 \end{definition}
+
+The image can be smaller than the codomain. For example, the image of the map $\mathbb{R} \to \mathbb{R}$, $x \mapsto x^2$ is the set of all real numbers $y \ge 0$.
 
 \begin{definition}[Restriction and Extension]
 \label{def:restriction}
-\defterm{restriction}\defterm{extension}
-Let $f: X \to Y$ be a map, and let $A \subseteq X$ be a subset. We can define a new map $f|_A: A \to Y$, called the \textit{restriction} of $f$ to $A$, simply by $f|_A(x) := f(x)$ for all $x \in A$.
-Conversely, $f$ is called an \textit{extension} of $f|_A$.
+Let $f \colon X \to Y$ be a map, and let $A \subseteq X$. The \newterm{restriction} of $f$ to $A$ is the map
+\[
+f|_A \colon A \to Y, \qquad f|_A(x) := f(x).
+\]
+Conversely, $f$ is called an \newterm{extension} of $f|_A$.
 \end{definition}
 
-\subsection{Some Standard Maps}
+The restriction follows the same rule as $f$, but it forgets the elements of $X$ outside of $A$.
 
-\begin{example}[Standard Maps]
-\begin{enumerate}
-    \item \textbf{Identity Map:} $\id: X \to X$ (sometimes denoted $\id_X$), defined by $\id(x) = x$ for all $x \in X$.
-    \item \textbf{Constant Map:} $f: X \to Y$. Choose a fixed $y_0 \in Y$. Then $f(x) = y_0$ for all $x \in X$.
-    \item \textbf{Characteristic Function:} Let $A \subseteq X$. The characteristic function on $A$, written $\mathbf{1}_A: X \to \mathbb{R}$ (and also $\chi_A$), is defined as:
+Some maps occur so often that they have names.
+
+\begin{example}[Four Standard Maps]
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item The \newterm{identity} of a set $X$ is the map $\id_X \colon X \to X$ with $\id_X(x) := x$. If the set is clear, we write $\id$.
+    \item A \newterm{constant map} $f \colon X \to Y$ has the same value everywhere: there is a fixed $y_0 \in Y$ with $f(x) = y_0$ for all $x \in X$.
+    \item Let $A \subseteq X$. The \newterm{characteristic function} of $A$ is the map
     \[
+    \mathbf{1}_A \colon X \to \mathbb{R}, \qquad
     \mathbf{1}_A(x) :=
     \begin{cases}
-    1 & \text{if } x \in A \\
-    0 & \text{if } x \notin A
+    1 & \text{if } x \in A, \\
+    0 & \text{if } x \notin A.
     \end{cases}
     \]
-    \item \textbf{Projections:} Given a Cartesian product $X_1 \times X_2$, the standard projection maps are:
+    Some books write $\chi_A$ instead of $\mathbf{1}_A$.
+    \item The \newterm[projection!of a Cartesian product]{projections} of a Cartesian product $X_1 \times X_2$ pick one of the two entries of a pair:
     \begin{align*}
-    \pi_1&: X_1 \times X_2 \to X_1, \quad (x_1, x_2) \mapsto x_1 \\
-    \pi_2&: X_1 \times X_2 \to X_2, \quad (x_1, x_2) \mapsto x_2
+    \pi_1 &\colon X_1 \times X_2 \to X_1, \quad (x_1, x_2) \mapsto x_1, \\
+    \pi_2 &\colon X_1 \times X_2 \to X_2, \quad (x_1, x_2) \mapsto x_2.
     \end{align*}
 \end{enumerate}
 \end{example}
 
-\subsection{Injectivity, Surjectivity, Bijectivity}
+\subsection{Injective, Surjective and Bijective Maps}
 
-\begin{definition}[Injectivity, Surjectivity, and Bijectivity]
+Let $f \colon X \to Y$ be a map, and let $y$ be an element of the codomain. How many solutions $x \in X$ does the equation $f(x) = y$ have? There can be none, exactly one or several. The following three properties of $f$ say something about the number of solutions for \emph{all} $y$.
+
+\begin{definition}[Injectivity, Surjectivity and Bijectivity]
 \label{def:injective_surjective_bijective}
 Let $f: X \to Y$ be a map.
-\begin{enumerate}
-    \item We say $f$ is \newterm{injective} if $\forall x_1, x_2 \in X$, $f(x_1) = f(x_2) \implies x_1 = x_2$. (Equivalently, by contrapositive: $x_1 \ne x_2 \implies f(x_1) \ne f(x_2)$).
-    \item We say $f$ is \newterm{surjective} if $\forall y \in Y, \exists x \in X$ such that $f(x) = y$. (Equivalently: $f(X) = Y$).
-    \item We say $f$ is \newterm{bijective} (or a \newterm{bijection}) if $f$ is both injective and surjective. (Equivalently: $\forall y \in Y, \exists! x \in X : f(x) = y$).
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item $f$ is called \newterm{injective} if different elements of $X$ have different values. In other words, for all $x_1, x_2 \in X$, the equality $f(x_1) = f(x_2)$ implies $x_1 = x_2$.
+    \item $f$ is called \newterm{surjective} if every element of $Y$ is a value of $f$. In other words, for every $y \in Y$, there is an $x \in X$ with $f(x) = y$.
+    \item $f$ is called \newterm{bijective}, or a \newterm{bijection}, if $f$ is both injective and surjective.
 \end{enumerate}
 \end{definition}
 
-\begin{example}[Injective and Surjective Squaring Functions]
-Consider variations of the squaring function, which explicitly demonstrate the importance of the chosen domain and target:
-\begin{itemize}
-    \item $f: \mathbb{R} \to \mathbb{R}, f(x) = x^2$. Not injective (e.g., $f(2) = f(-2)$). Not surjective (no real $x$ maps to $-1$).
-    \item $f: \mathbb{R}_{\ge 0} \to \mathbb{R}, f(x) = x^2$. Injective, but not surjective.
-    \item $f: \mathbb{R}_{\ge 0} \to \mathbb{R}_{\ge 0}, f(x) = x^2$. Bijective.
-\end{itemize}
+In terms of the equation $f(x) = y$, this means: $f$ is injective if there is at most one solution for every $y \in Y$, surjective if there is at least one, and bijective if there is exactly one. Moreover, $f$ is surjective if and only if its image is the whole codomain, $f(X) = Y$.
+
+The two sentences in \textbf{(a)} say the same, because the second one is the contrapositive of \qt{if $x_1 \ne x_2$, then $f(x_1) \ne f(x_2)$} (\cref{prop:contrapositive}). In proofs, the second one is usually more convenient, because it starts with an equality.
+
+\begin{example}[Squaring on Different Sets]
+\label{ex:squaring_maps}
+The following three maps have the same formula, but different properties. Let $\mathbb{R}_{\ge 0} := \{x \in \mathbb{R} \mid x \ge 0\}$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item The map $\mathbb{R} \to \mathbb{R}$, $x \mapsto x^2$ is not injective, because $2$ and $-2$ have the same value. It is not surjective either, because $-1$ is not a square.
+    \item The map $\mathbb{R}_{\ge 0} \to \mathbb{R}$, $x \mapsto x^2$ is injective, because two non-negative numbers with the same square are equal. It is not surjective.
+    \item The map $\mathbb{R}_{\ge 0} \to \mathbb{R}_{\ge 0}$, $x \mapsto x^2$ is bijective, because every number $y \ge 0$ has exactly one non-negative square root.
+\end{enumerate}
 \end{example}
+
+A bijective map can be reversed: every $y \in Y$ comes from exactly one $x \in X$, so we can go back from $y$ to $x$.
 
 \begin{definition}[Inverse Map]
 \label{def:inverse_map}
-\defterm{inverse map}
-Let $f: X \to Y$ be a bijection. The \textit{inverse map} $f^{-1}: Y \to X$ is the map that assigns to every $y \in Y$ the unique $x \in X$ such that $f(x) = y$.
+Let $f \colon X \to Y$ be a bijection. The \newterm{inverse map} $f^{-1} \colon Y \to X$ assigns to every $y \in Y$ the unique $x \in X$ with $f(x) = y$.
 \end{definition}
 
 \begin{figure}[ht!]
@@ -227,26 +242,27 @@ Let $f: X \to Y$ be a bijection. The \textit{inverse map} $f^{-1}: Y \to X$ is t
         \node at (1.5, 2) {\Large $f^{-1}$};
     \end{scope}
 \end{tikzpicture}
-\caption{A bijection $f$ and its inverse $f^{-1}$. Because $f$ is bijective, every $y \in Y$ is hit by exactly one $x \in X$, so reversing every arrow again produces a map.}
+\caption{A bijection $f$ and its inverse map $f^{-1}$. Reversing the arrows gives a map again, because every element of $Y$ is hit by exactly one arrow.}
 \label{fig:inverse_map}
 \end{figure}
 
-\begin{example}[Inverse of Squaring Function]
-For the bijection $f: \mathbb{R}_{\ge 0} \to \mathbb{R}_{\ge 0}$ with $f(x) = x^2$, the inverse map is $f^{-1}: \mathbb{R}_{\ge 0} \to \mathbb{R}_{\ge 0}$, strictly defined by $f^{-1}(y) = \sqrt{y}$.
+\begin{example}[The Square Root]
+The inverse map of the bijection $f \colon \mathbb{R}_{\ge 0} \to \mathbb{R}_{\ge 0}$, $x \mapsto x^2$ is the square root, $f^{-1}(y) = \sqrt{y}$.
 \end{example}
 
 \subsection{Composition of Maps}
 
+If the values of a first map lie in the domain of a second one, then we can apply the two maps one after the other.
+
 \begin{definition}[Composition]
 \label{def:composition}
-\defterm{composition}
-Let $f: X \to Y$ and $g: Y \to Z$ be maps. The composition $g \circ f: X \to Z$ is defined by:
+Let $f \colon X \to Y$ and $g \colon Y \to Z$ be maps. The \newterm{composition} of $f$ and $g$ is the map
 \[
-(g \circ f)(x) := g(f(x))
+g \circ f \colon X \to Z, \qquad (g \circ f)(x) := g(f(x)).
 \]
 \end{definition}
 
-On elements, the composition is simply the two assignments performed one after the other:
+In $g \circ f$ (read \qt{$g$ after $f$}), the map on the right is applied first:
 \[
 \begin{tikzcd}[column sep=large]
 x \arrow[r, mapsto, "f"] & f(x) \arrow[r, mapsto, "g"] & g(f(x))
@@ -254,71 +270,46 @@ x \arrow[r, mapsto, "f"] & f(x) \arrow[r, mapsto, "g"] & g(f(x))
 \]
 
 \begin{example}[Composition with Inverse]
-If $f: X \to Y$ is bijective and $f^{-1}: Y \to X$ is its inverse, then by definition:
+If $f \colon X \to Y$ is bijective, then $f^{-1}$ undoes what $f$ does, and the other way around:
 \[
-f^{-1} \circ f = \id_X \quad \text{and} \quad f \circ f^{-1} = \id_Y
+f^{-1} \circ f = \id_X \qquad \text{and} \qquad f \circ f^{-1} = \id_Y.
 \]
 \end{example}
 
-\begin{exercise}[Left and Right Inverses and Bijectivity]
-\label{exc:left_right_inverses}
-Let $f \colon X \to Y$ be a map.
-\begin{enumerate}
-    \item Assume there exist maps $g_1 \colon Y \to X$ and $g_2 \colon Y \to X$ such that
-    \[
-    g_1 \circ f = \id_X \qquad \text{and} \qquad f \circ g_2 = \id_Y.
-    \]
-    Show that $g_1 = g_2$. Deduce that $g_1 = g_2 = f^{-1}$ and that $f$ is bijective.
-    \item Give an explicit example of a function $f \colon X \to Y$ that admits a right-inverse (a map $g \colon Y \to X$ with $f \circ g = \id_Y$) but is not bijective.
-\end{enumerate}
-\exinfo{This exercise is Problem 5 of Problem Sheet 2, Linear Algebra I, Autumn Semester 2025.}
-\exsol{sol:left_right_inverses}
-\end{exercise}
+The order of the two maps matters. If $g \circ f$ is defined, then $f \circ g$ is only defined if $Z = X$, and even then, the two compositions are different in general.
 
-\begin{remark}
-If $g \circ f$ is defined, $f \circ g$ is in general NOT defined (unless $Z=X$). But even when $Z=X$, in general $g \circ f \ne f \circ g$. Commutativity is not guaranteed.
-\end{remark}
-
-\begin{example}[Non-Commutative Compositions]
-Let $f, g: \mathbb{R} \to \mathbb{R}$ with $f(x) = x^2$ and $g(x) = x+1$.
+\begin{example}[Two Maps That Do Not Commute]
+Let $f, g \colon \mathbb{R} \to \mathbb{R}$ be the maps with $f(x) = x^2$ and $g(x) = x + 1$. Then
 \begin{align*}
-(g \circ f)(x) &= g(x^2) = x^2 + 1 \\
-(f \circ g)(x) &= f(x+1) = (x+1)^2 = x^2 + 2x + 1
+(g \circ f)(x) &= g(x^2) = x^2 + 1, \\
+(f \circ g)(x) &= f(x + 1) = (x + 1)^2 = x^2 + 2x + 1.
 \end{align*}
-Clearly, $g \circ f \ne f \circ g$.
+For $x = 1$, the first value is $2$ and the second one is $4$. Hence, $g \circ f \ne f \circ g$.
 \end{example}
 
-% Creator: Opus 5
-% Composition is associative, and the book never says so, although ch. 17a
-% derives the associativity of matrix multiplication from it in as many words:
-% "We rely on the associativity of function composition". The statement appears
-% nowhere in the notes, so it is an ai environment rather than an unnumbered one.
-\begin{ailemma}[Associativity of Composition]
+If we compose three maps, on the other hand, the position of the brackets does not matter.
+
+\begin{ailemma}[Associativity of Composition, beyond the lecture]
 \label{ailem:composition_associative}
 Let $f \colon W \to X$, $g \colon X \to Y$ and $h \colon Y \to Z$ be maps. Then
 \[
-    (h \circ g) \circ f = h \circ (g \circ f),
+    (h \circ g) \circ f = h \circ (g \circ f).
 \]
-both sides being maps $W \to Z$. Composition is therefore associative, and an iterated composition may be written $h \circ g \circ f$ without brackets.
 \end{ailemma}
 
 \begin{proof}
-Two maps with the same domain and target are equal exactly when they agree at every element, by \cref{def:equality_of_functions}. Let $w \in W$. Unwinding \cref{def:composition} on each side,
-\[
-    \bigl((h \circ g) \circ f\bigr)(w) = (h \circ g)\bigl(f(w)\bigr) = h\Bigl(g\bigl(f(w)\bigr)\Bigr),
-\]
-\[
-    \bigl(h \circ (g \circ f)\bigr)(w) = h\bigl((g \circ f)(w)\bigr) = h\Bigl(g\bigl(f(w)\bigr)\Bigr).
-\]
-The two right-hand sides are the same element of $Z$, so the two maps agree at every $w \in W$.
-
-The proof is short, but the statement is not idle: it is what allows the associativity of matrix multiplication to be proved in ch. 17a by transporting this identity through the representation matrices, rather than by manipulating the triple sums directly.
+Both sides are maps from $W$ to $Z$. By \cref{def:equality_of_functions}, we only have to compare their values. For every $w \in W$, we have
+\begin{align*}
+\bigl((h \circ g) \circ f\bigr)(w) &= (h \circ g)\bigl(f(w)\bigr) = h\bigl(g(f(w))\bigr), \\
+\bigl(h \circ (g \circ f)\bigr)(w) &= h\bigl((g \circ f)(w)\bigr) = h\bigl(g(f(w))\bigr). \qedhere
+\end{align*}
 \end{proof}
-% Extractor: Gemini 3.1 Pro
+
+We can therefore write $h \circ g \circ f$ without brackets. In \cref{ch:matrices}, this lemma gives us the associativity of matrix multiplication without any computation.
 
 \begin{lemma}[Composition of Injective and Surjective Maps]
 \label{lem:composition_inj_surj}
-Let $f: X \to Y$ and $g: Y \to Z$ be maps.
+Let $f \colon X \to Y$ and $g \colon Y \to Z$ be maps.
 \begin{enumerate}[label=\textbf{(\alph*)}]
     \item If $f$ and $g$ are injective, then $g \circ f$ is injective.
     \item If $f$ and $g$ are surjective, then $g \circ f$ is surjective.
@@ -328,23 +319,42 @@ Let $f: X \to Y$ and $g: Y \to Z$ be maps.
 
 \begin{proof}
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item Assume $f$ and $g$ are injective. Let $x_1, x_2 \in X$ such that $(g \circ f)(x_1) = (g \circ f)(x_2)$. This means $g(f(x_1)) = g(f(x_2))$. Because $g$ is injective, this implies $f(x_1) = f(x_2)$. Because $f$ is injective, this implies $x_1 = x_2$. Thus, $g \circ f$ is injective.
-    \item Assume $f$ and $g$ are surjective. Let $z \in Z$. Because $g$ is surjective, there exists $y \in Y$ such that $g(y) = z$. Because $f$ is surjective, there exists $x \in X$ such that $f(x) = y$. Therefore, $g(f(x)) = g(y) = z$, which means $(g \circ f)(x) = z$. Thus, $g \circ f$ is surjective.
-    \item This follows from \textbf{(a)} and \textbf{(b)}, because bijective means injective and surjective.
+    \item Let $x_1, x_2 \in X$ with $g(f(x_1)) = g(f(x_2))$. Since $g$ is injective, we get $f(x_1) = f(x_2)$, and since $f$ is injective, we get $x_1 = x_2$.
+    \item Let $z \in Z$. Since $g$ is surjective, there is a $y \in Y$ with $g(y) = z$, and since $f$ is surjective, there is an $x \in X$ with $f(x) = y$. Hence, $(g \circ f)(x) = g(y) = z$.
+    \item This follows from \textbf{(a)} and \textbf{(b)}, because bijective means injective and surjective. \qedhere
 \end{enumerate}
 \end{proof}
 
+The next exercise shows how to recognize a bijection without looking at single elements: a map is bijective as soon as it can be undone from both sides.
+
+\begin{exercise}[Left and Right Inverses]
+\label{exc:left_right_inverses}
+Let $f \colon X \to Y$ be a map.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Suppose that there are maps $g_1 \colon Y \to X$ and $g_2 \colon Y \to X$ with
+    \[
+    g_1 \circ f = \id_X \qquad \text{and} \qquad f \circ g_2 = \id_Y.
+    \]
+    Show that $g_1 = g_2$, that $f$ is bijective and that $g_1 = g_2 = f^{-1}$.
+    \item Give an example of a map $f \colon X \to Y$ that has a right inverse, that is, a map $g \colon Y \to X$ with $f \circ g = \id_Y$, but is not bijective.
+\end{enumerate}
+\exinfo{Problem Sheet 2, Problem 5.}
+\exsol{sol:left_right_inverses}
+\end{exercise}
+
 \subsection{Graphs}
+
+Maps between sets of real numbers are often drawn as curves in the plane. The following definition makes sense for all maps.
 
 \begin{definition}[Graph of a Map]
 \label{def:graph_of_map}
-Let $f: X \to Y$ be a map. The \newterm{graph} of $f$ is the following subset of $X \times Y$:
+The \newterm[graph of a map]{graph} of a map $f \colon X \to Y$ is the set
 \[
-\operatorname{Graph}(f) := \{(x,y) \in X \times Y \mid y = f(x)\} \subseteq X \times Y .
+\Graph(f) := \{(x,y) \in X \times Y \mid y = f(x)\} \subseteq X \times Y.
 \]
 \end{definition}
 
-For $X \subseteq \mathbb{R}$ and $Y = \mathbb{R}$ the graph is a curve in the plane, and the defining condition can be read off geometrically. Since $f$ must assign to every $x \in X$ exactly one value, a subset of the plane is the graph of a map if and only if every vertical line meets it in exactly one point. This is the \newterm{vertical line test}, illustrated in \cref{fig:vertical_line_test}.
+Let $X$ be a subset of $\mathbb{R}$. Which subsets of the plane are graphs of maps $X \to \mathbb{R}$? Such a map has exactly one value at every $x \in X$. Hence, a subset of $X \times \mathbb{R}$ is the graph of a map if and only if the vertical line through every $x \in X$ meets it in exactly one point. This is called the \newterm{vertical line test} (\cref{fig:vertical_line_test}).
 
 \begin{figure}[ht!]
   \centering
@@ -358,7 +368,7 @@ For $X \subseteq \mathbb{R}$ and $Y = \mathbb{R}$ the graph is a curve in the pl
       \draw[dashed, ThemeGreen] (1.1,-1.7) -- (1.1,1.7);
       \fill[ThemeGreen] (1.1,0.885) circle (1.8pt);
     \end{tikzpicture}
-    \caption{a graph}
+    \caption{the graph of a map}
     \label{fig:is_a_graph}
   \end{subfigure}%
   \hfill%
@@ -375,67 +385,63 @@ For $X \subseteq \mathbb{R}$ and $Y = \mathbb{R}$ the graph is a curve in the pl
       \fill[ThemeGreen] (0.2,-0.20) circle (1.8pt);
       \fill[ThemeGreen] (0.2,1.09) circle (1.8pt);
     \end{tikzpicture}
-    \caption{not a graph}
+    \caption{not the graph of a map}
     \label{fig:not_a_graph}
   \end{subfigure}
-  \caption{The vertical line test. On the left every vertical line meets the curve exactly once, so the curve is the graph of a map. On the right the vertical line drawn meets the curve three times, so no single value can be assigned to that input and the curve is not the graph of a map.}
+\caption{The vertical line test. On the left, every vertical line meets the curve exactly once. On the right, the dashed line meets the curve three times, so there would be three values at the same point $x$.}
   \label{fig:vertical_line_test}
 \end{figure}
 
-We can often immediately determine the injectivity, surjectivity, and bijectivity of a function, or whether an assignment is a function at all, by examining its Cartesian graph using horizontal and vertical line tests.
+Horizontal lines, on the other hand, show whether a map is injective or surjective. The horizontal line at height $y$ meets the graph of $f$ once for every solution of the equation $f(x) = y$ (\cref{fig:graph_line_tests}).
 
 \begin{figure}[ht!]
 \centering
-\begin{tikzpicture}[scale=0.8, every node/.style={transform shape}]
-    % Surjective, but not injective
-    \begin{scope}[shift={(0,0)}]
-        \draw[->, thick] (-0.5,0) -- (3,0);
-        \draw[->, thick] (0,-1.5) -- (0,2);
-        \draw[thick, blue] (0.2,-1) to[out=60, in=180] (1, 1.5) to[out=0, in=180] (2, -1) to[out=0, in=225] (2.8, 1.8);
-        \draw[dashed, red] (-0.5, 0.5) -- (3, 0.5);
-        \filldraw (0.6, 0.5) circle (1.5pt);
-        \filldraw (1.45, 0.5) circle (1.5pt);
-        \filldraw (2.3, 0.5) circle (1.5pt);
-        \node at (1.5, -2.5) {\begin{tabular}{c} Surjective \\ (but not injective) \end{tabular}};
-    \end{scope}
-
-    % Injective, but not surjective
-    \begin{scope}[shift={(5,0)}]
-        \draw[->, thick] (-0.5,0) -- (3,0);
-        \draw[->, thick] (0,-1.5) -- (0,2);
-        \draw[thick, blue] (0.2,-1) to[out=45, in=225] (2.5, 0.8);
-        \draw[dashed, red] (-0.5, 1.5) -- (3, 1.5);
-        \node at (1.5, -2.5) {\begin{tabular}{c} Injective \\ (but not surjective) \end{tabular}};
-    \end{scope}
-
-    % Bijective
-    \begin{scope}[shift={(0,-6)}]
-        \draw[->, thick] (-0.5,0) -- (3,0);
-        \draw[->, thick] (0,-1.5) -- (0,2);
-        \draw[thick, blue] (0.2,-1.2) to[out=60, in=240] (2.8, 1.8);
-        \draw[dashed, red] (-0.5, 0.5) -- (3, 0.5);
-        \filldraw (1.5, 0.5) circle (1.5pt);
-        \node at (1.5, -2.5) {\begin{tabular}{c} Bijective \end{tabular}};
-    \end{scope}
-
-    % NOT a graph (fails vertical line test)
-    \begin{scope}[shift={(5,-6)}]
-        \draw[->, thick] (-0.5,0) -- (3,0);
-        \draw[->, thick] (0,-1.5) -- (0,2);
-        \draw[thick, orange] (1.5, 0.5) ellipse (0.8cm and 1.2cm);
-        \draw[dashed, gray] (1.5, -1.5) -- (1.5, 2);
-        \filldraw (1.5, -0.7) circle (1.5pt);
-        \filldraw (1.5, 1.7) circle (1.5pt);
-        \node at (1.5, -2.5) {\begin{tabular}{c} Not a Function's Graph \\ (fails vertical line test) \end{tabular}};
-    \end{scope}
-\end{tikzpicture}
-\caption{Reading off properties from a graph. A \textit{horizontal} line at height $y$ meets the graph once for each $x$ with $f(x) = y$: meeting every horizontal line at least once means surjective, at most once means injective, and exactly once means bijective. A \textit{vertical} line meeting the curve more than once means the curve is not a graph at all.}
+\begin{subfigure}[b]{0.31\textwidth}
+  \centering
+  \begin{tikzpicture}[scale=0.85, >=Stealth]
+    \draw[->, gray!70] (-2,0) -- (2.1,0);
+    \draw[->, gray!70] (0,-1.5) -- (0,1.8);
+    \draw[ThemePurple, thick, domain=-1.9:1.6, samples=60, smooth] plot (\x, {0.35*exp(0.9*\x)});
+    \draw[ThemeAccent, dashed] (-1.9,0.9) -- (1.9,0.9);
+    \draw[ThemeAccent, dashed] (-1.9,-0.8) -- (1.9,-0.8);
+    \fill[ThemeAccent] (1.049,0.9) circle (1.8pt);
+  \end{tikzpicture}
+  \caption{injective, not surjective}
+  \label{fig:graph_injective}
+\end{subfigure}%
+\hfill%
+\begin{subfigure}[b]{0.31\textwidth}
+  \centering
+  \begin{tikzpicture}[scale=0.85, >=Stealth]
+    \draw[->, gray!70] (-2,0) -- (2.1,0);
+    \draw[->, gray!70] (0,-1.5) -- (0,1.8);
+    \draw[ThemePurple, thick, domain=-1.93:1.98, samples=80, smooth] plot (\x, {0.5*(\x*\x*\x - 2.4*\x)});
+    \draw[ThemeAccent, dashed] (-1.9,0.3) -- (1.9,0.3);
+    \fill[ThemeAccent] (-1.405,0.3) circle (1.8pt) (-0.257,0.3) circle (1.8pt) (1.662,0.3) circle (1.8pt);
+  \end{tikzpicture}
+  \caption{surjective, not injective}
+  \label{fig:graph_surjective}
+\end{subfigure}%
+\hfill%
+\begin{subfigure}[b]{0.31\textwidth}
+  \centering
+  \begin{tikzpicture}[scale=0.85, >=Stealth]
+    \draw[->, gray!70] (-2,0) -- (2.1,0);
+    \draw[->, gray!70] (0,-1.5) -- (0,1.8);
+    \draw[ThemePurple, thick, domain=-1.68:1.8, samples=60, smooth] plot (\x, {0.18*\x*\x*\x + 0.35*\x});
+    \draw[ThemeAccent, dashed] (-1.9,0.8) -- (1.9,0.8);
+    \fill[ThemeAccent] (1.259,0.8) circle (1.8pt);
+  \end{tikzpicture}
+  \caption{bijective}
+  \label{fig:graph_bijective}
+\end{subfigure}
+\caption{The graphs of three maps $\mathbb{R} \to \mathbb{R}$. For an injective map, every horizontal line meets the graph at most once. For a surjective map, it meets the graph at least once, and for a bijective map exactly once.}
 \label{fig:graph_line_tests}
 \end{figure}
 
-\begin{exercise}[Planar Regions Defined by Affine Functions]
+\begin{exercise}[Regions in the Plane]
 \label{exc:affine_map_planar_region}
-Let $f \colon \mathbb{R} \to \mathbb{R}, x \mapsto ax + b$ for fixed $a, b \in \mathbb{R}$ with $a \ne 0$. Sketch the planar region
+Let $a, b \in \mathbb{R}$ with $a \ne 0$, and let $f \colon \mathbb{R} \to \mathbb{R}$ be the map with $f(x) := ax + b$. Sketch the region
 \[
 \bigl\{ (x, y) \in \mathbb{R}^2 \mid y \le f(x) \bigr\} \cap \bigl\{ (x, y) \in \mathbb{R}^2 \mid x \ge 0 \bigr\} \cap \bigl\{ (x, y) \in \mathbb{R}^2 \mid y \ge 0 \bigr\}
 \]
@@ -444,71 +450,74 @@ in the following two cases:
     \item $a = 2$ and $b = 1$;
     \item $a = -2$ and $b = 1$.
 \end{enumerate}
-\exinfo{This exercise is Problem 4 of Problem Sheet 2, Linear Algebra I, Autumn Semester 2025.}
+\exinfo{Problem Sheet 2, Problem 4.}
 \exsol{sol:affine_map_planar_region}
 \end{exercise}
 
-\subsection{Image and Inverse Image of Subsets}
+\subsection{Images and Inverse Images of Subsets}
+
+A map does not only send elements to elements. It also sends subsets of $X$ to subsets of $Y$, and subsets of $Y$ can be pulled back to $X$.
 
 \begin{definition}[Image of a Subset]
 \label{def:image_of_subset}
-\defterm{image of a subset}
-Let $f: X \to Y$ be a map, and let $A \subseteq X$. The \textit{image of $A$ under $f$} is:
+Let $f \colon X \to Y$ be a map, and let $A \subseteq X$. The \newterm[image of a subset]{image} of $A$ under $f$ is the set
 \[
-f(A) := \{y \in Y \mid \exists x \in A \text{ such that } f(x) = y\} = \{f(x) \mid x \in A\}
+f(A) := \{f(x) \mid x \in A\} \subseteq Y.
 \]
 \end{definition}
 
 \begin{definition}[Inverse Image of a Subset]
 \label{def:inverse_image_of_subset}
-\defterm{inverse image}
-Let $f: X \to Y$ be a map, and let $B \subseteq Y$. The \textit{inverse image of $B$ under $f$} is:
+Let $f \colon X \to Y$ be a map, and let $B \subseteq Y$. The \newterm{inverse image} (or \newterm{preimage}) of $B$ under $f$ is the set
 \[
-f^{-1}(B) := \{x \in X \mid f(x) \in B\} \subseteq X
+f^{-1}(B) := \{x \in X \mid f(x) \in B\} \subseteq X.
 \]
 \end{definition}
 
 \begin{importantremark}
-The notation $f^{-1}(B)$ is somewhat confusing, as this set exists and is perfectly well-defined even if the map $f$ is not invertible!
+The set $f^{-1}(B)$ exists for every map $f$. The notation does not mean that $f$ has an inverse map. If $f$ happens to be bijective, then $f^{-1}(B)$ is also the image of $B$ under the inverse map $f^{-1}$, so the two meanings agree.
 \end{importantremark}
 
-\begin{example}[Preimages of Subsets]
-Consider $f: \mathbb{R} \to \mathbb{R}, f(x) = x^2$ (which is neither injective nor surjective). We can still compute inverse images of subsets without issue:
+\begin{example}[Inverse Images under Squaring]
+The map $f \colon \mathbb{R} \to \mathbb{R}$, $x \mapsto x^2$ is neither injective nor surjective, so it has no inverse map. Still, we can compute inverse images of subsets:
 \begin{align*}
-f^{-1}(\{4\}) &= \{-2, 2\} \\
-f^{-1}(\{1, 9\}) &= \{-1, 1, -3, 3\} \\
-f^{-1}(\{0\}) &= \{0\} \\
-f^{-1}(\{-1\}) &= \emptyset \\
-f^{-1}(\{-1, 0\}) &= \{0\}
+f^{-1}(\{4\}) &= \{-2, 2\}, \\
+f^{-1}(\{1, 9\}) &= \{-3, -1, 1, 3\}, \\
+f^{-1}(\{0\}) &= \{0\}, \\
+f^{-1}(\{-1\}) &= \emptyset, \\
+f^{-1}(\{-1, 0\}) &= \{0\}.
 \end{align*}
 \end{example}
 
-\begin{exercise}[Images, Preimages, and Set-Theoretic Operations]
+The inverse image of a set with one element, $f^{-1}(\{y\})$, consists of all solutions $x$ of the equation $f(x) = y$. We will meet it again and again when we solve linear equations.
+
+\begin{exercise}[Images, Inverse Images and Set Operations]
 \label{exc:images_preimages_operations}
 Let $f \colon X \to Y$ be a map, and let $A, A' \subseteq X$ and $B, B' \subseteq Y$.
-\begin{enumerate}
-    \item Prove that $f(f^{-1}(B)) \subseteq B$. Under what necessary and sufficient condition on $f$ is equality guaranteed for all $B \subseteq Y$?
-    \item Prove that $f^{-1}(f(A)) \supseteq A$. Under what necessary and sufficient condition on $f$ is equality guaranteed for all $A \subseteq X$?
-    \item Show the identities:
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Prove that $f(f^{-1}(B)) \subseteq B$. For which maps $f$ does equality hold for all $B \subseteq Y$?
+    \item Prove that $A \subseteq f^{-1}(f(A))$. For which maps $f$ does equality hold for all $A \subseteq X$?
+    \item Prove that
     \[
-    f(A \cup A') = f(A) \cup f(A'), \qquad f^{-1}(B \cup B') = f^{-1}(B) \cup f^{-1}(B').
+    f(A \cup A') = f(A) \cup f(A') \qquad \text{and} \qquad f^{-1}(B \cup B') = f^{-1}(B) \cup f^{-1}(B').
     \]
-    \item Prove that $f(A \cap A') \subseteq f(A) \cap f(A')$, with equality holding if $f$ is injective. In that case, verify that $f(A \setminus A') = f(A) \setminus f(A')$ also holds.
+    \item Prove that $f(A \cap A') \subseteq f(A) \cap f(A')$. Show that equality holds if $f$ is injective, and that in this case, we also have $f(A \setminus A') = f(A) \setminus f(A')$.
     \item Prove that $f^{-1}(B \cap B') = f^{-1}(B) \cap f^{-1}(B')$ and $f^{-1}(Y \setminus B) = X \setminus f^{-1}(B)$.
 \end{enumerate}
-\exinfo{This exercise is Problem 6 of Problem Sheet 2, Linear Algebra I, Autumn Semester 2025. Taken from Prof.~Einsiedler's Analysis lecture notes.}
+\exinfo{Problem Sheet 2, Problem 6, after Prof.~Einsiedler's Analysis lecture notes.}
 \exsol{sol:images_preimages_operations}
 \end{exercise}
 
-\subsection{Partitions}
+\subsection{Partitions and Maps Defined by Cases}
+
+We have already defined some maps by cases, for example the characteristic function. Such a definition works if the cases cover the whole domain and do not overlap. The following notion makes this precise.
 
 \begin{definition}[Partition]
 \label{def:partition}
-\defterm{partition}
-Let $X$ be a set and $\mathcal{P}$ a family of subsets of $X$, none of which is empty. We say that $\mathcal{P}$ is a \textit{partition} of $X$ if the following hold:
-\begin{enumerate}
-    \item $X = \bigcup_{P \in \mathcal{P}} P$ (the subsets cover $X$).
-    \item For any $P_1, P_2 \in \mathcal{P}$ with $P_1 \ne P_2$, we have $P_1 \cap P_2 = \emptyset$ (the subsets are mutually disjoint).
+A \newterm{partition} of a set $X$ is a family $\mathcal{P}$ of non-empty subsets of $X$ with the following two properties:
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item The subsets cover $X$, that is, $X = \bigcup_{P \in \mathcal{P}} P$.
+    \item Different subsets are disjoint: for all $P_1, P_2 \in \mathcal{P}$ with $P_1 \ne P_2$, we have $P_1 \cap P_2 = \emptyset$.
 \end{enumerate}
 \end{definition}
 
@@ -522,9 +531,19 @@ Let $X$ be a set and $\mathcal{P}$ a family of subsets of $X$, none of which is 
     % Partition lines
     \draw[thick] (2,0) to[out=90, in=270] (2.5,4);
     \draw[thick] (4,0) to[out=110, in=250] (4.5,4);
-    \draw[thick] (0, 2) to[out=0, in=180] (2.2, 1.8);
-    \draw[thick] (2.4, 2.5) to[out=0, in=180] (4.4, 2.2);
-    \draw[thick] (4.2, 1.5) to[out=0, in=180] (6, 2);
+    % ... each of the short ones is clipped to its column, so it ends exactly on the long ones
+    \begin{scope}
+      \clip (0,0) -- (2,0) to[out=90, in=270] (2.5,4) -- (0,4) -- cycle;
+      \draw[thick] (0, 2) to[out=0, in=180] (2.7, 1.8);
+    \end{scope}
+    \begin{scope}
+      \clip (2,0) to[out=90, in=270] (2.5,4) -- (4.5,4) to[out=250, in=110] (4,0) -- cycle;
+      \draw[thick] (1.8, 2.5) to[out=0, in=180] (4.8, 2.2);
+    \end{scope}
+    \begin{scope}
+      \clip (4,0) to[out=110, in=250] (4.5,4) -- (6,4) -- (6,0) -- cycle;
+      \draw[thick] (3.4, 1.5) to[out=0, in=180] (6, 2);
+    \end{scope}
 
     % Labels
     \node at (1, 3)   {$P_1$};
@@ -534,54 +553,35 @@ Let $X$ be a set and $\mathcal{P}$ a family of subsets of $X$, none of which is 
     \node at (5.2, 3) {$P_5$};
     \node at (5.2, 1) {$P_6$};
   \end{tikzpicture}
-  \caption{A partition of $X$. The pieces cover $X$ and no two of them overlap, so every element of $X$ lies in exactly one piece.}
+  \caption{A partition of $X$ into six subsets.}
   \label{fig:partition}
 \end{figure}
 
-The last observation is what makes partitions useful, and it deserves to be stated on its own.
-
 \begin{lemma}[Every Element Lies in Exactly One Piece]
 \label{lem:unique_piece}
-Let $\mathcal{P}$ be a partition of $X$. Then for every $x \in X$ there exists exactly one $P \in \mathcal{P}$ with $x \in P$: at least one by condition \textbf{(a)} of \cref{def:partition}, and at most one by condition \textbf{(b)}.
+Let $\mathcal{P}$ be a partition of a set $X$. Then for every $x \in X$, there is exactly one $P \in \mathcal{P}$ with $x \in P$.
 \end{lemma}
 
-\subsection{Defining Functions by Cases}
+\begin{proof}
+There is at least one such $P$, because the subsets cover $X$. There is at most one, because an element of two different subsets would lie in their intersection, which is empty.
+\end{proof}
 
-Partitions are precisely what licenses the case-by-case definitions we have already used, such as the characteristic function or the map $h$ above.
-
-\begin{proposition}[Gluing Functions along a Partition]
+\begin{proposition}[Defining a Map by Cases]
 \label{prop:defining_by_cases}
-Let $X$ and $Y$ be sets and let $\mathcal{P}$ be a partition of $X$. Suppose that for every $P \in \mathcal{P}$ we are given a function $f_P: P \to Y$. Then there exists a unique function
+Let $\mathcal{P}$ be a partition of a set $X$, and let $Y$ be a set. Suppose that we are given a map $f_P \colon P \to Y$ for every $P \in \mathcal{P}$. Then there is exactly one map $f \colon X \to Y$ with
 \[
-f: X \to Y \quad \text{such that} \quad f|_P = f_P \ \text{ for all } P \in \mathcal{P}.
+f|_P = f_P \qquad \text{for all } P \in \mathcal{P}.
 \]
 \end{proposition}
 
 \begin{proof}
-Let $x \in X$. By \cref{lem:unique_piece}, there exists exactly one $P \in \mathcal{P}$ with $x \in P$, so we may define
-\[
-f(x) := f_P(x).
-\]
-This assigns to every $x \in X$ a uniquely determined element of $Y$, so $f$ is a well-defined map, and by construction $f|_P = f_P$ for every $P \in \mathcal{P}$.
+\textbf{Existence.} Let $x \in X$. By \cref{lem:unique_piece}, there is exactly one $P \in \mathcal{P}$ with $x \in P$, and we define $f(x) := f_P(x)$. This assigns exactly one element of $Y$ to every $x \in X$, so $f$ is a map. By construction, $f|_P = f_P$ for every $P \in \mathcal{P}$.
 
-For uniqueness, suppose $g: X \to Y$ also satisfies $g|_P = f_P$ for all $P \in \mathcal{P}$. Given $x \in X$, choose the piece $P$ containing $x$; then $g(x) = g|_P(x) = f_P(x) = f(x)$. Hence, $g = f$.
+\textbf{Uniqueness.} Let $g \colon X \to Y$ be another map with $g|_P = f_P$ for all $P \in \mathcal{P}$. For $x \in X$, let $P$ be the subset in the partition that contains $x$. Then $g(x) = f_P(x) = f(x)$. Hence, $g = f$.
 \end{proof}
 
-\begin{ainote}
-The chapter presents its notions all at the same weight, so it is worth saying
-which four the rest of the book leans on.
-
-Injectivity and surjectivity, \cref{def:injective_surjective_bijective}, become
-the two halves of the Rank-Nullity theorem and with it the whole theory of
-solving $Ax = b$. The inverse image of \cref{def:inverse_image_of_subset} is what
-a kernel is, $\ker T = T^{-1}(\{0\})$, and the Important Remark above, that this
-set makes sense whether or not $T$ is invertible, is exactly why kernels are
-useful for maps far from bijective. Composition,
-\cref{def:composition}, becomes matrix multiplication in ch. 17a, and because it
-is defined before matrices, the product of matrices comes out associative by
-\cref{ailem:composition_associative} rather than by a computation with triple
-sums. And the restriction $f|_A$ of \cref{def:restriction} is what the Jordan
-chapters use on every page, once a subspace is known to be invariant.
-\end{ainote}
+\begin{lookback}
+Four notions of this chapter accompany us through the whole book. Injectivity and surjectivity (\cref{def:injective_surjective_bijective}) describe whether an equation has at most one or at least one solution. For linear maps, the two properties are closely connected (\cref{ch:linear_maps}). The inverse image (\cref{def:inverse_image_of_subset}) turns into the kernel of a linear map, which is the inverse image of $\{0\}$. The composition (\cref{def:composition}) turns into the product of matrices (\cref{ch:matrices}). Finally, the restriction of a map to a smaller set (\cref{def:restriction}) helps us to take a complicated map apart, most of all in \cref{ch:jordan}.
+\end{lookback}
 
 \input{content/04-maps-solutions.tex}

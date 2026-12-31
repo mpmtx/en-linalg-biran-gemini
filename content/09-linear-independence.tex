@@ -1,492 +1,325 @@
 \renewcommand{\thetheorem}{9.\arabic{theorem}}
 \setcounter{theorem}{0}
 \setcounter{chapter}{8}
-% ---------------------------------------------------------------------------
-% Provenance of the prose in this file.
-%   % Extractor: <model>   the block below was transcribed from Prof. Biran's
-%                          handwritten notes by that model
-%   % Creator:   <model>   the block below was written by that model and has no
-%                          counterpart in the notes
-% A tag holds until the next tag.
-%
-% This chapter was written before the convention existed, so the prose carries
-% no tags except on the blocks added by later passes. Untagged prose is the
-% original transcription; the first AI-Note at the end records which blocks the
-% source-verification pass restored and which are the transcript's own.
-% ---------------------------------------------------------------------------
+\chapter{Linear Independence}\label{ch:linear_independence}
 
-\chapter{Linear Independence}
+In the last chapter, we wrote the vector $(11, 137)$ as a linear combination of $(1, 3)$ and $(7, 73)$, and there was only one choice for the coefficients. This is not always the case. For the three vectors $e_1 = (1, 0)$, $e_2 = (0, 1)$ and $u = (1, 1)$ in $\mathbb{R}^2$, for example, we have
+\[
+(2, 3) = (2 - t) \cdot e_1 + (3 - t) \cdot e_2 + t \cdot u \qquad \text{for every } t \in \mathbb{R},
+\]
+so there are infinitely many choices. The reason is that one of the three vectors is superfluous: $u = e_1 + e_2$ already lies in the span of the other two.
 
-\subsection{Linear Independence of a Finite List}
+In this chapter, we study lists of vectors in which no vector is superfluous. They are called \emph{linearly independent}. We will see that this is exactly what we need for unique coefficients. We will also see how Gaussian elimination decides whether vectors in $K^m$ are linearly independent.
 
-Let $V$ be a vector space over a field $K$. In the previous chapter, we studied how a set of vectors can \textit{span} a subspace. We now ask whether a spanning set contains \qt{redundant} vectors. This leads us to the core algebraic concept of linear independence.
+Throughout this chapter, $V$ is a vector space over a field $K$.
+
+\subsection{Linearly Independent Lists}
 
 \begin{definition}[Linear Independence]
 \label{def:linear_independence}
-Let $v_1, \dots, v_n$ be a finite list of vectors in $V$. We say that the list $v_1, \dots, v_n$ is \newterm[linear independence]{linearly independent} if the only linear combination that equals the zero vector $0_V$ is the trivial combination (where all coefficients are zero).
-
-In formal notation, the vectors are linearly independent if, for all $a_1, \dots, a_n \in K$:
+A list $v_1, \dots, v_n$ of vectors in $V$ is called \newterm[linear independence]{linearly independent} if the following holds for all $\alpha_1, \dots, \alpha_n \in K$:
 \[
-a_1 v_1 + a_2 v_2 + \dots + a_n v_n = 0_V \implies a_1 = 0, a_2 = 0, \dots, a_n = 0
+\text{if } \alpha_1 v_1 + \dots + \alpha_n v_n = 0_V, \text{ then } \alpha_1 = \dots = \alpha_n = 0.
 \]
 \end{definition}
 
-\begin{remark}[The Empty Set]
-\label{rem:empty_list_independent}
-By mathematical convention, the empty list of vectors $\emptyset$ is defined to be linearly independent. But \textit{why} does this make sense? 
+If all coefficients are $0$, then a linear combination is always the zero vector. We call it the \emph{trivial} linear combination. The vectors are linearly independent if there is no other way to obtain the zero vector. To show that a list is linearly independent, we therefore suppose that $\alpha_1 v_1 + \dots + \alpha_n v_n = 0_V$, and we deduce that all coefficients are $0$.
 
-Recall from Chapter 8 that we defined the span of the empty set as the zero subspace: $\Sp(\emptyset) = \{0_V\}$. If the empty set were to be linearly \textit{dependent}, there would need to exist a linear combination of its elements that non-trivially yields $0_V$. However, since $\emptyset$ contains literally no vectors, we cannot even form a linear combination with a non-zero coefficient! Because the condition for dependence is impossible to satisfy, the empty set is vacuously, and logically, independent.
+If a list is not linearly independent, we call it \emph{linearly dependent}. To show this, it is enough to find \emph{one} linear combination that is equal to $0_V$ and in which at least one coefficient is not $0$.
+
+\begin{example}[Vectors in the Plane]
+\label{ex:independence_plane}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item The vectors $(1, 0)$ and $(0, 1)$ in $\mathbb{R}^2$ are linearly independent. Indeed, we have $\alpha_1 \cdot (1, 0) + \alpha_2 \cdot (0, 1) = (\alpha_1, \alpha_2)$, and this is $(0, 0)$ only for $\alpha_1 = \alpha_2 = 0$.
+    \item The vectors $(1, 1)$ and $(2, 2)$ are linearly dependent, because $2 \cdot (1, 1) + (-1) \cdot (2, 2) = (0, 0)$.
+    \item The vectors $(1, 0)$, $(0, 1)$ and $(1, 1)$ are linearly dependent, because we have $1 \cdot (1, 0) + 1 \cdot (0, 1) + (-1) \cdot (1, 1) = (0, 0)$.
+\end{enumerate}
+\end{example}
+
+\begin{figure}[ht!]
+  \centering
+  \begin{tikzpicture}[scale=0.9, font=\small, >=Stealth]
+    \begin{scope}
+      \draw[gray!70] (-0.7,-0.35) -- (2.5,1.25);
+      \draw[->, very thick, ThemeGreen] (0,0) -- (2,1) node[above left, inner sep=2pt] {$v_2$};
+      \draw[->, very thick, ThemeSecondary] (0,0) -- (1,0.5) node[above left, inner sep=2pt] {$v_1$};
+      \fill (0,0) circle (1.4pt);
+      \node[anchor=base] at (0.9,-1.15) {(a) dependent};
+    \end{scope}
+    \begin{scope}[shift={(4,0)}]
+      \draw[->, very thick, ThemeSecondary] (0,0) -- (1.8,0.3) node[below, inner sep=4pt] {$v_1$};
+      \draw[->, very thick, ThemeGreen] (0,0) -- (0.5,1.3) node[left, inner sep=4pt] {$v_2$};
+      \fill (0,0) circle (1.4pt);
+      \node[anchor=base] at (0.9,-1.15) {(b) independent};
+    \end{scope}
+    \begin{scope}[shift={(8,0)}]
+      \draw[dashed, gray] (1.2,0.2) -- (1.7,1.5) -- (0.5,1.3);
+      \draw[->, very thick, ThemeSecondary] (0,0) -- (1.2,0.2) node[below, inner sep=4pt] {$v_1$};
+      \draw[->, very thick, ThemeGreen] (0,0) -- (0.5,1.3) node[left, inner sep=4pt] {$v_2$};
+      \draw[->, very thick, ThemeAccent] (0,0) -- (1.7,1.5) node[right, inner sep=4pt] {$v_3$};
+      \fill (0,0) circle (1.4pt);
+      \node[anchor=base] at (0.9,-1.15) {(c) dependent};
+    \end{scope}
+    \begin{scope}[shift={(12.2,0)}]
+      \fill[ThemeSecondary!16] (-0.6,-0.4) -- (1.6,-0.4) -- (2.4,0.8) -- (0.2,0.8) -- cycle;
+      \draw[->, very thick, ThemeSecondary] (0,0) -- (1.3,-0.15) node[above, inner sep=3pt] {$v_1$};
+      \draw[->, very thick, ThemeGreen] (0,0) -- (1.1,0.55) node[right, inner sep=3pt] {$v_2$};
+      \draw[->, very thick, ThemeAccent] (0,0) -- (0.15,1.55) node[right, inner sep=4pt] {$v_3$};
+      \fill (0,0) circle (1.4pt);
+      \node[anchor=base] at (0.9,-1.15) {(d) independent};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{Two vectors are linearly dependent if they lie on a common line through the origin, see (a) and (b). Three vectors are linearly dependent if they lie in a common plane through the origin. In (c), all three vectors lie in the plane of the page. In (d), the vector $v_3$ sticks out of the plane that contains $v_1$ and $v_2$.}
+  \label{fig:independent_vectors}
+\end{figure}
+
+\begin{example}[The Standard Vectors]
+\label{ex:standard_basis_independent}
+The standard vectors $e_1, \dots, e_n$ in $K^n$ are linearly independent. We have $\alpha_1 e_1 + \dots + \alpha_n e_n = (\alpha_1, \dots, \alpha_n)$, and this is the zero vector only if all coefficients are $0$.
+\end{example}
+
+\begin{example}[A Single Vector]
+\label{ex:single_vector}
+A list that consists of a single vector $v \in V$ is linearly independent if and only if $v \ne 0_V$. If $v = 0_V$, then $1 \cdot v = 0_V$, and the coefficient $1$ is not $0$. If $v \ne 0_V$ and $\alpha \cdot v = 0_V$, then $\alpha = 0$ by \cref{lem:vector_space_basics} \textbf{(g)}.
+\end{example}
+
+\begin{remark}[The Empty List]
+\label{rem:empty_list_independent}
+There is also a list without any vectors. This empty list is linearly independent. It has only the empty linear combination, and there are no coefficients that could be different from $0$. In the same way, we say that the empty set is linearly independent.
 \end{remark}
 
-Before looking at examples, we can immediately deduce several structural facts directly from the definition.
+The following facts help us to recognize linearly dependent lists.
 
 \begin{lemma}[Basic Properties of Linear Independence]
 \label{lem:independence_basics}
-Let $V$ be a vector space. The following properties hold for any finite list of vectors:
+Let $v_1, \dots, v_n$ be a list of vectors in $V$.
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item The zero vector $0_V$ can always be written as a trivial linear combination of any finite list of vectors: $0 \cdot v_1 + \dots + 0 \cdot v_n = 0_V$.
-    \item The order of the vectors in a list does not affect their linear independence.
-    \item If a list $v_1, \dots, v_n$ contains two identical vectors (i.e., $v_k = v_\ell$ for some $k \ne \ell$), then the list is NOT linearly independent.
-    \item If the zero vector $0_V$ is an element of the list, then the list is NOT linearly independent.
+    \item The trivial linear combination is the zero vector: $0 \cdot v_1 + \dots + 0 \cdot v_n = 0_V$.
+    \item If the list is linearly independent, then it remains linearly independent if we change the order of the vectors.
+    \item If the list contains a vector twice, that is, if $v_k = v_\ell$ for some $k \ne \ell$, then it is not linearly independent.
+    \item If one of the vectors is $0_V$, then the list is not linearly independent.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-We address each property:
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item Follows trivially from the vector space axioms (specifically $0 \cdot v = 0_V$ for all $v \in V$).
-    \item Follows trivially from the commutativity of vector addition in $V$.
-    \item Assume $v_k = v_\ell$ for some $1 \le k < \ell \le n$. We can construct a specific linear combination where the coefficient for $v_k$ is $1$, the coefficient for $v_\ell$ is $-1$, and all other coefficients are $0$:
-    \[
-    0 \cdot v_1 + \dots + 1 \cdot v_k + \dots + (-1) \cdot v_\ell + \dots + 0 \cdot v_n = v_k - v_\ell = 0_V
-    \]
-    Because we found a linear combination equal to $0_V$ where not all coefficients are zero (specifically, $a_k = 1 \ne 0$), the list fails the definition and is therefore not linearly independent.
-
-    \item Suppose $v_1 = 0_V$. We can assign a non-zero coefficient (e.g., $1$) to $v_1$ and zero to all other vectors:
-    \[
-    1 \cdot 0_V + 0 \cdot v_2 + \dots + 0 \cdot v_n = 0_V + 0_V + \dots + 0_V = 0_V
-    \]
-    Again, since $a_1 = 1 \ne 0$, we have a non-trivial combination yielding the zero vector. The list is not linearly independent.
+    \item We have $0 \cdot v_i = 0_V$ for all $i$ by \cref{lem:vector_space_basics} \textbf{(c)}.
+    \item The addition in $V$ is commutative. If we change the order of the summands together with their coefficients, the linear combination remains the same.
+    \item We choose the coefficient $1$ for $v_k$, the coefficient $-1$ for $v_\ell$ and the coefficient $0$ for all other vectors. The linear combination is $v_k - v_\ell = 0_V$, and not all coefficients are $0$.
+    \item We choose the coefficient $1$ for the vector $0_V$ and the coefficient $0$ for all other vectors. Again, the linear combination is $0_V$, and not all coefficients are $0$. \qedhere
 \end{enumerate}
 \end{proof}
 
-Property \textbf{(b)} above has a convenient consequence, which we will use constantly from here on.
-
 \begin{notation}[From Lists to Sets]
 \label{not:independence_of_a_set}
-Since the order of the vectors is irrelevant, whenever the list $v_1, \dots, v_n$ has \emph{no repetitions} we can talk about the linear independence of the \textbf{set} $\{v_1, \dots, v_n\}$, and we shall do so freely. The proviso matters, because a set silently discards repetitions: $\{v, v\} = \{v\}$, whereas the two-term list $v, v$ is never independent by \cref{lem:independence_basics} \textbf{(c)}. We return to this distinction on \cpageref{q:family_vs_set}.
+By \textbf{(b)}, the order of the vectors plays no role. If the vectors $v_1, \dots, v_n$ are all different, we can therefore also speak of the linear independence of the \emph{set} $\{v_1, \dots, v_n\}$. It is important that the vectors are different. The set $\{v, v\}$ is the same as $\{v\}$, but the list $v, v$ is never linearly independent.
 \end{notation}
 
-\subsection{Examples of Linear Independence}
+Now we can answer the question from the beginning of the chapter: when are the coefficients of a linear combination unique?
 
-Let us apply this definition to various vector spaces.
-
-\begin{example}[In $\mathbb{R}^2$]
-Consider the vectors $v_1 := \left(\begin{smallmatrix} 1 \\ 0 \end{smallmatrix}\right)$ and $v_2 := \left(\begin{smallmatrix} 0 \\ 1 \end{smallmatrix}\right)$ in $\mathbb{R}^2$. \\
-Assume $a_1 v_1 + a_2 v_2 = 0_{\mathbb{R}^2}$. This means:
-\[
-a_1 \begin{pmatrix} 1 \\ 0 \end{pmatrix} + a_2 \begin{pmatrix} 0 \\ 1 \end{pmatrix}
-    = \begin{pmatrix} a_1 \\ a_2 \end{pmatrix}
-    = \begin{pmatrix} 0 \\ 0 \end{pmatrix}.
-\]
-Thus, $a_1 = 0$ and $a_2 = 0$. The vectors $\{v_1, v_2\}$ are linearly independent.
-\end{example}
-
-\begin{example}[Linearly dependent vectors in $\mathbb{R}^2$]
-Consider $v_1 := \left(\begin{smallmatrix} 1 \\ 1 \end{smallmatrix}\right)$ and $v_2 := \left(\begin{smallmatrix} 2 \\ 2 \end{smallmatrix}\right)$. \\
-We can easily spot that $2 v_1 - v_2 = 0_{\mathbb{R}^2}$. Because we have coefficients $a_1 = 2$ and $a_2 = -1$ (which are non-zero) that yield the zero vector, these vectors are NOT linearly independent.
-\end{example}
-
-\begin{example}[The Standard Basis in $K^n$]
-\label{ex:standard_basis_independent}
-Consider the standard basis vectors in $K^n$:
-\[
-e_1 = \begin{pmatrix} 1 \\ 0 \\ \vdots \\ 0 \end{pmatrix}, \quad e_2 = \begin{pmatrix} 0 \\ 1 \\ \vdots \\ 0 \end{pmatrix}, \quad \dots \quad, \quad e_n = \begin{pmatrix} 0 \\ 0 \\ \vdots \\ 1 \end{pmatrix}
-\]
-Setting $a_1 e_1 + a_2 e_2 + \dots + a_n e_n = 0_{K^n}$ yields the column vector $(a_1, a_2, \dots, a_n)\transp = (0, 0, \dots, 0)\transp$. This immediately forces $a_i = 0$ for all $i$. Thus, the set $\{e_1, e_2, \dots, e_n\}$ is always linearly independent.
-\end{example}
-
-\begin{example}[Single Vectors]
-Let $V$ be a vector space and $v \in V$. The single-element set $\{v\}$ is linearly independent if and only if $v \ne 0_V$. (If $v = 0_V$, we know from \cref{lem:independence_basics} that it is not independent. If $v \ne 0_V$, then $a \cdot v = 0_V \implies a = 0$).
-\end{example}
-
-\begin{exercise}[Linear Independence of Vectors in \texorpdfstring{$\mathbb{R}^4$}{R4}]
-\label{exc:linear_independence_r4_lists}
-For each of the following subsets of $\mathbb{R}^4$, determine whether or not it is linearly independent over $\mathbb{R}$:
-\begin{enumerate}
-    \item The subset
-    \[
-    S_1 := \left\{ \begin{pmatrix} 1 \\ 0 \\ 0 \\ 1 \end{pmatrix}, \begin{pmatrix} 2 \\ 3 \\ -3 \\ 9 \end{pmatrix}, \begin{pmatrix} 1 \\ 3 \\ -4 \\ 7 \end{pmatrix}, \begin{pmatrix} 2 \\ 0 \\ 1 \\ 3 \end{pmatrix} \right\} \subseteq \mathbb{R}^4;
-    \]
-    \item The subset
-    \[
-    S_2 := \left\{ \begin{pmatrix} 1 \\ 0 \\ 0 \\ 1 \end{pmatrix}, \begin{pmatrix} 0 \\ 1 \\ 1 \\ 0 \end{pmatrix}, \begin{pmatrix} 0 \\ 1 \\ -1 \\ 0 \end{pmatrix}, \begin{pmatrix} 1 \\ 0 \\ 0 \\ -1 \end{pmatrix} \right\} \subseteq \mathbb{R}^4.
-    \]
+\begin{aiproposition}[Unique Coefficients, beyond the lecture]
+\label{aiprop:unique_coefficients}
+Let $v_1, \dots, v_n \in V$. The following two statements are equivalent.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item The vectors $v_1, \dots, v_n$ are linearly independent.
+    \item Every vector in $\Sp(v_1, \dots, v_n)$ can be written in exactly one way as a linear combination $\alpha_1 v_1 + \dots + \alpha_n v_n$ with $\alpha_1, \dots, \alpha_n \in K$.
 \end{enumerate}
-\exinfo{This exercise is Problem 1 of Problem Sheet 7, Linear Algebra I, Autumn Semester 2025.}
+\end{aiproposition}
+
+\begin{proof}
+Suppose that \textbf{(a)} holds, and that $\alpha_1 v_1 + \dots + \alpha_n v_n = \beta_1 v_1 + \dots + \beta_n v_n$. We subtract the right-hand side and obtain
+\[
+(\alpha_1 - \beta_1) v_1 + \dots + (\alpha_n - \beta_n) v_n = 0_V.
+\]
+Since the vectors are linearly independent, all coefficients $\alpha_i - \beta_i$ are $0$. Hence, $\alpha_i = \beta_i$ for all $i$, and this is \textbf{(b)}.
+
+Conversely, suppose that \textbf{(b)} holds, and that $\alpha_1 v_1 + \dots + \alpha_n v_n = 0_V$. We also have $0 \cdot v_1 + \dots + 0 \cdot v_n = 0_V$. By \textbf{(b)}, there is only one way to write $0_V$, so all $\alpha_i$ are $0$.
+\end{proof}
+
+\subsection{The Test with Gaussian Elimination}
+
+Let $v_1, \dots, v_n \in K^m$, and let $A \in \M_{m \times n}(K)$ be the matrix with the columns $v_1, \dots, v_n$. By \eqref{eq:product_is_combination}, we have $A \cdot x = x_1 v_1 + \dots + x_n v_n$ for every $x \in K^n$. The vectors are therefore linearly independent if and only if the homogeneous system $A \cdot x = 0$ has only the trivial solution $x = 0$. This is the case exactly when there are no free variables. In other words: \textbf{the vectors are linearly independent if and only if the row-reduced echelon form of $A$ has a pivot in every column.}
+
+This has a useful consequence. A matrix with $m$ rows has at most $m$ pivots. If $n > m$, then there is always a column without a pivot. Hence, more than $m$ vectors in $K^m$ are always linearly dependent.
+
+\begin{example}[Three Vectors in $\mathbb{R}^3$]
+\label{ex:independence_test}
+Are the vectors $v_1 = (1, 2, 3)$, $v_2 = (4, 5, 6)$ and $v_3 = (7, 8, 9)$ linearly independent? We write them as the columns of a matrix and reduce it:
+\[
+\begin{pmatrix} 1 & 4 & 7 \\ 2 & 5 & 8 \\ 3 & 6 & 9 \end{pmatrix}
+\xrightarrow{\begin{subarray}{l} R_2 - 2 \cdot R_1 \to R_2 \\ R_3 - 3 \cdot R_1 \to R_3 \end{subarray}}
+\begin{pmatrix} 1 & 4 & 7 \\ 0 & -3 & -6 \\ 0 & -6 & -12 \end{pmatrix}
+\xrightarrow{\begin{subarray}{l} R_3 - 2 \cdot R_2 \to R_3 \\ -\frac{1}{3} \cdot R_2 \to R_2 \end{subarray}}
+\begin{pmatrix} 1 & 4 & 7 \\ 0 & 1 & 2 \\ 0 & 0 & 0 \end{pmatrix}
+\xrightarrow{R_1 - 4 \cdot R_2 \to R_1}
+\begin{pmatrix} 1 & 0 & -1 \\ 0 & 1 & 2 \\ 0 & 0 & 0 \end{pmatrix}.
+\]
+There is no pivot in the third column, so the vectors are linearly dependent. The solutions of the system also tell us how. The variable $x_3$ is free, and for $x_3 = 1$ we obtain $x_1 = 1$ and $x_2 = -2$. Hence, $v_1 - 2 v_2 + v_3 = 0$.
+\end{example}
+
+\begin{exercise}[Vectors in $\mathbb{R}^4$]
+\label{exc:linear_independence_r4_lists}
+Which of the following subsets of $\mathbb{R}^4$ are linearly independent?
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item $S_1 := \{(1, 0, 0, 1), \, (2, 3, -3, 9), \, (1, 3, -4, 7), \, (2, 0, 1, 3)\}$
+    \item $S_2 := \{(1, 0, 0, 1), \, (0, 1, 1, 0), \, (0, 1, -1, 0), \, (1, 0, 0, -1)\}$
+\end{enumerate}
+\exinfo{Problem Sheet 7, Problem 1.}
 \exsol{sol:linear_independence_r4_lists}
 \end{exercise}
 
-\begin{exercise}[Parametric, Triangular, and Function Linear Independence]
+\begin{exercise}[Vectors, Columns and Functions]
 \label{exc:linear_independence_various_contexts}
-Determine whether each of the following sets of vectors is linearly independent over $\mathbb{R}$:
-\begin{enumerate}
-    \item The set $\{(1, 0, 0), (0, 2, t), (2, 4, t^2)\} \subseteq \mathbb{R}^3$ for a parameter $t \in \mathbb{R}$.
-    \item The set of columns of an upper triangular matrix $A \in \M_{n \times n}(\mathbb{R})$ whose diagonal entries all satisfy $A_{ii} \ne 0$ for all $1 \le i \le n$.
-    \item The pair $\{f, g\} \subseteq \mathbb{R}^{\mathbb{R}}$ given by $f(x) = \sin(x)$ and $g(x) = \cos(x)$.
-    \item The pair $\{f, g\} \subseteq \mathbb{R}^{\mathbb{R}}$ given by $f(x) = e^{rx}$ and $g(x) = e^{sx}$ for fixed distinct constants $r, s \in \mathbb{R}$.
+Which of the following lists are linearly independent over $\mathbb{R}$?
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item The vectors $(1, 0, 0)$, $(0, 2, t)$ and $(2, 4, t^2)$ in $\mathbb{R}^3$, depending on the parameter $t \in \mathbb{R}$.
+    \item The columns of a matrix $A = (a_{ij}) \in \M_{n \times n}(\mathbb{R})$ with $a_{ij} = 0$ for all $i > j$ and $a_{ii} \ne 0$ for all $i$. (Such a matrix is called \emph{upper triangular}, because all entries below the diagonal are $0$.)
+    \item The functions $\sin$ and $\cos$ in $\mathbb{R}^{\mathbb{R}}$.
+    \item The functions $x \mapsto e^{rx}$ and $x \mapsto e^{sx}$ in $\mathbb{R}^{\mathbb{R}}$, where $r$ and $s$ are two different real numbers.
 \end{enumerate}
-\exinfo{This exercise is Problem 2 of Problem Sheet 7, Linear Algebra I, Autumn Semester 2025.}
+\exinfo{Problem Sheet 7, Problem 2.}
 \exsol{sol:linear_independence_various_contexts}
 \end{exercise}
 
-\subsection{Arbitrary Families and Linear Dependence}
+\subsection{Families of Vectors}
 
-As we advance in linear algebra, we frequently need to deal with infinite collections of vectors (such as the set of all polynomials). We must rigorously extend our definition to handle this. Before we do, we should say what a family actually is.
-
-\begin{question}
-\label{q:what_is_a_family}
-What do we mean by a family of vectors in $V$, written $\mathcal{F} = \{v_i\}_{i \in I}$ and indexed by a set $I$?
-\end{question}
+So far, we have only considered finite lists. The set $\{1, x, x^2, \dots\}$ of all powers of $x$ in $K[x]$ is infinite. To include such cases, we use families.
 
 \begin{definition}[Family]
 \label{def:family}
 \defterm{family}
-The meaning of this is, by definition, that we have a set $I$ (called the \newterm{set of indices}), and that we are given a function
-\[
-\mathcal{F} \colon I \longrightarrow V, \qquad I \ni i \longmapsto v_i \in V.
-\]
-So, $\mathcal{F}$ assigns to each index $i \in I$ an element $v_i \in V$.
+Let $I$ be a set. A \emph{family} $(v_i)_{i \in I}$ of vectors in $V$ with the \newterm{index set} $I$ assigns to every \emph{index} $i \in I$ a vector $v_i \in V$. In other words, a family is a map $I \to V$, $i \mapsto v_i$.
 \end{definition}
+
+In the same way, we can speak of families of elements of any other set. In \cref{lem:intersection_of_subspaces}, for example, we considered a family of linear subspaces.
 
 \begin{example}[Families and Their Index Sets]
 \label{ex:families}
-\begin{enumerate}[label=\textbf{(\arabic*)}]
-    \item $I = \{1, \dots, n\}$ is a finite set. Then a family $\mathcal{F} = \{v_i\}_{i \in I}$ can be just written as $v_1, \dots, v_n$; the finite lists of the previous subsections are thus a special case.
-    \item $I = \mathbb{Z}_{\ge 1} = \{1, 2, 3, \dots\}$. Then $\mathcal{F} = \{v_i\}_{i \in \mathbb{Z}_{\ge 1}}$ can be written as $v_1, v_2, v_3, \dots$.
-    \item We can have families $\mathcal{F} = \{v_i\}_{i \in I}$ indexed by other (in fact, any) sets $I$. For example, $I = \mathbb{R}$, and so on.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item For $I = \{1, \dots, n\}$, a family is the same as a list $v_1, \dots, v_n$.
+    \item For $I = \mathbb{N}$, a family is an infinite sequence $v_1, v_2, v_3, \dots$ of vectors.
+    \item The index set can be any other set. In \cref{exc:rational_functions_independent}, there is a function $\varphi_a$ for every real number $a \ge 0$, so the index set is $\mathbb{R}_{\ge 0}$.
 \end{enumerate}
 \end{example}
-
-\begin{remark}[Families of Elements of Any Set]
-\label{rem:families_of_any_set}
-There is nothing special about $V$ being a vector space as far as the concept of families goes. If $X$ is a set and $I$ is another set, we can talk about families $\mathcal{F} = \{x_i\}_{i \in I}$ of elements from $X$, indexed (or parametrized) by $i \in I$. Again, this means a function
-\[
-\mathcal{F} \colon I \longrightarrow X, \qquad I \ni i \longmapsto x_i \in X.
-\]
-\end{remark}
-
-\begin{remark}[Repetitions and Injectivity]
-\label{rem:family_repetitions}
-If this function $\mathcal{F}$ is \textbf{not} injective, then the family $\mathcal{F} = \{x_i\}_{i \in I}$ will have \textbf{repetitions}, i.e., there exist $i_1, i_2 \in I$ with $i_1 \ne i_2$ such that
-\[
-x_{i_1} = x_{i_2}.
-\]
-Conversely, an injective $\mathcal{F}$ is precisely a family without repetitions. This is the one feature of families that interacts with linear independence.
-\end{remark}
-
-Back to linear independence.
 
 \begin{definition}[Linear Independence of an Arbitrary Family]
 \label{def:independent_family}
 \defterm{linear independence of a family}
-Let $\mathcal{F} = \{v_i\}_{i \in I}$ be a \textit{family of vectors} in $V$, indexed by an arbitrary set $I$ (which may be infinite). We say that the family $\mathcal{F}$ is linearly independent if \textbf{every finite subset} of $\mathcal{F}$ is linearly independent.
-
-Spelled out in terms of the indexing, this says: for every $n \in \mathbb{N}$ and any sequence of \emph{distinct} indices $i_1, \dots, i_n \in I$ (i.e., $i_k \ne i_\ell$ for all $k \ne \ell$), the list of vectors
-\[
-v_{i_1}, \, v_{i_2}, \, \dots, \, v_{i_n}
-\]
-is linearly independent in the sense of \cref{def:linear_independence}.
+A family $(v_i)_{i \in I}$ of vectors in $V$ is called linearly independent if for every choice of finitely many different indices $i_1, \dots, i_n \in I$, the list $v_{i_1}, \dots, v_{i_n}$ is linearly independent.
 \end{definition}
 
-\begin{remark}[Repetitions Rule Out Independence]
-\label{rem:family_repetition_dependent}
-Of course, if in $\mathcal{F}$ there is a repetition of some vector (i.e., there exist $i, j \in I$ with $i \ne j$ such that $v_i = v_j$), then the family $\mathcal{F}$ can \textbf{not} be linearly independent. Indeed, $i, j$ is a choice of two distinct indices, so \cref{def:independent_family} demands that the two-term list $v_i, v_j$ be independent; but that list consists of the same vector twice, and is not independent by \cref{lem:independence_basics} \textbf{(c)}.
-\end{remark}
+A family can contain the same vector twice: $v_i = v_j$ for two different indices $i$ and $j$. By \cref{lem:independence_basics} \textbf{(c)}, such a family is never linearly independent.
 
-Since a family carries more information than the set of its values, it is worth asking how much of that extra information linear independence can actually see.
-
-\begin{question}
-\label{q:family_vs_set}
-What is the difference between a family $\mathcal{F} = \{v_i\}_{i \in I}$ and the set $S = \{v_i \mid i \in I\}$?
-\end{question}
-
-\begin{answer}
-\begin{enumerate}[label=\textbf{(\alph*)}]
-    \item The set $S$ does \textbf{not} contain repetitions (in case there are any in $\mathcal{F}$).
-    \item The set $S$ does \textbf{not} \qt{remember} the indexing $i \in I$ of the elements $v_i$ of $S$.
-\end{enumerate}
-Now, \textbf{(b)} has no effect on linear independence, since by \cref{lem:independence_basics} \textbf{(b)} the order and the names of the indices are irrelevant. The effect of \textbf{(a)} is clear and has been discussed on \cpageref{rem:family_repetition_dependent}: a repetition makes the family dependent while leaving the set unchanged.
-\end{answer}
-
-Sometimes we consider a set of vectors $\emptyset \ne S \subseteq V$ directly, and it costs nothing to define independence for it.
+What is the difference between a family $(v_i)_{i \in I}$ and the set $S = \{v_i \mid i \in I\}$ of its vectors? The set does not remember which vector belongs to which index, and it does not remember repetitions. The names of the indices have no effect on linear independence. Repetitions do: a family with a repetition is linearly dependent, but the set may still be linearly independent. For sets, we use the following definition.
 
 \begin{definition}[Linear Independence of a Set]
 \label{def:independent_set}
 \defterm{linear independence of a set}
-Let $\emptyset \ne S \subseteq V$ be a set of vectors. We say that $S$ is \textbf{linearly independent} if every finite list $v_1, \dots, v_n \in S$, $n \ge 1$, that has no repetitions (i.e., $v_i \ne v_j$ for all $i \ne j$) is linearly independent.
+A subset $S \subseteq V$ is called linearly independent if every finite list $v_1, \dots, v_n$ of \emph{different} elements of $S$ is linearly independent.
 \end{definition}
 
-\begin{example}[Families of Polynomials]
+\begin{example}[The Powers of $x$]
 \label{ex:monomials_independent}
-In the space of bounded polynomials $K[x]_d$, the set of standard monomials $\{1, x, x^2, \dots, x^d\}$ is linearly independent. This remains true even for the \textbf{infinite family} of all monomials $\mathcal{F} = \{1, x, x^2, \dots\} \subseteq K[x]$. Any finite subset of this family will just be a finite collection of distinct monomials, which can only sum to the zero polynomial if all their coefficients are strictly zero.
+The infinite set $\{1, x, x^2, x^3, \dots\} \subseteq K[x]$ is linearly independent. A linear combination of finitely many different powers of $x$ is a polynomial, and the coefficients of the linear combination are the coefficients of this polynomial. It is the zero polynomial only if all coefficients are $0$.
 \end{example}
 
-\begin{exercise}[Linear Independence of a Family of Rational Functions]
+\begin{exercise}[A Family of Rational Functions]
 \label{exc:rational_functions_independent}
-For each $a \in \mathbb{R}_{\ge 0}$, consider the rational function
+For every real number $a \ge 0$, let $\varphi_a \colon \mathbb{R}_{>0} \to \mathbb{R}$ be the function with
 \[
-\varphi_a \colon \mathbb{R}_{>0} \longrightarrow \mathbb{R}, \qquad x \longmapsto \frac{1}{a + x}.
+\varphi_a(x) := \frac{1}{a + x}.
 \]
-Prove that the uncountable family $\{\varphi_a\}_{a \in \mathbb{R}_{\ge 0}} \subseteq \mathbb{R}^{\mathbb{R}_{>0}}$ is linearly independent over $\mathbb{R}$.
-\exhint[Official Hint]{Clear denominators to obtain a polynomial equation, and recall that a non-zero polynomial has only finitely many roots.}
-\exinfo{This exercise is Problem 6 of Problem Sheet 7, Linear Algebra I, Autumn Semester 2025.}
+Prove that the family $(\varphi_a)_{a \in \mathbb{R}_{\ge 0}}$ is linearly independent in the vector space of all functions $\mathbb{R}_{>0} \to \mathbb{R}$.
+\exhint[Official Hint]{Multiply by all denominators to obtain a polynomial. A non-zero polynomial has only finitely many zeros.}
+\exinfo{Problem Sheet 7, Problem 6.}
 \exsol{sol:rational_functions_independent}
 \end{exercise}
 
-\begin{exercise}[Linear Independence of the Standard Sequences in $K^\infty$]
+\begin{exercise}[Sequences with a Single Entry $1$]
 \label{exc:k_infinity_independent}
-For each $k \ge 0$ let $e_k \in K^\infty$ be the sequence whose $k$-th entry is $1$ and all of whose other entries are $0$, where $K^\infty$ is the space of sequences from \cpageref{ex:sequence_space}. Show that the set
-\[
-\{e_0, e_1, e_2, \dots, e_k, \dots\} \subseteq K^\infty
-\]
-is linearly independent. (Note that this set does \emph{not} span $K^\infty$: a linear combination is a finite sum, so it can only produce sequences with finitely many non-zero entries.)
-\exinfo{This exercise is taken from Prof.~Biran's handwritten lecture notes.}
+For $k \ge 0$, let $e_k \in K^\infty$ be the sequence with the entry $1$ at position $k$ and all other entries $0$, where the positions start with $0$. Show that the set $\{e_0, e_1, e_2, \dots\} \subseteq K^\infty$ is linearly independent. Does it generate $K^\infty$?
 \exsol{sol:k_infinity_independent}
 \end{exercise}
 
-We now formally define the opposite of linear independence, specifically focusing on how it applies to an arbitrary family.
+\subsection{Superfluous Vectors}
+
+We now look at the opposite of linear independence.
 
 \begin{definition}[Linear Dependence]
 \label{def:linear_dependence}
-A family $\mathcal{F} = \{v_i\}_{i \in I}$ of vectors in $V$ is called \newterm[linear dependence]{linearly dependent} if it is not linearly independent.
-
-In other words, this means there exists some finite integer $n \in \mathbb{N}$, a selection of $n$ distinct indices $i_1, \dots, i_n \in I$, and a set of scalars $a_1, \dots, a_n \in K$ \textbf{where not all $a_j$ are zero}, such that:
+A family $(v_i)_{i \in I}$ of vectors in $V$ is called \newterm[linear dependence]{linearly dependent} if it is not linearly independent. In detail, this means that there are finitely many different indices $i_1, \dots, i_n \in I$ and scalars $\alpha_1, \dots, \alpha_n \in K$, \emph{not all equal to $0$}, with
 \[
-a_1 v_{i_1} + a_2 v_{i_2} + \dots + a_n v_{i_n} = 0_V
+\alpha_1 v_{i_1} + \dots + \alpha_n v_{i_n} = 0_V.
 \]
-Such a combination, in which at least one coefficient is non-zero, is called a \newterm{non-trivial linear combination} of $v_{i_1}, \dots, v_{i_n}$. In other words, there is a non-trivial linear combination of elements from $\mathcal{F}$ that gives $0_V$.
+A linear combination in which at least one coefficient is not $0$ is called \newterm[non-trivial linear combination]{non-trivial}. In the same way, a subset $S \subseteq V$ is called linearly dependent if it is not linearly independent.
 \end{definition}
 
-\begin{remark}[Two Ways to Be Dependent]
-\label{rem:dependence_basics}
-Let $\mathcal{F} = \{v_i\}_{i \in I}$ be a family of vectors in $V$.
-\begin{enumerate}[label=\textbf{(\arabic*)}]
-    \item If there exists an $i \in I$ such that $v_i = 0_V$, then $\mathcal{F}$ is linearly dependent. Just take $n = 1$, the single index $i_1 := i$ with $v_{i_1} = 0_V$, and any $a_1 \ne 0$; then
-    \[
-    a_1 \cdot v_{i_1} = a_1 \cdot 0_V = 0_V.
-    \]
-    \item If $\mathcal{F}$ has a repetition of some vector, then $\mathcal{F}$ is linearly dependent. This is the remark on \cpageref{rem:family_repetition_dependent}, restated in the language of dependence.
-\end{enumerate}
-\end{remark}
+Linear dependence means that at least one of the vectors is superfluous, because we can build it from the others.
 
-\begin{remark}[Dependent Sets]
-\label{rem:dependent_set}
-We can define a linearly dependent set $S$ in a similar way to the above: $S \subseteq V$ is linearly dependent if it is not linearly independent in the sense of \cref{def:independent_set}, which spelled out gives the same description as in \cref{def:linear_dependence}, with the $n$ distinct indices replaced by $n$ pairwise distinct vectors $v_1, \dots, v_n \in S$.
-\end{remark}
-
-\subsection{Back to Linear Independence: Redundancy}
-
-This definition leads to an incredibly useful geometric intuition: a set of vectors is linearly dependent if and only if at least one vector is \qt{redundant}, meaning it can be built entirely out of the other vectors in the set.
-
-\begin{center}
-\begin{tikzpicture}[
-    node distance=2cm,
-    box/.style={draw, thick, rounded corners, fill=blue!5, align=center, inner sep=2ex, text width=5cm},
-    arrow/.style={<->, thick, >=stealth, draw=blue!60!black}
-]
-    \node[box] (dep) {\textbf{Algebraic Definition} \\ $\{v_1, \dots, v_n\}$ is \\ Linearly Dependent \\ ($\sum a_i v_i = 0_V$, $a_i \ne 0$)};
-    \node[box, right=3cm of dep] (red) {\textbf{Geometric Redundancy} \\ At least one vector $v_k$ \\ is a linear combination \\ of the others. \\ ($v_k \in \Sp(v_1, \dots, \widehat{v_k}, \dots, v_n)$)};
-    
-    \draw[arrow] (dep) -- (red) node[midway, above, font=\bfseries] {\Cref{prop:dependence_is_redundancy}};
-\end{tikzpicture}
-\end{center}
-
-\begin{proposition}[Equivalence of Dependence and Redundancy]
+\begin{proposition}[Linear Dependence and Superfluous Vectors]
 \label{prop:dependence_is_redundancy}
-A list of vectors $v_1, \dots, v_n$ is linearly dependent if and only if at least one vector in the list can be written as a linear combination of the other vectors.
+A list $v_1, \dots, v_n$ of vectors in $V$ is linearly dependent if and only if at least one of the vectors is a linear combination of the others.
 \end{proposition}
 
 \begin{proof}
-We must prove both directions.
+Suppose that the list is linearly dependent. Then there are scalars $\alpha_1, \dots, \alpha_n \in K$, not all equal to $0$, with $\alpha_1 v_1 + \dots + \alpha_n v_n = 0_V$. We choose an index $k$ with $\alpha_k \ne 0$. Then $\alpha_k$ has an inverse in $K$, and we can solve the equation for $v_k$:
+\[
+v_k = -\frac{1}{\alpha_k} \sum_{i \ne k} \alpha_i v_i = \sum_{i \ne k} \Bigl(-\frac{\alpha_i}{\alpha_k}\Bigr) v_i.
+\]
+Hence, $v_k$ is a linear combination of the other vectors.
 
-\textbf{Direction 1 ($\implies$):} 
-Assume the list $v_1, \dots, v_n$ is linearly dependent. By definition, there exist scalars $a_1, \dots, a_n \in K$, not all zero, such that:
+Conversely, suppose that $v_k = \sum_{i \ne k} \beta_i v_i$ for some index $k$ and some scalars $\beta_i \in K$. Then
 \[
-a_1 v_1 + a_2 v_2 + \dots + a_n v_n = 0_V
+(-1) \cdot v_k + \sum_{i \ne k} \beta_i v_i = 0_V.
 \]
-Since not all coefficients are zero, we can choose an index $k$ such that $a_k \ne 0$. We can isolate $a_k v_k$ on one side of the equation by subtracting all other terms:
-\[
-a_k v_k = - \sum_{\substack{i=1 \\ i \ne k}}^n a_i v_i
-\]
-Because $a_k \ne 0$, its multiplicative inverse $a_k^{-1}$ exists in the field $K$. Multiplying both sides by $a_k^{-1}$ yields:
-\[
-v_k = \sum_{\substack{i=1 \\ i \ne k}}^n \left( -\frac{a_i}{a_k} \right) v_i
-\]
-Thus, $v_k$ is a linear combination of the other vectors.
-
-\textbf{Direction 2 ($\Longleftarrow$):} 
-Assume that at least one vector, say $v_k$, can be written as a linear combination of the others. This means there exist scalars $b_i$ such that:
-\[
-v_k = \sum_{\substack{i=1 \\ i \ne k}}^n b_i v_i
-\]
-We can subtract $v_k$ from both sides to obtain:
-\[
-0_V = -1 \cdot v_k + \sum_{\substack{i=1 \\ i \ne k}}^n b_i v_i
-\]
-This equation is a linear combination of the full list $v_1, \dots, v_n$ that equals $0_V$. Furthermore, the coefficient of $v_k$ is $-1$, which is non-zero. Since we have found a non-trivial linear combination equaling $0_V$, the list is linearly dependent by definition.
+In this linear combination, the coefficient of $v_k$ is $-1 \ne 0$, so the list is linearly dependent.
 \end{proof}
 
-\begin{exercise}[Linear Independence and Span in Matrix Spaces]
+The proposition does not say that \emph{every} vector of a linearly dependent list is a linear combination of the others. For example, the list $(1, 0)$, $(2, 0)$, $(0, 1)$ in $\mathbb{R}^2$ is linearly dependent, because the second vector is a multiple of the first one. But the vector $(0, 1)$ is not a linear combination of the other two.
+
+\begin{exercise}[Two Matrices and Their Span]
 \label{exc:matrix_span_and_independence}
-Consider the matrices $A_1, A_2 \in \M_{2 \times 3}(\mathbb{R})$ given by
+Consider the following matrices in $\M_{2 \times 3}(\mathbb{R})$:
 \[
 A_1 = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}, \qquad A_2 = \begin{pmatrix} 1 & 2 & 3 \\ 0 & 0 & 1 \end{pmatrix}.
 \]
-\begin{enumerate}
-    \item Show that $\{A_1, A_2\}$ is linearly independent over $\mathbb{R}$.
-    \item Let $M := \left\{ \left(\begin{smallmatrix} a & b & c \\ d & e & f \end{smallmatrix}\right) \in \M_{2 \times 3}(\mathbb{R}) \;\middle|\; d = e = 0, \; b - a = f, \; 3a = c \right\}$. Prove that $\Sp(A_1, A_2) = M$.
-    \item Find a matrix $A_3 \in \M_{2 \times 3}(\mathbb{R})$ such that $\{A_1, A_2, A_3\}$ is linearly independent. Can such an $A_3$ be chosen so that $\Sp(A_1, A_2, A_3) = \M_{2 \times 3}(\mathbb{R})$?
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Show that $A_1$ and $A_2$ are linearly independent.
+    \item Let $M$ be the set of all matrices
+    \[
+    \begin{pmatrix} a & b & c \\ d & e & f \end{pmatrix} \in \M_{2 \times 3}(\mathbb{R}) \qquad \text{with } d = e = 0, \; b - a = f \text{ and } 3a = c.
+    \]
+    Show that $\Sp(A_1, A_2) = M$.
+    \item Find a matrix $A_3 \in \M_{2 \times 3}(\mathbb{R})$ such that $A_1$, $A_2$ and $A_3$ are linearly independent. Can we choose $A_3$ in such a way that $\Sp(A_1, A_2, A_3) = \M_{2 \times 3}(\mathbb{R})$?
 \end{enumerate}
-\exinfo{This exercise is Problem 3 of Problem Sheet 7, Linear Algebra I, Autumn Semester 2025.}
+\exinfo{Problem Sheet 7, Problem 3.}
 \exsol{sol:matrix_span_and_independence}
 \end{exercise}
 
-\subsection{Inheritance in Subsets and Supersets}
+\subsection{Subsets and Supersets}
 
-How does linear independence behave when we add or remove vectors from a set? There is a strict, logical hierarchy to how these properties are inherited. 
-
-\begin{center}
-\begin{tikzpicture}[
-    box/.style={draw, thick, rounded corners, align=center, inner sep=2ex},
-    arrow/.style={->, thick, >=stealth}
-]
-    % Left Diagram: Independence goes down
-    \begin{scope}[shift={(0,0)}]
-        \node (center1) at (0,0) {}; % Invisible anchor node
-        \draw[thick, fill=green!10] (center1) ellipse (2.5cm and 1.8cm);
-        \node[above] at (0, 1) {\textbf{Set $S$}};
-        \node[above] at (0, 0.5) {(Linearly Independent)};
-        
-        \draw[thick, fill=green!30, dashed] (0,-0.6) ellipse (1.2cm and 0.8cm);
-        \node at (0, -0.6) {\textbf{Subset $S'$}};
-        
-        \node[box, fill=white, below=2.2cm of center1] (l1) {\textbf{\Cref{lem:subsets_of_independent_sets}} \\ Independence is \\ inherited downwards.};
-        \draw[arrow, color=green!50!black] (0, 0.2) -- (0, -0.2);
-    \end{scope}
-
-    % Right Diagram: Dependence goes up
-    \begin{scope}[shift={(7,0)}]
-        \node (center2) at (0,0) {}; % Invisible anchor node
-        \draw[thick, fill=red!10] (center2) ellipse (2.5cm and 1.8cm);
-        \node[above] at (0, 1) {\textbf{Superset $S''$}};
-        
-        \draw[thick, fill=red!30, dashed] (0,-0.6) ellipse (1.2cm and 0.8cm);
-        \node at (0, -0.6) {\textbf{Set $S$}};
-        \node at (0, -1) {(Dependent)};
-        
-        \node[box, fill=white, below=2.2cm of center2] (l2) {\textbf{\Cref{lem:supersets_of_dependent_sets}} \\ Dependence \\ spreads upwards.};
-        \draw[arrow, color=red!50!black] (0, -0.2) -- (0, 0.6);
-    \end{scope}
-\end{tikzpicture}
-\end{center}
+If we remove vectors from a linearly independent set, it remains linearly independent. If we add vectors to a linearly dependent set, it remains linearly dependent.
 
 \begin{lemma}[Subsets of Independent Sets]
 \label{lem:subsets_of_independent_sets}
-Let $S \subseteq V$ be a linearly independent set. If $S' \subseteq S$ is a subset, then $S'$ is also linearly independent.
+Let $S \subseteq V$ be linearly independent. Then every subset $S' \subseteq S$ is linearly independent.
 \end{lemma}
 
 \begin{proof}
-We prove this by contradiction. Suppose $S'$ is NOT linearly independent. Then $S'$ must be linearly dependent. By definition, there exist vectors $v_1, \dots, v_k \in S'$ and scalars $a_1, \dots, a_k \in K$, not all zero, such that:
-\[
-a_1 v_1 + \dots + a_k v_k = 0_V
-\]
-However, since $S' \subseteq S$, every vector $v_i$ is also an element of the larger set $S$. Therefore, this exact same equation represents a non-trivial linear combination of elements in $S$ that equals $0_V$. This would mean $S$ is linearly dependent, which directly contradicts our initial assumption that $S$ is linearly independent. Thus, $S'$ must be linearly independent.
+Every finite list of different elements of $S'$ is also a list of different elements of $S$, so it is linearly independent.
 \end{proof}
 
 \begin{lemma}[Supersets of Dependent Sets]
 \label{lem:supersets_of_dependent_sets}
-Let $S \subseteq V$ be a linearly dependent set. If $S''$ is a superset containing $S$ (i.e., $S \subseteq S'' \subseteq V$), then $S''$ is also linearly dependent.
+Let $S \subseteq V$ be linearly dependent. Then every set $S''$ with $S \subseteq S'' \subseteq V$ is linearly dependent.
 \end{lemma}
 
 \begin{proof}
-Because $S$ is linearly dependent, there exist vectors $v_1, \dots, v_k \in S$ and scalars $a_1, \dots, a_k \in K$, not all zero, such that:
-\[
-a_1 v_1 + \dots + a_k v_k = 0_V
-\]
-Since $S \subseteq S''$, the vectors $v_1, \dots, v_k$ also belong to $S''$. Therefore, this exact same non-trivial linear combination exists within $S''$, immediately satisfying the definition of linear dependence for $S''$.
+If $S''$ were linearly independent, then its subset $S$ would also be linearly independent by \cref{lem:subsets_of_independent_sets}.
 \end{proof}
 
-\begin{exercise}[Monotonicity of Independence, Spanning, and Bases]
-\label{exc:monotonicity_independence_spanning_mc}
-Let $V$ be a vector space and let $S_1, S_2 \subseteq V$ be subsets with $S_1 \subsetneq S_2$.
-\begin{enumerate}
-    \item If $S_1$ is linearly independent, is $S_2$ always, sometimes, or never linearly independent?
-    \item If $S_2$ is linearly independent, is $S_1$ always, sometimes, or never linearly independent?
-    \item If $S_1$ is a generating set for $V$, is $S_2$ always, sometimes, or never a generating set for $V$?
-    \item If $S_2$ is a generating set for $V$, is $S_1$ always, sometimes, or never a generating set for $V$?
-    \item If $S_1$ is a basis for $V$, is $S_2$ always, sometimes, or never a basis for $V$?
-    \item If $S_2$ is a basis for $V$, is $S_1$ always, sometimes, or never a basis for $V$?
-\end{enumerate}
-\exinfo{This exercise is Multiple Choice Question 2 of Problem Sheet 7, Linear Algebra I, Autumn Semester 2025.}
-\exsol{sol:monotonicity_independence_spanning_mc}
-\end{exercise}
-
-% Creator: Opus 5
-\subsection{Solutions to the Exercises}
-\label{sec:solutions_linear_independence}
-
-\begin{exercisesolution}[Proof of \cref{exc:k_infinity_independent}]
-\label{sol:k_infinity_independent}
-Write $E := \{e_0, e_1, e_2, \dots\} \subseteq K^\infty$, where $e_k$ is the sequence with $1$ in position $k$ and $0$ everywhere else, so that
-\[
-    (e_k)_j = \delta_{kj} := \begin{cases} 1 & \text{if } j = k, \\ 0 & \text{if } j \neq k. \end{cases}
-\]
-
-\textbf{$E$ is linearly independent.} By \cref{def:independent_set}, an infinite set is linearly independent exactly when every relation among \emph{finitely many} of its distinct members is trivial. So, let $k_1 < k_2 < \dots < k_r$ be distinct indices, let $a_1, \dots, a_r \in K$, and suppose
-\[
-    a_1 e_{k_1} + a_2 e_{k_2} + \dots + a_r e_{k_r} = 0 \in K^\infty .
-\]
-Two sequences are equal exactly when they agree in every entry, and the operations on $K^\infty$ are entry-wise, so we may read off entry $k_i$ of both sides for any fixed $1 \le i \le r$. On the left,
-\[
-    \sum_{j=1}^{r} a_j \, (e_{k_j})_{k_i} = \sum_{j=1}^{r} a_j \, \delta_{k_j k_i} = a_i,
-\]
-because the indices $k_1, \dots, k_r$ are distinct, so exactly one term of the sum survives. On the right, entry $k_i$ of the zero sequence is $0$. Hence, $a_i = 0$, and since $i$ was arbitrary, all the coefficients vanish. So, $E$ is linearly independent.
-
-\textbf{$E$ does not span $K^\infty$.} Consider the constant sequence $c := (1, 1, 1, \dots)$. Any element of $\Sp(E)$ is a finite linear combination $\sum_{j=1}^{r} a_j e_{k_j}$, by \cref{lem:span_is_linear_combinations}, and such a sequence has entry $0$ at every index outside the finite set $\{k_1, \dots, k_r\}$. It therefore has at most $r$ non-zero entries, whereas $c$ has infinitely many. So, $c \notin \Sp(E)$.
-
-The two halves together are the point of the exercise, and they are the reason the parenthetical in its statement is worth reading twice. Independence is a condition about finite relations, so it survives passing to an infinite family untouched; spanning is a condition about finite sums \emph{reaching} a given vector, and it does not. The gap between them is exactly the reason $K^\infty$ is not finite-di\-men\-sional, and the same phenomenon, with indicator functions in place of the $e_k$, is what ch. 12 uses to show that $K^S$ is infinite-di\-men\-sional when $S$ is infinite.
-
-The same argument, verbatim with $\delta_{kj}$ replaced by the coefficient of $x^k$, settles \cref{ex:monomials_independent}: the monomials $1, x, x^2, \dots$ are linearly independent in $K[x]$, because a finite combination of distinct monomials is the zero polynomial only when every coefficient is zero, which is what it means for a polynomial to be zero. Unlike $E$ in $K^\infty$, however, that family \emph{does} span $K[x]$, since every polynomial is by definition a finite combination of monomials. That contrast is the difference between $K[x]$ and $K^\infty$ in one line.
-\end{exercisesolution}
+\begin{lookback}
+Vectors are linearly independent if only the trivial linear combination gives the zero vector. We have seen two other ways to say this: no vector is a linear combination of the others (\cref{prop:dependence_is_redundancy}), and every vector in the span has unique coefficients (\cref{aiprop:unique_coefficients}). In $K^m$, we can test this with Gaussian elimination. A generating set must be large enough to reach every vector, and a linearly independent set must be small enough to contain no superfluous vector. In the next chapter, we study the sets that have both properties, the bases.
+\end{lookback}
 
 \input{content/09-linear-independence-solutions.tex}
-
-\begin{ainote}
-Linear independence is defined three times here, for a list
-(\cref{def:linear_independence}), for an arbitrary family
-(\cref{def:independent_family}) and for a set (\cref{def:independent_set}), and
-the repetition is not pedantry. A list that repeats a vector is never
-independent, by \cref{rem:family_repetition_dependent}, while the set of its
-values may well be; the Question and Answer on \cpageref{q:family_vs_set} exist
-to keep the two apart. Every later chapter writing \qt{let $v_1, \dots, v_n$ be
-linearly independent} means the list, and every one writing \qt{$S$ is linearly
-independent} means the set.
-
-The definition for arbitrary families is what makes the infinite case work, and
-its shape is the thing to notice: independence of an infinite family is defined
-by quantifying over its \emph{finite} subfamilies. That is why
-\cref{lem:subsets_of_independent_sets} and
-\cref{lem:supersets_of_dependent_sets} are one-line consequences, and it is what
-the exercise above is really testing.
-
-One result here exists for the sake of a later chapter.
-\Cref{prop:dependence_is_redundancy} turns dependence into redundancy: a
-dependent family has a member lying in the span of the others, so that member
-may be discarded without changing the span. Every basis-extraction argument in
-chs. 10a to 12 rests on that reading. It is worth knowing in advance that the
-form stated here, testing a vector against \emph{all} the others, is not quite
-the form those arguments need, which tests it only against the ones preceding
-it; ch. 11 supplies the sharper version separately.
-\end{ainote}
-

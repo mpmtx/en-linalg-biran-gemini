@@ -11,7 +11,7 @@
 % A tag holds until the next tag.
 % ---------------------------------------------------------------------------
 
-\chapter{Sums of Vector Spaces}
+\chapter{Sums of Vector Spaces}\label{ch:sums}
 
 % Extractor: Gemini 3.1 Pro
 % def:14.1
@@ -107,7 +107,6 @@ The proof above verifies that the family
 (v_1, \dots, v_k, u_1, \dots, u_{\ell-k}, w_1, \dots, w_{m-k})
 \]
 is linearly independent. Check that it also spans $U + W$, which the notes leave to the reader.
-\exinfo{This exercise is taken from Prof.~Biran's handwritten lecture notes.}
 \exsol{sol:combined_family_spans}
 \end{exercise}
 
@@ -126,14 +125,14 @@ Let $V$ be a vector space over $K$, and let $U, V_1, V_2 \subseteq V$ be linear 
     \]
     hold for all choices of subspaces? If not, does one inclusion always hold?
 \end{enumerate}
-\exinfo{This exercise is Problem 3 of Problem Sheet 6, Linear Algebra I, Autumn Semester 2025.}
+\exinfo{Problem Sheet 6, Problem 3.}
 \exsol{sol:subspaces_distributivity}
 \end{exercise}
 
 \begin{exercise}[Intersection Dimension of Four-Dimensional Subspaces]
 \label{exc:intersection_four_dim_subspaces}
 Suppose that $U$ and $V$ are both $4$-dimensional subspaces of $\mathbb{C}^6$, viewed as a vector space over $\mathbb{C}$. Prove that there exist two vectors in $U \cap V$ such that neither is a scalar multiple of the other.
-\exinfo{This exercise is Problem 3 of Problem Sheet 9, Linear Algebra I, Autumn Semester 2025.}
+\exinfo{Problem Sheet 9, Problem 3.}
 \exsol{sol:intersection_four_dim_subspaces}
 \end{exercise}
 
@@ -145,7 +144,7 @@ U := \left\{ (\alpha_1, \dots, \alpha_n) \in K^n \;\middle|\; \sum_{i=1}^n \alph
 D := \{(\alpha, \dots, \alpha) \in K^n \mid \alpha \in K\}.
 \]
 Determine an explicit basis and compute the dimension of $U$, $D$, $U \cap D$, and $U + D$. Be sure to distinguish the case where $n \cdot 1_K = 0$ in the field $K$.
-\exinfo{This exercise is Problem 7 of Problem Sheet 9, Linear Algebra I, Autumn Semester 2025.}
+\exinfo{Problem Sheet 9, Problem 7.}
 \exsol{sol:hyperplane_and_diagonal_subspaces}
 \end{exercise}
 
@@ -183,7 +182,7 @@ The remaining three statements are tied to \textbf{(c)} by the cycle of implicat
 \label{exc:pairwise_trivial_vs_direct_sum}
 Let $V$ be a vector space over a field $F$, and let $U_1, U_2, U_3 \subseteq V$ be three linear subspaces such that $V = U_1 + U_2 + U_3$ and $U_i \cap U_j = \{0\}$ for all $i \ne j \in \{1, 2, 3\}$.
 Is it necessarily true that for every $v \in V$, there exists a unique triple $(u_1, u_2, u_3) \in U_1 \times U_2 \times U_3$ such that $v = u_1 + u_2 + u_3$? Prove the statement or provide a counterexample.
-\exinfo{This exercise is Problem 5 of Problem Sheet 9, Linear Algebra I, Autumn Semester 2025.}
+\exinfo{Problem Sheet 9, Problem 5.}
 \exsol{sol:pairwise_trivial_vs_direct_sum}
 \end{exercise}
 
@@ -265,7 +264,7 @@ Let $F$ be a field. Find an explicit linear complement in $\M_{n \times n}(F)$ f
     \item The subspace $U_{\mathrm{UT}} \subseteq \M_{n \times n}(F)$ of upper triangular matrices.
     \item The subspace $U_{\mathrm{Sym}} \subseteq \M_{n \times n}(F)$ of symmetric matrices (where $\operatorname{char}(F) \ne 2$).
 \end{enumerate}
-\exinfo{This exercise is Problem 1 of Problem Sheet 9, Linear Algebra I, Autumn Semester 2025.}
+\exinfo{Problem Sheet 9, Problem 1.}
 \exsol{sol:linear_complements_matrix_subspaces}
 \end{exercise}
 

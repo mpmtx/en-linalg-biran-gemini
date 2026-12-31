@@ -98,9 +98,10 @@
 \colorlet{EnvTheorem}{ThemePurple}
 
 % --- Proofs ---
-% \colorlet{ProofTint}{OliveGreen}
-\colorlet{ProofTint}{ThemeGreen}
-% \colorlet{ProofTint}{ThemeAccent}
+% The proof color of the Algebra I book (the user, 2026-12-31): the heading "Proof:" with its pen,
+% the boxes Q.E.D. and Solved and, as in that book, the headings of the remarks. The tints of the
+% notes Hint and Solution below are mixed from it with the same formulas as there.
+\colorlet{ProofTint}{OliveGreen}
 \colorlet{ProofQEDText}{ProofTint}
 \colorlet{ProofQEDBg}{white}
 
@@ -113,10 +114,10 @@
 % a handful of TikZ pictures in content/ name it directly (01-fibonacci, 17e-matrices_e).
 \definecolor{EmphBlue}{HTML}{008CC8}
 % \colorlet{TextEmphColor}{EmphBlue}
-\definecolor{EmphBrown}{HTML}{BD6400}
+% \definecolor{EmphBrown}{HTML}{BD6400}
 % \colorlet{TextEmphColor}{EmphBrown}
 % Black since 2026-11-23, as in the Algebra I book: the sans-serif bold carries the emphasis
-% alone. EmphBrown stays defined for the subtitle on the title page.
+% alone.
 \colorlet{TextEmphColor}{black}
 % \colorlet{TextBoldColor}{Brown!70!black}   % Espresso brown
 % \definecolor{TextBoldColor}{HTML}{4A2511}    % Deep espresso brown
@@ -128,7 +129,7 @@
 
 % --- Trailing notes on an exercise / example ---
 \colorlet{HintTint}{ProofTint!70!TextMetaNote}
-\colorlet{SolTint}{MidnightBlue!85!ThemeGreen}
+\colorlet{SolTint}{MidnightBlue!85!ProofTint}
 
 % --- Lists ---
 % \colorlet{ItemizeBullet}{BurntOrange}
@@ -166,17 +167,15 @@
 % These must be *named* colours (not `A!95!B' expressions), because they are
 % handed to hyperref's linkcolor as well -- otherwise the link colour would
 % override the entry colour and the whole TOC would come out midnight blue.
-\colorlet{TocChapColor}{ThemePurple!95!black}
-\colorlet{TocSecColor}{MidnightBlue} % Keep TOC section entries as MidnightBlue
-%
-% TocSubsecColor is deliberately NOT tied to TextBoldColor any more (2026-09-14). TextBoldColor
-% was repointed from the warm bronze to a teal-blue to match ta-notes; the TOC should keep
-% looking the way it always did, so TocEntryBrown freezes the old value under its own name --
-% the same arrangement ta-notes uses for its TocEntryBlue/TocEntryBrown pair.
-\definecolor{TocEntryBrown}{HTML}{A8651E}
-\colorlet{TocSubsecColor}{TocEntryBrown}
+% They are the colours of the chapter headings, as in the Algebra I book (2026-12-31): numbers in the
+% green of "(Chapter n)", titles in the dark blue of the chapter titles, subsections and dots in grey.
+\colorlet{TocPartColor}{ChapTitleText}
+\colorlet{TocChapColor}{ChapTitleText}
+\colorlet{TocSecColor}{ChapTitleText}
+\colorlet{TocNumColor}{ChapNumberText}
+\colorlet{TocSubsecColor}{black!62}
 \colorlet{TocSubsubColor}{gray}
-\colorlet{TocLabelColor}{ThemePurple!85!black}
+\colorlet{TocDotColor}{black!28}
 
 % --- EMPHASIS & AUTOMATIC BOLD MATH IN BOLD TEXT ---
 \DeclareTextFontCommand{\emph}{\sffamily\bfseries\boldmath\color{TextEmphColor}}
@@ -197,8 +196,8 @@
   citecolor=LinkColor,
   bookmarksopen=true,
   bookmarksnumbered=true,
-  pdftitle={Linear Algebra I/II -- Lecture Notes \& Transcript},
-  pdfauthor={Unofficial transcription of lectures by Prof. Dr. Paul Biran (ETH Zurich)}
+  pdftitle={Linear Algebra I/II -- A Book Based on the Lectures},
+  pdfauthor={Based on the lectures of Prof. Dr. Paul Biran, ETH Zurich, 2025/2026}
 }
 \usepackage{bookmark}   % tolerates skipped heading levels (e.g. \chapter -> \subsection)
 \usepackage[nameinlink, capitalize]{cleveref}
@@ -337,6 +336,20 @@
 % Matrix and table rows
 \renewcommand{\arraystretch}{1.15}
 
+% ==========================================
+% BRACKETS  (2026-12-31, as in the Algebra I book)
+% ==========================================
+% Brackets are as tall as their content: \left( ... \right) around sums, fractions, roots and matrices.
+% mleftright gives them the spacing of plain brackets, so there is no gap after a function name, as in
+% \cos\left(\frac{\pi}{2}\right).
+\usepackage{mleftright}
+\mleftright
+% The brackets come in a few sizes only. \delimiterfactor says how much of the content (in thousandths) a
+% bracket has to cover before the next size is taken; with TeX's default 901, a root or a tall exponent
+% already got very large brackets.
+\delimiterfactor=800
+\everydisplay\expandafter{\the\everydisplay \delimiterfactor=780 }
+
 % Math display spacing: see "Vertical rhythm" above.
 
 % Macro for omitted content (kept for future use if needed)
@@ -379,13 +392,17 @@
   \endgroup
 }
 \newcommand{\germanterm}[1]{\textcolor{QuoteRed}{\glqq}\textcolor{TextBoldColor}{\textit{#1}}\textcolor{QuoteRed}{\grqq}}
+% A formula at the end of a quotation, as in "if A, then B": the space that \mathsurround puts after it
+% would separate it from the closing quotation mark, which then seems to belong to the next word.
+% (\lastnodetype = 10: the formula ends right here.)
+\newcommand{\tightenclosingquote}{\ifhmode\ifnum\lastnodetype=10 \kern-\mathsurround\kern-0.12em\fi\fi}
 \DeclareRobustCommand{\qt}[1]{%
   \ifinsideqt
     ``#1''%
   \else
     \begingroup
     \insideqttrue
-    \textit{\textcolor{QuoteRed}{``}{\insideqttrue\colorlet{QuoteRed}{.}#1}\textcolor{QuoteRed}{''}}%
+    \textit{\textcolor{QuoteRed}{``}{\insideqttrue\colorlet{QuoteRed}{.}#1}\tightenclosingquote\textcolor{QuoteRed}{''}}%
     \endgroup
   \fi
 }
@@ -497,40 +514,50 @@
 % ==========================================
 % TABLE OF CONTENTS TYPOGRAPHY & COLORS
 % ==========================================
-% Width reserved for the page number at the right edge.
-\contentsmargin{4.7ex}
+% The room for the page numbers, the same in every line, so that all of them end at the text margin
+% (4.7ex was measured in the font of each line and put the three levels in three columns).
+\contentsmargin{24.14pt}
 
-% Staggered indentation per level; dotted leaders in the faint header colour.
-% Parts carry no page number of their own: the chapter under them gives the page.
+% \tocneed{height}: a new page unless this much room is left, so that a part or a chapter does not
+% stand at the foot of a page without its first sections.
+\newcommand{\tocneed}[1]{\par\ifdim\pagegoal<\maxdimen
+  \ifdim\dimexpr\pagegoal-\pagetotal\relax<#1\relax\pagebreak\fi\fi}
+
+% Staggered indentation per level, as in the Algebra I book. Parts carry no page number of their
+% own: the chapter under them gives the page. report's \part writes its number without \numberline,
+% as "I\hspace{1em}Linear Algebra I", so titletoc treats the entry as unnumbered; the colour changes
+% from the number to the title at this \hspace.
+\newcommand{\tocparttitlecolour}{\let\tochspace\hspace
+  \renewcommand{\hspace}[1]{\tochspace{##1}\color{TocPartColor}}}
 \titlecontents{part}[0ex]
-  {\addvspace{4.6ex}\hypersetup{linkcolor=TocChapColor}\sffamily\bfseries\Large\color{TocChapColor}}
-  {\color{ChapNumberText}\MakeUppercase{\partname}\ \thecontentslabel\hspace{1.5ex}\color{TocChapColor}}
-  {\color{ChapNumberText}\MakeUppercase{\partname}\ \color{TocChapColor}}
+  {\tocneed{9\baselineskip}\addvspace{4.5ex}\hypersetup{linkcolor=TocNumColor}\sffamily\bfseries\Large\color{TocNumColor}}
+  {\MakeUppercase{\partname}\ \thecontentslabel\hspace{1em}\color{TocPartColor}}
+  {\MakeUppercase{\partname}\ \tocparttitlecolour}
   {}
 
 \titlecontents{chapter}[0ex]
-  {\addvspace{3.7ex}\hypersetup{linkcolor=TocChapColor}\sffamily\bfseries\large\color{TocChapColor}}
-  {\color{ChapNumberText}\MakeUppercase{\chaptername}\ \thecontentslabel\hspace{1.9ex}\color{TocChapColor}}
+  {\tocneed{5\baselineskip}\addvspace{2.2ex}\hypersetup{linkcolor=TocChapColor}\sffamily\bfseries\normalsize\color{TocChapColor}}
+  {\color{TocNumColor}\faBookOpen\hspace{0.6em}\thecontentslabel\hspace{0.8em}\color{TocChapColor}}
   {}
-  {\color{HeaderFooterLine}\titlerule*[0.6pc]{.}\color{ChapNumberText}\contentspage}
+  {\color{TocDotColor}\titlerule*[0.6pc]{.}\color{TocChapColor}\contentspage}
 
 \titlecontents{section}[4.2ex]
-  {\addvspace{1.2ex}\hypersetup{linkcolor=TocSecColor}\sffamily\bfseries\color{TocSecColor}}
-  {\color{TocLabelColor}\thecontentslabel\hspace{1.9ex}\color{TocSecColor}}
+  {\addvspace{0.8ex}\hypersetup{linkcolor=TocSecColor}\sffamily\small\color{TocSecColor}}
+  {{\bfseries\color{TocNumColor}\thecontentslabel}\hspace{1.2ex}\color{TocSecColor}}
   {}
-  {\color{HeaderFooterLine}\titlerule*[0.6pc]{.}\color{TocSecColor}\contentspage}
+  {\color{TocDotColor}\titlerule*[0.6pc]{.}\color{TocSecColor}\contentspage}
 
-\titlecontents{subsection}[9.3ex]
-  {\addvspace{0.6ex}\hypersetup{linkcolor=TocSubsecColor}\sffamily\color{TocSubsecColor}}
-  {\color{TocSubsecColor}\thecontentslabel\hspace{1.9ex}\color{TocSubsecColor}}
+\titlecontents{subsection}[8.5ex]
+  {\addvspace{0.4ex}\hypersetup{linkcolor=TocSubsecColor}\sffamily\footnotesize\color{TocSubsecColor}}
+  {\thecontentslabel\hspace{1.2ex}}
   {}
-  {\color{HeaderFooterLine}\titlerule*[0.6pc]{.}\color{TocSubsecColor}\contentspage}
+  {\color{TocDotColor}\titlerule*[0.6pc]{.}\color{TocSubsecColor}\contentspage}
 
 \titlecontents{subsubsection}[15.1ex]
   {\addvspace{0.35ex}\hypersetup{linkcolor=TocSubsubColor}\sffamily\small\bfseries\color{TocSubsubColor}}
   {\color{TocSubsubColor}\thecontentslabel\hspace{1.9ex}\color{TocSubsubColor}}
   {}
-  {\normalfont\color{HeaderFooterLine}\titlerule*[0.6pc]{.}\color{TocSubsubColor}\contentspage}
+  {\normalfont\color{TocDotColor}\titlerule*[0.6pc]{.}\color{TocSubsubColor}\contentspage}
 
 % ==========================================
 % LIST FORMATTING
@@ -597,7 +624,7 @@
 \NewIconThmStyle{defthm}{EnvTheorem}{\faBookOpen}
 \NewIconThmStyle{questionthm}{MidnightBlue}{\faQuestionCircle}
 \NewIconThmStyle{answerthm}{MidnightBlue}{\faCommentDots}
-\NewIconThmStyle{remarkthm}{ThemeGreen}{\faInfoCircle}
+\NewIconThmStyle{remarkthm}{ProofTint}{\faInfoCircle}
 \NewIconThmStyle{importantremarkthm}{EnvImportantRemark}{\faExclamationTriangle}
 \NewIconThmStyle{examplethm}{EnvTheorem}{\faLightbulb}
 
@@ -699,10 +726,8 @@
 \theoremstyle{answerthm}
 \newtheorem{answer}{Answer}[chapter]
 
-% 6. AI-Note (\faRobot)
-\definecolor{GoldOrange}{HTML}{C26B00}
-\colorlet{EnvAINote}{GoldOrange}
-\NewIconThmStyle{ainotethm}{EnvAINote}{\faRobot}
+% "Looking back": the summary that closes a chapter, before its solutions
+\NewIconThmStyle{lookbackthm}{MidnightBlue}{\faHistory}
 
 % Note-like environments carry numbers too, each on a counter of its own and
 % reset per chapter, so that \cref works on them and inserting one never
@@ -719,32 +744,34 @@
 \theoremstyle{importantremarkthm}
 \newtheorem{importantremark}{Important remark}[chapter]
 
-\theoremstyle{ainotethm}
-\newtheorem*{ainote}{AI-Note}
+\theoremstyle{lookbackthm}
+\newtheorem*{lookback}{Looking back}
+\newtheorem*{ainote}{Note}% TEMPORARY: until every chapter is reworked
 
-% --- AI-AUTHORED RESULTS ---
-% Statements that do NOT appear in Prof. Biran's notes, added to close a gap the
-% notes leave implicit or to make a step of a transcribed proof citable. They
-% wear the robot marker of the AI-Note style so a reader can always tell them
-% apart from the lecture material, and they run on a counter of their own, so
-% inserting one never shifts Biran's numbering. They are ordinary numbered
-% environments otherwise, hence fully referenceable with \cref.
-\newtheorem{aitheorem}{AI-Theorem}[chapter]
+% --- STATEMENTS THAT THE LECTURES DO NOT HAVE ---
+% Added to close a gap or to make a step of a proof citable. Their titles end in "beyond the
+% lecture", and they are numbered by letters (Lemma 13.A) on a counter of their own, so inserting
+% one never shifts the numbers of the lecture. The names of the environments (ai...) are kept from
+% the time when the book was a transcription.
+\theoremstyle{purplethm}
+\newtheorem{aitheorem}{Theorem}[chapter]
+\renewcommand{\theaitheorem}{\thechapter.\Alph{aitheorem}}
 
 \newaliascnt{ailemma}{aitheorem}
-\newtheorem{ailemma}[ailemma]{AI-Lemma}
+\newtheorem{ailemma}[ailemma]{Lemma}
 \aliascntresetthe{ailemma}
 
 \newaliascnt{aiproposition}{aitheorem}
-\newtheorem{aiproposition}[aiproposition]{AI-Proposition}
+\newtheorem{aiproposition}[aiproposition]{Proposition}
 \aliascntresetthe{aiproposition}
 
 \newaliascnt{aicorollary}{aitheorem}
-\newtheorem{aicorollary}[aicorollary]{AI-Corollary}
+\newtheorem{aicorollary}[aicorollary]{Corollary}
 \aliascntresetthe{aicorollary}
 
+\theoremstyle{defthm}
 \newaliascnt{aidefinition}{aitheorem}
-\newtheorem{aidefinition}[aidefinition]{AI-Definition}
+\newtheorem{aidefinition}[aidefinition]{Definition}
 \aliascntresetthe{aidefinition}
 
 % Same reasoning as for the aliases of \thetheorem above: re-bind as macros so
@@ -756,7 +783,7 @@
 
 \makeatletter
 \AtBeginDocument{%
-  % Keep the hyperref anchors of the AI family disjoint from the ones of the
+  % Keep the hyperref anchors of the added statements disjoint from the ones of the
   % lecture environments, which share the chapter.number shape.
   \renewcommand{\theHaitheorem}{ai.\thechapter.\arabic{aitheorem}}%
   \@namedef{theHailemma}{\theHaitheorem}%
@@ -775,16 +802,18 @@
 \newtheorem{exercise}{Exercise}[chapter]
 \newtheorem{example}{Example}[chapter]
 \newtheorem{warmup}{Warm up}[chapter]
-\newtheorem{aiexample}{AI-Example}[chapter]
-\newtheorem{aiexercise}{AI-Exercise}[chapter]
+\newtheorem{aiexample}{Example}[chapter]
+\newtheorem{aiexercise}{Exercise}[chapter]
+\renewcommand{\theaiexample}{\thechapter.\Alph{aiexample}}
+\renewcommand{\theaiexercise}{\thechapter.\Alph{aiexercise}}
 
 % ==========================================
 % CLEVEREF NAMES
 % ==========================================
 \crefname{theorem}{Theorem}{Theorems}
 \Crefname{theorem}{Theorem}{Theorems}
-\crefname{lemma}{Lemma}{Lemmata}
-\Crefname{lemma}{Lemma}{Lemmata}
+\crefname{lemma}{Lemma}{Lemmas}
+\Crefname{lemma}{Lemma}{Lemmas}
 \crefname{corollary}{Corollary}{Corollaries}
 \Crefname{corollary}{Corollary}{Corollaries}
 \crefname{definition}{Definition}{Definitions}
@@ -799,12 +828,12 @@
 \Crefname{importantremark}{Important remark}{Important remarks}
 \crefname{example}{Example}{Examples}
 \Crefname{example}{Example}{Examples}
-\crefname{aiexample}{AI-Example}{AI-Examples}
-\Crefname{aiexample}{AI-Example}{AI-Examples}
+\crefname{aiexample}{Example}{Examples}
+\Crefname{aiexample}{Example}{Examples}
 \crefname{exercise}{Exercise}{Exercises}
 \Crefname{exercise}{Exercise}{Exercises}
-\crefname{aiexercise}{AI-Exercise}{AI-Exercises}
-\Crefname{aiexercise}{AI-Exercise}{AI-Exercises}
+\crefname{aiexercise}{Exercise}{Exercises}
+\Crefname{aiexercise}{Exercise}{Exercises}
 \crefname{notation}{Notation}{Notations}
 \Crefname{notation}{Notation}{Notations}
 \crefname{summary}{Summary}{Summaries}
@@ -819,16 +848,16 @@
 \Crefname{conclusion}{Conclusion}{Conclusions}
 \crefname{warmup}{Warm up}{Warm ups}
 \Crefname{warmup}{Warm up}{Warm ups}
-\crefname{aitheorem}{AI-Theorem}{AI-Theorems}
-\Crefname{aitheorem}{AI-Theorem}{AI-Theorems}
-\crefname{ailemma}{AI-Lemma}{AI-Lemmata}
-\Crefname{ailemma}{AI-Lemma}{AI-Lemmata}
-\crefname{aiproposition}{AI-Proposition}{AI-Propositions}
-\Crefname{aiproposition}{AI-Proposition}{AI-Propositions}
-\crefname{aicorollary}{AI-Corollary}{AI-Corollaries}
-\Crefname{aicorollary}{AI-Corollary}{AI-Corollaries}
-\crefname{aidefinition}{AI-Definition}{AI-Definitions}
-\Crefname{aidefinition}{AI-Definition}{AI-Definitions}
+\crefname{aitheorem}{Theorem}{Theorems}
+\Crefname{aitheorem}{Theorem}{Theorems}
+\crefname{ailemma}{Lemma}{Lemmas}
+\Crefname{ailemma}{Lemma}{Lemmas}
+\crefname{aiproposition}{Proposition}{Propositions}
+\Crefname{aiproposition}{Proposition}{Propositions}
+\crefname{aicorollary}{Corollary}{Corollaries}
+\Crefname{aicorollary}{Corollary}{Corollaries}
+\crefname{aidefinition}{Definition}{Definitions}
+\Crefname{aidefinition}{Definition}{Definitions}
 \crefname{chapter}{Chapter}{Chapters}
 \Crefname{chapter}{Chapter}{Chapters}
 \crefname{section}{Section}{Sections}
@@ -928,8 +957,12 @@
 }
 
 % ==========================================
-% TRAILING NOTES ON AN EXERCISE / EXAMPLE  (\faTag Info, \faLightbulb Hint, \faCheckCircle Solution)
+% TRAILING NOTES ON AN EXERCISE / EXAMPLE  (\faLightbulb Hint, \faTag Source, \faCheckCircle Solution)
 % ==========================================
+% \exinfo names the problem sheet an exercise comes from ("Problem Sheet 6, Problem 2."). An exercise
+% without it comes from the lectures, unless its title says "beyond the lecture". The optional argument
+% of \exhint ([Hint (Y. St\"aubli)], [Official Hint], [Hint (Prof. Biran)]) records in the source who
+% wrote the hint; the book prints "Hint", and "About This Book" names the authors (2026-12-31).
 % The notes are set ragged-right, in small type at the line distance of the text, and spaced as
 % in the Algebra I book (2026-11-29): the first note of a statement or solution sits a paragraph
 % gap below the text, the list or the display before it, and a note right after another note
@@ -969,17 +1002,17 @@
 % The environments stay for hand use. The commands call \exnoteopen directly rather than through
 % \begin, so that \exnote@peek runs after the note's group and sets its flag at the level of the
 % statement.
-\newenvironment{exerciseinfo}{\exnoteopen{TextMetaNote}{\faTag}{Info}}{\exnoteclose}
+\newenvironment{exerciseinfo}{\exnoteopen{TextMetaNote}{\faTag}{Source}}{\exnoteclose}
 \newcommand{\exinfo}[1]{%
-  \exnoteopen{TextMetaNote}{\faTag}{Info}#1\exnoteclose
+  \exnoteopen{TextMetaNote}{\faTag}{Source}#1\exnoteclose
   \exnote@peek}
 
 % \faLightbulb[regular] -- outline bulb icon for the hint
 \newenvironment{exercisehint}[1][Hint]{%
-  \exnoteopen{HintTint}{\faLightbulb[regular]}{#1}%
+  \exnoteopen{HintTint}{\faLightbulb[regular]}{Hint}%
 }{\exnoteclose}
 \newcommand{\exhint}[2][Hint]{%
-  \exnoteopen{HintTint}{\faLightbulb[regular]}{#1}#2\exnoteclose
+  \exnoteopen{HintTint}{\faLightbulb[regular]}{Hint}#2\exnoteclose
   \exnote@peek}
 
 % \faCheckCircle[regular] -- outline checkmark circle for forward link to worked solution
@@ -1010,12 +1043,17 @@
 % typographically, the way \ColS and \RowS already do for the spaces.
 \newcommand{\rankcol}{\rank_{\text{col}}}
 \newcommand{\rankrow}{\rank_{\text{row}}}
-% Prof. Biran rings the leading entry of each row whenever he wants the
-% row-reduced conditions to be checkable at a glance. The ring is the whole
-% content of those examples: condition (b) is read off by looking down the
-% ringed columns, which prose can only ask the reader to do by counting.
-% The colour matches the circled pivots of the echelon figure in chapter 6,
-% so that one ring means one thing throughout the book.
+% A system of linear equations with #1 unknowns, one column for each unknown and each sign:
+%   \begin{linsys}{3} x & + & 3y & + & 4z & = & -1 \\ 2x & - & y & + & z & = & 5 \end{linsys}
+\newenvironment{linsys}[1]
+  {\left\{\renewcommand{\arraystretch}{1.2}\begin{array}{@{\,}*{#1}{r@{\;}c@{\;}}r@{}}}
+  {\end{array}\right.}
+% The augmented matrix (A | b): #1 columns for A, then a vertical line, then #2 columns for b.
+\newenvironment{augmatrix}[2]
+  {\left(\begin{array}{@{}*{#1}{c}|*{#2}{c}@{}}}
+  {\end{array}\right)}
+% A ring around the first non-zero entry of a row. Its color is the one of the pivots
+% in the picture of a row-reduced echelon matrix in Chapter 6.
 \newcommand{\pivot}[1]{%
   \tikz[baseline=(pv.base)]{%
     \node[draw=ThemeAccent, circle, inner sep=1.2pt, line width=0.5pt]
@@ -1027,6 +1065,8 @@
 \DeclareMathOperator{\GL}{GL}
 \DeclareMathOperator{\Fib}{Fib}
 \DeclareMathOperator{\Img}{Im}
+\DeclareMathOperator{\Graph}{Graph}
+\DeclareMathOperator{\chr}{char}   % characteristic of a field
 \DeclareMathOperator{\Sol}{Sol}
 \DeclareMathOperator{\Spec}{Spec}
 \DeclareMathOperator{\blockdiag}{blockdiag}
@@ -1181,11 +1221,11 @@
   \extramarks{#1}{#1}%
 }
 
-% Contents pages show "Contents" in the header only (report's \tableofcontents sets both marks,
-% which otherwise duplicated "CONTENTS" in the footer on every TOC page).
+% Contents pages show "Contents" in the header only, written like the other headers and not in
+% capitals (report's \tableofcontents sets both marks, in capitals).
 \makeatletter
 \let\linalg@tableofcontents\tableofcontents
-\renewcommand{\tableofcontents}{\begingroup\def\@mkboth##1##2{\markboth{##1}{}}\linalg@tableofcontents\endgroup}
+\renewcommand{\tableofcontents}{\begingroup\def\@mkboth##1##2{\markboth{\contentsname}{}}\linalg@tableofcontents\endgroup}
 \makeatother
 
 % Never split a footnote mid-sentence across pages.
@@ -1198,44 +1238,44 @@
 \hypersetup{pageanchor=false}
 \begin{titlepage}
 \thispagestyle{empty}
-\begin{tikzpicture}[remember picture, overlay]
-  % Dezent geometrische Akzentformen oben rechts
-  \fill[ThemeSecondary!12, rounded corners=18pt] ($(current page.north east) + (-6.5cm,-2.5cm)$) rectangle ($(current page.north east) + (-1.2cm,-7.8cm)$);
-  \fill[ThemeWeekNumber!20, rounded corners=12pt] ($(current page.north east) + (-4.8cm,-4.2cm)$) rectangle ($(current page.north east) + (-0.6cm,-9.0cm)$);
+\begin{tikzpicture}[remember picture, overlay]% as in the Algebra I book: clear of the line below
+  \fill[ThemeSecondary!12, rounded corners=8pt] ($(current page.north east) + (-7.2cm,-1.4cm)$) rectangle ($(current page.north east) + (-1.2cm,-6.0cm)$);
+  \fill[ThemeWeekNumber!14, rounded corners=8pt] ($(current page.north east) + (-5.2cm,-2.8cm)$) rectangle ($(current page.north east) + (-0.6cm,-7.2cm)$);
+  \fill[ThemePrimary!12, rounded corners=8pt] ($(current page.north east) + (-3.4cm,-4.2cm)$) rectangle ($(current page.north east) + (-0.6cm,-8.4cm)$);
 \end{tikzpicture}
 
-\vspace*{4.5cm}
+\vspace*{4.2cm}
 \noindent\begin{minipage}{\textwidth}
-    {\sffamily\fontsize{40pt}{48pt}\selectfont\bfseries\color{ThemePrimary!95!black} Linear Algebra I/II \par}
-    \vspace{1.2cm}
-    {\color{ThemeWeekNumber}\rule{\linewidth}{2.5pt}\par}
-    \vspace{0.2cm}
-    {\color{ThemeAccent1}\rule{0.6\linewidth}{1.5pt}\par}
-    \vspace{2.0cm}
-    {\sffamily\fontsize{18pt}{24pt}\selectfont\bfseries\color{EmphBrown} Lecture Notes \& Transcript \par}
-    \vspace{0.6cm}
-    {\sffamily\fontsize{15pt}{22pt}\selectfont\color{TextBoldColor} Lecturer: \textbf{Prof. Dr. Paul Biran} \par}
-    \vspace{0.3cm}
-    {\sffamily\fontsize{14pt}{20pt}\selectfont\color{OliveGreen} Department of Mathematics -- ETH Zürich \par}
-    \vspace{2.5cm}
-    {\sffamily\fontsize{14pt}{20pt}\selectfont\bfseries\color{ThemeWeekNumber}\faGraduationCap\quad Academic Year 2025/2026 \par}
+    {\sffamily\fontsize{42pt}{50pt}\selectfont\bfseries\color{ChapTitleText} Linear Algebra I/II \par}
+    \vspace{0.8cm}
+    {\noindent\textcolor{ThemeWeekNumber}{\rule{\textwidth}{1pt}}\par}
+    \vspace{1.8cm}
+    {\sffamily\fontsize{18pt}{24pt}\selectfont\bfseries\color{ThemeWeekNumber!90!black} A Book Based on the Lectures \par}
+    \vspace{0.8cm}
+    {\sffamily\fontsize{13pt}{22pt}\selectfont
+      \begin{tabular}{@{}ll@{}}
+        \textcolor{black!50}{Lecturer:}    & \textbf{\textcolor{ThemeSecondary!90!black}{Prof.\ Dr.\ Paul Biran}} \\[0.5ex]
+        \textcolor{black!50}{Institution:} & \textcolor{black!75}{Department of Mathematics -- ETH Z{\"u}rich} \\[0.5ex]
+        \textcolor{black!50}{Semesters:}   & \textcolor{black!75}{Fall Semester 2025 and Spring Semester 2026} \\[0.5ex]
+        \textcolor{black!50}{Edition:}     & \textcolor{black!75}{December 2026}
+      \end{tabular}\par}
 \end{minipage}
 \vfill
 \noindent\begin{minipage}{\textwidth}
     \begin{tcolorbox}[
         arc=6pt,
-        boxrule=0.7pt,
-        colback=MidnightBlue!3!white,
-        colframe=MidnightBlue!30!white,
-        left=10pt, right=10pt, top=8pt, bottom=8pt
+        boxrule=1pt,
+        colback=MidnightBlue!2!white,
+        colframe=MidnightBlue!25!white,
+        left=12pt, right=12pt, top=10pt, bottom=10pt
     ]
-    {\sffamily\bfseries\small\color{MidnightBlue!90!black}\faInfoCircle\quad Notice \& Transcription Disclaimer \par}
+    {\sffamily\bfseries\small\color{MidnightBlue!90!black}\faInfoCircle\quad Notice \par}
     \vspace{0.25cm}
     \sffamily\small\color{black!75}
     \begin{itemize}[leftmargin=1.5em, itemsep=3pt, topsep=0pt, parsep=0pt]
-        \item[\textcolor{MidnightBlue!80!black}{\small\faRobot}] \textbf{AI-Generated Notes:} This document was automatically generated using AI/LLM systems from the hand-written notes.
-        \item[\textcolor{MidnightBlue!80!black}{\small\faUserShield}] \textbf{Unofficial Document:} This is \emph{not} official course material of ETH Zürich or the lecturers, and has \emph{not} been manually corrected or proofread by the staff (unreviewed draft).
-        \item[\textcolor{MidnightBlue!80!black}{\small\faExclamationTriangle}] \textbf{Disclaimer:} Artificial intelligence can make errors (e.g., in notation, indices, or logical derivations). Use at your own risk --- without warranty of any kind regarding accuracy, completeness, or relevance to exams.
+        \item[\textcolor{MidnightBlue!80!black}{\small\faRobot}] \textbf{Written with AI:} This book was written with AI systems from the lecturer's handwritten notes and the problem sheets of the course.
+        \item[\textcolor{MidnightBlue!80!black}{\small\faUserShield}] \textbf{Unofficial Document:} This is \emph{not} official course material of ETH Z{\"u}rich or of the lecturer, and it has \emph{not} been read or corrected by the course staff.
+        \item[\textcolor{MidnightBlue!80!black}{\small\faExclamationTriangle}] \textbf{Disclaimer:} AI can make errors (in notation, indices or logical steps). Use at your own risk, without warranty of any kind regarding accuracy, completeness or relevance to exams.
     \end{itemize}
     \end{tcolorbox}
 \end{minipage}

@@ -1,43 +1,34 @@
 \subsection{Solutions to the Exercises}\label{sec:solutions_maps}
 
 % Official Solution (Problem Sheet 2, Exercise 5)
+
 \begin{exercisesolution}[Solution to \cref{exc:left_right_inverses}]
 \label{sol:left_right_inverses}
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item Assume $g_1 \colon Y \to X$ is a left-inverse of $f$ ($g_1 \circ f = \id_X$) and $g_2 \colon Y \to X$ is a right-inverse of $f$ ($f \circ g_2 = \id_Y$). Using the associativity of map composition, we compute:
+    \item By \cref{ailem:composition_associative}, we may move the brackets in $g_1 \circ f \circ g_2$. This gives
     \[
     g_1 = g_1 \circ \id_Y = g_1 \circ (f \circ g_2) = (g_1 \circ f) \circ g_2 = \id_X \circ g_2 = g_2.
     \]
-    Thus, $g_1 = g_2$. Since this unique map $g := g_1 = g_2$ satisfies both $g \circ f = \id_X$ and $f \circ g = \id_Y$, it is by definition the two-sided inverse of $f$, denoted $f^{-1}$. The existence of a two-sided inverse guarantees that $f$ is bijective (injective since $f(x_1) = f(x_2)$ implies $x_1 = g(f(x_1)) = g(f(x_2)) = x_2$, and surjective since every $y \in Y$ satisfies $y = f(g(y))$).
+    From now on, we write $g := g_1 = g_2$. The map $f$ is injective: if $f(x_1) = f(x_2)$, then
+    \[
+    x_1 = g(f(x_1)) = g(f(x_2)) = x_2.
+    \]
+    It is also surjective, because every $y \in Y$ is the value of $f$ at $g(y)$: we have $f(g(y)) = y$. Therefore, $f$ is bijective. The last equation also says that $g(y)$ is the element of $X$ that $f$ sends to $y$. This is the definition of $f^{-1}(y)$, so $g = f^{-1}$.
 
-    \item Consider the projection map onto the first coordinate:
+    \item Let $f \colon \mathbb{R}^2 \to \mathbb{R}$ be the projection $f(x_1, x_2) := x_1$, and let $g \colon \mathbb{R} \to \mathbb{R}^2$ be the map $g(y) := (y, 0)$. For all $y \in \mathbb{R}$, we have
     \[
-    f \colon \mathbb{R}^2 \longrightarrow \mathbb{R}, \qquad f(x_1, x_2) := x_1.
+    (f \circ g)(y) = f(y, 0) = y,
     \]
-    Define the inclusion map $g \colon \mathbb{R} \to \mathbb{R}^2$ by $g(y) := (y, 0)$. Then for all $y \in \mathbb{R}$,
-    \[
-    (f \circ g)(y) = f(g(y)) = f(y, 0) = y = \id_{\mathbb{R}}(y),
-    \]
-    so $g$ is a right-inverse of $f$. However, $f$ is not injective (and therefore not bijective) because, for example, $f(1, 0) = 1 = f(1, 1)$ with $(1, 0) \ne (1, 1)$.
+    so $f \circ g = \id_{\mathbb{R}}$. However, $f$ is not injective, because $f(1, 0) = 1 = f(1, 1)$. Hence, $f$ is not bijective. \qedhere
 \end{enumerate}
-\exinfo{Official Solution (Problem Sheet 2, Exercise 5). Proves uniqueness of two-sided inverses and constructs a projection right-inverse.}
 \end{exercisesolution}
 
-% Solution: Gemini / Official Hybrid (Problem Sheet 2, Exercise 4)
 \begin{exercisesolution*}[Solution to \cref{exc:affine_map_planar_region}]
 \label{sol:affine_map_planar_region}
-The region is defined by the intersection of three half-planes in $\mathbb{R}^2$:
-\[
-R = \bigl\{ (x, y) \in \mathbb{R}^2 \;\big|\; x \ge 0, \; y \ge 0, \; y \le ax + b \bigr\}.
-\]
+The region consists of all points $(x, y)$ with $x \ge 0$ and $0 \le y \le ax + b$.
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item \textbf{Case $a = 2, b = 1$:} The line equation is $y = 2x + 1$. For $x \ge 0$, the function value $f(x) = 2x + 1 \ge 1 > 0$ is always strictly positive and increases unboundedly as $x \to \infty$. 
-    
-    The region $R_1$ is an unbounded domain in the first quadrant, bounded on the left by the vertical segment from $(0,0)$ to $(0,1)$ on the $y$-axis, bounded below by the non-negative $x$-axis $\{ (x, 0) \mid x \ge 0\}$, and bounded above by the half-line $y = 2x + 1$ for $x \ge 0$.
-
-    \item \textbf{Case $a = -2, b = 1$:} The line equation is $y = -2x + 1$. It intersects the $y$-axis ($x = 0$) at $(0, 1)$ and the $x$-axis ($y = 0$) at $(\frac{1}{2}, 0)$. For $x > \frac{1}{2}$, we have $f(x) < 0$, which conflicts with the requirement $y \ge 0$.
-    
-    Therefore, the region $R_2$ is a closed and bounded right triangle in the first quadrant with vertices at $(0, 0)$, $(\frac{1}{2}, 0)$, and $(0, 1)$.
+    \item For $a = 2$ and $b = 1$, the line $y = 2x + 1$ rises and passes through $(0, 1)$. The region lies above the $x$-axis, to the right of the $y$-axis and below this line. It is unbounded.
+    \item For $a = -2$ and $b = 1$, the line $y = -2x + 1$ falls. It meets the $y$-axis at $(0, 1)$ and the $x$-axis at $\left(\frac{1}{2}, 0\right)$. For $x > \frac{1}{2}$, we have $-2x + 1 < 0$, so there is no $y$ with $0 \le y \le -2x + 1$. Therefore, the region is the triangle with the corners $(0, 0)$, $\left(\frac{1}{2}, 0\right)$ and $(0, 1)$.
 \end{enumerate}
 
 \begin{center}
@@ -70,62 +61,37 @@ R = \bigl\{ (x, y) \in \mathbb{R}^2 \;\big|\; x \ge 0, \; y \ge 0, \; y \le ax +
     \end{scope}
 \end{tikzpicture}
 \end{center}
-\exinfo{Hybrid Solution (Gemini 3.7 Flash / Official Problem Sheet 2, Exercise 4). Analyzes the affine half-plane regions and illustrates them with TikZ planar diagrams.}
 \end{exercisesolution*}
 
-% Official Solution (Problem Sheet 2, Exercise 6)
 \begin{exercisesolution}[Solution to \cref{exc:images_preimages_operations}]
 \label{sol:images_preimages_operations}
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item \textbf{Proof of $f(f^{-1}(B)) \subseteq B$:} Let $y \in f(f^{-1}(B))$. By definition of the image of a subset, there exists $x \in f^{-1}(B)$ such that $y = f(x)$. By definition of the preimage, $x \in f^{-1}(B)$ implies $f(x) \in B$. Hence, $y \in B$.
-    
-    \textbf{Condition for equality:} Equality $f(f^{-1}(B)) = B$ holds for all $B \subseteq Y$ if and only if $f$ is surjective.
-    \begin{itemize}
-        \item If $f$ is surjective, then for every $y \in B$, there exists $x \in X$ such that $f(x) = y \in B$. Thus, $x \in f^{-1}(B)$, which implies $y = f(x) \in f(f^{-1}(B))$. This gives $B \subseteq f(f^{-1}(B))$ and hence equality.
-        \item If $f$ is not surjective, take $y_0 \in Y \setminus \Img(f)$ and set $B := \{y_0\}$. Then $f^{-1}(B) = \emptyset$, so $f(f^{-1}(B)) = f(\emptyset) = \emptyset \ne \{y_0\} = B$.
-    \end{itemize}
+    \item Let $y \in f(f^{-1}(B))$. Then $y = f(x)$ for some $x \in f^{-1}(B)$, and $x \in f^{-1}(B)$ means that $f(x) \in B$. Hence, $y \in B$.
 
-    \item \textbf{Proof of $f^{-1}(f(A)) \supseteq A$:} Let $x \in A$. Then $f(x) \in f(A)$. By definition of the inverse image, this means $x \in f^{-1}(f(A))$.
-    
-    \textbf{Condition for equality:} Equality $f^{-1}(f(A)) = A$ holds for all $A \subseteq X$ if and only if $f$ is injective.
-    \begin{itemize}
-        \item If $f$ is injective, let $x \in f^{-1}(f(A))$. Then $f(x) \in f(A)$, so there exists $a \in A$ such that $f(x) = f(a)$. Since $f$ is injective, $x = a \in A$. Thus, $f^{-1}(f(A)) \subseteq A$, proving equality.
-        \item If $f$ is not injective, there exist $x_1 \ne x_2 \in X$ such that $f(x_1) = f(x_2)$. Setting $A := \{x_1\}$, we have $f(A) = \{f(x_1)\}$, and therefore $f^{-1}(f(A)) = f^{-1}(\{f(x_1)\}) \supseteq \{x_1, x_2\} \ne \{x_1\} = A$.
-    \end{itemize}
+    \textbf{Equality holds for all $B \subseteq Y$ if and only if $f$ is surjective.} Suppose that $f$ is surjective, and let $y \in B$. Then there is an $x \in X$ with $f(x) = y$. Since $f(x) \in B$, we have $x \in f^{-1}(B)$, and therefore $y = f(x) \in f(f^{-1}(B))$. Together with the first part, this gives equality. If $f$ is not surjective, we choose an element $y_0 \in Y$ that is not a value of $f$. For $B := \{y_0\}$, we have $f^{-1}(B) = \emptyset$ and hence $f(f^{-1}(B)) = \emptyset \ne B$.
 
-    \item \textbf{Union identities:}
+    \item Let $x \in A$. Then $f(x) \in f(A)$, and this means that $x \in f^{-1}(f(A))$.
+
+    \textbf{Equality holds for all $A \subseteq X$ if and only if $f$ is injective.} Suppose that $f$ is injective, and let $x \in f^{-1}(f(A))$. Then $f(x) \in f(A)$, so there is an $a \in A$ with $f(x) = f(a)$. Since $f$ is injective, we get $x = a \in A$. If $f$ is not injective, there are $x_1 \ne x_2$ in $X$ with $f(x_1) = f(x_2)$. For $A := \{x_1\}$, the set $f^{-1}(f(A))$ also contains $x_2$, so it is not equal to $A$.
+
+    \item An element $y \in Y$ belongs to $f(A \cup A')$ if and only if $y = f(x)$ for some $x$ that lies in $A$ or in $A'$. This is the case if and only if $y \in f(A)$ or $y \in f(A')$, that is, $y \in f(A) \cup f(A')$. For the inverse images, we have
     \begin{align*}
-    y \in f(A \cup A') &\iff \exists x \in A \cup A' : f(x) = y \\
-    &\iff (\exists x \in A : f(x) = y) \text{ or } (\exists x \in A' : f(x) = y) \\
-    &\iff y \in f(A) \text{ or } y \in f(A') \iff y \in f(A) \cup f(A').
-    \end{align*}
-    Similarly for preimages:
-    \begin{align*}
-    x \in f^{-1}(B \cup B') &\iff f(x) \in B \cup B' \iff f(x) \in B \text{ or } f(x) \in B' \\
-    &\iff x \in f^{-1}(B) \text{ or } x \in f^{-1}(B') \iff x \in f^{-1}(B) \cup f^{-1}(B').
+    x \in f^{-1}(B \cup B') &\iff f(x) \in B \text{ or } f(x) \in B' \\
+    &\iff x \in f^{-1}(B) \cup f^{-1}(B').
     \end{align*}
 
-    \item \textbf{Intersections and image:} If $y \in f(A \cap A')$, there exists $x \in A \cap A'$ with $f(x) = y$. Since $x \in A$, $y = f(x) \in f(A)$, and since $x \in A'$, $y = f(x) \in f(A')$. Hence, $y \in f(A) \cap f(A')$, proving $f(A \cap A') \subseteq f(A) \cap f(A')$.
-    
-    If $f$ is injective, let $y \in f(A) \cap f(A')$. Then $y = f(a)$ for some $a \in A$ and $y = f(a')$ for some $a' \in A'$. Injectivity forces $a = a'$, so $a \in A \cap A'$ and $y = f(a) \in f(A \cap A')$.
-    
-    For differences when $f$ is injective:
-    \begin{align*}
-    y \in f(A \setminus A') &\iff \exists x \in A \setminus A' : f(x) = y \\
-    &\iff (\exists x \in A : f(x) = y) \text{ and } (\forall x' \in A' : f(x') \ne y) \\
-    &\iff y \in f(A) \text{ and } y \notin f(A') \iff y \in f(A) \setminus f(A').
-    \end{align*}
+    \item Let $y \in f(A \cap A')$. Then $y = f(x)$ for some $x \in A \cap A'$. Since $x \in A$, we have $y \in f(A)$, and since $x \in A'$, we have $y \in f(A')$. Hence, $y \in f(A) \cap f(A')$.
 
-    \item \textbf{Preimages commute with intersection and complement:}
+    Now let $f$ be injective, and let $y \in f(A) \cap f(A')$. Then there are $a \in A$ and $a' \in A'$ with $y = f(a) = f(a')$. Since $f$ is injective, we get $a = a' \in A \cap A'$, so $y \in f(A \cap A')$.
+
+    For the differences, let $f$ still be injective. If $y \in f(A \setminus A')$, then $y = f(x)$ for some $x \in A$ with $x \notin A'$. In particular, $y \in f(A)$. If $y$ were also in $f(A')$, then $y = f(x')$ for some $x' \in A'$, and injectivity would give $x = x' \in A'$, a contradiction. Hence, $y \in f(A) \setminus f(A')$. Conversely, if $y \in f(A) \setminus f(A')$, then $y = f(x)$ for some $x \in A$, and $x \notin A'$, because $y \notin f(A')$. Hence, $y \in f(A \setminus A')$. This direction does not need that $f$ is injective.
+
+    \item Both formulas follow directly from the definition of the inverse image:
     \begin{align*}
-    x \in f^{-1}(B \cap B') &\iff f(x) \in B \cap B' \iff f(x) \in B \text{ and } f(x) \in B' \\
-    &\iff x \in f^{-1}(B) \text{ and } x \in f^{-1}(B') \iff x \in f^{-1}(B) \cap f^{-1}(B').
-    \end{align*}
-    For the complement:
-    \begin{align*}
-    x \in f^{-1}(Y \setminus B) &\iff f(x) \in Y \setminus B \iff f(x) \notin B \\
-    &\iff x \notin f^{-1}(B) \iff x \in X \setminus f^{-1}(B).
+    x \in f^{-1}(B \cap B') &\iff f(x) \in B \text{ and } f(x) \in B' \\
+    &\iff x \in f^{-1}(B) \cap f^{-1}(B'), \\[0.5ex]
+    x \in f^{-1}(Y \setminus B) &\iff f(x) \notin B \\
+    &\iff x \in X \setminus f^{-1}(B). \qedhere
     \end{align*}
 \end{enumerate}
-\exinfo{Official Solution (Problem Sheet 2, Exercise 6). Rigorously proves set-theoretic identities for images and preimages under maps.}
 \end{exercisesolution}

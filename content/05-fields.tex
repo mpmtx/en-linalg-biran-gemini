@@ -1,164 +1,145 @@
 \renewcommand{\thetheorem}{5.\arabic{theorem}}
 \setcounter{theorem}{0}
 \setcounter{chapter}{4}
-% ---------------------------------------------------------------------------
-% Provenance of the prose in this file.
-%   % Extractor: <model>   the block below was transcribed from Prof. Biran's
-%                          handwritten notes by that model
-%   % Creator:   <model>   the block below was written by that model and has no
-%                          counterpart in the notes
-% A tag holds until the next tag.
-%
-% This chapter was written before the convention existed, so the prose carries
-% no tags except on the blocks added by later passes. Untagged prose is the
-% original transcription. Note the AI-Note after the field axioms: only
-% Definition 5.1 itself comes from the notes, everything after it is supplied.
-% ---------------------------------------------------------------------------
+\chapter{Fields}\label{ch:fields}
 
-\chapter{Fields (Körper)}
+What is a number? In linear algebra, we add, subtract, multiply and divide, and most theorems of this book use nothing else. They hold for all sets of \qt{numbers} in which these four operations are possible and obey the usual rules. Such a set is called a \emph{field}.
 
-Before we can solve systems of linear equations or define abstract vector spaces, we must answer a more fundamental question: \textit{Where do our numbers come from?} 
-
-In linear algebra, we do not restrict ourselves to the real numbers. We can perform our calculations over any algebraic structure where addition, subtraction, multiplication, and division behave exactly as we expect them to. Such a structure is called a field (in German: \textit{Körper}).
+The rational numbers and the real numbers are fields, but there are also fields with only finitely many elements. In this chapter, we list the rules that a field has to satisfy, look at examples, and see how to prove further rules, such as $0 \cdot x = 0$, from the given ones.
 
 \subsection{The Field Axioms}
 
-To ensure that an algebraic structure behaves nicely, it must satisfy ten rigid rules. These are the Field Axioms.
-
 \begin{definition}[Field]
 \label{def:field}
-A \newterm{field} is a tuple $(K, +, \cdot, 0, 1)$ consisting of a set $K$ equipped with two binary operations:
+A \newterm{field} is a set $K$ with two operations, the \emph{addition} and the \emph{multiplication},
 \begin{align*}
-&+: K \times K \rightarrow K, \quad (x, y) \mapsto x + y \quad \text{(Addition)} \\
-&\cdot: K \times K \rightarrow K, \quad (x, y) \mapsto x \cdot y \quad \text{(Multiplication)}
++ &\colon K \times K \to K, \quad (x, y) \mapsto x + y, \\
+\cdot &\colon K \times K \to K, \quad (x, y) \mapsto x \cdot y,
 \end{align*}
-and two distinguished, unique elements $0, 1 \in K$, such that the following ten axioms hold:
+and with two distinguished elements $0, 1 \in K$, such that the following ten rules hold, the \newterm{field axioms}.
 
-\noindent
-\textbf{Axioms of Addition:}
+\noindent\textbf{Addition:}
 \begin{enumerate}[label=(K\arabic*), leftmargin=3.5em]
-    \item $\forall x, y, z \in K: x + (y + z) = (x + y) + z$ \hfill \textit{(Associativity of Addition)}
-    \item $\forall x, y \in K: x + y = y + x$ \hfill \textit{(Commutativity of Addition)}
-    \item $\forall x \in K: 0 + x = x$ \hfill \textit{(Neutral Element of Addition)}
-    \item $\forall x \in K, \exists x' \in K: x + x' = 0$ \hfill \textit{(Inverse Element of Addition)}
+    \item $x + (y + z) = (x + y) + z$ for all $x, y, z \in K$; \hfill \textit{(associativity)}
+    \item $x + y = y + x$ for all $x, y \in K$; \hfill \textit{(commutativity)}
+    \item $0 + x = x$ for all $x \in K$; \hfill \textit{(neutral element)}
+    \item for every $x \in K$, there is an $x' \in K$ with $x + x' = 0$. \hfill \textit{(inverse element)}
 \end{enumerate}
 
-\noindent
-\textbf{Axioms of Multiplication:}
+\noindent\textbf{Multiplication:}
 \begin{enumerate}[label=(K\arabic*), start=5, leftmargin=3.5em]
-    \item $\forall x, y, z \in K: x \cdot (y \cdot z) = (x \cdot y) \cdot z$ \hfill \textit{(Associativity of Multiplication)}
-    \item $\forall x \in K: 1 \cdot x = x$ \hfill \textit{(Neutral Element of Multiplication)}
-    \item $\forall x \in K \setminus \{0\}, \exists x' \in K: x' \cdot x = 1$ \hfill \textit{(Inverse Element of Multiplication)}
+    \item $x \cdot (y \cdot z) = (x \cdot y) \cdot z$ for all $x, y, z \in K$; \hfill \textit{(associativity)}
+    \item $1 \cdot x = x$ for all $x \in K$; \hfill \textit{(neutral element)}
+    \item for every $x \in K$ with $x \ne 0$, there is an $x' \in K$ with $x' \cdot x = 1$. \hfill \textit{(inverse element)}
 \end{enumerate}
 
-\noindent
-\textbf{Compatibility, Non-Triviality, and Commutativity:}
+\noindent\textbf{Both operations together:}
 \begin{enumerate}[label=(K\arabic*), start=8, leftmargin=3.5em]
-    \item $\forall x, y, z \in K: x \cdot (y + z) = x \cdot y + x \cdot z$ \ and \\
-          $\forall x, y, z \in K: (y + z) \cdot x = y \cdot x + z \cdot x$ \hfill \textit{(Distributivity)}
-    \item $1 \ne 0$ \hfill \textit{(Non-triviality: the field has at least two elements)}
-    \item $\forall x, y \in K: x \cdot y = y \cdot x$ \hfill \textit{(Commutativity of Multiplication)}
+    \item $x \cdot (y + z) = x \cdot y + x \cdot z$ and $(y + z) \cdot x = y \cdot x + z \cdot x$ for all $x, y, z \in K$; \hfill \textit{(distributivity)}
+    \item $1 \ne 0$; \hfill \textit{(at least two elements)}
+    \item $x \cdot y = y \cdot x$ for all $x, y \in K$. \hfill \textit{(commutativity)}
 \end{enumerate}
 \end{definition}
 
-\begin{importantremark}
+The elements of a field are the numbers with which we calculate; we also call them \newterm[scalar]{scalars}. As usual, we leave out the multiplication sign when no confusion is possible, and multiplication binds more strongly than addition.
+
+The inverse elements in \textbf{(K4)} and \textbf{(K7)} are unique. Suppose, for example, that $x + x' = 0$ and $x + x'' = 0$. Then
+\[
+x' = x' + (x + x'') = (x' + x) + x'' = 0 + x'' = x''.
+\]
+We may therefore give them names. The \newterm[additive inverse]{additive inverse} of $x$ is denoted by $-x$, and the \newterm[multiplicative inverse]{multiplicative inverse} of an element $x \ne 0$ is denoted by $x^{-1}$ or $\frac{1}{x}$. This gives us the two missing operations, \emph{subtraction} and \emph{division}:
+\[
+x - y := x + (-y) \qquad \text{and} \qquad \frac{x}{y} := x \cdot y^{-1} \quad \text{if } y \ne 0.
+\]
+
+\begin{remark}[Skew Fields]
 \label{rem:k10_matters}
-Axiom \textbf{(K10)} is not decorative. A structure satisfying \textbf{(K1)}--\textbf{(K9)} but not \textbf{(K10)} is called a \newterm{skew field} (or division ring); the quaternions are the standard example. Everything in this course is done over fields, so multiplication may always be reordered freely.
-\end{importantremark}
-
-\begin{remark}[Notation]
-We typically denote the additive inverse $x'$ from \textbf{(K4)} as $-x$, allowing us to define subtraction: $x - y := x + (-y)$. 
-Similarly, we denote the multiplicative inverse $x'$ from \textbf{(K7)} as $x^{-1}$ or $\frac{1}{x}$, allowing us to define division by non-zero elements: $x / y := x \cdot y^{-1}$.
+A structure that satisfies the axioms \textbf{(K1)} to \textbf{(K9)}, but not necessarily \textbf{(K10)}, is called a \newterm{skew field} (or division ring). The best-known example is the skew field of quaternions, which Hamilton found in 1843. In this book, all scalars belong to fields, so the order of the factors in a product of scalars never matters.
 \end{remark}
-
-\begin{ainote}
-Only the definition above comes from Prof. Biran's notes, where it stands alone
-on a single page, in German, as \qt{Definition 1.3.9}. The rest of this chapter,
-the examples, modular arithmetic and the finite fields $\mathbb{F}_p$, and the
-two proofs from the axioms, has no counterpart there. It is standard material
-and consistent with the course, but a reader preparing from the lectures should
-know that it is not lecture content.
-\end{ainote}
 
 \subsection{Infinite Fields}
 
-The most familiar fields are infinite. They form the backbone of calculus and classical geometry.
-
 \begin{example}[Familiar Infinite Fields]
 \begin{itemize}
-    \item $\mathbb{Q}$: The rational numbers (fractions). This is the smallest field containing the integers.
-    \item $\mathbb{R}$: The real numbers.
-    \item $\mathbb{C}$: The complex numbers, where we introduce $i^2 = -1$.
+    \item The set $\mathbb{Q}$ of rational numbers is a field.
+    \item The set $\mathbb{R}$ of real numbers is a field.
+    \item The set $\mathbb{C}$ of \newterm{complex numbers} is a field. A complex number has the form $a + bi$ with $a, b \in \mathbb{R}$, where the new number $i$ satisfies $i^2 = -1$. Addition and multiplication follow from this rule:
+    \begin{align*}
+    (a + bi) + (c + di) &= (a + c) + (b + d) i, \\
+    (a + bi) \cdot (c + di) &= (ac - bd) + (ad + bc) i.
+    \end{align*}
+    If $a + bi \ne 0$, then $a^2 + b^2 > 0$, and we can divide by $a + bi$, because $(a + bi)(a - bi) = a^2 + b^2$ gives
+    \[
+    \frac{1}{a + bi} = \frac{a - bi}{a^2 + b^2}.
+    \]
 \end{itemize}
 \end{example}
 
-\begin{importantremark}
-The integers $\mathbb{Z} = \{\dots, -2, -1, 0, 1, 2, \dots\}$ do \textbf{not} form a field! While they satisfy addition and multiplication axioms perfectly, they completely fail \textbf{(K7)}. For instance, there is no integer $x'$ such that $2 \cdot x' = 1$. You cannot divide freely within $\mathbb{Z}$.
-\end{importantremark}
+The set $\mathbb{Z}$ of integers is \emph{not} a field. It satisfies all axioms except \textbf{(K7)}: there is no integer $x'$ with $2 \cdot x' = 1$, for example.
 
-\subsection{Finite Fields and Modular Arithmetic}
+\subsection{Calculating Modulo an Integer}
 
-A field does not have to be an infinite, continuous line of numbers. If we change our definitions of \qt{addition} and \qt{multiplication}, we can create perfectly valid fields that contain only a finite number of elements.
+A field does not need to have infinitely many elements. The idea behind finite fields is known from the clock: four hours after ten o'clock, it is two o'clock.
 
-The secret to building a finite field is \newterm{modular arithmetic} (often called \qt{clock arithmetic}). Instead of numbers growing infinitely on a number line, they wrap around a circle.
+Let $n \ge 2$ be an integer. If we divide an integer by $n$, the \newterm{remainder} is one of the numbers $0, 1, \dots, n - 1$. We calculate with these remainders. To add or multiply two of them, we add or multiply them as integers, and then we replace the result by its remainder after division by $n$. This is called \newterm{modular arithmetic}. The set $\{0, 1, \dots, n - 1\}$ with these two operations is denoted by $\mathbb{Z}/n\mathbb{Z}$, the \newterm{integers modulo $n$}. For two integers $a$ and $b$, we write
+\[
+a \equiv b \pmod n
+\]
+if $a$ and $b$ have the same remainder, that is, if $a - b$ is divisible by $n$.
 
-\begin{center}
-\begin{tikzpicture}[scale=1.1,
-    node distance=2cm,
-    box/.style={circle, draw, thick, fill=blue!10, minimum size=8mm, align=center},
-    arrow/.style={->, thick, >=stealth, dashed, draw=blue!60!black}
-]
-    % Draw a clock for F_5. The loop variable must not be called \label:
-    % that would shadow LaTeX's own \label inside the loop body.
-    \foreach \i/\lab in {90/0, 18/1, -54/2, -126/3, -198/4} {
-        \node[box] (\lab) at (\i:1.5) {\textbf{\lab}};
+\begin{figure}[ht!]
+\centering
+\begin{tikzpicture}[scale=1.05, >=Stealth,
+    residue/.style={circle, draw=ThemePurple, thick, fill=ThemePurple!10, minimum size=7.5mm, inner sep=0pt, font=\small}]
+    \foreach \a/\k in {90/0, 18/1, -54/2, -126/3, -198/4} {
+        \node[residue] (r\k) at (\a:1.4) {$\k$};
     }
-    
-    \draw[arrow, bend left=20] (0) to (1);
-    \draw[arrow, bend left=20] (1) to (2);
-    \draw[arrow, bend left=20] (2) to (3);
-    \draw[arrow, bend left=20] (3) to (4);
-    \draw[arrow, bend left=20] (4) to (0);
-    
-    % FIXED NODE ALIGNMENT HERE
-    \node[align=center] at (0,0) {\textbf{Addition} \\ \textbf{in $\mathbb{F}_5$}};
+    \draw[->, thick, gray] (r2) to[bend left=20] (r3);
+    \draw[->, very thick, ThemeAccent] (r3) to[bend left=20] (r4);
+    \draw[->, very thick, ThemeAccent] (r4) to[bend left=20] (r0);
+    \draw[->, very thick, ThemeAccent] (r0) to[bend left=20] (r1);
+    \draw[->, very thick, ThemeAccent] (r1) to[bend left=20] (r2);
 \end{tikzpicture}
-\end{center}
+\caption{Addition in $\mathbb{Z}/5\mathbb{Z}$. Each arrow adds $1$, and after $4$ comes $0$ again. Four steps that start at $3$ lead to $2$ (red), so $3 + 4 = 2$.}
+\label{fig:clock_f5}
+\end{figure}
+
+For a prime number, this set has a name of its own.
 
 \begin{definition}[The Field $\mathbb{F}_p$]
 \label{def:field_fp}
-\defterm{Fp@$\mathbb{F}_p$}
-Let $p$ be a prime number. The set of integers modulo $p$, denoted as $\mathbb{F}_p$ (or sometimes $\mathbb{Z}/p\mathbb{Z}$), contains exactly $p$ elements:
+Let $p$ be a prime number. The set
 \[
-\mathbb{F}_p = \{0, 1, 2, \dots, p-1\}
+\mathbb{F}_p := \mathbb{Z}/p\mathbb{Z} = \{0, 1, 2, \dots, p-1\}
 \]
-Addition and multiplication are performed exactly as regular integers, but if the result exceeds $p-1$, we divide by $p$ and keep only the \newterm{remainder}.
+with addition and multiplication modulo $p$ is called the \newterm[finite field]{finite field} with $p$ elements.
+\defterm{Fp@$\mathbb{F}_p$}
 \end{definition}
 
-\begin{theorem}[Field Characterization of $\mathbb{F}_p$]
+The name needs a justification, and the next theorem gives it. It also shows why we only use prime numbers here.
+
+\begin{theorem}[When the Integers Modulo $n$ Form a Field]
 \label{thm:fp_is_field}
-$\mathbb{F}_p$ is a field if and only if $p$ is a prime number.
-% Creator: Opus 5
-(Read this for an arbitrary modulus: for every integer $n \ge 2$, the set $\mathbb{Z}/n\mathbb{Z} = \{0, 1, \dots, n-1\}$ with addition and multiplication modulo $n$ is a field if and only if $n$ is prime. \Cref{def:field_fp} above already assumes $p$ prime, so without this reading the theorem has nothing to decide).
+Let $n \ge 2$ be an integer. The set $\mathbb{Z}/n\mathbb{Z}$ with addition and multiplication modulo $n$ is a field if and only if $n$ is a prime number. In particular, $\mathbb{F}_p$ is a field for every prime number $p$.
 \end{theorem}
 
-% The theorem is stated in the transcript without proof, and the paragraph after
-% it argues only one direction, and only for the single modulus 4. Both halves
-% are short once lem:no_zero_divisors is available.
 \begin{proof}
-Fix $n \ge 2$ and write $\mathbb{Z}/n\mathbb{Z} = \{0, 1, \dots, n-1\}$, with the two operations of \cref{def:field_fp}. Axioms \textbf{(K1)}--\textbf{(K6)} and \textbf{(K8)}--\textbf{(K10)} hold for every such $n$, because each of them is an identity between polynomial expressions in the entries, and reducing modulo $n$ respects sums and products; \textbf{(K9)} holds because $n \ge 2$ makes $1$ and $0$ distinct residues. So, everything turns on \textbf{(K7)}, the existence of multiplicative inverses.
+All axioms except \textbf{(K7)} hold for every $n \ge 2$. The equations in \textbf{(K1)} to \textbf{(K3)}, \textbf{(K5)}, \textbf{(K6)}, \textbf{(K8)} and \textbf{(K10)} hold for integers, and the remainder of a sum or a product does not change if we replace the numbers by their remainders first. For \textbf{(K4)}, the inverse element of $x \ne 0$ is $n - x$, and the inverse element of $0$ is $0$. For \textbf{(K9)}, we have $1 \ne 0$ because $n \ge 2$. So, everything depends on \textbf{(K7)}, the existence of multiplicative inverses.
 
-Suppose first that $n$ is \emph{not} prime, say $n = a \cdot b$ with $1 < a, b < n$. Then $a$ and $b$ are non-zero residues, while $a \cdot b = n \equiv 0$. A field has no such pair, by \cref{lem:no_zero_divisors} below, so $\mathbb{Z}/n\mathbb{Z}$ is not a field. (That lemma is proved two pages further on, from the axioms alone and with no reference to the present theorem, so citing it here is not circular.) This is the argument the discussion below carries out for $n = 4$, where $a = b = 2$.
-
-Suppose now that $n = p$ is prime, and let $a \in \{1, \dots, p-1\}$ be a non-zero residue. Since $p$ is prime and $p$ does not divide $a$, the only common positive divisor of $a$ and $p$ is $1$. By Bézout's identity there are integers $u, v$ with
+\textbf{If $n$ is not a prime number, then \textbf{(K7)} fails.} In this case, we can write $n = a \cdot b$ with $1 < a, b < n$, so $a \cdot b = 0$ in $\mathbb{Z}/n\mathbb{Z}$. If there were an element $a'$ with $a' \cdot a = 1$, then we would have
 \[
-    u \cdot a + v \cdot p = 1,
+b = 1 \cdot b = (a' \cdot a) \cdot b = a' \cdot (a \cdot b) = a' \cdot 0 = 0,
 \]
-and reducing modulo $p$ kills the second term, leaving $u \cdot a \equiv 1 \pmod p$. The residue of $u$ is therefore a multiplicative inverse of $a$, which is \textbf{(K7)}. Hence, $\mathbb{Z}/p\mathbb{Z}$ is a field.
-\end{proof}
-% Extractor: Gemini 3.1 Pro
+which is not true, because $1 < b < n$.
 
-Why must $p$ be prime? Consider what happens if we try to build a field modulo $4$ (which is not prime). In modulo $4$, we have $2 \cdot 2 = 4 \equiv 0 \pmod 4$. We multiplied two non-zero numbers and got zero! In a true field, this is algebraically impossible, because it destroys the ability to divide (axiom \textbf{(K7)}). Prime numbers beautifully prevent this \qt{zero divisor} problem, as \cref{fig:cayley_tables} makes visible.
+\textbf{If $n = p$ is a prime number, then \textbf{(K7)} holds.} Let $a \in \{1, \dots, p-1\}$. We multiply all elements of $\mathbb{F}_p$ by $a$ and show that the $p$ products
+\[
+a \cdot 0, \quad a \cdot 1, \quad a \cdot 2, \quad \dots, \quad a \cdot (p-1)
+\]
+are different elements of $\mathbb{F}_p$. Suppose that $a \cdot x = a \cdot y$ in $\mathbb{F}_p$. Then $p$ divides the integer $a (x - y)$. A prime number that divides a product divides one of the factors. Since $p$ does not divide $a$, it divides $x - y$, and since $x$ and $y$ lie between $0$ and $p - 1$, this means that $x = y$. Now $\mathbb{F}_p$ has only $p$ elements, so the $p$ different products are all elements of $\mathbb{F}_p$. In particular, one of them is $1$: there is an $x \in \mathbb{F}_p$ with $a \cdot x = 1$, and this $x$ is the inverse element of $a$.
+\end{proof}
+
+\Cref{fig:cayley_tables} shows both cases. For $n = 4 = 2 \cdot 2$, we have $2 \cdot 2 = 0$, although $2 \ne 0$. In a field, this cannot happen, as we will see in \cref{lem:no_zero_divisors}.
 
 \begin{figure}[ht!]
   \centering
@@ -177,7 +158,7 @@ Why must $p$ be prime? Consider what happens if we try to build a field modulo $
         \node at (\c,-\r) {\v};
       }
     \end{tikzpicture}
-    \caption{$\mathbb{F}_5$: no zero in the body}
+    \caption{$\mathbb{F}_5$}
     \label{fig:cayley_f5}
   \end{subfigure}%
   \hfill%
@@ -196,15 +177,15 @@ Why must $p$ be prime? Consider what happens if we try to build a field modulo $
       % 2 * 2 = 0 is the obstruction
       \draw[ThemeAccent, thick, rounded corners=2pt] (1.65,-1.65) rectangle (2.35,-2.35);
     \end{tikzpicture}
-    \caption{$\mathbb{Z}/4\mathbb{Z}$: $2 \cdot 2 = 0$}
+    \caption{$\mathbb{Z}/4\mathbb{Z}$}
     \label{fig:cayley_z4}
   \end{subfigure}
-  \caption{Multiplication tables of the non-zero elements. For the prime modulus $5$ every entry is non-zero and every row is a rearrangement of $1,2,3,4$, so each element has an inverse: the $1$ in row $x$ sits in column $x^{-1}$. For the composite modulus $4$ the boxed entry $2 \cdot 2 = 0$ produces a zero divisor, and row $2$ never reaches $1$, so $2$ has no inverse and \textbf{(K7)} fails.}
+  \caption{The multiplication tables of the non-zero elements of $\mathbb{F}_5$ and $\mathbb{Z}/4\mathbb{Z}$. In $\mathbb{F}_5$, every row contains the numbers $1, 2, 3, 4$ in some order. The column in which the $1$ stands gives the inverse element. In $\mathbb{Z}/4\mathbb{Z}$, the row of $2$ does not contain $1$, so $2$ has no inverse element.}
   \label{fig:cayley_tables}
 \end{figure}
 
-\begin{example}[The Smallest Field: $\mathbb{F}_2$]
-The absolute smallest field mathematically possible contains only two elements: $\{0, 1\}$. This is the field of Boolean logic, heavily used in computer science and cryptography. Operations are done modulo $2$:
+\begin{example}[The Smallest Field]
+By axiom \textbf{(K9)}, a field has at least two elements, and two are enough. The operations of $\mathbb{F}_2 = \{0, 1\}$ are given by the following tables:
 \[
 \begin{array}{c|cc}
 + & 0 & 1 \\
@@ -220,157 +201,134 @@ The absolute smallest field mathematically possible contains only two elements: 
 1 & 0 & 1
 \end{array}
 \]
-Notice the fascinating property of $\mathbb{F}_2$: $1 + 1 = 0$. In this field, every element is its own additive inverse! Subtraction and addition are literally the same operation.
+In $\mathbb{F}_2$, we have $1 + 1 = 0$. Hence, every element is its own additive inverse, and subtraction is the same as addition. The field $\mathbb{F}_2$ plays an important role in computer science, because $0$ and $1$ are the two values of a bit.
 \end{example}
 
-\begin{example}[Calculations in $\mathbb{F}_5$]
-Let us explore $\mathbb{F}_5 = \{0, 1, 2, 3, 4\}$.
+\begin{example}[Calculating in $\mathbb{F}_5$]
+We consider $\mathbb{F}_5 = \{0, 1, 2, 3, 4\}$.
 \begin{itemize}
-    \item \textbf{Addition:} $3 + 4 = 7$. But $7 \div 5 = 1$ with a remainder of $2$. So, $3 + 4 = 2$ in $\mathbb{F}_5$.
-    \item \textbf{Additive Inverses \textbf{(K4)}:} What is $-2$? We need a number that adds to $2$ to yield $0$. Since $2 + 3 = 5 \equiv 0$, we know that $-2 = 3$.
-    \item \textbf{Multiplicative Inverses \textbf{(K7)}:} What is the inverse of $3$ (i.e., $\frac{1}{3}$)? We need a number $x$ such that $3 \cdot x = 1$. Let's test the options: $3 \cdot 2 = 6 \equiv 1$. Therefore, $3^{-1} = 2$.
+    \item \textbf{Addition.} As an integer, $3 + 4 = 7$, and the remainder of $7$ after division by $5$ is $2$. Hence, $3 + 4 = 2$ in $\mathbb{F}_5$.
+    \item \textbf{Additive inverses.} The element $-2$ is the element that gives $0$ when we add it to $2$. Since $2 + 3 = 0$ in $\mathbb{F}_5$, we have $-2 = 3$.
+    \item \textbf{Multiplicative inverses.} The element $\frac{1}{3}$ is the element that gives $1$ when we multiply it by $3$. Since $3 \cdot 2 = 6 \equiv 1 \pmod 5$, we have $\frac{1}{3} = 2$.
 \end{itemize}
 \end{example}
 
-\begin{exercise}[Arithmetic and Powers in the Finite Field \texorpdfstring{$\mathbb{F}_5$}{F5}]
+\begin{exercise}[Calculations in $\mathbb{F}_5$]
 \label{exc:finite_field_f5_arithmetic}
-Consider the finite field $\mathbb{F}_5 := \mathbb{Z}/5\mathbb{Z} = \{0, 1, 2, 3, 4\}$.
-\begin{enumerate}
-    \item Find all pairs $(x, y) \in \mathbb{F}_5 \times \mathbb{F}_5$ satisfying $x + y = 0$.
-    \item Compute the value of $3^4 + \frac{1}{3}$ in $\mathbb{F}_5$, expressing the result as an element of $\{0, 1, 2, 3, 4\}$.
-    \item Compute the exact value of $4^{2025}$ in $\mathbb{F}_5$.
+We consider the field $\mathbb{F}_5 = \{0, 1, 2, 3, 4\}$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Find all pairs $(x, y) \in \mathbb{F}_5 \times \mathbb{F}_5$ with $x + y = 0$.
+    \item Compute $3^4 + \frac{1}{3}$ in $\mathbb{F}_5$ and write the result as an element of $\{0, 1, 2, 3, 4\}$.
+    \item Compute $4^{2025}$ in $\mathbb{F}_5$.
 \end{enumerate}
-\exinfo{This exercise is Problem 2 of Problem Sheet 3, Linear Algebra I, Autumn Semester 2025.}
+\exinfo{Problem Sheet 3, Problem 2.}
 \exsol{sol:finite_field_f5_arithmetic}
 \end{exercise}
 
-\begin{exercise}[Frobenius Endomorphism in \texorpdfstring{$\mathbb{F}_3$}{F3}]
+\begin{exercise}[The Cube of a Sum in $\mathbb{F}_3$]
 \label{exc:frobenius_f3}
-Prove that for all elements $a, b \in \mathbb{F}_3$:
+Show that
 \[
-(a + b)^3 = a^3 + b^3.
+(a + b)^3 = a^3 + b^3 \qquad \text{for all } a, b \in \mathbb{F}_3.
 \]
-\exinfo{This exercise is Problem 3 of Problem Sheet 3, Linear Algebra I, Autumn Semester 2025.}
+\exinfo{Problem Sheet 3, Problem 3.}
 \exsol{sol:frobenius_f3}
 \end{exercise}
 
-\subsection{Proving Basic Properties from the Axioms}
+\subsection{First Consequences of the Axioms}
 
-The power of an axiomatic definition is that if we can prove a theorem using \textit{only} axioms \textbf{(K1)} through \textbf{(K10)}, that theorem is universally true for \textbf{every field in existence}, whether it is the infinite space of real numbers $\mathbb{R}$, or the tiny binary world of $\mathbb{F}_2$.
-
-Let us prove two seemingly \qt{obvious} facts that actually require careful algebraic footwork to justify.
+What we prove from the axioms alone holds in every field, in $\mathbb{R}$ as well as in $\mathbb{F}_2$. The price is that we may only use the ten axioms, and nothing that we know from experience with real numbers. For example, the rule $0 \cdot x = 0$ is not one of the axioms, so it needs a proof.
 
 \begin{lemma}[Multiplication by Zero]
 \label{lem:mult_by_zero}
-For any element $x$ in a field $K$, we have $0 \cdot x = 0$.
+Let $K$ be a field. Then $0 \cdot x = 0$ for all $x \in K$.
 \end{lemma}
 
 \begin{proof}
-Let $x \in K$. By the neutral property of zero \textbf{(K3)}, we know that $0 = 0 + 0$. 
-Let us multiply both sides of this equation by $x$:
+Let $x \in K$. By \textbf{(K3)}, we have $0 = 0 + 0$. With the distributive law \textbf{(K8)}, we obtain
 \[
-(0 + 0) \cdot x = 0 \cdot x
+0 \cdot x = (0 + 0) \cdot x = 0 \cdot x + 0 \cdot x.
 \]
-By the distributivity axiom \textbf{(K8)}, we can expand the left side:
+Now we subtract $0 \cdot x$ on both sides, that is, we add the additive inverse $-(0 \cdot x)$, which exists by \textbf{(K4)}. On the left-hand side, we get $0$. On the right-hand side, we use \textbf{(K1)} to change the brackets and get
 \[
-0 \cdot x + 0 \cdot x = 0 \cdot x
+\bigl(0 \cdot x + 0 \cdot x\bigr) + \bigl(-(0 \cdot x)\bigr) = 0 \cdot x + \bigl(0 \cdot x + (-(0 \cdot x))\bigr) = 0 \cdot x + 0 = 0 \cdot x,
 \]
-Now, by the additive inverse axiom \textbf{(K4)}, the element $(0 \cdot x)$ must have an inverse, $-(0 \cdot x)$. We add this inverse to both sides of our equation:
-\[
-\big(0 \cdot x + 0 \cdot x\big) + \big(-(0 \cdot x)\big) = 0 \cdot x + \big(-(0 \cdot x)\big)
-\]
-Using associativity of addition \textbf{(K1)} on the left side, and \textbf{(K4)} on the right side, we obtain:
-\[
-0 \cdot x + \Big(0 \cdot x + \big(-(0 \cdot x)\big)\Big) = 0
-\]
-\[
-0 \cdot x + 0 = 0
-\]
-Finally, commuting the two summands by \textbf{(K2)} and then applying \textbf{(K3)}, we drop the $+ 0$ to conclude:
-\[
-0 \cdot x = 0
-\]
+where the last step uses \textbf{(K2)} and \textbf{(K3)}. Hence, $0 = 0 \cdot x$.
 \end{proof}
 
-\begin{lemma}[Zero Divisors do not exist]
+In the same way, other familiar rules follow. For example, we have $(-1) \cdot x = -x$, because
+\[
+x + (-1) \cdot x = 1 \cdot x + (-1) \cdot x = (1 + (-1)) \cdot x = 0 \cdot x = 0,
+\]
+so $(-1) \cdot x$ is the additive inverse of $x$.
+
+\begin{lemma}[No Zero Divisors]
 \label{lem:no_zero_divisors}
-Let $K$ be a field and let $a, b \in K$. If $a \cdot b = 0$, then either $a = 0$ or $b = 0$.
+Let $K$ be a field, and let $a, b \in K$. If $a \cdot b = 0$, then $a = 0$ or $b = 0$.
 \end{lemma}
 
 \begin{proof}
-Assume $a \cdot b = 0$. We want to show that if $a \ne 0$, then $b$ must be exactly $0$.
-
-Suppose $a \ne 0$. Because $a$ is a non-zero element in a field, axiom \textbf{(K7)} guarantees that it has a multiplicative inverse, $a^{-1}$. 
-Let us multiply both sides of our equation $a \cdot b = 0$ by this inverse:
+Suppose that $a \cdot b = 0$ and $a \ne 0$. We show that $b = 0$. By \textbf{(K7)}, the element $a$ has a multiplicative inverse $a^{-1}$. We multiply the equation $a \cdot b = 0$ by it and obtain
 \[
-a^{-1} \cdot (a \cdot b) = a^{-1} \cdot 0
+b = 1 \cdot b = (a^{-1} \cdot a) \cdot b = a^{-1} \cdot (a \cdot b) = a^{-1} \cdot 0 = 0.
 \]
-By \cref{lem:mult_by_zero}, any element multiplied by $0$ is $0$, so the right side is $0$:
-\[
-a^{-1} \cdot (a \cdot b) = 0
-\]
-By associativity of multiplication \textbf{(K5)}, we regroup the left side:
-\[
-(a^{-1} \cdot a) \cdot b = 0
-\]
-By the definition of the inverse \textbf{(K7)}, $a^{-1} \cdot a = 1$:
-\[
-1 \cdot b = 0
-\]
-Finally, by the neutral element of multiplication \textbf{(K6)}, $1 \cdot b = b$. Thus:
-\[
-b = 0
-\]
-We have proven that if the product is zero and $a$ is not zero, $b$ is forced to be zero.
+The steps use \textbf{(K6)}, \textbf{(K7)}, \textbf{(K5)}, the assumption and \cref{lem:mult_by_zero} together with \textbf{(K10)}.
 \end{proof}
 
-\begin{exercise}[Quadratic Field Extensions]
+This lemma stands behind a method that we use all the time: if a product is zero, then we look at its factors one by one.
+
+\begin{exercise}[Adjoining a Square Root]
 \label{exc:quadratic_field_extensions}
-Let $(K, +, \cdot, 0, 1)$ be a field and let $\alpha \in K$ be an element such that the equation $x^2 = \alpha$ has no solution in $K$. Let $\tau$ be a formal symbol outside $K$ satisfying $\tau^2 = \alpha \in K$. Define the set
+Let $K$ be a field, and let $\alpha \in K$ be an element that is not a square, that is, the equation $x^2 = \alpha$ has no solution $x \in K$. We introduce a new symbol $\tau$ and consider the set
 \[
-K[\tau] := \{a + b\tau \mid a, b \in K\}
+K[\tau] := \{a + b\tau \mid a, b \in K\},
 \]
-equipped with the following addition and multiplication operations:
+in which $a + b\tau = c + d\tau$ if and only if $a = c$ and $b = d$. We define addition and multiplication in such a way that $\tau^2 = \alpha$:
 \begin{align*}
-+ \colon K[\tau] \times K[\tau] &\longrightarrow K[\tau], \quad (a + b\tau, c + d\tau) \longmapsto (a + c) + (b + d)\tau, \\
-\cdot \colon K[\tau] \times K[\tau] &\longrightarrow K[\tau], \quad (a + b\tau, c + d\tau) \longmapsto (ac + \alpha bd) + (bc + ad)\tau,
+(a + b\tau) + (c + d\tau) &:= (a + c) + (b + d)\tau, \\
+(a + b\tau) \cdot (c + d\tau) &:= (ac + \alpha bd) + (ad + bc)\tau.
 \end{align*}
-with neutral elements $0 := 0 + 0\tau$ and $1 := 1 + 0\tau$.
-\begin{enumerate}
-    \item Show that $(K[\tau], +, \cdot, 0, 1)$ is a field.
-    \item Give explicit examples of this construction for different choices of the base field $K$.
+The neutral elements are $0 := 0 + 0\tau$ and $1 := 1 + 0\tau$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Show that $K[\tau]$ is a field.
+    \item Give examples of this construction for different fields $K$.
 \end{enumerate}
-\exinfo{This exercise is Problem 5 of Problem Sheet 3, Linear Algebra I, Autumn Semester 2025.}
+\exinfo{Problem Sheet 3, Problem 5.}
 \exsol{sol:quadratic_field_extensions}
 \end{exercise}
 
-\begin{exercise}[Sum and Product of Elements in Finite Fields]
+\begin{exercise}[The Sum and the Product of All Elements]
 \label{exc:finite_field_sum_product}
-Let $K$ be a finite field.
-\begin{enumerate}
-    \item Let $S := \sum_{x \in K} x$ be the sum of all elements of $K$. Show that $S = 0$ if and only if $K$ has strictly more than two elements ($|K| > 2$).
-    \exhint[Official Hint]{For $b \in K^\times := K \setminus \{0\}$, consider the multiplication map $m_b \colon K \to K, x \mapsto bx$.}
+Let $K$ be a field with finitely many elements, and let $K^\times := K \setminus \{0\}$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Let $S := \sum_{x \in K} x$ be the sum of all elements of $K$. Show that $S = 0$ if and only if $K$ has more than two elements.
+    \exhint[Official Hint]{For $b \in K^\times$, consider the map $m_b \colon K \to K$, $x \mapsto bx$.}
     \item Let $M := \prod_{x \in K^\times} x$ be the product of all non-zero elements of $K$. Show that $M = -1$.
-    \exhint[Official Hint]{Consider the inversion map $K^\times \to K^\times, x \mapsto x^{-1}$.}
+    \exhint[Official Hint]{Consider the map $K^\times \to K^\times$, $x \mapsto x^{-1}$.}
 \end{enumerate}
-\exinfo{This exercise is Problem 6 of Problem Sheet 3, Linear Algebra I, Autumn Semester 2025.}
+\exinfo{Problem Sheet 3, Problem 6.}
 \exsol{sol:finite_field_sum_product}
 \end{exercise}
 
-\begin{ainote}
-The point of the chapter is easy to lose behind the ten axioms: from here on the
-course never again asks what kind of number a scalar is. The two lemmata just
-proved are the model. They look obvious over $\mathbb{R}$, neither proof uses
-anything about $\mathbb{R}$, and they are therefore true in $\mathbb{F}_2$ as
-well, where \qt{obvious} would be a poor guide.
+\subsection{The Characteristic of a Field, beyond the lecture}
 
-That generality is not free, and two places pay for it. The Polarization Identity
-of ch. 27 needs $2 \neq 0$ in $K$, which fails in $\mathbb{F}_2$, and so does
-everything downstream of it about symmetric bilinear forms. And chs. 22 to 26
-work over $\mathbb{R}$ or $\mathbb{C}$ only, because an inner product needs an
-order on the scalars in which squares are non-negative, which no finite field
-has. Where a later chapter names its field, it is usually for one of these two
-reasons.
-\end{ainote}
+In $\mathbb{F}_2$, we have $1 + 1 = 0$. This is the reason why some formulas that contain a division by $2$ make no sense over $\mathbb{F}_2$. The following notion helps us to say which fields have this problem. For a positive integer $n$, we write $n \cdot 1_K := 1 + 1 + \dots + 1$ for the sum of $n$ copies of the element $1$ of $K$.
+
+\begin{aidefinition}[Characteristic, beyond the lecture]
+\label{aidef:characteristic}
+Let $K$ be a field. If there is a positive integer $n$ with $n \cdot 1_K = 0$, then the smallest such $n$ is called the \newterm[characteristic of a field]{characteristic} of $K$. If there is no such $n$, then the characteristic of $K$ is $0$. We denote it by $\chr(K)$.
+\end{aidefinition}
+
+\begin{example}[Characteristics]
+In the fields $\mathbb{Q}$, $\mathbb{R}$ and $\mathbb{C}$, the sum of $n$ copies of $1$ is the number $n \ne 0$, so these fields have characteristic $0$. The field $\mathbb{F}_p$ has characteristic $p$, because the first sum $1 + 1 + \dots + 1$ with remainder $0$ is the one with $p$ summands.
+\end{example}
+
+The characteristic of a field is always $0$ or a prime number. Indeed, suppose that $\chr(K) = a \cdot b$ with integers $a, b > 1$. By the distributive law, we have $(a \cdot 1_K) \cdot (b \cdot 1_K) = (ab) \cdot 1_K = 0$, so one of the two factors is zero by \cref{lem:no_zero_divisors}. This is a contradiction, because $a$ and $b$ are smaller than the characteristic.
+
+We divide by $2$ in many places. This is possible if and only if $2 \cdot 1_K \ne 0$, that is, if $\chr(K) \ne 2$.
+
+\begin{lookback}
+From now on, $K$ always denotes a field, and the scalars of linear algebra are the elements of $K$. As long as a proof uses only the axioms, its result holds for all fields at once: a theorem about vector spaces over $K$ is a theorem about $\mathbb{R}$, about $\mathbb{C}$ and about $\mathbb{F}_2$. Some later results need more. For symmetric bilinear forms (\cref{ch:bilinear_forms}), we have to divide by $2$, so the characteristic must not be $2$. Lengths and angles (\cref{ch:euclidean_hermitian}) only make sense over $\mathbb{R}$ and $\mathbb{C}$, because they need positive numbers.
+\end{lookback}
 
 \input{content/05-fields-solutions.tex}

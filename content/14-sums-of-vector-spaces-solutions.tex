@@ -29,7 +29,6 @@ Neither distributive law holds in general, but in each case one of the two inclu
         Thus $U + (V_1 \cap V_2) \ne (U + V_1) \cap (U + V_2)$.
     \end{itemize}
 \end{enumerate}
-\exinfo{Official Solution (Problem Sheet 6, Exercise 3). Demonstrates failure of subspace distributivity and provides counterexamples in $\mathbb{R}^2$.}
 \end{exercisesolution*}
 
 % Official Solution (Problem Sheet 9, Exercise 3)
@@ -45,7 +44,6 @@ Since $U + V \subseteq \mathbb{C}^6$, we have $\dim_{\mathbb{C}}(U + V) \le \dim
 \]
 Because $\dim_{\mathbb{C}}(U \cap V) \ge 2$, the subspace $U \cap V$ contains a linearly independent pair of vectors $\{u_1, u_2\}$ (for example, the first two vectors of any basis of $U \cap V$).
 By linear independence, $u_1 \ne 0$, $u_2 \ne 0$, and neither vector is a scalar multiple of the other.
-\exinfo{Official Solution (Problem Sheet 9, Exercise 3). Computes lower bound for subspace intersection dimension via Grassmann's formula.}
 \end{exercisesolution}
 
 % Official Solution (Problem Sheet 9, Exercise 7)
@@ -89,7 +87,6 @@ so everything turns on whether the scalar $n \cdot 1_K$ vanishes. We distinguish
 \end{enumerate}
 
 The smallest instance of Case 2 is $K = \mathbb{F}_2$, $n = 2$: there $\mathbf{1} = (1,1)$ has coordinate sum $1 + 1 = 0$, so the diagonal line lies inside the zero-sum hyperplane, and indeed $U = D = \Sp((1,1))$ is one-dimensional inside $\mathbb{F}_2^2$.
-\exinfo{Official Solution (Problem Sheet 9, Exercise 7). Analyzes the sum and intersection of the trace/sum hyperplane and diagonal line depending on field characteristic.}
 \end{exercisesolution*}
 
 % Official Solution (Problem Sheet 9, Exercise 5)
@@ -115,7 +112,6 @@ U_3 = \Sp\left(\begin{pmatrix} 1 \\ 1 \end{pmatrix}\right).
     with non-zero components in $U_1, U_2, U_3$.
 \end{itemize}
 Thus, $V = U_1 + U_2 + U_3$ is not a direct sum. For $k \ge 3$ subspaces, a direct sum requires the stronger condition $U_i \cap \sum_{j \ne i} U_j = \{0\}$ for all $i$.
-\exinfo{Official Solution (Problem Sheet 9, Exercise 5). Constructs a 3-subspace counterexample showing pairwise trivial intersection does not imply a direct sum.}
 \end{exercisesolution}
 
 % Solution: Gemini / Official Hybrid (Problem Sheet 9, Exercise 1)
@@ -157,5 +153,4 @@ Thus, $V = U_1 + U_2 + U_3$ is not a direct sum. For $k \ge 3$ subspaces, a dire
         If $A \in U_{\mathrm{Sym}} \cap U_{\mathrm{Skew}}$, then $A = A\transp = -A \implies 2A = 0 \implies A = 0$. Thus, $\M_{n \times n}(F) = U_{\mathrm{Sym}} \oplus U_{\mathrm{Skew}}$.
     \end{itemize}
 \end{enumerate}
-\exinfo{Hybrid Solution (Gemini 3.7 Flash / Official Problem Sheet 9, Exercise 1). Constructs explicit linear complements for upper triangular and symmetric matrices, treating general characteristic and skew-symmetric projections.}
 \end{exercisesolution*}

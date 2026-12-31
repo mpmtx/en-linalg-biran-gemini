@@ -14,90 +14,114 @@
 % original transcription.
 % ---------------------------------------------------------------------------
 
-\chapter{Logic and Mathematics}
+\chapter{Logic and Mathematics}\label{ch:logic}
 
-Before advancing into the formal theory of vector spaces, we must establish the rigorous grammar of mathematical reasoning. This chapter provides the logical foundation necessary for constructing and understanding proofs.
+A proof shows that a statement is true. Its steps are held together by small words: \emph{not}, \emph{and}, \emph{or}, \emph{if}, \emph{for all}, \emph{there is}. In everyday language, the meaning of these words depends on the situation. In mathematics, it has to be fixed, because otherwise two readers of the same proof could come to different conclusions.
 
-\subsection{Mathematical Statements and Basic Operators}
+This chapter fixes the meaning of these words and introduces the symbols for them. We learn how statements are combined and, above all, how they are negated. At the end, we look at the four methods of proof that appear throughout this book.
+
+\subsection{Mathematical Statements}
 
 \begin{definition}[Mathematical Statement]
 \label{def:mathematical_statement}
-A \newterm{mathematical statement} (or logical statement) is a declarative sentence that is definitively either \textbf{True (T)} or \textbf{False (F)}. It is a fundamental axiom of logic that a statement cannot be both true and false simultaneously.
+A \newterm{mathematical statement} (or logical statement) is a sentence that is either \textbf{true} (T) or \textbf{false} (F), but not both.
 \end{definition}
 
 \begin{example}[Examples of Logical Statements]
-Consider the following declarations:
+The following three sentences are mathematical statements:
 \begin{enumerate}[label=\textbf{\Alph*}:]
     \item \qt{For every real number $x$, $x^2 \ge 0$.}
     \item \qt{Every prime number $p \ge 3$ is odd.}
     \item \qt{Every odd number $p \ge 3$ is prime.}
 \end{enumerate}
-Statements A and B are True. Statement C is False (e.g., $9$ is odd but not prime).
+Statements A and B are true. Statement C is false: the number $9$ is odd, but it is not prime. One such counterexample is enough to refute a statement about \emph{all} odd numbers $p \ge 3$.
 \end{example}
 
-\subsection{Negation, Conjunction, and Disjunction}
+A question is not a statement. The formula $x^2 = 4$ is not a statement either, as long as we do not say what $x$ is. We return to such formulas below.
+
+\subsection{Negation, Conjunction and Disjunction}
+
+The words \emph{not}, \emph{and} and \emph{or} turn given statements into new ones. A \emph{truth table} describes the result: it lists all possible truth values of the given statements and says for each case whether the new statement is true.
 
 \begin{definition}[Negation]
 \label{def:negation}
-The \newterm{negation} of a statement $A$, denoted $\neg A$ (and sometimes $\overline{A}$), asserts that $A$ does not hold.
+The \newterm{negation} of a statement $A$ is the statement that $A$ does not hold. It is written $\neg A$ (read \qt{not $A$}); some books write $\overline{A}$.
 \[
-\begin{array}{|c|c|}
-\hline
+\begin{array}{c|c}
 A & \neg A \\
 \hline
 \text{T} & \text{F} \\
-\text{F} & \text{T} \\
-\hline
+\text{F} & \text{T}
 \end{array}
 \]
 \end{definition}
 
-\begin{definition}[Conjunction / AND]
+\begin{definition}[Conjunction]
 \label{def:conjunction}
-\defterm{conjunction}
-The statement $A \wedge B$ (read \qt{$A$ and $B$}, and sometimes written $A \,\&\, B$) is True if and only if both $A$ and $B$ are True.
+The \newterm{conjunction} of two statements $A$ and $B$ is written $A \wedge B$ (read \qt{$A$ and $B$}). It is true if both $A$ and $B$ are true, and false otherwise.
 \[
-\begin{array}{|c|c|c|}
-\hline
+\begin{array}{cc|c}
 A & B & A \wedge B \\
 \hline
 \text{T} & \text{T} & \text{T} \\
 \text{T} & \text{F} & \text{F} \\
 \text{F} & \text{T} & \text{F} \\
-\text{F} & \text{F} & \text{F} \\
-\hline
+\text{F} & \text{F} & \text{F}
 \end{array}
 \]
 \end{definition}
 
-\begin{example}[Conjunction Example]
-For $x \in \mathbb{R}$, the statement $(x^2 = 1) \wedge (x \ge 0)$ is logically equivalent to $x = 1$.
+\begin{example}[A Conjunction]
+For a real number $x$, the statement $(x^2 = 1) \wedge (x \ge 0)$ says the same as $x = 1$. The first part leaves the two numbers $1$ and $-1$, and the second part excludes $-1$.
 \end{example}
 
-\begin{definition}[Disjunction / OR]
+\begin{definition}[Disjunction]
 \label{def:disjunction}
-\defterm{disjunction}
-The statement $A \vee B$ (read \qt{$A$ or $B$}) is True if \textit{at least one} of the statements $A$ or $B$ is True. This is an \textit{inclusive} OR.
+The \newterm{disjunction} of two statements $A$ and $B$ is written $A \vee B$ (read \qt{$A$ or $B$}). It is true if at least one of the two statements is true, and false otherwise.
 \[
-\begin{array}{|c|c|c|}
-\hline
+\begin{array}{cc|c}
 A & B & A \vee B \\
 \hline
 \text{T} & \text{T} & \text{T} \\
 \text{T} & \text{F} & \text{T} \\
 \text{F} & \text{T} & \text{T} \\
-\text{F} & \text{F} & \text{F} \\
-\hline
+\text{F} & \text{F} & \text{F}
 \end{array}
 \]
 \end{definition}
 
-\begin{importantremark}
+\begin{importantremark}[The Inclusive Or]
 \label{rem:inclusive_or}
-In everyday life, \qt{either $A$ or $B$} usually means one of the two but not both. In mathematics it means \qt{either $A$ or $B$, or both}: it could be only $A$, it could be only $B$, and it could be both $A$ and $B$.
+In everyday language, \qt{either $A$ or $B$} usually means that exactly one of the two statements holds. In mathematics, \emph{or} always includes the case that both statements hold.
 \end{importantremark}
 
-The three basic operators are conveniently visualised by shading the region of a Venn diagram on which the compound statement comes out True; see \cref{fig:venn_operators}.
+\begin{example}[Two Disjunctions]
+\label{ex:disjunction_interval}
+The statement $(x > 1) \vee (x < 2)$ is true for every real number $x$. For $x = \frac{3}{2}$, both parts are true. The statement $(x < 1) \vee (x > 2)$ is true for some real numbers $x$ and false for others. It is the negation of the statement $1 \le x \le 2$, as \cref{fig:or_number_line} shows.
+\end{example}
+
+\begin{figure}[ht!]
+  \centering
+  \begin{tikzpicture}[scale=1.0, >=Stealth]
+    \draw[->, gray!70] (-3.1,0) -- (3.5,0) node[right, black, font=\small] {$x$};
+    % where (x<1) or (x>2) holds
+    \draw[ThemePurple, line width=1.6pt] (-3.0,0) -- (0,0);
+    \draw[ThemePurple, line width=1.6pt] (1.5,0) -- (3.4,0);
+    % the negation: the closed interval [1,2]
+    \draw[ThemeGreen, line width=1.6pt] (0,0) -- (1.5,0);
+    \filldraw[ThemeGreen] (0,0) circle (2.3pt);
+    \filldraw[ThemeGreen] (1.5,0) circle (2.3pt);
+    \node[below, font=\small] at (0,-0.14) {$1$};
+    \node[below, font=\small] at (1.5,-0.14) {$2$};
+    \node[ThemePurple, above, font=\scriptsize] at (-1.5,0.10) {$x < 1$};
+    \node[ThemePurple, above, font=\scriptsize] at (2.45,0.10) {$x > 2$};
+    \node[ThemeGreen, above, font=\scriptsize] at (0.75,0.10) {$1 \le x \le 2$};
+  \end{tikzpicture}
+  \caption{The statement $(x < 1) \vee (x > 2)$ holds on the two purple rays. The remaining numbers form the green interval, on which $1 \le x \le 2$ holds.}
+  \label{fig:or_number_line}
+\end{figure}
+
+Often, the statements $A$ and $B$ depend on an element $x$ of a set $X$. We can then draw the region that consists of all $x$ for which a statement is true. \Cref{fig:venn_operators} does this for the three operations.
 
 \begin{figure}[ht!]
   \centering
@@ -147,181 +171,175 @@ The three basic operators are conveniently visualised by shading the region of a
     \caption{$A \vee B$}
     \label{fig:venn_or}
   \end{subfigure}
-  \caption{The three basic operators of \cref{def:negation,def:conjunction,def:disjunction}, drawn on a universe $X$. The shaded region is where the compound statement is True. Note that in \cref{fig:venn_or} the overlap is shaded as well: this is the inclusive OR.}
+  \caption{Negation, conjunction and disjunction of statements about the elements of a set $X$. The disks contain the elements for which $A$ and $B$ are true, and the shaded region contains those for which the new statement is true. In \cref{fig:venn_or}, the overlap is shaded as well, because the mathematical \emph{or} is inclusive.}
   \label{fig:venn_operators}
-\end{figure}
-
-\begin{example}[Disjunction Example]
-\label{ex:disjunction_interval}
-The statement $(x > 1) \vee (x < 2)$ is True for all $x \in \mathbb{R}$, since every real number satisfies at least one of the two conditions. Conversely, $(x < 1) \vee (x > 2)$ is precisely the negation of the statement $1 \le x \le 2$, as \cref{fig:or_number_line} shows.
-\end{example}
-
-\begin{figure}[ht!]
-  \centering
-  \begin{tikzpicture}[scale=1.0, >=Stealth]
-    \draw[->, gray!70] (-3.1,0) -- (3.5,0) node[right, black, font=\small] {$x$};
-    % where (x<1) or (x>2) holds
-    \draw[ThemePurple, line width=1.6pt] (-3.0,0) -- (0,0);
-    \draw[ThemePurple, line width=1.6pt] (1.5,0) -- (3.4,0);
-    % the negation: the closed interval [1,2]
-    \draw[ThemeGreen, line width=1.6pt] (0,0) -- (1.5,0);
-    \filldraw[ThemeGreen] (0,0) circle (2.3pt);
-    \filldraw[ThemeGreen] (1.5,0) circle (2.3pt);
-    \node[below, font=\small] at (0,-0.14) {$1$};
-    \node[below, font=\small] at (1.5,-0.14) {$2$};
-    \node[ThemePurple, above, font=\scriptsize] at (-1.5,0.10) {$x < 1$};
-    \node[ThemePurple, above, font=\scriptsize] at (2.45,0.10) {$x > 2$};
-    \node[ThemeGreen, above, font=\scriptsize] at (0.75,0.10) {$1 \le x \le 2$};
-  \end{tikzpicture}
-  \caption{The statement $(x < 1) \vee (x > 2)$ holds exactly on the two purple rays, which together form the complement of the green interval. Hence, it is the negation of $1 \le x \le 2$.}
-  \label{fig:or_number_line}
 \end{figure}
 
 \subsection{Implications and Equivalences}
 
+Most theorems in this book have the form \qt{if $A$ holds, then $B$ holds}. The next definition gives this phrase a precise meaning.
+
 \begin{definition}[Implication]
 \label{def:implication}
-\defterm{implication}
-The statement $A \implies B$ (\qt{$A$ implies $B$}) is defined to be False only when $A$ is True and $B$ is False. In all other cases, it is True.
+Let $A$ and $B$ be statements. The \newterm{implication} $A \implies B$ (read \qt{$A$ implies $B$} or \qt{if $A$, then $B$}) is false if $A$ is true and $B$ is false. In all other cases, it is true.
 \[
-\begin{array}{|c|c|c|}
-\hline
+\begin{array}{cc|c}
 A & B & A \implies B \\
 \hline
 \text{T} & \text{T} & \text{T} \\
 \text{T} & \text{F} & \text{F} \\
 \text{F} & \text{T} & \text{T} \\
-\text{F} & \text{F} & \text{T} \\
-\hline
+\text{F} & \text{F} & \text{T}
 \end{array}
 \]
+The statement $A$ is the \emph{premise} of the implication, and $B$ is its \emph{conclusion}. We also say that $A$ is \emph{sufficient} for $B$ and that $B$ is \emph{necessary} for $A$.
 \end{definition}
 
-\begin{remark}
-Note that $A \implies B$ is logically equivalent to $\neg A \vee B$. Consequently, if the premise $A$ is False, the implication is \textit{vacuously true} regardless of $B$. As Prof. Biran noted:
+The last two rows of the table may look surprising: if the premise is false, then the implication is true, whatever $B$ says. An example shows why this is the right choice. The statement
 \[
-(0=1) \implies \qt{\text{The Earth is flat}}
+x > 2 \implies x^2 > 4
 \]
-is a mathematically \textbf{True} statement. Causality is irrelevant in formal logic.
+should certainly be true for \emph{every} real number $x$. For $x = 3$, both sides are true. For $x = 0$, both sides are false, and for $x = -3$, the premise is false and the conclusion is true. The last two numbers do not contradict the statement, because it only makes a promise about numbers greater than $2$. Only a number $x$ with $x > 2$ and $x^2 \le 4$ could break this promise, and there is no such number.
+
+\begin{remark}[False Premises]
+\label{rem:vacuously_true}
+An implication with a false premise is called \newterm{vacuously true}. For example,
+\[
+(0=1) \implies \qt{\text{the Earth is flat}}
+\]
+is a true statement. An implication only compares truth values. It does not claim that the premise is the cause of the conclusion.
 \end{remark}
+
+The truth table also shows how to refute an implication: we need a case in which the premise holds and the conclusion fails. In formulas, this means that
+\begin{equation} \label{eq:negated_implication}
+\neg (A \implies B) \iff A \wedge \neg B,
+\end{equation}
+and by negating both sides, we see that $A \implies B$ has the same truth values as $\neg A \vee B$. The sign in the middle of \eqref{eq:negated_implication} is the subject of the next definition.
 
 \begin{definition}[Equivalence]
 \label{def:equivalence}
-\defterm{equivalence of statements}
-The statement $A \iff B$ (\qt{$A$ if and only if $B$}) holds when $A \implies B$ and $B \implies A$ are both True. This means $A$ and $B$ share the same truth value.
+Let $A$ and $B$ be statements. The \newterm[equivalence of statements]{equivalence} $A \iff B$ (read \qt{$A$ if and only if $B$}) is true if both $A \implies B$ and $B \implies A$ are true. This is the case if and only if $A$ and $B$ have the same truth value.
 \[
-\begin{array}{|c|c|c|}
-\hline
+\begin{array}{cc|c}
 A & B & A \iff B \\
 \hline
 \text{T} & \text{T} & \text{T} \\
 \text{T} & \text{F} & \text{F} \\
 \text{F} & \text{T} & \text{F} \\
-\text{F} & \text{F} & \text{T} \\
-\hline
+\text{F} & \text{F} & \text{T}
 \end{array}
 \]
 \end{definition}
 
-\begin{example}[Equivalences]
+\begin{example}[Two Equivalences]
 \label{ex:equivalences}
-Both of the following statements are True:
+For every real number $x$, the equivalence
 \[
-(x^2 > 0) \iff (x \ne 0), \qquad (0 = 1) \iff \qt{\text{The Earth is flat}}.
+x^2 > 0 \iff x \ne 0
 \]
-The second one is True because both sides are False. Again, causality is irrelevant. (In the first one, $x$ ranges over $\mathbb{R}$, as in the conjunction example above; the equivalence uses that a non-zero real has positive square, which is a fact about $\mathbb{R}$ and not a matter of logic).
+is true, because the square of a non-zero real number is positive, and $0^2 = 0$. The statement
+\[
+(0 = 1) \iff \qt{\text{the Earth is flat}}
+\]
+is true as well, because both sides are false.
 \end{example}
+
+The implication $B \implies A$ is called the \newterm{converse} of $A \implies B$. An implication can be true although its converse is false: if $x > 2$, then $x^2 > 4$, but the number $x = -3$ shows that $x^2 > 4$ does not imply $x > 2$. For this reason, the proof of an equivalence usually has two parts, one for each direction.
+
+There is, however, another implication that always has the same truth value as $A \implies B$.
 
 \begin{proposition}[Contrapositive]
 \label{prop:contrapositive}
-Let $A, B$ be statements. Then
+Let $A$ and $B$ be statements. Then
 \[
 (A \implies B) \iff (\neg B \implies \neg A).
 \]
 \end{proposition}
+The implication $\neg B \implies \neg A$ is called the \newterm{contrapositive} of $A \implies B$.
 
-\begin{exercise}[Contrapositive of Real Inequality Implication]
-\label{exc:logic_contrapositive_reals}
-Let $x, y \in \mathbb{R}$. Formulate the contrapositive of the implication
+\begin{proof}
+The implication $A \implies B$ is false in exactly one case, namely if $A$ is true and $B$ is false. The implication $\neg B \implies \neg A$ is false in exactly one case, namely if $\neg B$ is true and $\neg A$ is false. This is the same case. Hence, both implications always have the same truth value. The truth table confirms this, because its third and its last column agree:
 \[
-x \ne y \implies \bigl( \exists \varepsilon > 0 : |x - y| > \varepsilon \bigr).
+\begin{array}{cc|c|cc|c}
+A & B & A \implies B & \neg B & \neg A & \neg B \implies \neg A \\
+\hline
+\text{T} & \text{T} & \text{T} & \text{F} & \text{F} & \text{T} \\
+\text{T} & \text{F} & \text{F} & \text{T} & \text{F} & \text{F} \\
+\text{F} & \text{T} & \text{T} & \text{F} & \text{T} & \text{T} \\
+\text{F} & \text{F} & \text{T} & \text{T} & \text{T} & \text{T}
+\end{array} \qedhere
 \]
-\exinfo{This exercise is Problem 5 of Problem Sheet 1, Linear Algebra I, Autumn Semester 2025.}
-\exsol{sol:logic_contrapositive_reals}
-\end{exercise}
+\end{proof}
 
-\begin{exercise}[Negation and De Morgan's Laws for Statements and Sets]
+For example, the contrapositive of \qt{if it rains, then the street is wet} is \qt{if the street is not wet, then it does not rain}. Both say the same. The converse, \qt{if the street is wet, then it rains}, is a different statement, because somebody may have washed a car.
+
+\begin{exercise}[Double Negation and De Morgan's Laws]
 \label{exer:de_morgan}
+\defterm{De Morgan's laws!for statements}
+Let $A$ and $B$ be statements. Show the following equivalences:
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item Let $A$ and $B$ be statements. Show the following logical equivalences:
-    \begin{enumerate}[label=\textbf{(\roman*)}]
-        \item $A$ is equivalent to $\neg(\neg A)$;
-        \item $\neg(A \vee B)$ is equivalent to $\neg A \wedge \neg B$;
-        \item $\neg(A \wedge B)$ is equivalent to $\neg A \vee \neg B$.
-    \end{enumerate}
-    \item Let $A$ and $B$ be two subsets contained in a universe $U$. Show the following set identities:
-    \begin{enumerate}[label=\textbf{(\roman*)}]
-        \item $(A \cup B)^c = A^c \cap B^c$;
-        \item $(A \cap B)^c = A^c \cup B^c$.
-    \end{enumerate}
+    \item $A$ is equivalent to $\neg(\neg A)$;
+    \item $\neg(A \vee B)$ is equivalent to $\neg A \wedge \neg B$;
+    \item $\neg(A \wedge B)$ is equivalent to $\neg A \vee \neg B$.
 \end{enumerate}
-\exinfo{This exercise is Problem 2 of Problem Sheet 1, Linear Algebra I, Autumn Semester 2025.}
-\exsol{sol:contrapositive}
+\exinfo{Problem Sheet 1, Problem 2 (a).}
+\exsol{sol:de_morgan}
 \end{exercise}
 
 \subsection{Predicates and Quantifiers}
 
-A \newterm{predicate} $P(x)$ is a statement whose truth depends on a variable $x$. We use quantifiers to convert predicates into absolute statements.
+The formula $x^2 = 4$ is true for $x = 2$ and false for $x = 3$. It becomes a statement as soon as we insert a number for $x$. Such a formula, or a sentence of this kind, is called a \newterm{predicate}, and we write $P(x)$ for a predicate with the variable $x$. There is another way to turn a predicate into a statement: we can say for how many $x$ it holds.
+
+In the following, $X$ is a set, and $x \in X$ means that $x$ is an element of $X$. \Cref{ch:set_theory} says more about sets.
 
 \begin{definition}[Quantifiers]
 \label{def:quantifiers}
-\defterm{quantifier}
-\begin{itemize}
-    \item \textbf{Universal ($\forall$):} \qt{For every $x$ in $X$, $P(x)$ holds.}
-    \item \textbf{Existential ($\exists$):} \qt{There exists at least one $x$ in $X$ such that $P(x)$ holds.}
-\end{itemize}
+Let $P(x)$ be a predicate that is defined for all elements $x$ of a set $X$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item The \newterm{universal quantifier} $\forall$ is read \qt{for all}. The statement
+    \[
+    \forall x \in X : P(x)
+    \]
+    is true if $P(x)$ holds for every element $x$ of $X$.
+    \item The \newterm{existential quantifier} $\exists$ is read \qt{there is}. The statement
+    \[
+    \exists x \in X : P(x)
+    \]
+    is true if $P(x)$ holds for at least one element $x$ of $X$.
+\end{enumerate}
 \end{definition}
 
 \begin{example}[Quantifiers over Integers]
 \label{ex:quantifiers_integers}
-Let $P(n)$ be the predicate $n = n^2$ over $\mathbb{Z}$.
-\begin{itemize}
-    \item $\forall n \in \mathbb{Z} : P(n)$ is False.
-    \item $\exists n \in \mathbb{Z} : P(n)$ is True (take $n=1$).
-    \item $\forall n \in \mathbb{Z} : \bigl( n = n^2 \implies (n = 0) \vee (n = 1) \bigr)$ is True.
-\end{itemize}
+We look at the predicate $n = n^2$ for integers $n$, that is, for $n \in \mathbb{Z}$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item The statement $\forall n \in \mathbb{Z} : n = n^2$ is false, because $2 \ne 2^2$.
+    \item The statement $\exists n \in \mathbb{Z} : n = n^2$ is true, because $1 = 1^2$.
+    \item The statement $\forall n \in \mathbb{Z} : \bigl( n = n^2 \implies (n = 0) \vee (n = 1) \bigr)$ is true: if $n = n^2$, then $n (n - 1) = 0$, so one of the two factors is zero.
+\end{enumerate}
 \end{example}
 
-\begin{exercise}[First-Order Logic and Negation of Quantifiers]
-\label{exc:first_order_logic_naturals}
-Let $\mathbb{N} = \{1, 2, 3, \dots\}$ denote the set of natural numbers.
-\begin{enumerate}
-    \item Formulate the statement \qt{there does not exist a largest natural number} in first-order logic.
-    \item Formulate the statement \qt{for every natural number $n$, there exists a strictly larger natural number} in first-order logic.
-    \item Show by formal transformation in first-order logic that both statements are logically equivalent.
-\end{enumerate}
-\exinfo{This exercise is Problem 1 of Problem Sheet 2, Linear Algebra I, Autumn Semester 2025.}
-\exsol{sol:first_order_logic_naturals}
-\end{exercise}
+The example shows what has to be done in a proof. For a statement with \qt{for all}, we need an argument that works for every $x$, but one counterexample is enough to refute it. For a statement with \qt{there is}, one example is enough.
 
-Quantifiers may of course be combined. For instance,
+Quantifiers can be combined. The statement
 \[
 \forall y \in \mathbb{R} : \bigl( y \ge 0 \implies (\exists x \in \mathbb{R} : x^2 = y) \bigr)
 \]
-is a True statement. In practice one writes this more compactly as
+is true, because every real number $y \ge 0$ has a square root. Usually, it is written in the shorter form
 \begin{equation} \label{eq:sqrt_existence}
-\forall \, 0 \le y \in \mathbb{R}, \ \exists x \in \mathbb{R} \ \text{ such that } \ x^2 = y.
+    \forall y \in \mathbb{R} \text{ with } y \ge 0 \;\; \exists x \in \mathbb{R} : \; x^2 = y.
 \end{equation}
 
 \begin{importantremark}[The Order of Quantifiers]
-The order of quantifiers is non-commutative. Consider $X$ (ETH students), $Y$ (courses), and $A(x,y) := \qt{\text{student } x \text{ takes course } y}$.
+The order of a \qt{for all} and a \qt{there is} matters. Let $X$ be the set of all students at a university, let $Y$ be the set of all courses, and let $A(x,y)$ be the predicate \qt{the student $x$ takes the course $y$}.
 \begin{itemize}
-    \item $\forall x \in X, \exists y \in Y : A(x,y)$ means every student takes at least one course (True).
-    \item $\exists y \in Y, \forall x \in X : A(x,y)$ means there is one specific course taken by \textit{every} student (False).
+    \item The statement $\forall x \in X \; \exists y \in Y : A(x,y)$ says that every student takes at least one course. Different students may take different courses.
+    \item The statement $\exists y \in Y \; \forall x \in X : A(x,y)$ says that there is one course that all students take.
 \end{itemize}
+The second statement implies the first one, but not the other way around.
 \end{importantremark}
 
-\Cref{fig:quantifier_order} makes the asymmetry visible: reading the table row by row gives $\forall x \, \exists y$, whereas reading it column by column gives $\exists y \, \forall x$. Every row carries at least one mark, but no column is completely filled. The reader is encouraged to try the same interchange on \eqref{eq:sqrt_existence} and to decide what the swapped statement asserts there.
+\Cref{fig:quantifier_order} shows an example with four students and four courses. The first statement is about the rows of the table: every row has to contain at least one mark, and this is the case. The second statement is about the columns: one column has to be filled completely, and there is no such column.
 
 \begin{figure}[ht!]
   \centering
@@ -349,155 +367,119 @@ The order of quantifiers is non-commutative. Consider $X$ (ETH students), $Y$ (c
     \node[below, ThemeAccent, font=\scriptsize] at (2.0,-0.75)
       {no course is taken by every student};
   \end{tikzpicture}
-  \caption{A mark in row $x_i$, column $y_j$ records that student $x_i$ takes course
-  $y_j$. Every row contains a mark, so $\forall x \in X, \exists y \in Y : A(x,y)$ is
-  True. No column is entirely filled, so $\exists y \in Y, \forall x \in X : A(x,y)$
-  is False. Swapping two quantifiers of different type therefore changes the meaning
-  of a statement.}
+  \caption{A mark in row $x_i$ and column $y_j$ means that the student $x_i$ takes the course $y_j$. Every row contains a mark, but no column is full. Therefore, the statement \qt{for all $x$, there is a $y$} is true, and the statement \qt{there is a $y$ for all $x$} is false.}
   \label{fig:quantifier_order}
 \end{figure}
 
-\subsection{Negation and Unique Existence}
+What happens if we swap the two quantifiers in \eqref{eq:sqrt_existence}? We get the statement that there is a single real number $x$ with $x^2 = y$ for \emph{all} $y \ge 0$. This is false, because $x^2$ cannot be equal to $0$ and to $1$ at the same time.
+
+\begin{remark}[Quantifiers of the Same Kind]
+Two quantifiers of the same kind can be swapped, and we usually combine them: $\forall x, y \in X$ stands for $\forall x \in X \; \forall y \in X$, and $\exists x, y \in X$ stands for $\exists x \in X \; \exists y \in X$.
+\end{remark}
+
+\subsection{Negating Statements with Quantifiers}
+
+When is the statement \qt{$P(x)$ holds for all $x$} false? It is false as soon as $P(x)$ fails for a single $x$. The statement \qt{there is an $x$ with $P(x)$}, on the other hand, is only false if $P(x)$ fails for every $x$. A negation turns one quantifier into the other.
 
 \begin{proposition}[Negating Quantifiers]
 \label{prop:negating_quantifiers}
+Let $P(x)$ be a predicate on a set $X$. Then
 \begin{align*}
-\neg (\forall x \in X : A(x)) &\iff \exists x \in X : \neg A(x) \\
-\neg (\exists x \in X : A(x)) &\iff \forall x \in X : \neg A(x)
+\neg (\forall x \in X : P(x)) &\iff \exists x \in X : \neg P(x), \\
+\neg (\exists x \in X : P(x)) &\iff \forall x \in X : \neg P(x).
 \end{align*}
 \end{proposition}
 
-\begin{remark}[Shorthand Notation]
-In practice, we often condense multiple quantifiers of the same type:
-\begin{itemize}
-    \item \qt{$\exists x \in X, \, \exists y \in X$} $\rightsquigarrow$ \qt{$\exists x, y \in X$},
-    \item \qt{$\forall x \in X, \, \forall y \in X$} $\rightsquigarrow$ \qt{$\forall x, y \in X$}.
-\end{itemize}
-\end{remark}
+\begin{proof}
+The statement $\forall x \in X : P(x)$ is true if every element of $X$ satisfies $P(x)$. It is false if and only if at least one element of $X$ does not, that is, if and only if there is an $x \in X$ with $\neg P(x)$. This is the first equivalence.
 
-\begin{exercise}[Negation of Quantified Predicates with Relations]
-\label{exc:logic_distribute_negation}
-Let $x, y, z$ be variables and let $R, S$ be relations. Distribute the negation inside the parentheses in the following proposition:
+For the second one, we apply the first equivalence to the predicate $\neg P(x)$. It says that $\forall x \in X : \neg P(x)$ is false if and only if there is an $x \in X$ with $\neg(\neg P(x))$, that is, with $P(x)$. Therefore, the statements $\forall x \in X : \neg P(x)$ and $\exists x \in X : P(x)$ always have opposite truth values, and one of them is equivalent to the negation of the other.
+\end{proof}
+
+If a statement has several quantifiers, then the negation moves past them one after the other and changes each of them. For example, we have
 \[
-\neg \Bigl( \forall x \, \exists y \, \exists z : \bigl( R(x, y) \wedge R(z, x) \bigr) \vee \bigl( R(x, y) \wedge S(z, x) \bigr) \Bigr).
+\neg (\forall x \in X \; \exists y \in Y : A(x,y)) \iff \exists x \in X \; \forall y \in Y : \neg A(x,y).
 \]
-\exinfo{This exercise is Problem 4 of Problem Sheet 1, Linear Algebra I, Autumn Semester 2025.}
+For the students and the courses, this says: if not every student takes a course, then there is a student who does not take any course at all.
+
+\begin{exercise}[No Largest Natural Number]
+\label{exc:first_order_logic_naturals}
+Let $\mathbb{N} = \{1, 2, 3, \dots\}$ be the set of natural numbers.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Write the statement \qt{there is no largest natural number} with quantifiers.
+    \item Write the statement \qt{for every natural number $n$, there is a larger natural number} with quantifiers.
+    \item Transform the formula from \textbf{(a)} step by step into the formula from \textbf{(b)}. This shows that the two statements are equivalent.
+\end{enumerate}
+\exinfo{Problem Sheet 2, Problem 1.}
+\exsol{sol:first_order_logic_naturals}
+\end{exercise}
+
+\begin{exercise}[The Contrapositive of a Statement about Distances]
+\label{exc:logic_contrapositive_reals}
+Let $x, y \in \mathbb{R}$. Formulate the contrapositive of the implication
+\[
+x \ne y \implies \bigl( \exists \varepsilon > 0 : |x - y| > \varepsilon \bigr).
+\]
+\exinfo{Problem Sheet 1, Problem 5.}
+\exsol{sol:logic_contrapositive_reals}
+\end{exercise}
+
+\begin{exercise}[Negating a Longer Statement]
+\label{exc:logic_distribute_negation}
+Let $R(x, y)$ and $S(x, y)$ be predicates with two variables. Move the negation in the following statement as far inside as possible:
+\[
+\neg \Bigl( \forall x \; \exists y \; \exists z : \bigl( R(x, y) \wedge R(z, x) \bigr) \vee \bigl( R(x, y) \wedge S(z, x) \bigr) \Bigr).
+\]
+\exinfo{Problem Sheet 1, Problem 4.}
 \exsol{sol:logic_distribute_negation}
 \end{exercise}
+
+\subsection{Unique Existence}
+
+Many objects in this book are described by a property: \emph{the} solution of an equation, \emph{the} zero vector, \emph{the} inverse of a matrix. Such a description only makes sense if there is exactly one object with this property.
 
 \begin{definition}[Unique Existence]
 \label{def:unique_existence}
 \defterm{unique existence}
-The notation $\exists! x \in X : P(x)$ means there exists exactly one $x$ satisfying the predicate. Formally:
+Let $P(x)$ be a predicate on a set $X$. The statement $\exists! x \in X : P(x)$ (read \qt{there is exactly one $x$ in $X$ with $P(x)$}) means that $P(x)$ holds for one and only one element $x$ of $X$. In formulas, it is the statement
 \[
-(\exists x \in X : P(x)) \wedge (\forall x, y \in X : (P(x) \wedge P(y) \implies x = y))
+(\exists x \in X : P(x)) \; \wedge \; \bigl( \forall x, y \in X : (P(x) \wedge P(y) \implies x = y) \bigr).
 \]
 \end{definition}
 
+The two parts of the formula are the two steps of a proof. First, we show that there is an element with the property. Second, we take two elements $x$ and $y$ with the property and show that they are equal.
+
 \begin{example}[Unique Existence of Roots]
 \label{ex:unique_existence_roots}
-$\exists! x \in \mathbb{R} : x^2 = 4$ is False (since $x = \pm 2$). However, $\exists! x \in \mathbb{R} : (x \ge 0) \wedge (x^2 = 4)$ is True.
+The statement $\exists! x \in \mathbb{R} : x^2 = 4$ is false, because $2$ and $-2$ both have the property. The statement $\exists! x \in \mathbb{R} : (x \ge 0) \wedge (x^2 = 4)$ is true.
 \end{example}
 
-% Creator: Opus 5
-\subsection{Solutions to the Exercises}
-\label{sec:solutions_logic}
+\subsection{Four Methods of Proof, beyond the lecture}
 
-\begin{exercisesolution}[Proof of \cref{prop:contrapositive} and of \cref{exer:de_morgan}]
-\label{sol:contrapositive}
-Each of the four claims (the contrapositive and the three equivalences of part \textbf{(a)} of \cref{exer:de_morgan}; part \textbf{(b)} is deduced from them at the end) is settled by writing out the truth table and checking that the two columns in question agree row by row. That is what an equivalence of statements amounts to, by \cref{def:equivalence}.
+The rules of this chapter lead to four methods of proof, which we use throughout this book. The following examples are about integers. Recall that an integer is even if it has the form $2k$ with an integer $k$, and odd if it has the form $2k + 1$.
 
-\textbf{The contrapositive.} Comparing the third column with the sixth:
+\textbf{Direct proof.} To prove $A \implies B$, we assume that $A$ holds and derive $B$ step by step. For example, the square of an odd integer is odd: if $n = 2k + 1$ with $k \in \mathbb{Z}$, then
 \[
-\begin{array}{|c|c|c|c|c|c|}
-\hline
-A & B & A \implies B & \neg B & \neg A & \neg B \implies \neg A \\
-\hline
-\text{T} & \text{T} & \text{T} & \text{F} & \text{F} & \text{T} \\
-\text{T} & \text{F} & \text{F} & \text{T} & \text{F} & \text{F} \\
-\text{F} & \text{T} & \text{T} & \text{F} & \text{T} & \text{T} \\
-\text{F} & \text{F} & \text{T} & \text{T} & \text{T} & \text{T} \\
-\hline
-\end{array}
+n^2 = 4k^2 + 4k + 1 = 2(2k^2 + 2k) + 1
 \]
-The two columns are identical, which proves \cref{prop:contrapositive}. The single row where they could have differed is the second, and there both are False for the same reason: a true premise with a false conclusion.
+is odd as well.
 
-\textbf{Double negation (part \textbf{(a)(i)}).} Here two rows suffice:
+\textbf{Proof by contraposition.}\defterm{proof!by contraposition} By \cref{prop:contrapositive}, we may prove $\neg B \implies \neg A$ instead of $A \implies B$. For example, let $n$ be an integer such that $n^2$ is even. Then $n$ is even. The contrapositive of this claim says that $n^2$ is odd if $n$ is odd, and we have just proved this.
+
+\textbf{Proof by contradiction.}\defterm{proof!by contradiction} To prove $A$, we assume that $A$ is false and derive something that cannot be true. Then the assumption was wrong, so $A$ is true. For example, the number $\sqrt{2}$ is not a quotient of two integers. Suppose that $\sqrt{2} = \frac{p}{q}$, where the fraction is reduced as far as possible. Then $p^2 = 2 q^2$ is even, so $p$ is even, say $p = 2r$. We obtain $4 r^2 = 2 q^2$ and hence $q^2 = 2 r^2$, so $q$ is even, too. The fraction $\frac{p}{q}$ can therefore be reduced by $2$, which contradicts our choice.
+
+\textbf{Proof by induction.}\defterm{proof!by induction}\defterm{induction} To prove a statement $P(n)$ for all natural numbers $n$, it is enough to prove two things: the \emph{base case} $P(1)$ and the \emph{induction step}, which says that $P(n)$ implies $P(n+1)$ for every $n \ge 1$. Then $P(1)$ implies $P(2)$, $P(2)$ implies $P(3)$, and so on. In the induction step, the assumption that $P(n)$ holds is called the \emph{induction hypothesis}. For example, let us show that
 \[
-\begin{array}{|c|c|c|}
-\hline
-A & \neg A & \neg(\neg A) \\
-\hline
-\text{T} & \text{F} & \text{T} \\
-\text{F} & \text{T} & \text{F} \\
-\hline
-\end{array}
+1 + 2 + \dots + n = \frac{n(n+1)}{2} \qquad \text{for all } n \ge 1.
 \]
-The first and third columns agree, so $\neg(\neg A) \iff A$.
-
-\textbf{The first De Morgan law (part \textbf{(a)(iii)}).} Comparing the fourth column with the seventh:
+For $n = 1$, both sides are equal to $1$. If the formula holds for $n$, then
 \[
-\begin{array}{|c|c|c|c|c|c|c|}
-\hline
-A & B & A \wedge B & \neg(A \wedge B) & \neg A & \neg B & \neg A \vee \neg B \\
-\hline
-\text{T} & \text{T} & \text{T} & \text{F} & \text{F} & \text{F} & \text{F} \\
-\text{T} & \text{F} & \text{F} & \text{T} & \text{F} & \text{T} & \text{T} \\
-\text{F} & \text{T} & \text{F} & \text{T} & \text{T} & \text{F} & \text{T} \\
-\text{F} & \text{F} & \text{F} & \text{T} & \text{T} & \text{T} & \text{T} \\
-\hline
-\end{array}
+1 + 2 + \dots + n + (n+1) = \frac{n(n+1)}{2} + (n+1) = \frac{(n+1)(n+2)}{2},
 \]
+and this is the formula for $n + 1$. An induction may also start with a number other than $1$, for example with $n = 0$.
 
-\textbf{The second De Morgan law (part \textbf{(a)(ii)}).} Comparing the fourth column with the seventh:
-\[
-\begin{array}{|c|c|c|c|c|c|c|}
-\hline
-A & B & A \vee B & \neg(A \vee B) & \neg A & \neg B & \neg A \wedge \neg B \\
-\hline
-\text{T} & \text{T} & \text{T} & \text{F} & \text{F} & \text{F} & \text{F} \\
-\text{T} & \text{F} & \text{T} & \text{F} & \text{F} & \text{T} & \text{F} \\
-\text{F} & \text{T} & \text{T} & \text{F} & \text{T} & \text{F} & \text{F} \\
-\text{F} & \text{F} & \text{F} & \text{T} & \text{T} & \text{T} & \text{T} \\
-\hline
-\end{array}
-\]
-
-\textbf{In words.} The first law says that for \qt{$A$ and $B$} to fail it is necessary and sufficient that \emph{at least one} of the two fails. The second says that for \qt{$A$ or $B$} to fail it is necessary and sufficient that \emph{both} fail, which is where the inclusive reading of \qt{or} recorded in \cref{rem:inclusive_or} makes itself felt: were \qt{or} exclusive, the second law would be false in the top row.
-
-% Creator: Opus 5.5 (part (b), after the official solution of Problem Sheet 1, Exercise 2)
-\textbf{The De Morgan laws for sets (part \textbf{(b)}).}
-\inlinemetanote{Uses later theory. Union, intersection and the complement $A^c = U \setminus A$ are defined in ch.~3, in the Definition on \cpageref{def:set_operations}.}
-Both identities follow from part \textbf{(a)}, applied for each $x \in U$ to the statements \qt{$x \in A$} and \qt{$x \in B$}:
-\begin{align*}
-(A \cup B)^c &= \{x \in U \mid \neg(x \in A \vee x \in B)\} = \{x \in U \mid \neg(x \in A) \wedge \neg(x \in B)\} \\
-&= \{x \in U \mid x \notin A\} \cap \{x \in U \mid x \notin B\} = A^c \cap B^c,
-\end{align*}
-where the second equality is \textbf{(a)(ii)}, and likewise, with \textbf{(a)(iii)} in the second step,
-\begin{align*}
-(A \cap B)^c &= \{x \in U \mid \neg(x \in A \wedge x \in B)\} = \{x \in U \mid \neg(x \in A) \vee \neg(x \in B)\} \\
-&= \{x \in U \mid x \notin A\} \cup \{x \in U \mid x \notin B\} = A^c \cup B^c.
-\end{align*}
-% Creator: Opus 5
-
-Two remarks worth carrying forward. First, the De Morgan laws are the statement-level version of \cref{prop:negating_quantifiers}: a universal quantifier is a long conjunction and an existential one a long disjunction, so negating either turns it into the other, exactly as here. Second, the contrapositive is the shape of every proof by contraposition in this book, of which the proof of \cref{prop:eigen_injective} in ch. 21 is a typical example.
-\end{exercisesolution}
-
-\begin{ainote}
-The only chapter in the book with no linear algebra in it, and easy to read past.
-Three of its results are used constantly afterwards. \Cref{prop:contrapositive}
-is the shape of every proof that opens \qt{suppose the conclusion fails}.
-\Cref{prop:negating_quantifiers} is what makes a negated definition usable, and
-is applied silently whenever a family is shown \emph{not} to be independent by
-exhibiting one non-trivial relation. And \cref{def:unique_existence} is the
-pattern of nearly every uniqueness claim here: existence, then a proof that two
-candidates coincide.
-
-The warning the chapter gives itself, in \cref{rem:inclusive_or}, is worth
-repeating: \qt{or} is always inclusive. The second De Morgan law depends on it,
-and so does the reading of \qt{$A$ or $B$} in every later statement.
-\end{ainote}
+\begin{lookback}
+We now have a precise language for statements, and we know how to negate them. The rules of \cref{prop:negating_quantifiers} are needed whenever we want to show that an object does \emph{not} have a property, for example that some vectors are not linearly independent (\cref{ch:linear_independence}). The contrapositive (\cref{prop:contrapositive}) stands behind every proof that begins with the negation of its conclusion. And whenever this book claims that something is unique, the proof takes two candidates and shows that they are equal. In the next chapter, \emph{not}, \emph{and} and \emph{or} become operations on sets.
+\end{lookback}
 
 \input{content/02-logic-solutions.tex}
-
-

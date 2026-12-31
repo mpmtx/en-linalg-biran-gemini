@@ -13,7 +13,7 @@
 % A tag holds until the next tag.
 % ---------------------------------------------------------------------------
 
-\chapter{Constructing New Vector Spaces Out of Old Ones}
+\chapter{Constructing New Vector Spaces Out of Old Ones}\label{ch:new_vector_spaces}
 
 % Extractor: Gemini 3.1 Pro
 
@@ -55,7 +55,6 @@
 \begin{exercise}[The Axioms for $\Hom(V,W)$]
   \label{exc:hom_axioms}
   Complete the proof that $\Hom(V,W)$ is a vector space by checking that it satisfies all the axioms of a vector space, using the zero map $0 \colon V \to W$ as the additive identity. Show also that $\alpha \cdot T$ is linear for all $\alpha \in K$ and $T \in \Hom(V,W)$, and that $\Psi_{\mathcal{C}}^{\mathcal{B}}(T_1 + T_2) = \Psi_{\mathcal{C}}^{\mathcal{B}}(T_1) + \Psi_{\mathcal{C}}^{\mathcal{B}}(T_2)$ in \cref{thm:homomorphism_isomorphism}.
-\exinfo{This exercise is taken from Prof.~Biran's handwritten lecture notes.}
 \exsol{sol:hom_axioms}
 \end{exercise}
 
@@ -74,7 +73,7 @@ Let $V$ and $W$ be finite-di\-men\-sional vector spaces over a field $K$.
     \]
     is not a linear subspace of $\Hom(V, W)$.
 \end{enumerate}
-\exinfo{This exercise is Problem 4 of Problem Sheet 11, Linear Algebra I, Autumn Semester 2025.}
+\exinfo{Problem Sheet 11, Problem 4.}
 \exsol{sol:hom_non_injective_non_surjective_not_subspaces}
 \end{exercise}
 
@@ -248,7 +247,7 @@ Let $V$ be a vector space over a field $K$ with $\dim V = 4$. Does there exist a
     \item True
     \item False
 \end{enumerate}
-\exinfo{This exercise is Single Choice Question 1 of Problem Sheet 14, Linear Algebra I, Autumn Semester 2025.}
+\exinfo{Problem Sheet 14, Single Choice Question 1.}
 \exsol{sol:dim_kernel_linear_functional_sc}
 \end{exercise}
 
@@ -258,7 +257,6 @@ The map $D \colon K_{\text{row}}^n \to (K_{\text{col}}^n)^*$ defined by $D(\ell)
 \begin{exercise}[The Row Space as the Dual of the Column Space]
 \label{exc:row_space_is_dual}
 Show that the map $D \colon K_{\text{row}}^n \to (K_{\text{col}}^n)^*$, $D(\ell) := f_{\ell}$, is a linear map and an isomorphism.
-\exinfo{This exercise is taken from Prof.~Biran's handwritten lecture notes.}
 \exsol{sol:row_space_is_dual}
 \end{exercise}
 
@@ -345,7 +343,6 @@ The notes mark this proof as an exercise; it is carried out among the solutions 
     \item $(\id_V)^* = \id_{V^*}$.
     \item $(0 \colon V \to V)^* = (0 \colon V^* \to V^*)$.
   \end{enumerate}
-\exinfo{This exercise is taken from Prof.~Biran's handwritten lecture notes.}
 \exsol{sol:dual_functoriality}
 \end{exercise}
 
@@ -387,7 +384,7 @@ Let $f \colon V \to W$ be a linear map between vector spaces over $K$. Which of 
     \item For every $v \in V \setminus \{0\}$, there exists $\ell \in W^*$ such that $\ell(f(v)) \ne 0$.
     \item All five assertions are equivalent.
 \end{enumerate}
-\exinfo{This exercise is Single Choice Question 4 of Problem Sheet 14, Linear Algebra I, Autumn Semester 2025.}
+\exinfo{Problem Sheet 14, Single Choice Question 4.}
 \exsol{sol:dual_map_equivalences_sc}
 \end{exercise}
 
@@ -403,7 +400,7 @@ Let $V$ and $W$ be finite-di\-men\-sional vector spaces over a field $K$.
     \]
     is an isomorphism of vector spaces.
 \end{enumerate}
-\exinfo{This exercise is Problem 3 of Problem Sheet 14, Linear Algebra I, Autumn Semester 2025.}
+\exinfo{Problem Sheet 14, Problem 3.}
 \exsol{sol:hom_dual_isomorphism_trace_pairing}
 \end{exercise}
 % Extractor: Gemini 3.1 Pro
@@ -481,7 +478,7 @@ Hence, $(T^*)^*(\tau_V(v)) = \tau_W(T(v))$ for every $v \in V$, which is precise
 \begin{exercise}[Canonical Evaluation on Dual Bases]
   \label{exc:tau_on_dual_bases}
   Let $V$ be a finite-di\-men\-sional vector space over $K$, and let $\mathcal{B} = (v_1, \dots, v_n)$ be a basis for $V$. Let $\mathcal{B}^* = (v_1^*, \dots, v_n^*)$ be the dual basis, and let $(\mathcal{B}^*)^* = ((v_1^*)^*, \dots, (v_n^*)^*)$ be the basis for $(V^*)^*$ which is dual to $\mathcal{B}^*$. Show that $\tau(\mathcal{B}) = (\mathcal{B}^*)^*$, meaning $\tau(v_i) = (v_i^*)^*$ for all $1 \leq i \leq n$.
-  \exinfo{This exercise is Problem 2 of Problem Sheet 14, Linear Algebra I, Autumn Semester 2025.}
+  \exinfo{Problem Sheet 14, Problem 2.}
 \exsol{sol:tau_on_dual_bases}
 \end{exercise}
 
@@ -492,7 +489,7 @@ Is every finite-di\-men\-sional vector space $V$ over $K$ isomorphic to the dual
     \item True
     \item False
 \end{enumerate}
-\exinfo{This exercise is Single Choice Question 2 of Problem Sheet 14, Linear Algebra I, Autumn Semester 2025.}
+\exinfo{Problem Sheet 14, Single Choice Question 2.}
 \exsol{sol:every_finite_dim_is_dual_sc}
 \end{exercise}
 
@@ -581,7 +578,6 @@ The two agree on every member of a basis of $V^*$, hence $\tau(v_i) = (v_i^*)^*$
 \begin{exercise}[The Axioms for $V \oplus W$, and the Canonical Maps]
   \label{exc:direct_sum_axioms}
   Verify that all vector space axioms are satisfied by $V \times W$ under the componentwise operations above, so that \cref{prop:direct_sum_structure} holds. Check also that the four canonical maps of the following remark are linear, that $p_V$ and $p_W$ are surjective, and that $i_V$ and $i_W$ are injective.
-\exinfo{This exercise is taken from Prof.~Biran's handwritten lecture notes.}
 \exsol{sol:direct_sum_axioms}
 \end{exercise}
 
@@ -596,7 +592,7 @@ Prove that $T$ is a linear map if and only if its graph $\Gamma(T)$ is a linear 
 Formally, a function $T \colon V \to W$ can be viewed as a subset $T \subseteq V \times W = V \oplus W$ such that for each $v \in V$ there exists a unique $w \in W$ with $(v, w) \in T$. Thus, a function from $V$ to $W$ is linear if and only if it is a linear subspace of $V \oplus W$.
 \end{remark}
 \exhint[Hint (Y. St\"aubli)]{Classically, prove the two directions separately: show first that if $T$ is linear, then $\Gamma(T)$ is closed under addition and scalar multiplication; then show that if $\Gamma(T)$ is a subspace, $T$ preserves addition and scalar multiplication.}
-\exinfo{This exercise is Problem 3 of Problem Sheet 15, Linear Algebra II, Spring Semester 2026.}
+\exinfo{Problem Sheet 15, Problem 3.}
 \exsol{sol:graph_of_linear_map}
 \end{exercise}
 
@@ -720,7 +716,7 @@ Let $V$ be a finite-di\-men\-sional vector space over a field $K$.
     \]
 \end{enumerate}
 \exhint[Hint (Y. St\"aubli)]{(a) Recall the canonical map $(u, w) \mapsto u + w$ from the lecture. (b) Every linear map is uniquely determined by its values on a basis; extend a basis of $U$ to $V$ using a basis of $W$. (c) For $\ell \in V^*$, consider the restricted functionals $\ell|_U = \ell \circ \iota_U \in U^*$ and $\ell|_W = \ell \circ \iota_W \in W^*$. Use these to define a linear map $\psi \colon V^* \to U^* \oplus W^*$ and prove that it is bijective.}
-\exinfo{This exercise is Problem 4 of Problem Sheet 15, Linear Algebra II, Spring Semester 2026.}
+\exinfo{Problem Sheet 15, Problem 4.}
 \exsol{sol:subspace_complement_dual_decomposition}
 \end{exercise}
 
@@ -738,7 +734,7 @@ Let $U, V, W_1, W_2$ be finite-di\-men\-sional vector spaces over a field $K$.
     \]
 \end{enumerate}
 \exhint[Hint (Y. St\"aubli)]{While dimension-counting shows the spaces are isomorphic, the goal is to construct explicit coordinate-free isomorphisms: (a) For $f \in \Hom(V, W_1 \oplus W_2)$, consider the compositions $\pi_{W_1} \circ f$ and $\pi_{W_2} \circ f$ with the canonical projections, and define $\Phi(f) := (\pi_{W_1} \circ f, \pi_{W_2} \circ f)$; exhibit its inverse explicitly. (b) For $f \in \Hom(V \oplus U, W_1)$, consider the precompositions $f \circ \iota_V$ and $f \circ \iota_U$ with the canonical inclusions.}
-\exinfo{This exercise is Problem 6 (parts a and b) of Problem Sheet 15, Linear Algebra II, Spring Semester 2026.}
+\exinfo{Problem Sheet 15, Problem 6 (parts a and b).}
 \exsol{sol:hom_direct_sum_decompositions}
 \end{exercise}
 
@@ -924,7 +920,6 @@ We want to turn $V/U$ into a vector space over $K$. We define addition as $[v_1]
 \begin{exercise}[The Axioms for $V/U$]
   \label{exc:quotient_axioms}
   Complete the proof of \cref{prop:quotient_operations} by checking that the operations on $V/U$ satisfy the axioms of a vector space.
-\exinfo{This exercise is taken from Prof.~Biran's handwritten lecture notes.}
 \exsol{sol:quotient_axioms}
 \end{exercise}
 
@@ -1007,7 +1002,6 @@ We now define a map $\pi \colon V \to V/U$ by $\pi(v) := [v] \in V/U$ for all $v
 \begin{exercise}[Commutativity of the Diagram in \cref{thm:first_isomorphism}]
   \label{exc:first_iso_diagram}
   Check that $T = i \circ \overline{T} \circ \pi$, where $i \colon \Img(T) \to W$ is the inclusion.
-\exinfo{This exercise is taken from Prof.~Biran's handwritten lecture notes.}
 \exsol{sol:first_iso_diagram}
 \end{exercise}
 
@@ -1039,7 +1033,6 @@ We now define a map $\pi \colon V \to V/U$ by $\pi(v) := [v] \in V/U$ for all $v
       \item Show that $T'$ is well-defined (i.e., if $[v] = [v']$, then $T(v) = T(v')$).
       \item Show that $T'$ is linear.
     \end{enumerate}
-  \exinfo{This exercise is taken from Prof.~Biran's handwritten lecture notes.}
   \exsol{sol:induced_map_well_defined}
 \end{exercise}
 
@@ -1051,7 +1044,6 @@ We now define a map $\pi \colon V \to V/U$ by $\pi(v) := [v] \in V/U$ for all $v
 \begin{exercise}[Kernel of the Induced Quotient Map]
   \label{exc:kernel_induced_map}
   Prove that $\ker(T') = \ker(T)/U$.
-\exinfo{This exercise is taken from Prof.~Biran's handwritten lecture notes.}
 \exsol{sol:kernel_induced_map}
 \end{exercise}
 
@@ -1069,7 +1061,7 @@ guaranteed by the universal property of quotient spaces. Show that:
     \item If $f$ is surjective, then $\bar{f}$ induces a canonical isomorphism $V/\ker(f) \cong W$.
 \end{enumerate}
 \exhint[Hint (Y. St\"aubli)]{(a) Note that $[v] \in \ker(\bar{f}) \iff f(v) = 0 \iff v \in \ker(f)$. (b) Use (a) and the fact that for a subspace $X \subseteq Y$, $Y/X = \{0\} \iff Y = X$. (c), (d) Combine (b) and the definition of $\Img(\bar{f})$.}
-\exinfo{This exercise is Problem 2 of Problem Sheet 15, Linear Algebra II, Spring Semester 2026.}
+\exinfo{Problem Sheet 15, Problem 2.}
 \exsol{sol:properties_induced_quotient_maps}
 \end{exercise}
 
@@ -1098,7 +1090,6 @@ Let $V$ be a vector space over $K$, and let $U \subseteq V$ be a subspace. Let $
 \begin{exercise}[Inverse Isomorphism from a Complement]
   \label{exc:inverse_from_complement}
   Describe the inverse of $Q$, $Q^{-1} \colon V/U \xrightarrow{\cong} W$.
-\exinfo{This exercise is taken from Prof.~Biran's handwritten lecture notes.}
 \exsol{sol:inverse_from_complement}
 \end{exercise}
 
@@ -1110,7 +1101,7 @@ U := \Sp\left( \begin{pmatrix} 2 \\ 2 \\ 2 \\ 2 \\ 2 \end{pmatrix}, \begin{pmatr
 \]
 Determine a subset of the standard basis $(e_1, e_2, e_3, e_4, e_5)$ of $\mathbb{R}^5$ whose image under the canonical quotient map $\pi \colon V \to V/U$ forms a basis of the quotient space $V/U$.
 \exhint[Hint (Y. St\"aubli)]{Recall that $V/U \cong U'$ for any complement $U'$ of $U$. Find which standard basis vectors can be selected to form a complement of $U$ in $\mathbb{R}^5$.}
-\exinfo{This exercise is Problem 1 of Problem Sheet 15, Linear Algebra II, Spring Semester 2026.}
+\exinfo{Problem Sheet 15, Problem 1.}
 \exsol{sol:basis_of_quotient_space_r5}
 \end{exercise}
 
@@ -1139,7 +1130,6 @@ Determine a subset of the standard basis $(e_1, e_2, e_3, e_4, e_5)$ of $\mathbb
         \item Show that for all $S \in (V/U)^*$, $S \circ \pi \in U^\perp$.
         \item Show that $L$ is a linear map.
       \end{enumerate}
-    \exinfo{This exercise is taken from Prof.~Biran's handwritten lecture notes.}
     \exsol{sol:annihilator_L}
 \end{exercise}
     
@@ -1152,7 +1142,6 @@ Determine a subset of the standard basis $(e_1, e_2, e_3, e_4, e_5)$ of $\mathbb
     \begin{exercise}[Linearity of the Restriction Map]
       \label{exc:restriction_linear}
       Show that $R$ is a linear map.
-    \exinfo{This exercise is taken from Prof.~Biran's handwritten lecture notes.}
     \exsol{sol:restriction_linear}
 \end{exercise}
 
@@ -1167,7 +1156,6 @@ Determine a subset of the standard basis $(e_1, e_2, e_3, e_4, e_5)$ of $\mathbb
   \label{exc:annihilator_image_kernel_dual}
   Let $T \colon V \to W$ be a linear map between vector spaces. Prove that the annihilator of the image of $T$ is equal to the kernel of its dual map:
   \[ (\Img T)^\perp = \ker(T^*). \]
-\exinfo{This exercise is taken from Prof.~Biran's handwritten lecture notes.}
 \exsol{sol:annihilator_image_kernel_dual}
 \end{exercise}
 

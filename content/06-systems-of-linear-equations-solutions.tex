@@ -1,272 +1,214 @@
 \subsection{Solutions to the Exercises}\label{sec:solutions_linear_equations}
 
 % Solution: Gemini / Official Hybrid (Problem Sheet 4, Exercise 4)
+
 \begin{exercisesolution}[Solution to \cref{exc:converse_ero_solution_set}]
 \label{sol:converse_ero_solution_set}
-The converse is \textbf{false} in general. Having identical solution sets does not imply that the augmented matrices are row equivalent.
+The converse is \emph{false}. A first reason is the number of equations: the equation $x_1 = 0$ and the system in which we write down this equation twice have the same solutions, but their augmented matrices have different sizes.
 
-\textbf{Counterexample 1 (Inconsistent Systems):}
-Consider the two linear systems over $\mathbb{R}$ in two variables $(x_1, x_2)$:
+There are also counterexamples with the same number of equations. Consider the following systems over $\mathbb{R}$:
 \[
-(S_1): \begin{cases} x_1 + 0x_2 = 0 \\ 0x_1 + 0x_2 = 1 \end{cases} \qquad\text{and}\qquad (S_2): \begin{cases} 0x_1 + x_2 = 0 \\ 0x_1 + 0x_2 = 1 \end{cases}
+(S_1): \begin{linsys}{2}
+x_1 & + & 0 x_2 & = & 0 \\
+0 x_1 & + & 0 x_2 & = & 1
+\end{linsys}
+\qquad\text{and}\qquad
+(S_2): \begin{linsys}{2}
+0 x_1 & + & x_2 & = & 0 \\
+0 x_1 & + & 0 x_2 & = & 1
+\end{linsys}
 \]
-Both systems are inconsistent, so their solution sets are both empty: $L(S_1) = \emptyset = L(S_2)$.
-Their augmented matrices in row-reduced echelon form are:
+The second equation says $0 = 1$ in both systems, so $L(S_1) = \emptyset = L(S_2)$. The augmented matrices are
 \[
-(A_1 \mid b_1) = \begin{pmatrix} 1 & 0 & \big| & 0 \\ 0 & 0 & \big| & 1 \end{pmatrix} \qquad\text{and}\qquad (A_2 \mid b_2) = \begin{pmatrix} 0 & 1 & \big| & 0 \\ 0 & 0 & \big| & 1 \end{pmatrix}.
+(A_1 \mid b_1) = \begin{augmatrix}{2}{1} 1 & 0 & 0 \\ 0 & 0 & 1 \end{augmatrix} \qquad\text{and}\qquad (A_2 \mid b_2) = \begin{augmatrix}{2}{1} 0 & 1 & 0 \\ 0 & 0 & 1 \end{augmatrix}.
 \]
-These two matrices are not row equivalent because the only non-zero row in the coefficient part of $(A_1 \mid b_1)$ is $(1, 0)$, whereas in $(A_2 \mid b_2)$ it is $(0, 1)$. Since both matrices are in row-reduced echelon form (\cref{def:row_reduced_echelon}), they represent different row spaces and cannot be transformed into one another by elementary row operations.
-\inlinemetanote{Uses later theory. The row space of a matrix is \cref{def:matrix_subspaces} in ch.~13, and \cref{prop:row_space_invariance} there is what says that an elementary row operation leaves it unchanged.}
-
-\textbf{Counterexample 2 (Different Number of Equations):}
-The system $(x_1 = 0)$ with augmented matrix $(1 \mid 0) \in \M_{1 \times 2}(\mathbb{R})$ and the system $\begin{cases} x_1 = 0 \\ x_1 = 0 \end{cases}$ with augmented matrix $\left(\begin{smallmatrix} 1 & 0 \\ 1 & 0 \end{smallmatrix}\right) \in \M_{2 \times 2}(\mathbb{R})$ both have the unique solution $x_1 = 0$. However, matrices of different dimensions cannot be row equivalent.
+The second column of the first matrix is zero. Elementary row operations turn a zero column into a zero column. Hence, every matrix that is row equivalent to the first matrix has a zero column in second place. The second matrix does not, so the two matrices are not row equivalent.
 
 \begin{remark}
-If one restricts attention to \emph{consistent} linear systems with the same number of variables and equations whose coefficient matrices have the same dimensions, then the converse does hold: any consistent system has a unique reduced row echelon form completely determined by the affine subspace of solutions (the uniqueness of the reduced row echelon form is not proved in this book, and neither counterexample above uses it).
+Counterexamples of this kind only exist for systems without solutions. Suppose that two systems have the same number of equations and the same set of solutions $L \ne \emptyset$. We reduce them to $(R \mid c)$ and $(R' \mid c')$, where $R$ and $R'$ are row-reduced echelon matrices. The solutions of $R x = 0$ are exactly the differences of two elements of $L$, and the same holds for $R' x = 0$. By \cref{aiprop:rref_unique}, it follows that $R = R'$. Now consider the element of $L$ for which all free variables are $0$. Its other entries are the first entries of $c$, and also those of $c'$, one for each pivot. The remaining entries of $c$ and $c'$ are $0$, because there are solutions. Hence, $c = c'$. So, both augmented matrices are row equivalent to the same matrix, and therefore to each other.
 \end{remark}
-\exinfo{Hybrid Solution (Gemini 3.7 Flash / Official Problem Sheet 4, Exercise 4). Examines row equivalence vs solution set equality for inconsistent and non-square systems.}
 \end{exercisesolution}
 
-% Solution: Gemini / Official Hybrid (Problem Sheet 3, Exercise 1)
 \begin{exercisesolution*}[Solution to \cref{exc:gauss_elimination_4vars}]
 \label{sol:gauss_elimination_4vars}
-We write the augmented matrix of the system and apply elementary row operations:
+We reduce the augmented matrix:
 \[
-\begin{pmatrix}
-1 & 2 & 2 & 1 & \big| & -1 \\
-3 & 6 & 2 & 5 & \big| & 1
-\end{pmatrix}
+\begin{augmatrix}{4}{1}
+1 & 2 & 2 & 1 & -1 \\
+3 & 6 & 2 & 5 & 1
+\end{augmatrix}
 \xrightarrow{R_2 - 3 \cdot R_1 \to R_2}
-\begin{pmatrix}
-1 & 2 & 2 & 1 & \big| & -1 \\
-0 & 0 & -4 & 2 & \big| & 4
-\end{pmatrix}
-\]
-Divide the second row by $-4$:
-\[
+\begin{augmatrix}{4}{1}
+1 & 2 & 2 & 1 & -1 \\
+0 & 0 & -4 & 2 & 4
+\end{augmatrix}
 \xrightarrow{-\frac{1}{4} \cdot R_2 \to R_2}
-\begin{pmatrix}
-1 & 2 & 2 & 1 & \big| & -1 \\
-0 & 0 & 1 & -\frac{1}{2} & \big| & -1
-\end{pmatrix}
+\begin{augmatrix}{4}{1}
+1 & 2 & 2 & 1 & -1 \\
+0 & 0 & 1 & -\frac{1}{2} & -1
+\end{augmatrix}
 \]
-Now clear the entry above the second pivot by $R_1 - 2 \cdot R_2 \to R_1$:
 \[
 \xrightarrow{R_1 - 2 \cdot R_2 \to R_1}
-\begin{pmatrix}
-1 & 2 & 0 & 2 & \big| & 1 \\
-0 & 0 & 1 & -\frac{1}{2} & \big| & -1
-\end{pmatrix}
+\begin{augmatrix}{4}{1}
+1 & 2 & 0 & 2 & 1 \\
+0 & 0 & 1 & -\frac{1}{2} & -1
+\end{augmatrix}
 \]
-The matrix is now in row-reduced echelon form. 
-\begin{itemize}
-    \item \textbf{Pivot variables:} $x$ (column 1) and $z$ (column 3).
-    \item \textbf{Free variables:} $y$ (column 2) and $w$ (column 4).
-\end{itemize}
-Let $y = s \in \mathbb{R}$ and $w = t \in \mathbb{R}$ be arbitrary parameters. Expressing the pivot variables in terms of the free parameters gives:
+The variables $x$ and $z$ belong to the pivots, and $y$ and $w$ are free. For $y = s$ and $w = t$ with $s, t \in \mathbb{R}$, the two rows give $x = 1 - 2s - 2t$ and $z = -1 + \frac{1}{2} t$. Hence, the set of solutions is
 \[
-\begin{cases}
-x = 1 - 2s - 2t, \\
-z = -1 + \frac{1}{2}t.
-\end{cases}
+L = \left\{ \begin{pmatrix} 1 \\ 0 \\ -1 \\ 0 \end{pmatrix} + s \begin{pmatrix} -2 \\ 1 \\ 0 \\ 0 \end{pmatrix} + t \begin{pmatrix} -2 \\ 0 \\ \frac{1}{2} \\ 1 \end{pmatrix} \;\middle|\; s, t \in \mathbb{R} \right\}.
 \]
-Therefore, the complete solution set in $\mathbb{R}^4$ is:
-\[
-L = \left\{ \begin{pmatrix} x \\ y \\ z \\ w \end{pmatrix} = \begin{pmatrix} 1 - 2s - 2t \\ s \\ -1 + \frac{1}{2}t \\ t \end{pmatrix} = \begin{pmatrix} 1 \\ 0 \\ -1 \\ 0 \end{pmatrix} + s \begin{pmatrix} -2 \\ 1 \\ 0 \\ 0 \end{pmatrix} + t \begin{pmatrix} -2 \\ 0 \\ \frac{1}{2} \\ 1 \end{pmatrix} \;\middle|\; s, t \in \mathbb{R} \right\}.
-\]
-\exinfo{Hybrid Solution (Gemini 3.7 Flash / Official Problem Sheet 3, Exercise 1). Fully works out Gaussian elimination into reduced row echelon form with 2 free variables.}
 \end{exercisesolution*}
 
-% Solution: Gemini / Official Hybrid (Problem Sheet 4, Exercise 3)
 \begin{exercisesolution*}[Solution to \cref{exc:simultaneous_row_reduction}]
 \label{sol:simultaneous_row_reduction}
-Since both systems $(S_1)$ and $(S_2)$ share the same coefficient matrix $A$, we form the $3 \times 5$ augmented matrix $(A \mid b_1 \mid b_2)$ and perform row reduction:
+The row operations depend only on the coefficient matrix $A$. We can therefore apply them to both right-hand sides at the same time:
 \[
-\begin{pmatrix}
-1 & 1 & 1 & \big| & 6 & 7 \\
-1 & 2 & 2 & \big| & 11 & 10 \\
-2 & 3 & -4 & \big| & 3 & 3
-\end{pmatrix}
+\begin{augmatrix}{3}{2}
+1 & 1 & 1 & 6 & 7 \\
+1 & 2 & 2 & 11 & 10 \\
+2 & 3 & -4 & 3 & 3
+\end{augmatrix}
 \xrightarrow{\begin{subarray}{l} R_2 - R_1 \to R_2 \\ R_3 - 2 \cdot R_1 \to R_3 \end{subarray}}
-\begin{pmatrix}
-1 & 1 & 1 & \big| & 6 & 7 \\
-0 & 1 & 1 & \big| & 5 & 3 \\
-0 & 1 & -6 & \big| & -9 & -11
-\end{pmatrix}
+\begin{augmatrix}{3}{2}
+1 & 1 & 1 & 6 & 7 \\
+0 & 1 & 1 & 5 & 3 \\
+0 & 1 & -6 & -9 & -11
+\end{augmatrix}
 \]
-Eliminate the second column in row 3:
 \[
 \xrightarrow{R_3 - R_2 \to R_3}
-\begin{pmatrix}
-1 & 1 & 1 & \big| & 6 & 7 \\
-0 & 1 & 1 & \big| & 5 & 3 \\
-0 & 0 & -7 & \big| & -14 & -14
-\end{pmatrix}
+\begin{augmatrix}{3}{2}
+1 & 1 & 1 & 6 & 7 \\
+0 & 1 & 1 & 5 & 3 \\
+0 & 0 & -7 & -14 & -14
+\end{augmatrix}
 \xrightarrow{-\frac{1}{7} \cdot R_3 \to R_3}
-\begin{pmatrix}
-1 & 1 & 1 & \big| & 6 & 7 \\
-0 & 1 & 1 & \big| & 5 & 3 \\
-0 & 0 & 1 & \big| & 2 & 2
-\end{pmatrix}
+\begin{augmatrix}{3}{2}
+1 & 1 & 1 & 6 & 7 \\
+0 & 1 & 1 & 5 & 3 \\
+0 & 0 & 1 & 2 & 2
+\end{augmatrix}
 \]
-Now clear the entries above the third pivot:
+Now we clear the third column and then the second one:
 \[
 \xrightarrow{\begin{subarray}{l} R_2 - R_3 \to R_2 \\ R_1 - R_3 \to R_1 \end{subarray}}
-\begin{pmatrix}
-1 & 1 & 0 & \big| & 4 & 5 \\
-0 & 1 & 0 & \big| & 3 & 1 \\
-0 & 0 & 1 & \big| & 2 & 2
-\end{pmatrix}
+\begin{augmatrix}{3}{2}
+1 & 1 & 0 & 4 & 5 \\
+0 & 1 & 0 & 3 & 1 \\
+0 & 0 & 1 & 2 & 2
+\end{augmatrix}
 \xrightarrow{R_1 - R_2 \to R_1}
-\begin{pmatrix}
-1 & 0 & 0 & \big| & 1 & 4 \\
-0 & 1 & 0 & \big| & 3 & 1 \\
-0 & 0 & 1 & \big| & 2 & 2
-\end{pmatrix}
+\begin{augmatrix}{3}{2}
+1 & 0 & 0 & 1 & 4 \\
+0 & 1 & 0 & 3 & 1 \\
+0 & 0 & 1 & 2 & 2
+\end{augmatrix}
 \]
-Reading off the solutions from the respective right-hand columns:
-\begin{itemize}
-    \item For $(S_1)$, the unique solution is $(x, y, z) = (1, 3, 2)$.
-    \item For $(S_2)$, the unique solution is $(x, y, z) = (4, 1, 2)$.
-\end{itemize}
-\exinfo{Hybrid Solution (Gemini 3.7 Flash / Official Problem Sheet 4, Exercise 3). Applies simultaneous Gaussian elimination on a dual augmented matrix.}
+The first column on the right belongs to $(S_1)$ and the second one to $(S_2)$. Hence, the only solution of $(S_1)$ is $(1, 3, 2)$, and the only solution of $(S_2)$ is $(4, 1, 2)$.
 \end{exercisesolution*}
 
-% Solution: Gemini / Official Hybrid (Problem Sheet 4, Exercise 2)
 \begin{exercisesolution*}[Solution to \cref{exc:two_parameter_linear_system}]
 \label{sol:two_parameter_linear_system}
-We write the augmented matrix of the system and apply Gaussian elimination:
+We apply row operations to the augmented matrix:
 \[
-\begin{pmatrix}
-1 & 2 & -3 & \big| & 10 \\
-3 & 7 & -9 & \big| & b \\
--3 & -5 & a & \big| & b \\
-2 & 4 & -3 & \big| & 5
-\end{pmatrix}
+\begin{augmatrix}{3}{1}
+1 & 2 & -3 & 10 \\
+3 & 7 & -9 & b \\
+-3 & -5 & a & b \\
+2 & 4 & -3 & 5
+\end{augmatrix}
 \xrightarrow{\begin{subarray}{l} R_2 - 3 \cdot R_1 \to R_2 \\R_3 + 3 \cdot R_1 \to R_3 \\ R_4 - 2 \cdot R_1 \to R_4 \end{subarray}}
-\begin{pmatrix}
-1 & 2 & -3 & \big| & 10 \\
-0 & 1 & 0 & \big| & b - 30 \\
-0 & 1 & a - 9 & \big| & b + 30 \\
-0 & 0 & 3 & \big| & -15
-\end{pmatrix}
+\begin{augmatrix}{3}{1}
+1 & 2 & -3 & 10 \\
+0 & 1 & 0 & b - 30 \\
+0 & 1 & a - 9 & b + 30 \\
+0 & 0 & 3 & -15
+\end{augmatrix}
 \]
-From row 4, we have $3z = -15 \implies z = -5$.
-Next, perform $R_3 - R_2 \to R_3$:
 \[
 \xrightarrow{R_3 - R_2 \to R_3}
-\begin{pmatrix}
-1 & 2 & -3 & \big| & 10 \\
-0 & 1 & 0 & \big| & b - 30 \\
-0 & 0 & a - 9 & \big| & 60 \\
-0 & 0 & 3 & \big| & -15
-\end{pmatrix}
+\begin{augmatrix}{3}{1}
+1 & 2 & -3 & 10 \\
+0 & 1 & 0 & b - 30 \\
+0 & 0 & a - 9 & 60 \\
+0 & 0 & 3 & -15
+\end{augmatrix}
 \]
-The third row represents the equation $(a - 9)z = 60$. Substituting $z = -5$ gives:
+The last row says $3z = -15$, so $z = -5$. The third row says $(a - 9) z = 60$. With $z = -5$, this becomes $a - 9 = -12$, that is, $a = -3$.
+
+Hence, there are no solutions if $a \ne -3$. If $a = -3$, then the third and the fourth row say the same, and there is exactly one solution for every $b \in \mathbb{R}$. We find it from the bottom to the top. We have $z = -5$, the second row gives $y = b - 30$, and the first row gives
 \[
-(a - 9)(-5) = 60 \implies a - 9 = -12 \implies a = -3.
+x = 10 - 2y + 3z = 10 - 2(b - 30) - 15 = 55 - 2b.
 \]
-Therefore:
-\begin{itemize}
-    \item If $a \ne -3$, the third and fourth rows are contradictory, and the system has \textbf{no solutions}.
-    \item If $a = -3$, the system is consistent for \textbf{every} $b \in \mathbb{R}$.
-\end{itemize}
-When $a = -3$, we determine the unique solution:
-\begin{itemize}
-    \item $z = -5$,
-    \item $y = b - 30$,
-    \item From row 1: $x + 2(b - 30) - 3(-5) = 10 \implies x + 2b - 60 + 15 = 10 \implies x = 55 - 2b$.
-\end{itemize}
-In conclusion, the system admits a solution if and only if $a = -3$ (with $b \in \mathbb{R}$ arbitrary), and the unique solution is $(x, y, z) = (55 - 2b, b - 30, -5)$.
-\exinfo{Hybrid Solution (Gemini 3.7 Flash / Official Problem Sheet 4, Exercise 2). Analyzes consistency parameters $a, b$ and determines the unique solution.}
+The solution is $(x, y, z) = (55 - 2b, \, b - 30, \, -5)$.
 \end{exercisesolution*}
 
-% Solution: Gemini / Official Hybrid (Problem Sheet 3, Exercise 4)
 \begin{exercisesolution*}[Solution to \cref{exc:parametric_linear_system_solvability}]
 \label{sol:parametric_linear_system_solvability}
-We form the augmented matrix and apply row operations:
+We apply row operations to the augmented matrix. First, we bring a $1$ to the upper left corner:
 \[
-\begin{pmatrix}
-0 & 7 & -2 & \big| & b_1 \\
--1 & 2 & -\frac{1}{2} & \big| & b_2 \\
-4 & -1 & 0 & \big| & b_3
-\end{pmatrix}
+\begin{augmatrix}{3}{1}
+0 & 7 & -2 & b_1 \\
+-1 & 2 & -\frac{1}{2} & b_2 \\
+4 & -1 & 0 & b_3
+\end{augmatrix}
 \xrightarrow{R_1 \leftrightarrow R_2}
-\begin{pmatrix}
--1 & 2 & -\frac{1}{2} & \big| & b_2 \\
-0 & 7 & -2 & \big| & b_1 \\
-4 & -1 & 0 & \big| & b_3
-\end{pmatrix}
+\begin{augmatrix}{3}{1}
+-1 & 2 & -\frac{1}{2} & b_2 \\
+0 & 7 & -2 & b_1 \\
+4 & -1 & 0 & b_3
+\end{augmatrix}
 \xrightarrow{-1 \cdot R_1 \to R_1}
-\begin{pmatrix}
-1 & -2 & \frac{1}{2} & \big| & -b_2 \\
-0 & 7 & -2 & \big| & b_1 \\
-4 & -1 & 0 & \big| & b_3
-\end{pmatrix}
+\begin{augmatrix}{3}{1}
+1 & -2 & \frac{1}{2} & -b_2 \\
+0 & 7 & -2 & b_1 \\
+4 & -1 & 0 & b_3
+\end{augmatrix}
 \]
-Eliminate the first column of row 3:
+Now we clear the first column and compare the last two rows:
 \[
 \xrightarrow{R_3 - 4 \cdot R_1 \to R_3}
-\begin{pmatrix}
-1 & -2 & \frac{1}{2} & \big| & -b_2 \\
-0 & 7 & -2 & \big| & b_1 \\
-0 & 7 & -2 & \big| & b_3 + 4b_2
-\end{pmatrix}
+\begin{augmatrix}{3}{1}
+1 & -2 & \frac{1}{2} & -b_2 \\
+0 & 7 & -2 & b_1 \\
+0 & 7 & -2 & b_3 + 4b_2
+\end{augmatrix}
 \xrightarrow{R_3 - R_2 \to R_3}
-\begin{pmatrix}
-1 & -2 & \frac{1}{2} & \big| & -b_2 \\
-0 & 7 & -2 & \big| & b_1 \\
-0 & 0 & 0 & \big| & b_3 + 4b_2 - b_1
-\end{pmatrix}
+\begin{augmatrix}{3}{1}
+1 & -2 & \frac{1}{2} & -b_2 \\
+0 & 7 & -2 & b_1 \\
+0 & 0 & 0 & b_3 + 4b_2 - b_1
+\end{augmatrix}
 \]
-\textbf{Consistency condition:} The system possesses at least one solution if and only if the third row does not produce a contradiction ($0 = c$ with $c \ne 0$). Hence, the necessary and sufficient condition is:
+The last row says $0 = b_3 + 4b_2 - b_1$. Hence, the system has a solution if and only if
 \[
-b_1 - 4b_2 - b_3 = 0.
+b_1 = 4b_2 + b_3.
 \]
-\textbf{Solution set when consistent:} When $b_1 - 4b_2 - b_3 = 0$, $z$ is a free variable. Setting $z = 14t$ for $t \in \mathbb{R}$:
+In this case, $z$ is a free variable. To avoid fractions, we write $z = 14t$ with $t \in \mathbb{R}$. The second row gives $7y = b_1 + 2z = b_1 + 28t$, so $y = \frac{1}{7} b_1 + 4t$. The first row gives
 \[
-7y - 2z = b_1 \implies 7y = b_1 + 28t \implies y = \frac{1}{7}b_1 + 4t.
+x = -b_2 + 2y - \frac{1}{2} z = -b_2 + \frac{2}{7} b_1 + 8t - 7t = \frac{2}{7} b_1 - b_2 + t.
 \]
-From the first row:
+Therefore, the set of solutions is
 \[
-x = -b_2 + 2y - \frac{1}{2}z = -b_2 + 2\left(\frac{1}{7}b_1 + 4t\right) - 7t = \frac{2}{7}b_1 - b_2 + t.
+L = \left\{ \begin{pmatrix} \frac{2}{7} b_1 - b_2 \\ \frac{1}{7} b_1 \\ 0 \end{pmatrix} + t \begin{pmatrix} 1 \\ 4 \\ 14 \end{pmatrix} \;\middle|\; t \in \mathbb{R} \right\}.
 \]
-Thus, the solution set $S \subseteq \mathbb{R}^3$ is:
-\[
-S = \left\{ \begin{pmatrix} \frac{2}{7}b_1 - b_2 \\ \frac{1}{7}b_1 \\ 0 \end{pmatrix} + t \begin{pmatrix} 1 \\ 4 \\ 14 \end{pmatrix} \;\middle|\; t \in \mathbb{R} \right\}.
-\]
-\exinfo{Hybrid Solution (Gemini 3.7 Flash / Official Problem Sheet 3, Exercise 4). Computes the solvability hyperplane condition $b_1 - 4b_2 - b_3 = 0$ via row reduction.}
 \end{exercisesolution*}
 
-% Solution: Gemini / Official Hybrid (Problem Sheet 4, Exercise 5)
 \begin{exercisesolution}[Solution to \cref{exc:inconsistent_2x2_system}]
 \label{sol:inconsistent_2x2_system}
-\inlinemetanote{Uses later theory. The argument below borrows two notions this chapter has not met: \emph{linear independence}, introduced in ch.\ 9, and the \emph{determinant} together with the $2 \times 2$ inverse formula, introduced in ch.\ 20. It is given first because it is the argument a reader will recognise later; the AI-Note at the end of this solution is a self-contained replacement using nothing beyond Gaussian elimination, and that is the one to read on a first pass.}
-
-Let $A = \left(\begin{smallmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{smallmatrix}\right) \in \M_{2 \times 2}(\mathbb{R})$ and $b = \left(\begin{smallmatrix} b_1 \\ b_2 \end{smallmatrix}\right) \in \mathbb{R}^2$.
-
-Suppose for contradiction that neither row of $A$ is a scalar multiple of the other. This means that the row vectors $(a_{11}, a_{12})$ and $(a_{21}, a_{22})$ are linearly independent in $\mathbb{R}^2$. 
-
-For a $2 \times 2$ matrix, linear independence of the rows is equivalent to
+If the first row of $A = (a_{ij})$ is zero, then it is $0$ times the second row, and we are done. Suppose now that the first row is not zero. We may assume that $a_{11} \ne 0$; otherwise, we exchange the names of the two variables, which exchanges the columns of $A$. We set $\lambda := \frac{a_{21}}{a_{11}}$ and perform the operation $R_2 - \lambda \cdot R_1 \to R_2$:
 \[
-\det(A) = a_{11}a_{22} - a_{12}a_{21} \ne 0.
+\begin{augmatrix}{2}{1}
+a_{11} & a_{12} & b_1 \\
+a_{21} & a_{22} & b_2
+\end{augmatrix}
+\longrightarrow
+\begin{augmatrix}{2}{1}
+a_{11} & a_{12} & b_1 \\
+0 & a_{22} - \lambda a_{12} & b_2 - \lambda b_1
+\end{augmatrix}.
 \]
-When $\det(A) \ne 0$, the matrix $A$ is invertible with inverse
-\[
-A^{-1} = \frac{1}{\det(A)} \begin{pmatrix} a_{22} & -a_{12} \\ -a_{21} & a_{11} \end{pmatrix}.
-\]
-Therefore, the system $Ax = b$ admits the unique solution $x = A^{-1}b$. But this contradicts the hypothesis that the system $Ax = b$ has no solutions.
-
-Hence, the rows of $A$ must be linearly dependent, which means that one row of $A$ is a scalar multiple of the other.
-
-\begin{ainote}
-\textbf{Alternative Elementary Proof via Row Operations:}
-We can also prove the contrapositive directly using only Gaussian elimination: suppose no row of $A = \left(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\right)$ is a scalar multiple of the other.
-\begin{itemize}
-    \item If $a \ne 0$, apply $R_2 - \frac{c}{a} \cdot R_1 \to R_2$ to obtain the second row $\bigl(0, \; d - \frac{bc}{a} \;\big|\; b_2 - \frac{c}{a}b_1\bigr)$. Since the rows are not proportional, $ad - bc \ne 0$, so the pivot $d - \frac{bc}{a} \ne 0$, which allows solving for both unknowns uniquely for any $(b_1, b_2)$.
-    \item If $a = 0$, then $c \ne 0$ (otherwise row 1 is $0$ times row 2). Swapping rows reduces to the previous case.
-\end{itemize}
-Thus, if no row is a multiple of the other, the system is consistent for every right-hand side $b \in \mathbb{R}^2$.
-\end{ainote}
-\exinfo{Hybrid Solution (Gemini 3.7 Flash / Official Problem Sheet 4, Exercise 5). Proves the contrapositive geometric condition for $2 \times 2$ inconsistent systems using both determinant invertibility and echelon reduction.}
+If $a_{22} - \lambda a_{12} \ne 0$, then the second row determines $x_2$, and because of $a_{11} \ne 0$, the first row then determines $x_1$. So, the system would have a solution. Since it does not, we have $a_{22} = \lambda a_{12}$. Together with $a_{21} = \lambda a_{11}$, this says that the second row is $\lambda$ times the first row.
 \end{exercisesolution}

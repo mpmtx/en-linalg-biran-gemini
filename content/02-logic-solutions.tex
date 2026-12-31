@@ -1,88 +1,95 @@
-% Solution: Gemini / Official Hybrid (Problem Sheet 1, Exercise 5)
-\begin{exercisesolution*}[Solution to \cref{exc:logic_contrapositive_reals}]
-\label{sol:logic_contrapositive_reals}
-Let $P$ be the statement $x \ne y$ and $Q$ be the statement $\exists \varepsilon > 0 : |x - y| > \varepsilon$.
-The contrapositive of the implication $P \implies Q$ is $\neg Q \implies \neg P$ (\cref{prop:contrapositive}).
+\subsection{Solutions to the Exercises}
+\label{sec:solutions_logic}
 
-We negate the conclusion $Q$ using quantifier negation (\cref{prop:negating_quantifiers}):
-\[
-\neg Q \iff \neg \bigl( \exists \varepsilon > 0 : |x - y| > \varepsilon \bigr) \iff \forall \varepsilon > 0 : |x - y| \le \varepsilon.
-\]
-The negation of the hypothesis $P$ is:
-\[
-\neg P \iff \neg(x \ne y) \iff x = y.
-\]
-Therefore, the contrapositive statement is:
-\[
-\bigl( \forall \varepsilon > 0 : |x - y| \le \varepsilon \bigr) \implies x = y.
-\]
-\begin{ainote}
-This contrapositive is a fundamental characterization of equality in the real numbers: two real numbers whose distance is smaller than every positive $\varepsilon$ are necessarily equal (often used as the definition of convergence or Hausdorff separation in analysis).
-\end{ainote}
-\exinfo{Hybrid Solution (Gemini 3.7 Flash / Official Problem Sheet 1, Exercise 5). Derives the contrapositive via predicate negation rules with contextual analysis notes.}
-\end{exercisesolution*}
+\begin{exercisesolution}[Solution to \cref{exer:de_morgan}]
+\label{sol:de_morgan}
+Two statements are equivalent if they have the same truth value in every case (\cref{def:equivalence}). Therefore, we write down the truth tables and compare the two columns in question.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item The first and the third column agree:
+    \[
+    \begin{array}{c|c|c}
+    A & \neg A & \neg(\neg A) \\
+    \hline
+    \text{T} & \text{F} & \text{T} \\
+    \text{F} & \text{T} & \text{F}
+    \end{array}
+    \]
+    \item The fourth and the seventh column agree:
+    \[
+    \begin{array}{cc|cc|cc|c}
+    A & B & A \vee B & \neg(A \vee B) & \neg A & \neg B & \neg A \wedge \neg B \\
+    \hline
+    \text{T} & \text{T} & \text{T} & \text{F} & \text{F} & \text{F} & \text{F} \\
+    \text{T} & \text{F} & \text{T} & \text{F} & \text{F} & \text{T} & \text{F} \\
+    \text{F} & \text{T} & \text{T} & \text{F} & \text{T} & \text{F} & \text{F} \\
+    \text{F} & \text{F} & \text{F} & \text{T} & \text{T} & \text{T} & \text{T}
+    \end{array}
+    \]
+    \item Again, the fourth and the seventh column agree:
+    \[
+    \begin{array}{cc|cc|cc|c}
+    A & B & A \wedge B & \neg(A \wedge B) & \neg A & \neg B & \neg A \vee \neg B \\
+    \hline
+    \text{T} & \text{T} & \text{T} & \text{F} & \text{F} & \text{F} & \text{F} \\
+    \text{T} & \text{F} & \text{F} & \text{T} & \text{F} & \text{T} & \text{T} \\
+    \text{F} & \text{T} & \text{F} & \text{T} & \text{T} & \text{F} & \text{T} \\
+    \text{F} & \text{F} & \text{F} & \text{T} & \text{T} & \text{T} & \text{T}
+    \end{array}
+    \]
+\end{enumerate}
+In words, \qt{$A$ or $B$} fails if and only if both $A$ and $B$ fail, and \qt{$A$ and $B$} fails if and only if at least one of them fails. The first of these laws depends on the inclusive meaning of \emph{or}: if \emph{or} excluded the case that both statements hold, then \qt{$A$ or $B$} would fail in the first row as well.
+\end{exercisesolution}
 
-% Solution: Gemini / Official Hybrid (Problem Sheet 2, Exercise 1)
 \begin{exercisesolution}[Solution to \cref{exc:first_order_logic_naturals}]
 \label{sol:first_order_logic_naturals}
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item A natural number $m \in \mathbb{N}$ is the largest natural number if every natural number is less than or equal to $m$, that is, $\forall k \in \mathbb{N} : k \le m$. The statement \qt{there does not exist a largest natural number} is the negation of the existence of such an $m$:
+    \item A natural number $m$ is the largest one if $k \le m$ for all $k \in \mathbb{N}$. The statement says that no such $m$ exists:
     \[
-    \neg \Bigl( \exists m \in \mathbb{N}, \, \forall k \in \mathbb{N} : k \le m \Bigr).
+    \neg \bigl( \exists m \in \mathbb{N} \; \forall k \in \mathbb{N} : k \le m \bigr).
     \]
-
-    \item The statement \qt{for every natural number $n$, there exists a strictly larger natural number} is formulated directly with quantifiers as:
+    \item The sentence can be translated word by word:
     \[
-    \forall n \in \mathbb{N}, \, \exists m \in \mathbb{N} : m > n.
+    \forall n \in \mathbb{N} \; \exists m \in \mathbb{N} : m > n.
     \]
-
-    \item We transform the first statement using the standard rules of first-order predicate logic and quantifier negation (\cref{prop:negating_quantifiers}):
+    \item With \cref{prop:negating_quantifiers}, we move the negation past the two quantifiers:
     \begin{align*}
-    \neg \Bigl( \exists m \in \mathbb{N}, \, \forall k \in \mathbb{N} : k \le m \Bigr) &\iff \forall m \in \mathbb{N}, \, \neg \Bigl( \forall k \in \mathbb{N} : k \le m \Bigr) \\
-    &\iff \forall m \in \mathbb{N}, \, \exists k \in \mathbb{N} : \neg(k \le m) \\
-    &\iff \forall m \in \mathbb{N}, \, \exists k \in \mathbb{N} : k > m.
+    \neg \bigl( \exists m \in \mathbb{N} \; \forall k \in \mathbb{N} : k \le m \bigr) &\iff \forall m \in \mathbb{N} : \neg \bigl( \forall k \in \mathbb{N} : k \le m \bigr) \\
+    &\iff \forall m \in \mathbb{N} \; \exists k \in \mathbb{N} : \neg(k \le m) \\
+    &\iff \forall m \in \mathbb{N} \; \exists k \in \mathbb{N} : k > m.
     \end{align*}
-    Relabeling the dummy variable $m$ as $n$ and $k$ as $m$, this becomes precisely:
-    \[
-    \forall n \in \mathbb{N}, \, \exists m \in \mathbb{N} : m > n.
-    \]
-    Thus, the two statements are logically equivalent.
+    The names of the variables do not matter. If we write $n$ instead of $m$ and $m$ instead of $k$, we get the formula from \textbf{(b)}. \qedhere
 \end{enumerate}
-\exinfo{Hybrid Solution (Gemini 3.7 Flash / Official Problem Sheet 2, Exercise 1). Formulates the non-existence of a maximum in $\mathbb{N}$ and demonstrates logical equivalence.}
 \end{exercisesolution}
 
-% Solution: Gemini / Official Hybrid (Problem Sheet 1, Exercise 4)
+\begin{exercisesolution*}[Solution to \cref{exc:logic_contrapositive_reals}]
+\label{sol:logic_contrapositive_reals}
+By \cref{prop:contrapositive}, we have to negate both sides and reverse the direction. The negation of the left-hand side is $x = y$. The negation of the right-hand side follows from \cref{prop:negating_quantifiers}:
+\[
+\neg \bigl( \exists \varepsilon > 0 : |x - y| > \varepsilon \bigr) \iff \forall \varepsilon > 0 : |x - y| \le \varepsilon.
+\]
+Therefore, the contrapositive is
+\[
+\bigl( \forall \varepsilon > 0 : |x - y| \le \varepsilon \bigr) \implies x = y.
+\]
+In words, two real numbers are equal if their distance is at most $\varepsilon$ for every positive number $\varepsilon$. Analysis uses this fact often. It is true, because the original implication is: if $x \ne y$, then $\varepsilon := \frac{1}{2} |x - y|$ is a positive number with $|x - y| > \varepsilon$.
+\end{exercisesolution*}
+
 \begin{exercisesolution*}[Solution to \cref{exc:logic_distribute_negation}]
 \label{sol:logic_distribute_negation}
-We distribute the negation $\neg$ inward step by step:
-\begin{enumerate}[label=\textbf{Step \arabic*.}]
-    \item First, apply the quantifier negation rules (\cref{prop:negating_quantifiers}) to move the negation past the three leading quantifiers $\forall x$, $\exists y$, $\exists z$:
-    \begin{align*}
-    \neg \Bigl( \forall x \, \exists y \, \exists z : \dots \Bigr) &\iff \exists x \, \neg \Bigl( \exists y \, \exists z : \dots \Bigr) \\
-    &\iff \exists x \, \forall y \, \neg \Bigl( \exists z : \dots \Bigr) \\
-    &\iff \exists x \, \forall y \, \forall z : \neg \Bigl( \bigl( R(x, y) \wedge R(z, x) \bigr) \vee \bigl( R(x, y) \wedge S(z, x) \bigr) \Bigr).
-    \end{align*}
-
-    \item Next, apply De Morgan's law for disjunction, $\neg(P \vee Q) \iff \neg P \wedge \neg Q$:
-    \[
-    \neg \Bigl( \bigl( R(x, y) \wedge R(z, x) \bigr) \vee \bigl( R(x, y) \wedge S(z, x) \bigr) \Bigr) \iff \neg \bigl( R(x, y) \wedge R(z, x) \bigr) \wedge \neg \bigl( R(x, y) \wedge S(z, x) \bigr).
-    \]
-
-    \item Apply De Morgan's law for conjunction, $\neg(U \wedge V) \iff \neg U \vee \neg V$, to each of the two conjuncts:
-    \begin{align*}
-    \neg \bigl( R(x, y) \wedge R(z, x) \bigr) &\iff \neg R(x, y) \vee \neg R(z, x), \\
-    \neg \bigl( R(x, y) \wedge S(z, x) \bigr) &\iff \neg R(x, y) \vee \neg S(z, x).
-    \end{align*}
-
-    \item Alternatively, by distributing the common term $\neg R(x, y)$ using the distributive law of $\vee$ over $\wedge$, we can write:
-    \[
-    \bigl( \neg R(x, y) \vee \neg R(z, x) \bigr) \wedge \bigl( \neg R(x, y) \vee \neg S(z, x) \bigr) \iff \neg R(x, y) \vee \bigl( \neg R(z, x) \wedge \neg S(z, x) \bigr).
-    \]
-\end{enumerate}
-Therefore, the fully distributed proposition is:
+By \cref{prop:negating_quantifiers}, the negation changes every quantifier that it passes, so the statement is equivalent to
 \[
-\exists x \, \forall y \, \forall z : \bigl( \neg R(x, y) \vee \neg R(z, x) \bigr) \wedge \bigl( \neg R(x, y) \vee \neg S(z, x) \bigr),
+\exists x \; \forall y \; \forall z : \neg \Bigl( \bigl( R(x, y) \wedge R(z, x) \bigr) \vee \bigl( R(x, y) \wedge S(z, x) \bigr) \Bigr).
 \]
-or equivalently, $\exists x \, \forall y \, \forall z : \neg R(x, y) \vee \bigl( \neg R(z, x) \wedge \neg S(z, x) \bigr)$.
-\exinfo{Hybrid Solution (Gemini 3.7 Flash / Official Problem Sheet 1, Exercise 4). Step-by-step predicate distribution applying De Morgan's laws.}
+Now we use De Morgan's laws from \cref{exer:de_morgan}. The negation of the disjunction is the conjunction of the two negations,
+\[
+\neg \bigl( R(x, y) \wedge R(z, x) \bigr) \wedge \neg \bigl( R(x, y) \wedge S(z, x) \bigr),
+\]
+and the negation of each conjunction is a disjunction. The result is
+\[
+\exists x \; \forall y \; \forall z : \bigl( \neg R(x, y) \vee \neg R(z, x) \bigr) \wedge \bigl( \neg R(x, y) \vee \neg S(z, x) \bigr).
+\]
+Both brackets contain $\neg R(x, y)$, so the statement can be shortened. If $\neg R(x,y)$ is true, then both brackets are true, and if it is false, then the brackets say that $\neg R(z,x)$ and $\neg S(z,x)$ hold. Hence, the statement is equivalent to
+\[
+\exists x \; \forall y \; \forall z : \neg R(x, y) \vee \bigl( \neg R(z, x) \wedge \neg S(z, x) \bigr).
+\]
 \end{exercisesolution*}

@@ -1,757 +1,590 @@
 \renewcommand{\thetheorem}{7.\arabic{theorem}}
 \setcounter{theorem}{0}
 \setcounter{chapter}{6}
-% ---------------------------------------------------------------------------
-% Provenance of the prose in this file.
-%   % Extractor: <model>   the block below was transcribed from Prof. Biran's
-%                          handwritten notes by that model
-%   % Creator:   <model>   the block below was written by that model and has no
-%                          counterpart in the notes
-% A tag holds until the next tag.
-%
-% This chapter was written before the convention existed, so the prose carries
-% no tags except on the blocks added by later passes. Untagged prose is the
-% original transcription.
-% ---------------------------------------------------------------------------
+\chapter{Vector Spaces}\label{ch:vector_spaces}
 
-\chapter{Vector Spaces}
+What do columns of numbers, sequences, functions and polynomials have in common? We can add two of them, we can multiply each of them by a number, and the usual rules of calculation hold. In \cref{ch:fibonacci}, this was all we needed to find a formula for the Fibonacci numbers.
+
+In this chapter, we turn this observation into a definition. A \emph{vector space} is a set whose elements can be added to each other and multiplied by scalars, in such a way that eight rules hold. Everything that we prove from these eight rules is true in all examples at once.
+
+We also study the subsets of a vector space that are vector spaces themselves, the \emph{linear subspaces}. This will answer the question that remained open in the last chapter: which structure does the set of solutions of a system of linear equations have?
 
 \subsection{Definition and Axioms}
 
 \begin{definition}[Vector Space]
 \label{def:vector_space}
-A \newterm{vector space} over a field $K$ is a set $V$, endowed with two operations:
+A \newterm{vector space} over a field $K$ is a set $V$ with two operations, the \emph{addition} of vectors and the \emph{scalar multiplication},
 \begin{align*}
-+: V \times V &\longrightarrow V, \quad (v_1, v_2) \mapsto v_1 + v_2  &\text{(Addition of vectors)} \\
-\cdot: K \times V &\longrightarrow V, \quad (\alpha, v) \mapsto \alpha \cdot v  &\text{(Scalar multiplication)}
++ &\colon V \times V \to V, \quad (v, w) \mapsto v + w, \\
+\cdot &\colon K \times V \to V, \quad (\alpha, v) \mapsto \alpha \cdot v,
 \end{align*}
-such that the following conditions (axioms) hold:
+such that the following eight axioms hold.
+
+\noindent\textbf{Addition:}
 \begin{enumerate}[label=(\textbf{V}\arabic*), leftmargin=3.5em]
-    \item $\forall v_1, v_2, v_3 \in V$: $v_1 + (v_2 + v_3) = (v_1 + v_2) + v_3$.
-    \item $\exists$ an element $0 \in V$ such that $0 + v = v + 0 = v$ for all $v \in V$. (Sometimes denoted $0_V$).
-    \item $\forall v \in V, \exists v' \in V$ such that $v + v' = 0$.
-    \item $\forall v_1, v_2 \in V$: $v_1 + v_2 = v_2 + v_1$.
-    \item $\forall a, b \in K, \forall v \in V$: $a \cdot (b \cdot v) = (a \cdot b) \cdot v$.
-    \item $\forall v \in V$: $1 \cdot v = v$.
-    \item $\forall \alpha \in K, \forall v_1, v_2 \in V$: $\alpha \cdot (v_1 + v_2) = \alpha \cdot v_1 + \alpha \cdot v_2$.
-    \item $\forall \alpha_1, \alpha_2 \in K, \forall v \in V$: $(\alpha_1 + \alpha_2) \cdot v = \alpha_1 \cdot v + \alpha_2 \cdot v$.
+    \item $v_1 + (v_2 + v_3) = (v_1 + v_2) + v_3$ for all $v_1, v_2, v_3 \in V$; \hfill \textit{(associativity)}
+    \item there is an element $0 \in V$ with $0 + v = v + 0 = v$ for all $v \in V$; \hfill \textit{(zero vector)}
+    \item for every $v \in V$, there is a $v' \in V$ with $v + v' = 0$; \hfill \textit{(inverse element)}
+    \item $v_1 + v_2 = v_2 + v_1$ for all $v_1, v_2 \in V$. \hfill \textit{(commutativity)}
 \end{enumerate}
-The elements of $K$ are called \newterm[scalar]{scalars} and the elements of $V$ are called \newterm[vector]{vectors}.
+
+\noindent\textbf{Scalar multiplication:}
+\begin{enumerate}[label=(\textbf{V}\arabic*), start=5, leftmargin=3.5em]
+    \item $\alpha \cdot (\beta \cdot v) = (\alpha \cdot \beta) \cdot v$ for all $\alpha, \beta \in K$ and $v \in V$; \hfill \textit{(associativity)}
+    \item $1 \cdot v = v$ for all $v \in V$. \hfill \textit{(neutral element)}
+\end{enumerate}
+
+\noindent\textbf{Both operations together:}
+\begin{enumerate}[label=(\textbf{V}\arabic*), start=7, leftmargin=3.5em]
+    \item $\alpha \cdot (v + w) = \alpha \cdot v + \alpha \cdot w$ for all $\alpha \in K$ and $v, w \in V$; \hfill \textit{(distributivity)}
+    \item $(\alpha + \beta) \cdot v = \alpha \cdot v + \beta \cdot v$ for all $\alpha, \beta \in K$ and $v \in V$. \hfill \textit{(distributivity)}
+\end{enumerate}
+The elements of $V$ are called \newterm[vector]{vectors}, and the elements of $K$ are called \newterm[scalar]{scalars}.
 \end{definition}
 
-\begin{lemma}[Elementary Consequences of the Axioms]
-\label{lem:vector_space_basics}
-Let $V$ be a vector space over a field $K$. Then the following properties hold:
-\begin{enumerate}[label=\textbf{(\alph*)}]
-    \item The $0$ vector from \textbf{(V2)} is unique. To avoid confusion (e.g., with $0 \in K$), we will sometimes denote it by $0_V$.
-    \item The element $v'$ (corresponding to $v$) from \textbf{(V3)} is unique. We will denote it by $-v$. We will also write $v - w := v + (-w)$ for all $v, w \in V$.
-    \item For all $v \in V$, we have $0 \cdot v = 0_V$ (i.e., $0_K \cdot v = 0_V$).
-    \item For all $\alpha \in K$, we have $\alpha \cdot 0_V = 0_V$.
-    \item $(-1) \cdot v = -v$ for all $v \in V$.
-    \item $-(-v) = v$ for all $v \in V$.
-    \item If $a \cdot v = 0_V$ for some $a \in K$ and $v \in V$, then either $a = 0$ or $v = 0_V$.
-    \item Associativity for $+$ holds also for sums of $n$ elements. That is, $v_1 + \dots + v_n$ makes sense no matter how we place the brackets:
-    \[
-    v_1 + \bigl(v_2 + (\dots + (v_{n-1} + v_n) \dots)\bigr),
-    \qquad
-    (v_1 + v_2) + (\dots), \qquad \text{and so on},
-    \]
-    all give the same element of $V$.
-\end{enumerate}
-\end{lemma}
+A vector space over $\mathbb{R}$ is also called a \newterm{real vector space}, and a vector space over $\mathbb{C}$ is called a \newterm{complex vector space}.
 
-\begin{proof}
-\begin{enumerate}[label=\textbf{(\alph*)}]
-    \item Assume there are two such zero elements, $0_1$ and $0_2$. Then
+The axioms use the same signs for different operations. In \textbf{(V8)}, for example, the sign $+$ on the left-hand side denotes the addition in $K$, and the sign $+$ on the right-hand side denotes the addition in $V$. In the same way, $0$ can be a scalar or a vector. If there is a danger of confusion, we write $0_K$ for the scalar and $0_V$ for the vector.
+
+\subsection{The Coordinate Space \texorpdfstring{$K^n$}{K to the n}}
+
+The most important example consists of the tuples of elements of $K$.
+
+\begin{example}[The Coordinate Space \texorpdfstring{$K^n$}{K to the n}]
+\label{ex:coordinate_space}
+Let $K$ be a field, and let $n \in \mathbb{N}$. On the set
 \[
-0_1 \overset{\text{\textbf{(V2)}}}{=} 0_1 + 0_2
-    \overset{\text{\textbf{(V4)}}}{=} 0_2 + 0_1
-    \overset{\text{\textbf{(V2)}}}{=} 0_2,
+K^n = \{(a_1, \dots, a_n) \mid a_1, \dots, a_n \in K\},
 \]
-the first step using that $0_2$ is a zero element and the last that $0_1$ is. Thus, $0_1 = 0_2$.
+we define addition and scalar multiplication entry by entry:
+\begin{align*}
+(a_1, \dots, a_n) + (b_1, \dots, b_n) &:= (a_1 + b_1, \dots, a_n + b_n), \\
+\alpha \cdot (a_1, \dots, a_n) &:= (\alpha a_1, \dots, \alpha a_n).
+\end{align*}
+With these operations, $K^n$ is a vector space over $K$. The zero vector is $(0, \dots, 0)$. All eight axioms follow from the field axioms for $K$. For example, \textbf{(V4)} holds because the $i$-th entries of $v + w$ and $w + v$ are $a_i + b_i$ and $b_i + a_i$, and these are equal by \textbf{(K2)}. We call $K^n$ the \newterm[coordinate space@$n$-di\-men\-sional coordinate space]{$n$-dimensional coordinate space} over $K$.
+\end{example}
 
-    \item Assume there are two inverses $v_1'$ and $v_2'$ for an element $v$, so that $v + v_1' = 0_V$ and $v + v_2' = 0_V$. Then we can write:
-\[
-v_1' \overset{\text{\textbf{(V2)}}}{=} v_1' + 0_V
-     \overset{\text{\textbf{(V3)}}}{=} v_1' + (v + v_2')
-     \overset{\text{\textbf{(V1)}}}{=} (v_1' + v) + v_2'
-     \overset{\text{\textbf{(V4)}}}{=} 0_V + v_2'
-     \overset{\text{\textbf{(V2)}}}{=} v_2',
-\]
-where the second step substitutes the defining property of $v_2'$ and the fourth that of $v_1'$, the latter read backwards through commutativity. Thus, the inverse is unique.
+For $n = 1$, this says that every field $K$ is a vector space over itself.
 
-    \item Consider
-\begin{equation}
-\label{eq:zero_scalar_doubles}
-0 \cdot v = (0 + 0) \cdot v \overset{\text{\textbf{(V8)}}}{=} 0 \cdot v + 0 \cdot v.
-\end{equation}
-Adding $-(0 \cdot v)$ to both sides cancels one copy:
-\[
-0_V \overset{\text{\textbf{(V3)}}}{=} 0 \cdot v + \bigl(-(0 \cdot v)\bigr)
-    \overset{\eqref{eq:zero_scalar_doubles}}{=} \bigl(0 \cdot v + 0 \cdot v\bigr) + \bigl(-(0 \cdot v)\bigr)
-    \overset{\text{\textbf{(V1)}}}{=} 0 \cdot v + \underbrace{\Bigl(0 \cdot v + \bigl(-(0 \cdot v)\bigr)\Bigr)}_{=\; 0_V}
-    \overset{\text{\textbf{(V2)}}}{=} 0 \cdot v.
-\]
+In $\mathbb{R}^2$ and $\mathbb{R}^3$, we can draw a vector as an arrow that starts at the origin. The sum of two vectors is then the diagonal of a parallelogram, and multiplication by a scalar stretches or shrinks the arrow. If the scalar is negative, the direction is reversed, see \cref{fig:vectors_plane}.
 
-    \item Similarly, $\alpha \cdot 0_V = \alpha \cdot (0_V + 0_V) = \alpha \cdot 0_V + \alpha \cdot 0_V$ by \textbf{(V7)}. Adding $-(\alpha \cdot 0_V)$ yields $0_V = \alpha \cdot 0_V$.
+\begin{figure}[ht!]
+  \centering
+  \begin{tikzpicture}[scale=0.85, font=\small, >=Stealth]
+    \draw[->, gray!80] (-0.6,0) -- (4.7,0);
+    \draw[->, gray!80] (0,-0.6) -- (0,3.6);
+    \draw[dashed, gray] (3,1) -- (4,3) -- (1,2);
+    \draw[->, very thick, ThemeSecondary] (0,0) -- node[below right, inner sep=2pt] {$v$} (3,1);
+    \draw[->, very thick, ThemeGreen] (0,0) -- node[above left, inner sep=2pt] {$w$} (1,2);
+    \draw[->, very thick, ThemeAccent] (0,0) -- (4,3) node[above, inner sep=3pt] {$v + w$};
+    \begin{scope}[shift={(8.6,1)}]
+      \draw[->, gray!80] (-2.3,0) -- (4.1,0);
+      \draw[->, gray!80] (0,-1.6) -- (0,2.6);
+      \draw[->, very thick, ThemeAccent] (0,0) -- (3,2) node[above, inner sep=3pt] {$2 \cdot v$};
+      \draw[->, very thick, ThemeSecondary] (0,0) -- (1.5,1) node[above left, inner sep=2pt] {$v$};
+      \draw[->, very thick, ThemePurple] (0,0) -- (-1.5,-1) node[above left, inner sep=2pt] {$(-1) \cdot v$};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{Addition and scalar multiplication in $\mathbb{R}^2$.}
+  \label{fig:vectors_plane}
+\end{figure}
 
-    \item Observe that $v + (-1) \cdot v = 1 \cdot v + (-1) \cdot v = (1 - 1) \cdot v = 0 \cdot v = 0_V$. Since the inverse is unique by part \textbf{(b)}, it must be that $(-1) \cdot v = -v$.
+\begin{remark}[Rows and Columns]
+\label{rem:row_or_column}
+We write the elements of $K^n$ sometimes as rows and sometimes as columns, whichever is more convenient. The vector space is the same. Only in a product $A \cdot x$ with a matrix $A$, the vector $x$ is always written as a column, as in \cref{def:matrix_vector_multiplication}.
+\end{remark}
 
-    \item By definition, $-(-v)$ is the unique element that added to $-v$ gives $0_V$. But $v$ itself satisfies $(-v) + v = v + (-v) = 0_V$ by \textbf{(V4)} and \textbf{(V3)}, so uniqueness in part \textbf{(b)} forces $-(-v) = v$.
+\begin{exercise}[The Axioms for $K^n$]
+\label{exc:kn_axioms}
+Check all eight axioms \textbf{(V1)} to \textbf{(V8)} for $K^n$.
+\exsol{sol:kn_axioms}
+\end{exercise}
 
-    \item Let $a \in K$ and $v \in V$ and assume that $a \cdot v = 0_V$. If $a = 0$ there is nothing to prove, so suppose $a \ne 0$. Because $K$ is a field, there is an element $a^{-1} \in K$ with $a^{-1} \cdot a = 1$. Therefore,
-    \[
-    v \overset{\text{\textbf{(V6)}}}{=} 1 \cdot v = (a^{-1} \cdot a) \cdot v \overset{\text{\textbf{(V5)}}}{=} a^{-1} \cdot (a \cdot v) = a^{-1} \cdot 0_V \overset{\text{\textbf{(d)}}}{=} 0_V.
-    \]
-    So either $a = 0$ or $v = 0_V$, as claimed.
-
-    \item This follows from \textbf{(V1)} by induction on $n$, exactly as for the associativity of addition in a field. From now on we will therefore write $v_1 + \dots + v_n$ without brackets.
-\end{enumerate}
-\end{proof}
-
-\begin{exercise}[Non-Vector Space Structure on the Extended Reals]
+\begin{exercise}[The Real Numbers with Infinity]
 \label{exc:extended_reals_not_vector_space}
-Let $\infty$ and $-\infty$ denote two distinct formal elements outside $\mathbb{R}$. Define an addition and a scalar multiplication on the set $V := \mathbb{R} \cup \{\infty\} \cup \{-\infty\}$ by standard arithmetic on $\mathbb{R}$, and for $t \in \mathbb{R}$:
+Let $V := \mathbb{R} \cup \{\infty, -\infty\}$, where $\infty$ and $-\infty$ are two different symbols that are not real numbers. For real numbers, addition and multiplication are defined as usual. For $t \in \mathbb{R}$, we also define
 \[
 t \cdot \infty := \begin{cases} -\infty & \text{if } t < 0, \\ 0 & \text{if } t = 0, \\ \infty & \text{if } t > 0, \end{cases}
 \qquad
 t \cdot (-\infty) := \begin{cases} \infty & \text{if } t < 0, \\ 0 & \text{if } t = 0, \\ -\infty & \text{if } t > 0, \end{cases}
 \]
-along with $t + \infty = \infty + t := \infty$, $t + (-\infty) = (-\infty) + t := -\infty$, $\infty + \infty := \infty$, $(-\infty) + (-\infty) := -\infty$, and $\infty + (-\infty) = (-\infty) + \infty := 0$.
-Determine whether $V$ endowed with these operations forms a vector space over $\mathbb{R}$.
-\exinfo{This exercise is Problem 4 of Problem Sheet 5, Linear Algebra I, Autumn Semester 2025.}
+and
+\begin{align*}
+t + \infty &= \infty + t := \infty, & \infty + \infty &:= \infty, \\
+t + (-\infty) &= (-\infty) + t := -\infty, & (-\infty) + (-\infty) &:= -\infty, \\
+\infty + (-\infty) &= (-\infty) + \infty := 0.
+\end{align*}
+Is $V$ with these operations a vector space over $\mathbb{R}$?
+\exinfo{Problem Sheet 5, Problem 4.}
 \exsol{sol:extended_reals_not_vector_space}
 \end{exercise}
 
-\subsection{The Coordinate Space \texorpdfstring{$K^n$}{K to the n}}
-
-\begin{example}[The Coordinate Space \texorpdfstring{$K^n$}{K to the n}]
-\label{ex:coordinate_space}
-Let $K$ be a field and $n \in \mathbb{N}$. Put
-\[
-K^n := \{(a_1, \dots, a_n) \mid a_i \in K, \; 1 \le i \le n\}.
-\]
-The set $K^n$ becomes a vector space over $K$ if we endow it with the following operations.
-Let $v = (a_1, \dots, a_n)$ and $w = (b_1, \dots, b_n) \in K^n$. We define addition in $K^n$ component-wise, using the addition of the field $K$ in each slot:
-\[
-v + w = (a_1, \dots, a_n) + (b_1, \dots, b_n) := (a_1 + b_1, \dots, a_n + b_n)
-\]
-For $\alpha \in K$, we define scalar multiplication as:
-\[
-\alpha \cdot v = \alpha \cdot (a_1, \dots, a_n) := (\alpha \cdot a_1, \dots, \alpha \cdot a_n)
-\]
-The zero vector is explicitly defined as $0 := (0, \dots, 0) \in K^n$.
-With these operations $K^n$ becomes a vector space over $K$; the proof rests entirely on the fact that $K$ itself satisfies the field axioms. We call $K^n$ also the \newterm[coordinate space@$n$-dimensional coordinate space]{$n$-dimensional coordinate space} over $K$.
-\end{example}
-
-\begin{exercise}[The Vector Space Axioms for $K^n$]
-\label{exc:kn_axioms}
-Check the details: verify each of the eight axioms \textbf{(V1)}--\textbf{(V8)} for $K^n$.
-\exinfo{This exercise is taken from Prof.~Biran's handwritten lecture notes.}
-\exsol{sol:kn_axioms}
-\end{exercise}
-
-\begin{exercise}[Multiplicative Vector Space Structure on Positive Real Pairs]
+\begin{exercise}[An Unusual Addition]
 \label{exc:positive_reals_vector_space_mc}
-Consider the set of pairs of strictly positive real numbers $\mathbb{R}_{>0}^2 := \{(x_1, x_2) \in \mathbb{R}^2 \mid x_1 > 0, \, x_2 > 0\}$. Define an addition operation on $\mathbb{R}_{>0}^2$ by componentwise multiplication:
+On the set $\mathbb{R}_{>0}^2 := \{(x_1, x_2) \in \mathbb{R}^2 \mid x_1 > 0 \text{ and } x_2 > 0\}$, we define an addition by
 \[
-\begin{pmatrix} x_1 \\ x_2 \end{pmatrix} \oplus \begin{pmatrix} y_1 \\ y_2 \end{pmatrix} := \begin{pmatrix} x_1 y_1 \\ x_2 y_2 \end{pmatrix}.
+(x_1, x_2) \oplus (y_1, y_2) := (x_1 y_1, \, x_2 y_2).
 \]
-Consider the following three candidate definitions of scalar multiplication for $\lambda \in \mathbb{R}$:
-\begin{enumerate}[label=\textbf{(\arabic*)}]
-    \item $\lambda \odot \left(\begin{smallmatrix} x_1 \\ x_2 \end{smallmatrix}\right) := \left(\begin{smallmatrix} \lambda x_1 \\ \lambda x_2 \end{smallmatrix}\right)$;
-    \item $\lambda \odot \left(\begin{smallmatrix} x_1 \\ x_2 \end{smallmatrix}\right) := \left(\begin{smallmatrix} e^{\lambda} x_1 \\ e^{\lambda} x_2 \end{smallmatrix}\right)$;
-    \item $\lambda \odot \left(\begin{smallmatrix} x_1 \\ x_2 \end{smallmatrix}\right) := \left(\begin{smallmatrix} x_1^{\lambda} \\ x_2^{\lambda} \end{smallmatrix}\right)$.
+For which of the following scalar multiplications is $\mathbb{R}_{>0}^2$ a vector space over $\mathbb{R}$?
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item $\lambda \odot (x_1, x_2) := (\lambda x_1, \, \lambda x_2)$
+    \item $\lambda \odot (x_1, x_2) := (e^{\lambda} x_1, \, e^{\lambda} x_2)$
+    \item $\lambda \odot (x_1, x_2) := (x_1^{\lambda}, \, x_2^{\lambda})$
 \end{enumerate}
-Under which of these candidate definitions does $(\mathbb{R}_{>0}^2, \oplus, \odot)$ form a valid vector space over $\mathbb{R}$?
-\exinfo{This exercise is Multiple Choice Question 2 of Problem Sheet 5, Linear Algebra I, Autumn Semester 2025.}
+\exinfo{Problem Sheet 5, Multiple Choice Question 2.}
 \exsol{sol:positive_reals_vector_space_mc}
 \end{exercise}
 
-\begin{importantremark}
-\label{rem:row_or_column}
-Sometimes we write the elements of $K^n$ as row vectors and sometimes as column vectors, whichever is more convenient at the time. The two conventions describe the same vector space, and we will switch between them without further comment, but whenever a matrix product $A \cdot x$ is involved, the elements of $K^n$ are always to be read as column vectors, as in \cref{def:matrix_vector_multiplication}.
-\end{importantremark}
+\subsection{First Consequences of the Axioms}
+
+As for fields, some familiar rules are not among the axioms, but they follow from them.
+
+\begin{lemma}[Elementary Consequences of the Axioms]
+\label{lem:vector_space_basics}
+Let $V$ be a vector space over a field $K$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item There is only one zero vector, that is, only one element $0 \in V$ as in \textbf{(V2)}. We also denote it by $0_V$.
+    \item For every $v \in V$, the element $v'$ in \textbf{(V3)} is unique. We denote it by $-v$, and we write $v - w := v + (-w)$ for $v, w \in V$.
+    \item $0 \cdot v = 0_V$ for all $v \in V$.
+    \item $\alpha \cdot 0_V = 0_V$ for all $\alpha \in K$.
+    \item $(-1) \cdot v = -v$ for all $v \in V$.
+    \item $-(-v) = v$ for all $v \in V$.
+    \item If $\alpha \cdot v = 0_V$ for some $\alpha \in K$ and $v \in V$, then $\alpha = 0$ or $v = 0_V$.
+    \item In a sum of $n$ vectors, it does not matter how we place the brackets. For example, we have $(v_1 + v_2) + (v_3 + v_4) = v_1 + \bigl(v_2 + (v_3 + v_4)\bigr)$. We therefore write $v_1 + \dots + v_n$ or $\sum_{i=1}^{n} v_i$ without brackets.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Suppose that $0_1$ and $0_2$ both have the property in \textbf{(V2)}. Then $0_1 = 0_1 + 0_2$, because $0_2$ is a zero vector, and $0_1 + 0_2 = 0_2$, because $0_1$ is a zero vector. Hence, $0_1 = 0_2$.
+
+    \item Suppose that $v + v_1' = 0$ and $v + v_2' = 0$. Then
+    \[
+    v_1' \overset{\text{\textbf{(V2)}}}{=} v_1' + 0
+    = v_1' + (v + v_2')
+    \overset{\text{\textbf{(V1)}}}{=} (v_1' + v) + v_2'
+    \overset{\text{\textbf{(V4)}}}{=} (v + v_1') + v_2'
+    = 0 + v_2'
+    \overset{\text{\textbf{(V2)}}}{=} v_2'.
+    \]
+
+    \item By \textbf{(V8)}, we have $0 \cdot v = (0 + 0) \cdot v = 0 \cdot v + 0 \cdot v$. We add $-(0 \cdot v)$ on both sides. The left-hand side becomes $0_V$. By \textbf{(V1)}, the right-hand side becomes
+    \[
+    0 \cdot v + \bigl(0 \cdot v + (-(0 \cdot v))\bigr) = 0 \cdot v + 0_V = 0 \cdot v.
+    \]
+    Hence, $0_V = 0 \cdot v$.
+
+    \item By \textbf{(V7)}, we have $\alpha \cdot 0_V = \alpha \cdot (0_V + 0_V) = \alpha \cdot 0_V + \alpha \cdot 0_V$. As in \textbf{(c)}, we add $-(\alpha \cdot 0_V)$ on both sides and obtain $0_V = \alpha \cdot 0_V$.
+
+    \item By \textbf{(V6)}, \textbf{(V8)} and \textbf{(c)}, we have
+    \[
+    v + (-1) \cdot v = 1 \cdot v + (-1) \cdot v = \bigl(1 + (-1)\bigr) \cdot v = 0 \cdot v = 0_V.
+    \]
+    By the uniqueness in \textbf{(b)}, this means that $(-1) \cdot v = -v$.
+
+    \item We have $(-v) + v = v + (-v) = 0_V$, so $v$ is the inverse element of $-v$.
+
+    \item Suppose that $\alpha \cdot v = 0_V$ and $\alpha \ne 0$. Then $\alpha$ has an inverse $\alpha^{-1}$ in the field $K$, and we obtain
+    \[
+    v \overset{\text{\textbf{(V6)}}}{=} 1 \cdot v = (\alpha^{-1} \alpha) \cdot v \overset{\text{\textbf{(V5)}}}{=} \alpha^{-1} \cdot (\alpha \cdot v) = \alpha^{-1} \cdot 0_V \overset{\text{\textbf{(d)}}}{=} 0_V.
+    \]
+
+    \item We show by induction on $n$ that every way to place the brackets gives the same result as the sum from left to right, which is defined by $s_1 := v_1$ and $s_k := s_{k-1} + v_k$ for $k \ge 2$. For $n \le 2$, there is nothing to show. Let $n \ge 3$. In every sum of $v_1, \dots, v_n$ with brackets, there is a last addition $a + b$, where $a$ is a sum of $v_1, \dots, v_k$ and $b$ is a sum of $v_{k+1}, \dots, v_n$ for some $k < n$. By the induction hypothesis, we may change the brackets inside $a$ and inside $b$.
+    \begin{itemize}
+        \item If $k = n - 1$, then $a = s_{n-1}$ and $b = v_n$, so $a + b = s_n$.
+        \item If $k < n - 1$, then we can write $b = b' + v_n$, where $b'$ is a sum of $v_{k+1}, \dots, v_{n-1}$. By \textbf{(V1)}, we have $a + b = a + (b' + v_n) = (a + b') + v_n$. Here, $a + b'$ is a sum of $v_1, \dots, v_{n-1}$, so it is equal to $s_{n-1}$ by the induction hypothesis. Hence, $a + b = s_{n-1} + v_n = s_n$. \qedhere
+    \end{itemize}
+\end{enumerate}
+\end{proof}
+
+By \textbf{(V4)}, the order of the summands does not matter either. From now on, we use all these rules without mentioning them.
 
 \subsection{Linear Subspaces}
 
+Many vector spaces lie inside a larger one. In the plane $\mathbb{R}^2$, for example, the sum of two vectors on a line through the origin lies on the same line again, and so do all their multiples. We give a name to the subsets with this property.
+
 \begin{definition}[Linear Subspace]
 \label{def:linear_subspace}
-Let $V$ be a vector space over $K$. A subset $U \subseteq V$ is called a \newterm{linear subspace} of $V$ (or just a \newterm{subspace} of $V$) if the following holds:
+Let $V$ be a vector space over $K$. A subset $U \subseteq V$ is called a \newterm{linear subspace} (or just a \newterm{subspace}) of $V$ if the following three conditions hold:
 \begin{enumerate}[label=(\textbf{LSS}\arabic*), leftmargin=4.5em]
-    \item $U \ne \emptyset$.
-    \item For all $u_1, u_2 \in U$, we have $u_1 + u_2 \in U$ (closed under addition).
-    \item For all $\alpha \in K$ and all $u \in U$, we have $\alpha \cdot u \in U$ (closed under scalar multiplication).
+    \item $U \ne \emptyset$;
+    \item if $u_1, u_2 \in U$, then $u_1 + u_2 \in U$; \hfill \textit{($U$ is closed under addition)}
+    \item if $\alpha \in K$ and $u \in U$, then $\alpha \cdot u \in U$. \hfill \textit{($U$ is closed under scalar multiplication)}
 \end{enumerate}
 \end{definition}
 
 \begin{lemma}[A Subspace is a Vector Space]
 \label{lem:subspace_is_vector_space}
-Let $V$ be a vector space over $K$ and let $U \subseteq V$ be a subspace. Then $U$ is a vector space in its own right, when endowed with the operations inherited from $V$.
+Let $V$ be a vector space over $K$, and let $U \subseteq V$ be a linear subspace. Then $U$, with the operations of $V$, is itself a vector space over $K$.
 \end{lemma}
 
 \begin{proof}
-Conditions \textbf{(LSS2)} and \textbf{(LSS3)} say precisely that the operations $+$ and $\cdot$ of $V$ restrict to operations
-\[
-+ \colon U \times U \longrightarrow U, \qquad \cdot \colon K \times U \longrightarrow U,
-\]
-so that $U$ carries the two operations required by \cref{def:vector_space}. That these operations satisfy the eight axioms of a vector space then follows by direct verification, since each axiom is an identity that already holds for all elements of $V$ and therefore in particular for all elements of $U$.
+By \textbf{(LSS2)} and \textbf{(LSS3)}, the sum of two elements of $U$ and the scalar multiples of an element of $U$ lie in $U$ again. So, $U$ has an addition and a scalar multiplication. It remains to check the axioms. The equations in \textbf{(V1)}, \textbf{(V4)}, \textbf{(V5)}, \textbf{(V6)}, \textbf{(V7)} and \textbf{(V8)} hold for all elements of $V$, and in particular for all elements of $U$. The other two axioms say that certain elements exist, and we have to find these elements in $U$.
 
-The one axiom that deserves a word is \textbf{(V2)}, because it asserts the \emph{existence} of an element of $U$ rather than an identity. Pick any element $u \in U$; this is possible because $U \ne \emptyset$ by \textbf{(LSS1)}. By \textbf{(LSS3)},
-\[
-0_V = 0_K \cdot u \in U,
-\]
-where the first equality is \cref{lem:vector_space_basics} \textbf{(c)}. Now $0_V + w = w$ holds for every $w \in U$, because it already holds for every $w \in V$ by \textbf{(V2)} for $V$. Hence, $0_V$ serves as the zero element of $U$.
+For \textbf{(V2)}, we choose an element $u \in U$, which is possible by \textbf{(LSS1)}. Then $0_V = 0 \cdot u$ lies in $U$ by \textbf{(LSS3)}, and it has the required property. For \textbf{(V3)}, let $u \in U$. Then $-u = (-1) \cdot u$ lies in $U$ by \textbf{(LSS3)}, and $u + (-u) = 0_V$.
 \end{proof}
 
-\begin{exercise}[The Remaining Seven Axioms for a Linear Subspace]
-\label{exc:subspace_axioms}
-Carry out the direct verification of the remaining seven axioms for $U$.
-\exinfo{This exercise is taken from Prof.~Biran's handwritten lecture notes.}
-\exsol{sol:subspace_axioms}
-\end{exercise}
-
-In practice one rarely checks \textbf{(LSS1)}--\textbf{(LSS3)} separately. The following criterion compresses them into two conditions, one of which is a single membership test.
+In practice, we use the following criterion.
 
 \begin{lemma}[Criterion for a Linear Subspace]
 \label{lem:subspace_criterion}
-Let $V$ be a vector space over $K$, and let $U \subseteq V$ be a subset. Then $U$ is a linear subspace of $V$ if and only if the following holds:
+Let $V$ be a vector space over $K$. A subset $U \subseteq V$ is a linear subspace of $V$ if and only if the following two conditions hold:
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item $0_V \in U$.
-    \item For all $\alpha_1, \alpha_2 \in K$ and all $u_1, u_2 \in U$, we have $\alpha_1 u_1 + \alpha_2 u_2 \in U$.
+    \item $0_V \in U$;
+    \item if $\alpha_1, \alpha_2 \in K$ and $u_1, u_2 \in U$, then $\alpha_1 u_1 + \alpha_2 u_2 \in U$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-\textbf{Direction 1 ($\implies$):} Suppose $U \subseteq V$ is a subspace. Then $0_V \in U$ was established in the proof of \cref{lem:subspace_is_vector_space}, which gives \textbf{(a)}. For \textbf{(b)}, given $\alpha_1, \alpha_2 \in K$ and $u_1, u_2 \in U$, condition \textbf{(LSS3)} gives $\alpha_1 u_1 \in U$ and $\alpha_2 u_2 \in U$, and then \textbf{(LSS2)} gives $\alpha_1 u_1 + \alpha_2 u_2 \in U$.
+Suppose first that $U$ is a linear subspace. We have seen in the last proof that $0_V \in U$, which is \textbf{(a)}. For \textbf{(b)}, let $\alpha_1, \alpha_2 \in K$ and $u_1, u_2 \in U$. By \textbf{(LSS3)}, the vectors $\alpha_1 u_1$ and $\alpha_2 u_2$ lie in $U$, and by \textbf{(LSS2)}, so does their sum.
 
-\textbf{Direction 2 ($\impliedby$):} Suppose \textbf{(a)} and \textbf{(b)} hold. Then $U \ne \emptyset$ by \textbf{(a)}, which is \textbf{(LSS1)}. Let $u_1, u_2 \in U$. By \textbf{(b)} applied with $\alpha_1 = \alpha_2 = 1$,
-\[
-\underbrace{1 \cdot u_1 + 1 \cdot u_2}_{= \; u_1 + u_2} \in U,
-\]
-which is \textbf{(LSS2)}. Finally, let $\alpha \in K$ and $u \in U$. By \textbf{(b)} applied with $\alpha_1 = \alpha$, $\alpha_2 = 0$ and $u_1 = u_2 = u$,
-\[
-\underbrace{\alpha \cdot u + 0 \cdot u}_{= \; \alpha \cdot u} \in U,
-\]
-which is \textbf{(LSS3)}. Hence, $U$ is a linear subspace.
+Conversely, suppose that \textbf{(a)} and \textbf{(b)} hold. By \textbf{(a)}, the set $U$ is not empty. If we choose $\alpha_1 = \alpha_2 = 1$ in \textbf{(b)}, then we obtain \textbf{(LSS2)}. If we choose $\alpha_1 = \alpha$, $\alpha_2 = 0$ and $u_1 = u_2 = u$, then we obtain $\alpha \cdot u + 0 \cdot u = \alpha \cdot u \in U$, which is \textbf{(LSS3)}.
 \end{proof}
 
-\begin{exercise}[Verifying Linear Subspaces over \texorpdfstring{$\mathbb{R}$}{R} and \texorpdfstring{$\mathbb{F}_2$}{F2}]
-\label{exc:verifying_subspaces_r_f2}
-Determine which of the following subsets are linear subspaces of the given vector spaces:
-\begin{enumerate}
-    \item $S_1 := \{(x_1, x_2, x_3) \in \mathbb{R}^3 \mid x_1 = x_2 = 2x_3\} \subseteq \mathbb{R}^3$.
-    \item $S_2 := \{(x_1, x_2) \in \mathbb{R}^2 \mid x_1^2 + x_2^4 = 0\} \subseteq \mathbb{R}^2$.
-    \item $S_3 := \{(\mu + \lambda, \lambda^2) \in \mathbb{R}^2 \mid \mu, \lambda \in \mathbb{R}\} \subseteq \mathbb{R}^2$.
+To show that a subset is a linear subspace, we check the conditions \textbf{(a)} and \textbf{(b)}. To show that a subset is \emph{not} a linear subspace, it is enough to find a single violation. Often, the quickest way is to see that the zero vector is missing.
+
+\begin{example}[Four Subsets of the Plane]
+\label{ex:subsets_of_plane}
+\Cref{fig:subsets_plane} shows four subsets of $\mathbb{R}^2$. Only the first one is a linear subspace.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item The line $\bigl\{(x, y) \in \mathbb{R}^2 \mid y = \frac{1}{2} x\bigr\}$ is a linear subspace. It contains $(0, 0)$. If $y_1 = \frac{1}{2} x_1$ and $y_2 = \frac{1}{2} x_2$, then $\alpha_1 y_1 + \alpha_2 y_2 = \frac{1}{2}(\alpha_1 x_1 + \alpha_2 x_2)$, so condition \textbf{(b)} of \cref{lem:subspace_criterion} holds.
+    \item The line $\bigl\{(x, y) \in \mathbb{R}^2 \mid y = \frac{1}{2} x + 1\bigr\}$ is not a linear subspace, because it does not contain $(0, 0)$.
+    \item The upper half-plane $\{(x, y) \in \mathbb{R}^2 \mid y \ge 0\}$ is not a linear subspace. It contains $(0, 0)$, and it is closed under addition. But it contains $(0, 1)$ and not $(-1) \cdot (0, 1) = (0, -1)$.
+    \item The union of the two coordinate axes is not a linear subspace. It contains $(0, 0)$, and it is closed under scalar multiplication. But it contains $(1, 0)$ and $(0, 1)$ and not their sum $(1, 1)$.
 \end{enumerate}
-What changes in parts (b) and (c) if the base field $\mathbb{R}$ is replaced by the finite field $\mathbb{F}_2$?
-\exinfo{This exercise is Problem 2 of Problem Sheet 5, Linear Algebra I, Autumn Semester 2025.}
+\end{example}
+
+\begin{figure}[ht!]
+  \centering
+  \begin{tikzpicture}[scale=0.92, font=\small, >=Stealth]
+    \foreach \k/\t in {0/a, 1/b, 2/c, 3/d} {
+      \begin{scope}[shift={(4.05*\k,0)}]
+        \ifnum\k=2 \fill[ThemeSecondary!25] (-1.5,0) rectangle (1.5,1.5); \fi
+        \draw[->, gray!80] (-1.6,0) -- (1.7,0);
+        \draw[->, gray!80] (0,-1.6) -- (0,1.7);
+        \node[anchor=base] at (0,-2.15) {(\t)};
+      \end{scope}
+    }
+    \draw[very thick, ThemeSecondary] (-1.5,-0.75) -- (1.5,0.75);
+    \fill (0,0) circle (1.6pt);
+    \begin{scope}[shift={(4.05,0)}]
+      \draw[very thick, ThemeSecondary] (-1.5,0.05) -- (1.3,1.45);
+      \fill[ThemeAccent] (0,0) circle (1.6pt) node[below right, inner sep=2pt] {$(0,0)$};
+    \end{scope}
+    \begin{scope}[shift={(8.1,0)}]
+      \draw[very thick, ThemeSecondary] (-1.5,0) -- (1.5,0);
+      \draw[->, very thick] (0,0) -- (0,0.9) node[right, inner sep=3pt] {$(0,1)$};
+      \draw[->, very thick, ThemeAccent] (0,0) -- (0,-0.9) node[right, inner sep=3pt] {$(0,-1)$};
+    \end{scope}
+    \begin{scope}[shift={(12.15,0)}]
+      \draw[very thick, ThemeSecondary] (-1.5,0) -- (1.5,0) (0,-1.5) -- (0,1.5);
+      \draw[->, very thick] (0,0) -- (0.9,0);
+      \draw[->, very thick] (0,0) -- (0,0.9);
+      \draw[dashed, gray] (0.9,0) -- (0.9,0.9) -- (0,0.9);
+      \fill[ThemeAccent] (0.9,0.9) circle (1.6pt) node[above, inner sep=3pt] {$(1,1)$};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{Four subsets of $\mathbb{R}^2$ (blue). The first one is a linear subspace. For the other three, a point is marked in red that a linear subspace would have to contain.}
+  \label{fig:subsets_plane}
+\end{figure}
+
+\begin{example}[The Smallest and the Largest Subspace]
+\label{ex:trivial_subspace}
+Every vector space $V$ has the linear subspaces $\{0_V\}$ and $V$. The subspace $\{0_V\}$ is called the \newterm{zero subspace} or the \newterm{trivial subspace}.
+\end{example}
+
+\begin{exercise}[Subspaces over $\mathbb{R}$ and over $\mathbb{F}_2$]
+\label{exc:verifying_subspaces_r_f2}
+Which of the following subsets are linear subspaces?
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item $S_1 := \{(x_1, x_2, x_3) \in \mathbb{R}^3 \mid x_1 = x_2 = 2x_3\} \subseteq \mathbb{R}^3$
+    \item $S_2 := \{(x_1, x_2) \in \mathbb{R}^2 \mid x_1^2 + x_2^4 = 0\} \subseteq \mathbb{R}^2$
+    \item $S_3 := \{(\mu + \lambda, \, \lambda^2) \mid \mu, \lambda \in \mathbb{R}\} \subseteq \mathbb{R}^2$
+\end{enumerate}
+What changes in \textbf{(b)} and \textbf{(c)} if we replace $\mathbb{R}$ by the field $\mathbb{F}_2$?
+\exinfo{Problem Sheet 5, Problem 2.}
 \exsol{sol:verifying_subspaces_r_f2}
 \end{exercise}
 
-\begin{exercise}[Subspace Identification in Coordinate Spaces]
+\begin{exercise}[Subspaces of $\mathbb{R}^n$]
 \label{exc:subspace_identification_mc}
-Which of the following subsets are linear subspaces of the ambient coordinate spaces?
-\begin{enumerate}
-    \item $\{(x_1, x_2, x_3) \in \mathbb{R}^3 \mid 3x_1 + 5x_2 + 3x_3 = 0 \text{ and } 2x_2 + x_3 = 0\} \subseteq \mathbb{R}^3$.
-    \item $\{(x_1, x_2, x_3) \in \mathbb{R}^3 \mid x_1 + x_2 + x_3 = 3\} \subseteq \mathbb{R}^3$.
-    \item $\{(x_1, x_2) \in \mathbb{R}^2 \mid x_1 > x_2\} \subseteq \mathbb{R}^2$.
-    \item $\{(0, x, 2x, 3x) \mid x \in \mathbb{R}\} \subseteq \mathbb{R}^4$.
-    \item $\{(x^4, x^3, x^2, x) \mid x \in \mathbb{R}\} \subseteq \mathbb{R}^4$.
+Which of the following subsets are linear subspaces?
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item $\{(x_1, x_2, x_3) \in \mathbb{R}^3 \mid 3x_1 + 5x_2 + 3x_3 = 0 \text{ and } 2x_2 + x_3 = 0\} \subseteq \mathbb{R}^3$
+    \item $\{(x_1, x_2, x_3) \in \mathbb{R}^3 \mid x_1 + x_2 + x_3 = 3\} \subseteq \mathbb{R}^3$
+    \item $\{(x_1, x_2) \in \mathbb{R}^2 \mid x_1 > x_2\} \subseteq \mathbb{R}^2$
+    \item $\{(0, x, 2x, 3x) \mid x \in \mathbb{R}\} \subseteq \mathbb{R}^4$
+    \item $\{(x^4, x^3, x^2, x) \mid x \in \mathbb{R}\} \subseteq \mathbb{R}^4$
 \end{enumerate}
-\exinfo{This exercise is Multiple Choice Question 1 of Problem Sheet 5, Linear Algebra I, Autumn Semester 2025.}
+\exinfo{Problem Sheet 5, Multiple Choice Question 1.}
 \exsol{sol:subspace_identification_mc}
 \end{exercise}
 
-\subsection{Examples of Subspaces}
-
-\begin{example}[The Trivial Subspace]
-\label{ex:trivial_subspace}
-Let $V$ be a vector space over $K$. Then $\{0_V\} \subseteq V$ is a linear subspace: it is non-empty, and $0_V + 0_V = 0_V$ as well as $\alpha \cdot 0_V = 0_V$ for every $\alpha \in K$, by \cref{lem:vector_space_basics} \textbf{(d)}. At the other extreme, $V \subseteq V$ is of course a subspace of itself.
-\end{example}
-
-\begin{example}[A Plane Through the Origin, and One That Is Not]
-\label{ex:plane_subspace}
-Fix $b \in K$ and consider the subset
-\[
-U_b := \{(x_1, x_2, x_3) \in K^3 \mid x_1 + x_2 + x_3 = b\} \subseteq K^3.
-\]
-
-\begin{claim*}[$U_b$ is a subspace exactly for $b = 0$]
-\label{claim:U_b_subspace}
-$U_b \subseteq K^3$ is a linear subspace if and only if $b = 0$.
-\end{claim*}
-
-\emph{Proof of the direction $\implies$.} Suppose $U_b$ is a subspace of $K^3$. Let $(x_1, x_2, x_3)$ and $(y_1, y_2, y_3) \in U_b$. Then by definition,
-\begin{equation} \label{eq:U_b_membership}
-x_1 + x_2 + x_3 = b, \qquad y_1 + y_2 + y_3 = b.
-\end{equation}
-Since $U_b$ is a subspace, it is closed under addition, and therefore, $(x_1 + y_1, x_2 + y_2, x_3 + y_3) \in U_b$. By the definition of $U_b$, this implies
-\[
-(x_1 + y_1) + (x_2 + y_2) + (x_3 + y_3) = b.
-\]
-But rearranging the terms and using \eqref{eq:U_b_membership}, we also get
-\[
-(x_1 + y_1) + (x_2 + y_2) + (x_3 + y_3) = (x_1 + x_2 + x_3) + (y_1 + y_2 + y_3) = b + b.
-\]
-Therefore, $b + b = b$, which implies $b = 0$. \hfill $\diamond$
-\end{example}
-
-\begin{exercise}[The Converse: $U_0$ is a Linear Subspace]
-\label{exc:U_b_converse}
-Prove the direction $\impliedby$ of the claim on \cpageref{claim:U_b_subspace} that $U_b$ is a subspace exactly for $b = 0$: show that if $b = 0$, then $U_0$ satisfies \textbf{(LSS1)}, \textbf{(LSS2)} and \textbf{(LSS3)}, and is therefore a linear subspace of $K^3$.
-\exinfo{This exercise is taken from Prof.~Biran's handwritten lecture notes.}
-\exsol{sol:U_b_converse}
-\end{exercise}
-
-\begin{exercise}[Unions of Three Linear Subspaces]
+\begin{exercise}[The Union of Three Subspaces]
 \label{exc:union_three_subspaces}
-Let $V$ be a vector space over a field $K$, and let $V_1, V_2, V_3 \subseteq V$ be linear subspaces such that none of the three is contained in any other.
-Determine with proof whether the union $V_1 \cup V_2 \cup V_3$ is always, sometimes, or never a linear subspace of $V$.
-\exhint[Official Hint]{Consider different choices for the base field $K$, such as $\mathbb{F}_2$.}
-\exinfo{This exercise is Problem 6 of Problem Sheet 5, Linear Algebra I, Autumn Semester 2025.}
+Let $V$ be a vector space over a field $K$, and let $V_1, V_2, V_3 \subseteq V$ be linear subspaces, none of which is contained in one of the others. Is the union $V_1 \cup V_2 \cup V_3$ always, sometimes or never a linear subspace of $V$?
+\exhint[Official Hint]{Try different fields $K$, for example $K = \mathbb{F}_2$.}
+\exinfo{Problem Sheet 5, Problem 6.}
 \exsol{sol:union_three_subspaces}
 \end{exercise}
 
-\subsection{The Solution Set of a Linear System}
+\subsection{The Solutions of a System of Linear Equations}
 
-The previous example is a special case of something much more important. It answers the third of the questions we set ourselves in the previous chapter, in the list of goals on \cpageref{goals:solution_set}: the solution set of a system of linear equations does carry a structure of its own, provided the system is homogeneous.
+We begin with a single linear equation in three variables.
 
-Let $A \in \M_{m \times n}(K)$ and fix $b \in K^m$, viewed as a column vector. Consider
+\begin{example}[Planes in $K^3$]
+\label{ex:plane_subspace}
+Let $b \in K$. We consider the subset
 \[
-L := \{x \in K^n \mid A \cdot x = b\} \subseteq K^n,
+U_b := \{(x_1, x_2, x_3) \in K^3 \mid x_1 + x_2 + x_3 = b\} \subseteq K^3
 \]
-where the elements of $K^n$ are viewed as column vectors as well, following the remark on row and column notation on \cpageref{rem:row_or_column}. This is exactly the set $L(S)$ of solutions of the system $(S): Ax = b$ from \eqref{eq:matrix_equation}.
+and show that it is a linear subspace of $K^3$ if and only if $b = 0$.
+
+If $b \ne 0$, then $U_b$ does not contain the zero vector $(0, 0, 0)$, so it is not a linear subspace.
+
+If $b = 0$, then $(0, 0, 0) \in U_0$. Let $x = (x_1, x_2, x_3)$ and $y = (y_1, y_2, y_3)$ be elements of $U_0$, and let $\alpha, \beta \in K$. The sum of the entries of $\alpha x + \beta y$ is
+\[
+(\alpha x_1 + \beta y_1) + (\alpha x_2 + \beta y_2) + (\alpha x_3 + \beta y_3) = \alpha (x_1 + x_2 + x_3) + \beta (y_1 + y_2 + y_3) = 0.
+\]
+Hence, $\alpha x + \beta y \in U_0$, and $U_0$ is a linear subspace by \cref{lem:subspace_criterion}.
+\end{example}
+
+For $K = \mathbb{R}$, the sets $U_b$ are parallel planes in space, and only the plane $U_0$ contains the origin.
+
+The same is true for every system $A x = b$ of linear equations. To see this, we need two rules for the multiplication of a matrix by a vector.
 
 \begin{lemma}[Linearity of Matrix-Vector Multiplication]
 \label{lem:matrix_vector_linearity}
-Let $A \in \M_{m \times n}(K)$. For all $u, v \in K^n$ and all $a \in K$ we have:
+Let $A \in \M_{m \times n}(K)$. For all $u, v \in K^n$ and all $\alpha \in K$, we have:
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item $A \cdot (u + v) = A \cdot u + A \cdot v$.
-    \item $A \cdot (a \cdot u) = a \cdot (A \cdot u)$.
+    \item $A \cdot (u + v) = A \cdot u + A \cdot v$;
+    \item $A \cdot (\alpha \cdot u) = \alpha \cdot (A \cdot u)$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-Write $A = (a_{ij})$ with $1 \le i \le m$, $1 \le j \le n$, and let
+Let $A = (a_{ij})$, and let $u_1, \dots, u_n$ and $v_1, \dots, v_n$ be the entries of $u$ and $v$. We compare the $i$-th entries of both sides, for $1 \le i \le m$. By \cref{def:matrix_vector_multiplication}, the $i$-th entry of $A \cdot (u + v)$ is
 \[
-u = \begin{pmatrix} u_1 \\ \vdots \\ u_n \end{pmatrix}, \qquad
-v = \begin{pmatrix} v_1 \\ \vdots \\ v_n \end{pmatrix}.
+a_{i1}(u_1 + v_1) + \dots + a_{in}(u_n + v_n) = (a_{i1}u_1 + \dots + a_{in}u_n) + (a_{i1}v_1 + \dots + a_{in}v_n),
 \]
-We prove \textbf{(a)} by comparing the $i$-th entries of both sides. By \cref{def:matrix_vector_multiplication}, entry number $i$ of $A \cdot u$ is $a_{i1}u_1 + \dots + a_{in}u_n$, and entry number $i$ of $A \cdot v$ is $a_{i1}v_1 + \dots + a_{in}v_n$. Adding these in $K$ and regrouping by distributivity gives
-\begin{align*}
-\bigl(A \cdot u + A \cdot v\bigr)_i
-&= \bigl(a_{i1}u_1 + \dots + a_{in}u_n\bigr) + \bigl(a_{i1}v_1 + \dots + a_{in}v_n\bigr) \\
-&= a_{i1}(u_1 + v_1) + a_{i2}(u_2 + v_2) + \dots + a_{in}(u_n + v_n) \\
-&= \bigl(A \cdot (u + v)\bigr)_i,
-\end{align*}
-the last equality again by \cref{def:matrix_vector_multiplication}, since the $j$-th entry of $u + v$ is $u_j + v_j$. As this holds for every $1 \le i \le m$, the two column vectors are equal.
+and this is the $i$-th entry of $A \cdot u + A \cdot v$. In the same way, the $i$-th entry of $A \cdot (\alpha \cdot u)$ is
+\[
+a_{i1}(\alpha u_1) + \dots + a_{in}(\alpha u_n) = \alpha (a_{i1}u_1 + \dots + a_{in}u_n),
+\]
+and this is the $i$-th entry of $\alpha \cdot (A \cdot u)$.
 \end{proof}
 
-\begin{exercise}[Proof of \cref{lem:matrix_vector_linearity} \textbf{(b)}]
-\label{exc:matrix_vector_scalar}
-Prove statement \textbf{(b)} of \cref{lem:matrix_vector_linearity}.
-\exinfo{This exercise is taken from Prof.~Biran's handwritten lecture notes.}
-\exsol{sol:matrix_vector_scalar}
-\end{exercise}
-
-\begin{theorem}[When the Solution Set is a Subspace]
+\begin{theorem}[When the Solutions Form a Subspace]
 \label{thm:solution_set_subspace}
-$L \subseteq K^n$ is a linear subspace if and only if $b = 0 \in K^m$.
+Let $A \in \M_{m \times n}(K)$ and $b \in K^m$. The set of solutions
+\[
+L := \{x \in K^n \mid A \cdot x = b\}
+\]
+is a linear subspace of $K^n$ if and only if $b = 0$.
 \end{theorem}
 
 \begin{proof}
-\textbf{Direction 1 ($\impliedby$):} We assume $b = 0$ and have to show that $L \subseteq K^n$ is a subspace.
+Suppose first that $L$ is a linear subspace. Then $0 \in L$, that is, $A \cdot 0 = b$. Since $A \cdot 0 = 0$, we obtain $b = 0$.
 
-First, $x = 0 \in L$, since indeed $A \cdot 0 = 0$. Next, if $x = (x_1, \dots, x_n) \in L$ and $y = (y_1, \dots, y_n) \in L$, then by \cref{lem:matrix_vector_linearity} \textbf{(a)},
+Conversely, let $b = 0$. Then $0 \in L$, because $A \cdot 0 = 0$. Let $x, y \in L$ and $\alpha, \beta \in K$. By \cref{lem:matrix_vector_linearity}, we have
 \[
-A \cdot (x + y) = A \cdot x + A \cdot y = 0 + 0 = 0,
+A \cdot (\alpha x + \beta y) = \alpha \cdot (A \cdot x) + \beta \cdot (A \cdot y) = \alpha \cdot 0 + \beta \cdot 0 = 0,
 \]
-and therefore, $x + y \in L$. This shows that $x, y \in L$ implies $x + y \in L$. Finally, let $x \in L$ and $a \in K$. By \cref{lem:matrix_vector_linearity} \textbf{(b)},
-\[
-A \cdot (a \cdot x) = a \cdot (A \cdot x) = a \cdot 0 = 0,
-\]
-and therefore, $a \cdot x \in L$. This shows $L$ is a subspace.
-
-\textbf{Direction 2 ($\implies$):} Suppose $L \subseteq K^n$ is a subspace. We need to show that $b = 0$. Since $L$ is a subspace, $0 \in L$ by \cref{lem:subspace_criterion} \textbf{(a)}. By the definition of $L$, this means $A \cdot 0 = b$. But $A \cdot 0 = 0$, and therefore, $b = 0$.
+so $\alpha x + \beta y \in L$. By \cref{lem:subspace_criterion}, $L$ is a linear subspace.
 \end{proof}
 
-\begin{importantremark}
+\begin{remark}[Homogeneous and Inhomogeneous Systems]
 \label{rem:homogeneous_vs_inhomogeneous}
-So, the solution set of a \emph{homogeneous} system is a linear subspace of $K^n$, while the solution set of an inhomogeneous one is never a subspace; it does not even contain $0$. It is not, however, shapeless: recall the last example of the previous chapter, whose general solution had the form \qt{one particular solution plus an arbitrary multiple of a fixed vector}. We will make that observation precise once we have the notion of dimension.
-\end{importantremark}
+The solutions of a homogeneous system $A x = 0$ form a linear subspace of $K^n$. The solutions of an inhomogeneous system never do, because they do not even include $0$. But they still have a structure. In \cref{ex:infinitely_many_solutions}, all solutions were obtained from a single one if we added the multiples of a fixed vector, that is, the elements of a linear subspace. We will prove in \cref{cor:non_homogeneous_solutions} that this is always the case.
+\end{remark}
 
-\begin{exercise}[Parametric Linear Systems and Subspaces]
+\begin{exercise}[A System with a Parameter]
 \label{exc:parametric_linear_system_subspace}
-Let $m \in \mathbb{R}$. Consider the system of linear equations in $(x, y) \in \mathbb{R}^2$:
+Let $m \in \mathbb{R}$. We consider the system
 \[
-\begin{cases}
-\phantom{m}x + my = -3 \\
-mx + 4y = \phantom{-}6
-\end{cases}
+\begin{linsys}{2}
+x & + & my & = & -3 \\
+mx & + & 4y & = & 6
+\end{linsys}
 \]
-\begin{enumerate}
-    \item Determine the set of solutions $S \subseteq \mathbb{R}^2$ depending on the parameter $m$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Find the set $S \subseteq \mathbb{R}^2$ of all solutions, depending on $m$.
     \item For which values of $m$ is $S$ a linear subspace of $\mathbb{R}^2$?
-    \item Provide a geometric interpretation of $S$ in the real plane $\mathbb{R}^2$ for each case of $m$.
+    \item Describe the two equations and the set $S$ geometrically.
 \end{enumerate}
-\exinfo{This exercise is Problem 1 of Problem Sheet 5, Linear Algebra I, Autumn Semester 2025.}
+\exinfo{Problem Sheet 5, Problem 1.}
 \exsol{sol:parametric_linear_system_subspace}
 \end{exercise}
 
 \subsection{More Examples of Vector Spaces}
 
-\subsubsection{Spaces of Sequences \texorpdfstring{$K^\infty$}{K to the infinity}}
+The next examples show how many different things can be vectors. In most of them, the vectors are maps with values in $K$.
 
-\begin{example}[Spaces of Sequences]
-\label{ex:sequence_space}
-Let $K$ be a field. Define
-\[
-K^\infty := \{(a_0, a_1, a_2, \dots, a_k, \dots) \mid a_i \in K \; \forall i\},
-\]
-the set of all infinite sequences with entries in $K$. We define $+$ and $\cdot$ on $K^\infty$ entry-wise:
-\begin{align*}
-(a_0, a_1, \dots, a_k, \dots) + (b_0, b_1, \dots, b_k, \dots) &:= (a_0 + b_0, a_1 + b_1, \dots, a_k + b_k, \dots), \\
-a \cdot (a_0, a_1, \dots, a_k, \dots) &:= (a \cdot a_0, a \cdot a_1, \dots, a \cdot a_k, \dots) \quad \text{for } a \in K.
-\end{align*}
-\end{example}
-
-\begin{exercise}[The Vector Space Axioms for the Sequence Space $K^\infty$]
-\label{exc:sequence_space_axioms}
-With these operations, $K^\infty$ is a vector space over $K$.
-\exinfo{This exercise is taken from Prof.~Biran's handwritten lecture notes.}
-\exsol{sol:kn_axioms}
-\end{exercise}
-
-\begin{example}[Fibonacci Sequences as a Subspace]
-\label{ex:fib_subspace}
-Recall the Fibonacci sequences from \cref{prop:fib_closure}:
-\[
-\Fib = \{(a_0, a_1, \dots, a_k, \dots) \in \mathbb{R}^\infty \mid a_k = a_{k-1} + a_{k-2} \; \forall k \ge 2\}.
-\]
-Then $\Fib \subseteq \mathbb{R}^\infty$ is a linear subspace, which is precisely what we verified by hand in the very first chapter, before we had the word for it.
-
-More generally, if we fix $\alpha, \beta \in \mathbb{R}$, then
-\[
-U_{\alpha, \beta} := \{(a_0, a_1, \dots, a_k, \dots) \in \mathbb{R}^\infty \mid a_k = \alpha a_{k-1} + \beta a_{k-2} \; \forall k \ge 2\}
-\]
-is also a linear subspace of $\mathbb{R}^\infty$, with $\Fib = U_{1,1}$.
-\end{example}
-
-\subsubsection{Spaces of Functions \texorpdfstring{$K^S$}{K to the S}}
+\subsubsection{Functions}
 
 \begin{example}[Function Spaces]
 \label{ex:function_space}
-Fix a field $K$ and a non-empty set $S$. We define the function space
+Let $K$ be a field, and let $S$ be a non-empty set. The set
 \[
-K^S := \{f \colon S \to K \mid f \text{ is a function}\}.
+K^S := \{f \mid f \colon S \to K \text{ is a map}\}
 \]
-We define addition $+$ and scalar multiplication $\cdot$ on $K^S$ as follows. Let $f, g \in K^S$ and $a \in K$. We define $(f + g) \colon S \to K$ point-wise by $x \mapsto f(x) + g(x)$, where the addition on the right is that of $K$, and we define $(a \cdot f) \colon S \to K$ point-wise by $x \mapsto a \cdot f(x)$.
+of all maps from $S$ to $K$ is a vector space over $K$ with the following operations. For $f, g \in K^S$ and $\alpha \in K$, we define the maps $f + g$ and $\alpha \cdot f$ by
+\[
+(f + g)(x) := f(x) + g(x) \qquad \text{and} \qquad (\alpha \cdot f)(x) := \alpha \cdot f(x)
+\]
+for all $x \in S$. All axioms follow from the field axioms. Indeed, two maps are equal if they have the same value at every $x \in S$, and for a fixed $x$, each axiom becomes an equation in $K$. For example, the axiom \textbf{(V1)} says that
+\[
+f(x) + \bigl(g(x) + h(x)\bigr) = \bigl(f(x) + g(x)\bigr) + h(x) \qquad \text{for all } x \in S,
+\]
+and this is \textbf{(K1)}. The zero vector is the map with the value $0$ everywhere.
 \end{example}
 
-\begin{exercise}[The Vector Space Axioms for the Function Space $K^S$]
-\label{exc:function_space_axioms}
-$K^S$ is a vector space over $K$.
-\exinfo{This exercise is taken from Prof.~Biran's handwritten lecture notes.}
-\exsol{sol:kn_axioms}
-\end{exercise}
-
-\begin{exercise}[Even and Odd Functions as Linear Subspaces]
+\begin{exercise}[Even and Odd Functions]
 \label{exc:even_odd_function_subspaces}
-Let $K$ be a field with $1 + 1 \ne 0$, and consider the function space $V := K^K$ (\cref{ex:function_space}) endowed with pointwise addition and scalar multiplication. Define the subsets:
+Let $K$ be a field with $\chr(K) \ne 2$, and let $V := K^K$ be the vector space of all maps $K \to K$. We consider the subsets
 \begin{align*}
-V_{\mathrm{even}} &:= \{f \colon K \to K \mid f(-x) = f(x) \;\forall x \in K\}, \\
-V_{\mathrm{odd}} &:= \{f \colon K \to K \mid f(-x) = -f(x) \;\forall x \in K\}.
+V_{\mathrm{even}} &:= \{f \in V \mid f(-x) = f(x) \text{ for all } x \in K\}, \\
+V_{\mathrm{odd}} &:= \{f \in V \mid f(-x) = -f(x) \text{ for all } x \in K\}.
 \end{align*}
-\begin{enumerate}
+\begin{enumerate}[label=\textbf{(\alph*)}]
     \item Show that $V_{\mathrm{even}}$ and $V_{\mathrm{odd}}$ are linear subspaces of $V$.
-    \item Show that $V_{\mathrm{even}} + V_{\mathrm{odd}} = V$, where $V_{\mathrm{even}} + V_{\mathrm{odd}} := \{v + w \mid v \in V_{\mathrm{even}}, w \in V_{\mathrm{odd}}\}$.
+    \item Show that every $f \in V$ is the sum of an even function and an odd function. In other words, show that $V_{\mathrm{even}} + V_{\mathrm{odd}} = V$, where $V_{\mathrm{even}} + V_{\mathrm{odd}} := \{g + h \mid g \in V_{\mathrm{even}}, \, h \in V_{\mathrm{odd}}\}$.
     \item Show that $V_{\mathrm{even}} \cap V_{\mathrm{odd}} = \{0\}$.
 \end{enumerate}
-\exinfo{This exercise is Problem 3 of Problem Sheet 5, Linear Algebra I, Autumn Semester 2025.}
+\exinfo{Problem Sheet 5, Problem 3.}
 \exsol{sol:even_odd_function_subspaces}
 \end{exercise}
 
-\begin{exercise}[The Power Set as an \texorpdfstring{$\mathbb{F}_2$}{F2}-Vector Space]
+\begin{exercise}[The Power Set as a Vector Space]
 \label{exc:power_set_f2_vector_space}
-Let $X$ be a set and let $\mathcal{P}(X)$ be its power set. For all $A, B \in \mathcal{P}(X)$ and $\lambda \in \mathbb{F}_2 = \{0, 1\}$, define the operations:
+Let $X$ be a non-empty set, and let $\mathcal{P}(X)$ be its power set. For $A, B \in \mathcal{P}(X)$ and $\lambda \in \mathbb{F}_2 = \{0, 1\}$, we define
 \begin{align*}
 A \bigtriangleup B &:= (A \cup B) \setminus (A \cap B), \\
 \lambda \cdot A &:= \begin{cases} \emptyset & \text{if } \lambda = 0, \\ A & \text{if } \lambda = 1. \end{cases}
 \end{align*}
-Show that $(\mathcal{P}(X), \bigtriangleup, \cdot, \emptyset)$ is a vector space over the field $\mathbb{F}_2$.
-\exinfo{This exercise is Problem 5 of Problem Sheet 5, Linear Algebra I, Autumn Semester 2025.}
+Show that $\mathcal{P}(X)$ with the addition $\bigtriangleup$ and this scalar multiplication is a vector space over $\mathbb{F}_2$, and that $\emptyset$ is its zero vector.
+\exhint{Compare a subset $A \subseteq X$ with the map $X \to \mathbb{F}_2$ that is $1$ on $A$ and $0$ everywhere else.}
+\exinfo{Problem Sheet 5, Problem 5.}
 \exsol{sol:power_set_f2_vector_space}
 \end{exercise}
 
 \begin{example}[Continuous Functions]
 \label{ex:continuous_subspace}
-Take $K = \mathbb{R}$ and let $S := [0,1] = \{x \in \mathbb{R} \mid 0 \le x \le 1\}$. Define
+Let $K = \mathbb{R}$, and let $S$ be the interval $[0, 1] = \{x \in \mathbb{R} \mid 0 \le x \le 1\}$. The subset
 \[
-C(S) := \{f \in \mathbb{R}^S \mid f \text{ is continuous on } [0,1]\} \subseteq \mathbb{R}^S.
+C([0,1]) := \{f \colon [0,1] \to \mathbb{R} \mid f \text{ is continuous}\}
 \]
-Then $C(S) \subseteq \mathbb{R}^S$ is a linear subspace.
+of $\mathbb{R}^{[0,1]}$ is a linear subspace. Sums and multiples of continuous functions are again continuous.
 \end{example}
 
-\begin{exercise}[Continuous Functions Form a Linear Subspace]
+\begin{exercise}[Sums and Multiples of Continuous Functions]
 \label{exc:continuous_subspace}
-Prove that $C(S)$ is a linear subspace of $\mathbb{R}^S$: check that the constant function $0$ is continuous, and that a sum of two continuous functions, as well as a scalar multiple of a continuous function, is again continuous on $[0,1]$.
-\exinfo{This exercise is taken from Prof.~Biran's handwritten lecture notes.}
+Prove the last statement: show that $C([0,1])$ is a linear subspace of $\mathbb{R}^{[0,1]}$.
 \exsol{sol:continuous_subspace}
 \end{exercise}
 
-\subsubsection{Polynomials \texorpdfstring{$K[x]$}{K[x]}}
+\subsubsection{Sequences and Matrices}
+
+\begin{example}[Spaces of Sequences]
+\label{ex:sequence_space}
+Let $\mathbb{Z}_{\ge 0} := \{0, 1, 2, \dots\}$. A map $S \to K$ on the set $S = \mathbb{Z}_{\ge 0}$ is the same as an infinite sequence $(a_0, a_1, a_2, \dots)$ of elements of $K$: the element $a_k$ is the value of the map at $k$. We denote the vector space of all these sequences by
+\[
+K^\infty := \{(a_0, a_1, a_2, \dots) \mid a_k \in K \text{ for all } k \ge 0\}.
+\]
+The operations of \cref{ex:function_space} are now performed entry by entry:
+\begin{align*}
+(a_0, a_1, a_2, \dots) + (b_0, b_1, b_2, \dots) &= (a_0 + b_0, \, a_1 + b_1, \, a_2 + b_2, \, \dots), \\
+\alpha \cdot (a_0, a_1, a_2, \dots) &= (\alpha a_0, \, \alpha a_1, \, \alpha a_2, \, \dots).
+\end{align*}
+\end{example}
+
+\begin{example}[Fibonacci Sequences]
+\label{ex:fib_subspace}
+In \cref{ch:fibonacci}, we studied the set
+\[
+\Fib = \{(a_0, a_1, a_2, \dots) \in \mathbb{R}^\infty \mid a_k = a_{k-1} + a_{k-2} \text{ for all } k \ge 2\}.
+\]
+\Cref{prop:fib_closure} says that $\Fib$ is a linear subspace of $\mathbb{R}^\infty$. The same is true for other rules of this kind: if $\beta, \gamma \in \mathbb{R}$ are fixed numbers, then
+\[
+U_{\beta, \gamma} := \{(a_0, a_1, a_2, \dots) \in \mathbb{R}^\infty \mid a_k = \beta a_{k-1} + \gamma a_{k-2} \text{ for all } k \ge 2\}
+\]
+is a linear subspace of $\mathbb{R}^\infty$. Indeed, it contains the zero sequence. If $(a_k)$ and $(b_k)$ are elements of $U_{\beta, \gamma}$, then
+\[
+\lambda a_k + \mu b_k = \beta (\lambda a_{k-1} + \mu b_{k-1}) + \gamma (\lambda a_{k-2} + \mu b_{k-2})
+\]
+for all $\lambda, \mu \in \mathbb{R}$ and all $k \ge 2$, so the sequence $(\lambda a_k + \mu b_k)$ belongs to $U_{\beta, \gamma}$, too. For $\beta = \gamma = 1$, we obtain $\Fib$.
+\end{example}
+
+\begin{example}[Matrices]
+\label{ex:matrix_space}
+We add two matrices of the same size entry by entry, and we also multiply a matrix by a scalar entry by entry. For $A = (a_{ij})$ and $B = (b_{ij})$ in $\M_{m \times n}(K)$ and $\alpha \in K$, this means
+\[
+A + B := (a_{ij} + b_{ij}) \qquad \text{and} \qquad \alpha \cdot A := (\alpha a_{ij}).
+\]
+With these operations, $\M_{m \times n}(K)$ is a vector space over $K$. Again, this is a special case of \cref{ex:function_space}: a matrix is a map that assigns to every pair $(i, j)$ of indices the element $a_{ij}$ of $K$. The zero vector is the \newterm{zero matrix}, all of whose entries are $0$.
+\end{example}
+
+In the same way, $K^n$ is the space $K^S$ for the set $S = \{1, \dots, n\}$.
+
+\subsubsection{Polynomials}
 
 \begin{example}[Polynomial Spaces]
 \label{ex:polynomial_space}
-Let $K$ be a field and let $x$ be a \emph{formal} variable; we may think of $x$ as a \qt{free element of $K$}. A \newterm{polynomial} over $K$ (or polynomial with coefficients in $K$) is an expression of the form
+Let $K$ be a field, and let $x$ be a symbol. A \newterm{polynomial} over $K$ in the variable $x$ is an expression of the form
 \[
-f(x) = a_0 + a_1 x + a_2 x^2 + \dots + a_n x^n, \qquad n \in \mathbb{N},
+f(x) = a_0 + a_1 x + a_2 x^2 + \dots + a_n x^n
 \]
-where $a_i \in K$ for all $0 \le i \le n$. The $a_i$ are called the \newterm[coefficient]{coefficients} of $f$. The \newterm{zero polynomial} is the one with $a_0 = a_1 = \dots = 0$. Two polynomials are equal if and only if all their corresponding coefficients are equal.
+with $n \in \mathbb{Z}_{\ge 0}$ and $a_0, \dots, a_n \in K$. The elements $a_i$ are called the \newterm[coefficient]{coefficients} of $f$; all coefficients that we do not write down are $0$. Two polynomials are equal if and only if they have the same coefficients. The \newterm{zero polynomial} is the polynomial whose coefficients are all $0$. We denote the set of all polynomials over $K$ by $K[x]$.
 
-To add two polynomials
-\[
-f(x) = a_0 + a_1 x + \dots + a_n x^n, \qquad g(x) = b_0 + b_1 x + \dots + b_m x^m,
-\]
-we first pad the shorter one with zeros: if $n < m$ we set $a_{n+1} = \dots = a_m = 0$, and if $n > m$ we set $b_{m+1} = \dots = b_n = 0$. Putting $r := \max\{n, m\}$, both are then written with the same number of terms and we may define
-\[
-f(x) + g(x) := (a_0 + b_0) + (a_1 + b_1)x + (a_2 + b_2)x^2 + \dots + (a_r + b_r)x^r.
-\]
-If $c \in K$, we define
-\[
-c \cdot f(x) := c \cdot a_0 + c \cdot a_1 x + c \cdot a_2 x^2 + \dots + c \cdot a_n x^n.
-\]
+We add polynomials and multiply them by scalars coefficient by coefficient:
+\begin{align*}
+(a_0 + a_1 x + a_2 x^2 + \dots) + (b_0 + b_1 x + b_2 x^2 + \dots) &:= (a_0 + b_0) + (a_1 + b_1) x + (a_2 + b_2) x^2 + \dots, \\
+\alpha \cdot (a_0 + a_1 x + a_2 x^2 + \dots) &:= \alpha a_0 + \alpha a_1 x + \alpha a_2 x^2 + \dots.
+\end{align*}
+With these operations, $K[x]$ is a vector space over $K$. To see this, we describe a polynomial by the sequence $(a_0, a_1, a_2, \dots)$ of its coefficients. Then $K[x]$ becomes the subset of $K^\infty$ that consists of the sequences with only finitely many non-zero entries. This subset is a linear subspace of $K^\infty$: it contains the zero sequence, and if $a_k = 0$ for all $k > n$ and $b_k = 0$ for all $k > m$, then $\alpha a_k + \beta b_k = 0$ for all $k > \max\{n, m\}$.
 \end{example}
 
-\begin{notation}
-\label{not:polynomial_ring}
-We write $K[x]$ for the set of all polynomials over $K$.
-\end{notation}
+A polynomial $f(x) = a_0 + a_1 x + \dots + a_n x^n$ also defines a map $K \to K$. It sends an element $c \in K$ to $f(c) := a_0 + a_1 c + \dots + a_n c^n$. We have to distinguish between the polynomial and this map.
 
-\begin{exercise}[The Vector Space Axioms for the Polynomial Space {$K[x]$}]
-\label{exc:polynomial_space_axioms}
-With the operations above, $K[x]$ is a vector space over $K$.
-\exinfo{This exercise is taken from Prof.~Biran's handwritten lecture notes.}
-\exsol{sol:kn_axioms}
-\end{exercise}
-
-If we view polynomials as functions $K \to K$, then the polynomials over $K$ give us a linear subspace of $K^K$. This second point of view is however genuinely coarser than the first, and the following warning explains why.
-
-\begin{importantremark}
+\begin{importantremark}[Polynomials and Functions]
 \label{rem:polynomial_vs_function}
-For some fields (e.g., $K = \mathbb{F}_2$, or $\mathbb{F}_p$ with $p$ prime) two \emph{different} polynomials may give the same function. For example, over $K = \mathbb{F}_2$ the polynomials $f(x) = x$ and $g(x) = x^2$ produce the same output value for every input in $\mathbb{F}_2$. But \textbf{as polynomials} $f(x)$ and $g(x)$ are strictly different objects, since their coefficients differ.
+Two \emph{different} polynomials can define the same function. For example, let $K = \mathbb{F}_2$, and consider the polynomials $x$ and $x^2$. Both define the map $\mathbb{F}_2 \to \mathbb{F}_2$ with $0 \mapsto 0$ and $1 \mapsto 1$. As polynomials, they are different, because they have different coefficients. This can only happen over finite fields, as we will see in \cref{ch:eigenvalues}.
 \end{importantremark}
 
-\subsubsection{The Degree of a Polynomial}
-
-Let $f(x) = a_0 + a_1 x + a_2 x^2 + \dots + a_n x^n$ be a polynomial with $a_n \ne 0$. We say that the \newterm{degree} of $f$ is $n$, and we write $\deg(f) := n \in \mathbb{Z}_{\ge 0}$. If $a_0 = a_1 = \dots = a_n = 0$, meaning $f$ is the zero polynomial, we set $\deg(f) := -\infty$. Consequently, $\deg(f) = -\infty$ if and only if $f = 0$.
-
-\begin{remark}
-Every polynomial has a well-defined degree: if $f \ne 0$ and $f(x) = a_0 + a_1 x + \dots + a_r x^r$, then
+\begin{definition*}[Degree of a Polynomial]
+\label{def:degree}
+Let $f(x) = a_0 + a_1 x + \dots + a_n x^n$ be a polynomial over $K$. If $f \ne 0$, then the \newterm[degree of a polynomial]{degree} of $f$ is the largest index of a non-zero coefficient:
 \[
-\deg(f) := \max \{k \in \mathbb{Z}_{\ge 0} \mid a_k \ne 0\},
+\deg(f) := \max \{k \in \mathbb{Z}_{\ge 0} \mid a_k \ne 0\}.
 \]
-and this maximum is taken over a non-empty finite set, hence exists.
-\end{remark}
+For the zero polynomial, we set $\deg(0) := -\infty$, and we agree that $-\infty \le d$ for all $d \in \mathbb{Z}$.
+\end{definition*}
+
+For example, $\deg(3 + x^2) = 2$, and the polynomials of degree $0$ are the constants $a_0 \ne 0$.
 
 \begin{example}[Polynomials of Bounded Degree]
 \label{ex:bounded_degree_subspace}
-Fix $d \in \mathbb{Z}_{\ge 0} \cup \{-\infty\}$ and define
+For $d \in \mathbb{Z}_{\ge 0}$, let
 \[
-K[x]_d := \{f \in K[x] \mid \deg(f) \le d\},
+K[x]_d := \{f \in K[x] \mid \deg(f) \le d\}
 \]
-where we agree that $-\infty \le k$ for all $k \in \mathbb{Z}$.
-
-\begin{claim*}[{$K[x]_d$ is a subspace}]
-\label{claim:bounded_degree_subspace}
-$K[x]_d \subseteq K[x]$ is a linear subspace of $K[x]$. (Proof: on \cpageref{sol:bounded_degree_subspace}).
-\end{claim*}
-
-Later, we will see that for $d \ge 0$ the space $K[x]_d$ has dimension $d+1$. The remaining case is degenerate: $\deg(f) \le -\infty$ holds for the zero polynomial alone, so $K[x]_{-\infty} = \{0_{K[x]}\}$, of dimension $0$.
+be the set of all polynomials $a_0 + a_1 x + \dots + a_d x^d$. It is a linear subspace of $K[x]$. Indeed, it contains the zero polynomial, and if the coefficients of $x^k$ in $f$ and $g$ are $0$ for all $k > d$, then the same is true for $\alpha f + \beta g$. We also set $K[x]_{-\infty} := \{0\}$.
 \end{example}
 
-\begin{question}
-\label{q:degree_exactly_d}
+The next exercise shows that the condition $\deg(f) \le d$ cannot be replaced by $\deg(f) = d$.
+
+\begin{exercise}[Two Conditions on Polynomials]
+\label{exc:degree_exactly_d}
+Which of the following subsets are linear subspaces?
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item Is the set $\{f \in K[x] \mid \deg(f) = d\}$ also a subspace of $K[x]$?
-    \item Consider the subset
-    \[
-    \left\{ p \in K[x]_5 \;\middle|\; p(x) = a_0 + a_1 x + \dots + a_5 x^5, \; \sum_{i=0}^{5} a_i = 0 \right\} \subseteq K[x]_5,
-    \]
-    that is, all polynomials of degree $\le 5$ for which the sum of the coefficients is $0$. Is this subset a linear subspace of $K[x]_5$?
+    \item $\{f \in K[x] \mid \deg(f) = d\} \subseteq K[x]$ for a fixed $d \in \mathbb{Z}_{\ge 0}$
+    \item $\{a_0 + a_1 x + \dots + a_5 x^5 \in K[x]_5 \mid a_0 + a_1 + \dots + a_5 = 0\} \subseteq K[x]_5$
 \end{enumerate}
-\end{question}
+\exsol{sol:degree_exactly_d}
+\end{exercise}
 
-\subsubsection{Spaces of Matrices}
-
-\begin{example}[Matrix Spaces]
-\label{ex:matrix_space}
-Consider the set $\M_{m \times n}(K)$ of all $m \times n$ matrices with entries in $K$. We define addition of matrices component-wise: if $A = (a_{ij})$ and $B = (b_{ij})$, then $A + B := (a_{ij} + b_{ij})$. Similarly, for $\alpha \in K$ we define scalar multiplication component-wise by $\alpha \cdot A := (\alpha \, a_{ij})$.
-
-\begin{claim*}[$\M_{m \times n}(K)$ is a vector space]
-\label{claim:matrix_space}
-With these operations, $\M_{m \times n}(K)$ is a vector space over $K$. Its zero vector is the $m \times n$ matrix all of whose entries are $0$. (Proof: on \cpageref{sol:matrix_space}).
-\end{claim*}
-\end{example}
-
-\begin{ainote}
-Two notational choices here differ from Prof. Biran's and are worth registering
-before they cause trouble later. Sequences are indexed from $0$ throughout this
-book, so that $K^\infty = \{(a_0, a_1, \dots)\}$ and the space $\Fib$ above is
-literally the one built in \cref{prop:fib_closure}, where the notes index from
-$1$ and start the recursion at $k \ge 3$. And a subspace is written $U$ here
-where the notes write $W$, since the later chapters need $W$ for a second space
-and sums such as $U + W$ have to stay readable.
-
-Of the eight axioms, one is easy to dismiss as bookkeeping and should not be.
-\textbf{(V1)} to \textbf{(V4)} make $(V, +)$ an abelian group and say nothing
-about $K$ at all, while \textbf{(V5)}, \textbf{(V7)} and \textbf{(V8)} are
-compatibility conditions that even a completely trivial scalar multiplication
-would satisfy: setting $\alpha \cdot v := 0_V$ for every $\alpha$ and every $v$
-meets all three. \textbf{(V6)}, $1 \cdot v = v$, is the only axiom that
-excludes this, and therefore the only one that forces the scalars to act on $V$
-at all.
-
-\Cref{lem:vector_space_basics} is where the axioms begin to pay, and its
-statements are used silently for the rest of the book rather than cited. Part
-\textbf{(g)}, that $a \cdot v = 0_V$ forces $a = 0$ or $v = 0_V$, stands behind
-every argument that divides through by a coefficient, the linear independence
-arguments of ch. 9 above all. Part \textbf{(h)}, generalized associativity, is
-what makes the notation $\sum_{i=1}^n a_i v_i$ legitimate in the first place,
-since \textbf{(V1)} on its own brackets only three summands.
-\end{ainote}
-
-% Creator: Opus 5
-\subsection{Solutions to the Exercises}
-\label{sec:solutions_vector_spaces}
-
-\begin{exercisesolution}[Proof of \cref{exc:kn_axioms}, \cref{exc:sequence_space_axioms}, \cref{exc:function_space_axioms} and \cref{exc:polynomial_space_axioms}]
-\label{sol:kn_axioms}
-These four exercises ask for the same verification four times, and it is worth doing once in a form that covers all of them, because the reason they are true is the same reason each time.
-
-In each case the underlying set is a set of $K$-valued functions on an index set $I$, and both operations are defined \emph{index by index}:
-\begin{center}
-\begin{tabular}{|l|l|l|l|}
-\hline
-space & index set $I$ & element & restriction \\
-\hline
-$K^n$ & $\{1, \dots, n\}$ & $(x_1, \dots, x_n)$ & none \\
-$K^\infty$ & $\mathbb{Z}_{\ge 0}$ & $(a_0, a_1, \dots)$ & none \\
-$K^S$ & $S$ & $f \colon S \to K$ & none \\
-$K[x]$ & $\mathbb{Z}_{\ge 0}$ & coefficients $(a_0, a_1, \dots)$ & finitely many $a_k \neq 0$ \\
-\hline
-\end{tabular}
-\end{center}
-Write $u(i)$ for the entry of $u$ at index $i$. In every one of the four, the operations are
-\[
-    (u + v)(i) = u(i) + v(i), \qquad (a \cdot u)(i) = a \cdot u(i) \qquad \text{for all } i \in I,
-\]
-with the right-hand sides computed in $K$.
-
-Now look at any one of the eight axioms, say \textbf{(V1)}, $u + (v + w) = (u + v) + w$. Two elements of the space are equal exactly when they agree at every index, so the axiom holds if and only if
-\[
-    u(i) + \bigl(v(i) + w(i)\bigr) = \bigl(u(i) + v(i)\bigr) + w(i) \qquad \text{for every } i \in I,
-\]
-and that is the associativity axiom \textbf{(K1)} of the field $K$, applied once for each $i$. The same argument settles the other seven: each of \textbf{(V1)}--\textbf{(V8)} is an identity between two expressions built from $+$ and $\cdot$, both sides evaluate index by index, and the resulting identity in $K$ is one of \textbf{(K1)}--\textbf{(K10)}. Concretely, \textbf{(V1)} and \textbf{(V4)} come from \textbf{(K1)} and \textbf{(K2)}; the zero element is the function with $0$ at every index and the inverse of $u$ is $i \mapsto -u(i)$, so \textbf{(V2)} and \textbf{(V3)} come from \textbf{(K3)} and \textbf{(K4)}; \textbf{(V5)} and \textbf{(V6)} come from \textbf{(K5)} and \textbf{(K6)}; and \textbf{(V7)} and \textbf{(V8)} come from the two halves of distributivity, \textbf{(K8)}.
-
-For $K[x]$ one extra word is needed, and it is the only difference between the four cases: one must know that the operations do not leave the set. If $u$ has $a_k = 0$ for all $k > N$ and $v$ has $b_k = 0$ for all $k > M$, then $u + v$ has all coefficients beyond $\max(N, M)$ equal to zero, and $a \cdot u$ has all coefficients beyond $N$ equal to zero. So, both results are again polynomials, and the axioms then hold for the reason above. This finiteness condition is exactly what makes $K[x]$ smaller than $K^\infty$, and \cref{exc:k_infinity_independent} in ch. 9 turns on the same distinction.
-\end{exercisesolution}
-
-\begin{exercisesolution}[Proof of \cref{exc:subspace_axioms}]
-\label{sol:subspace_axioms}
-Let $U \subseteq V$ be a linear subspace and let $u, v, w \in U$ and $a, b \in K$. All eight axioms are statements about elements of $U$, and every element of $U$ is an element of $V$, where the axioms already hold. For the six axioms that are pure identities, \textbf{(V1)} and \textbf{(V4)} through \textbf{(V8)}, there is therefore nothing to check beyond one point: that both sides of the identity are elements of $U$ at all. That is exactly what \textbf{(LSS2)} and \textbf{(LSS3)} of \cref{def:linear_subspace} provide, since each side is built from $u, v, w$ by additions and scalar multiplications.
-
-Two of them do assert existence and so deserve a word. For \textbf{(V2)}, the proof of \cref{lem:subspace_is_vector_space} above shows that the zero of $V$ lies in $U$ and serves as a zero there. For \textbf{(V3)}, given $u \in U$ the element $(-1) \cdot u$ lies in $U$ by \textbf{(LSS3)}, and it satisfies $u + (-1) \cdot u = 0_V$ by \cref{lem:vector_space_basics}, so it is an additive inverse of $u$ inside $U$.
-
-The moral is worth keeping: a subspace inherits every identity for free, and the only things ever in question are closure and the presence of $0$. This is why \cref{lem:subspace_criterion} can compress the whole check into two conditions.
-\end{exercisesolution}
-
-\begin{exercisesolution}[Proof of \cref{exc:U_b_converse}]
-\label{sol:U_b_converse}
-Assume $b = 0$, so that $U_0 = \{(x_1, x_2, x_3) \in K^3 \mid x_1 + x_2 + x_3 = 0\}$. We verify the three conditions of \cref{def:linear_subspace}:
-\begin{enumerate}[label=\textbf{(LSS\arabic*)}]
-    \item The zero vector $(0,0,0)$ satisfies $0 + 0 + 0 = 0$, so $0 \in U_0$ and $U_0 \neq \emptyset$.
-
-    \item Let $x, y \in U_0$, so $x_1 + x_2 + x_3 = 0$ and $y_1 + y_2 + y_3 = 0$. Then
-    \[
-        (x_1 + y_1) + (x_2 + y_2) + (x_3 + y_3) = (x_1 + x_2 + x_3) + (y_1 + y_2 + y_3) = 0 + 0 = 0,
-    \]
-    using commutativity and associativity of addition in $K$ to regroup. Hence, $x + y \in U_0$.
-
-    \item Let $x \in U_0$ and $a \in K$. Then
-    \[
-        a x_1 + a x_2 + a x_3 = a \cdot (x_1 + x_2 + x_3) = a \cdot 0 = 0
-    \]
-    by distributivity \textbf{(K8)} and \cref{lem:mult_by_zero}. Hence, $a \cdot x \in U_0$.
-\end{enumerate}
-
-So, $U_0$ is a linear subspace of $K^3$. Together with the direction proved in the text, this establishes the Claim on \cpageref{claim:U_b_subspace}. Note where the two halves differ: the forward direction used only closure under addition, and produced the equation $b + b = b$; the converse needs all three conditions, but each is a one-line consequence of the field axioms.
-\end{exercisesolution}
-
-\begin{exercisesolution}[Proof of \cref{exc:matrix_vector_scalar}]
-\label{sol:matrix_vector_scalar}
-Let $A = (a_{ij})$ with $1 \le i \le m$ and $1 \le j \le n$, let $u \in K^n$ be a column vector and let $a \in K$. We compare the $i$-th entries of the two sides. By \cref{def:matrix_vector_multiplication}, the $j$-th entry of $a \cdot u$ is $a \cdot u_j$, and therefore,
-\[
-    \bigl(A \cdot (a \cdot u)\bigr)_i = a_{i1}(a u_1) + a_{i2}(a u_2) + \dots + a_{in}(a u_n).
-\]
-Each summand may be rewritten as $a \cdot (a_{ij} u_j)$, using commutativity and associativity of multiplication in $K$, axioms \textbf{(K5)} and \textbf{(K10)}. Pulling the common factor $a$ out by distributivity \textbf{(K8)},
-\[
-    \bigl(A \cdot (a \cdot u)\bigr)_i = a \cdot \bigl(a_{i1}u_1 + \dots + a_{in}u_n\bigr) = a \cdot \bigl(A \cdot u\bigr)_i = \bigl(a \cdot (A \cdot u)\bigr)_i.
-\]
-This holds for every $1 \le i \le m$, so the two column vectors are equal.
-\end{exercisesolution}
-
-\begin{exercisesolution}[Proof of \cref{exc:continuous_subspace}]
-\label{sol:continuous_subspace}
-We check the three conditions of \cref{def:linear_subspace} for $C(S) \subseteq \mathbb{R}^S$, with $S = [0,1]$. Each rests on a standard fact from analysis about limits, which is where this example steps outside algebra:
-\begin{enumerate}[label=\textbf{(LSS\arabic*)}]
-    \item The constant function $0$ is continuous at every point of $[0,1]$, since $|0 - 0| = 0 < \varepsilon$ for every $\varepsilon > 0$ and every choice of $\delta$. So, $0 \in C(S)$.
-
-    \item Let $f, g \in C(S)$ and let $x_0 \in [0,1]$. Given $\varepsilon > 0$, continuity of $f$ and of $g$ at $x_0$ supplies $\delta_1, \delta_2 > 0$ with $|f(x) - f(x_0)| < \varepsilon/2$ for $|x - x_0| < \delta_1$ and $|g(x) - g(x_0)| < \varepsilon/2$ for $|x - x_0| < \delta_2$. Put $\delta := \min(\delta_1, \delta_2)$. For $|x - x_0| < \delta$ the triangle inequality gives
-    \[
-        \bigl|(f+g)(x) - (f+g)(x_0)\bigr| \le |f(x) - f(x_0)| + |g(x) - g(x_0)| < \tfrac{\varepsilon}{2} + \tfrac{\varepsilon}{2} = \varepsilon .
-    \]
-    So, $f + g$ is continuous at $x_0$, and $x_0$ was arbitrary.
-
-    \item Let $f \in C(S)$ and $a \in \mathbb{R}$. If $a = 0$ then $a \cdot f$ is the zero function, covered by \textbf{(LSS1)}. If $a \neq 0$, then given $\varepsilon > 0$ choose $\delta > 0$ with $|f(x) - f(x_0)| < \varepsilon / |a|$ for $|x - x_0| < \delta$; then $|a f(x) - a f(x_0)| = |a| \cdot |f(x) - f(x_0)| < \varepsilon$. So, $a \cdot f$ is continuous.
-\end{enumerate}
-
-Hence, $C(S)$ is a linear subspace of $\mathbb{R}^S$. It is worth noticing that this is the first subspace in the book whose defining condition is not algebraic: nothing in the argument would work over an arbitrary field, because $|\cdot|$ and $\varepsilon$ have no meaning there.
-\end{exercisesolution}
-
-\begin{exercisesolution}[Proof of the Claim on Polynomials of Bounded Degree, on \cpageref{claim:bounded_degree_subspace}]
-\label{sol:bounded_degree_subspace}
-We use the criterion of \cref{lem:subspace_criterion}. The zero polynomial has degree $-\infty \le d$, so it lies in $K[x]_d$ and the set is non-empty. Now let $f, g \in K[x]_d$ and $a, b \in K$, and write
-\[
-    f = \sum_{k \ge 0} f_k x^k, \qquad g = \sum_{k \ge 0} g_k x^k,
-\]
-where $f_k = 0$ and $g_k = 0$ for every $k > d$. The coefficient of $x^k$ in $a f + b g$ is $a f_k + b g_k$, which vanishes for every $k > d$ as well. Hence, $\deg(a f + b g) \le d$, so $a f + b g \in K[x]_d$.
-
-Notice that the inequality $\deg(a f + b g) \le d$ can be strict even when $\deg f = \deg g = d$: over any field, $f = x^d$ and $g = -x^d$ give $f + g = 0$, of degree $-\infty$. That is exactly why the definition uses $\le d$ rather than $= d$, and it is the content of \cref{q:degree_exactly_d} \textbf{(a)}.
-\end{exercisesolution}
-
-\begin{exercisesolution}[Proof of the Claim on Matrix Spaces, on \cpageref{claim:matrix_space}]
-\label{sol:matrix_space}
-This is the first solution above once more, with index set $I = \{1, \dots, m\} \times \{1, \dots, n\}$: a matrix is exactly a function assigning an element of $K$ to each pair $(i,j)$, and both operations are defined entry by entry. Every one of \textbf{(V1)}--\textbf{(V8)} is therefore an identity checked at each entry separately, where it becomes one of the field axioms. The zero vector is the matrix with $0$ in every entry, as claimed, and the additive inverse of $(a_{ij})$ is $(-a_{ij})$.
-
-In the language of \cref{ex:function_space} this says that $\M_{m \times n}(K)$ is the function space $K^{I}$ for that index set. The identification is not merely formal: it is what makes $\dim \M_{m \times n}(K) = m \cdot n$ evident later, the standard basis being the matrix units, one for each index.
-\end{exercisesolution}
-
-\begin{answer}
-Both parts of \cref{q:degree_exactly_d}.
-
-\textbf{(a) No.} The set $\{f \in K[x] \mid \deg(f) = d\}$ is never a subspace, for any $d \in \mathbb{Z}_{\ge 0}$. The quickest reason is that it fails \textbf{(LSS1)}: the zero polynomial has degree $-\infty \neq d$, so it is not in the set, and by \cref{lem:subspace_criterion} a subspace must contain $0$. Closure fails too, and more informatively: for $d \ge 1$, the polynomials $x^d$ and $1 - x^d$ both have degree $d$, while their sum $1$ has degree $0$. That witness degenerates at $d = 0$, where $1 - x^0 = 0$ is not in the set at all; there one takes $1$ and $-1$, both of degree $0$, whose sum $0$ has degree $-\infty$.
-
-\textbf{(b) Yes.} Write $W$ for the set in question and let $\varphi \colon K[x]_5 \to K$ send $p = a_0 + a_1 x + \dots + a_5 x^5$ to $\sum_{i=0}^{5} a_i$. Then $W = \{p \in K[x]_5 \mid \varphi(p) = 0\}$, and we check the criterion of \cref{lem:subspace_criterion} directly. The zero polynomial has all coefficients $0$, whose sum is $0$, so $0 \in W$. And if $p, q \in W$ and $a, b \in K$, then the $i$-th coefficient of $a p + b q$ is $a p_i + b q_i$, so
-\[
-    \sum_{i=0}^{5} (a p_i + b q_i) = a \sum_{i=0}^{5} p_i + b \sum_{i=0}^{5} q_i = a \cdot 0 + b \cdot 0 = 0,
-\]
-and $a p + b q \in W$.
-
-The contrast between the two parts is the point. A condition of the form \qt{some linear expression in the coefficients vanishes} always cuts out a subspace, because $0$ satisfies it and the expression respects linear combinations. A condition of the form \qt{some coefficient does \emph{not} vanish}, which is what $\deg f = d$ says about $f_d$, never does, for the same reason read backwards. Both halves of that observation are the substance of \cref{thm:solution_set_subspace} in a different costume, and $\varphi$ above is the first linear functional in the book, a notion ch. 18 takes up in earnest.
-\end{answer}
+\begin{lookback}
+A vector space is a set with an addition and a scalar multiplication that satisfy eight axioms. The main example is $K^n$, but maps, sequences, matrices and polynomials form vector spaces, too. For a subset of a known vector space, we do not have to check all eight axioms: by \cref{lem:subspace_criterion}, two conditions are enough. In particular, the solutions of a homogeneous system of linear equations form a linear subspace of $K^n$. In \cref{ch:fibonacci}, we built all Fibonacci sequences from only two of them. In the next chapters, we ask the same question for every vector space: how many vectors do we need to build all the others?
+\end{lookback}
 
 \input{content/07-vector-spaces-solutions.tex}
-
-

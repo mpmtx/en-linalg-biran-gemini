@@ -12,7 +12,7 @@
 % ---------------------------------------------------------------------------
 
 % Extractor: Gemini 3.1 Pro
-\chapter{Spectral Theorems}
+\chapter{Spectral Theorems}\label{ch:spectral_theorems}
 
 % Creator: Gemini 3.1 Pro
 \begin{ainote}
@@ -146,7 +146,7 @@ Let $V$ be a finite-di\-men\-sional inner product space over $K$ (where $K = \ma
   \end{enumerate}
   \exhint[Hint (Y. St\"aubli)]{For \textbf{(a)} and (b), recall that $\|Av\|^2 = v\transp (A\transp A) v$ and $\ker(A\transp A) = \ker(A)$.
   For \textbf{(c)}, since $A$ is symmetric, we have $\langle Av_1, v_2 \rangle = (Av_1)\transp v_2 = v_1\transp A\transp v_2 = v_1\transp A v_2 = \langle v_1, Av_2 \rangle$. Evaluating both sides using $Av_1 = \lambda_1 v_1$ and $Av_2 = \lambda_2 v_2$ gives $\lambda_1 \langle v_1, v_2 \rangle = \lambda_2 \langle v_1, v_2 \rangle \iff (\lambda_1 - \lambda_2) \langle v_1, v_2 \rangle = 0$. Since $\lambda_1 \ne \lambda_2$, it follows that $\langle v_1, v_2 \rangle = 0$, so $v_1 \perp v_2$.}
-  \exinfo{This exercise is Problem 2 of Problem Sheet 23, Linear Algebra II, Spring Semester 2026, ETH Zurich (Lecturer: Prof. P. Biran).}
+  \exinfo{Problem Sheet 23, Problem 2.}
 \exsol{sol:symmetric_matrix_orthogonal_eigenvectors}
 \end{exercise}
 
@@ -239,7 +239,6 @@ We can continue this process by induction, and show that for all $1 \leq k < n$ 
 \begin{exercise}[Gram-Schmidt Preserves Upper Triangularity]
 \label{exc:gram_schmidt_keeps_triangular}
 This is the step marked \qt{exc.: check this} in the proof above. Let $\mathcal{C} := (u_1, \dots, u_n)$ be a basis for $V$ with $[T]_{\mathcal{C}}^{\mathcal{C}}$ upper triangular, and let $\mathcal{B} := (v_1, \dots, v_n)$ be the orthonormal basis produced from it by Gram-Schmidt. Show that $[T]_{\mathcal{B}}^{\mathcal{B}}$ is again upper triangular. (Prof. Biran's hint: the point is that $\Sp(v_1, \dots, v_k) = \Sp(u_1, \dots, u_k)$ for all $1 \leq k \leq n$.)
-\exinfo{This exercise is taken from Prof.~Biran's handwritten lecture notes.}
 \exsol{sol:gram_schmidt_keeps_triangular}
 \end{exercise}
 
@@ -256,7 +255,7 @@ This is the step marked \qt{exc.: check this} in the proof above. Let $\mathcal{
   \end{enumerate}
   \exhint[Hint (Y. St\"aubli)]{(a) By the Spectral Theorem (\cref{thm:spectral_thm_c}), $V = \Eig_T(\lambda_1) \oplus \dots \oplus \Eig_T(\lambda_k)$, where $\lambda_1, \dots, \lambda_k$ are the distinct eigenvalues of $T$. By \cref{lem:properties_normal_endo}(d), the eigenspaces $W_j := \Eig_T(\lambda_j)$ are mutually orthogonal. For any $v = w_1 + \dots + w_k$ with $w_j \in W_j$, we have $P_{W_j}(v) = w_j$ and $T(v) = \sum_{j=1}^k \lambda_j w_j = \sum_{j=1}^k \lambda_j P_{W_j}(v)$.
   (b) Let $v, w \in V$. Decompose $v = u_1 + u_1^\perp$ and $w = u_2 + u_2^\perp$ with $u_1, u_2 \in U$ and $u_1^\perp, u_2^\perp \in U^\perp$. Then $\langle P_U(v), w \rangle = \langle u_1, u_2 + u_2^\perp \rangle = \langle u_1, u_2 \rangle = \langle u_1 + u_1^\perp, u_2 \rangle = \langle v, P_U(w) \rangle$, proving $P_U^* = P_U$.}
-  \exinfo{This exercise is Problem 3 of Problem Sheet 25, Linear Algebra II, Spring Semester 2026, ETH Zurich (Lecturer: Prof. P. Biran).}
+  \exinfo{Problem Sheet 25, Problem 3.}
 \exsol{sol:spectral_decomposition_projections}
 \end{exercise}
 % Extractor: Gemini 3.1 Pro
@@ -309,7 +308,6 @@ Similarly, a matrix $A \in \M_{n \times n}(K)$ is called \newterm[self-adjoint]{
 \begin{exercise}[Matrix Representation of Self-Adjoint Maps]
 \label{exc:self_adjoint_matrix_criterion}
 Show that $T \colon V \to V$ is self adjoint if and only if for every orthonormal basis $\mathcal{B}$ of $V$, the matrix $[T]_{\mathcal{B}}^{\mathcal{B}}$ is self adjoint.
-\exinfo{This exercise is taken from Prof.~Biran's handwritten lecture notes.}
 \exsol{sol:self_adjoint_matrix_criterion}
 \end{exercise}
 
@@ -326,7 +324,7 @@ Show that $T \colon V \to V$ is self adjoint if and only if for every orthonorma
   \end{enumerate}
   \exhint[Hint (Y. St\"aubli)]{(a) Compute $\langle T(1), x \rangle = \langle 0, x \rangle = 0$, but $\langle 1, T(x) \rangle = \langle 1, x \rangle = \int_0^1 x \, dx = 1/2 \ne 0$. Thus, $\langle T(1), x \rangle \ne \langle 1, T(x) \rangle$, so $T^* \ne T$.
   (b) \Cref{exc:self_adjoint_matrix_criterion} and \cref{prop:matrix_representation_adjoint} state that $[T^*]_{\mathcal{B}}^{\mathcal{B}} = ([T]_{\mathcal{B}}^{\mathcal{B}})^*$ holds whenever the basis $\mathcal{B}$ is \emph{orthonormal}; orthonormality is a hypothesis of \cref{prop:matrix_representation_adjoint}, not a consequence of the identity. The standard monomial basis $(1, x, x^2)$ is not orthogonal (e.g. $\langle 1, x \rangle = 1/2 \ne 0$), so the symmetry of $[T]_{\mathcal{B}}^{\mathcal{B}}$ does not imply that $T$ is self-adjoint.}
-  \exinfo{This exercise is Problem 4 of Problem Sheet 25, Linear Algebra II, Spring Semester 2026, ETH Zurich (Lecturer: Prof. P. Biran).}
+  \exinfo{Problem Sheet 25, Problem 4.}
 \exsol{sol:self_adjoint_non_orthonormal_basis}
 \end{exercise}
 
@@ -390,7 +388,7 @@ The forward direction was proven in \cref{lem:real_orth_diag_is_self_adj}. For t
   \exhint[Hint (Y. St\"aubli)]{(a) Using integration by parts and $2\pi$-periodicity, $\langle Df, g \rangle = \frac{1}{2\pi} [f(x)g(x)]_0^{2\pi} - \frac{1}{2\pi} \int_0^{2\pi} f(x) g'(x) \, dx = -\langle f, Dg \rangle = \langle f, -Dg \rangle$. Thus, $D^* = -D$, meaning $D$ is skew-adjoint (hence not self-adjoint).
   (b) $\Delta^* = (-D^2)^* = -(D^*)^2 = -(-D)^2 = -D^2 = \Delta$.
   (c) Compute $\Delta(\cos(nx)) = n^2 \cos(nx)$ and $\Delta(\sin(nx)) = n^2 \sin(nx)$. The orthonormal basis is $\{1\} \cup \{\sqrt{2}\cos(nx), \sqrt{2}\sin(nx) \mid n \ge 1\}$. The eigenvalue $\lambda_0 = 0$ has multiplicity $1$ (spanned by $1$), and for each $n \ge 1$, the eigenvalue $\lambda_n = n^2$ has multiplicity $2$ (spanned by $\{\sqrt{2}\cos(nx), \sqrt{2}\sin(nx)\}$).}
-  \exinfo{This exercise is Problem 6 of Problem Sheet 25, Linear Algebra II, Spring Semester 2026, ETH Zurich (Lecturer: Prof. P. Biran).}
+  \exinfo{Problem Sheet 25, Problem 6.}
 \exsol{sol:differential_operators_fourier}
 \end{exercise}
 
@@ -416,7 +414,6 @@ There exist symmetric matrices in $\M_{n \times n}(\mathbb{C})$ that are not nor
 \begin{exercise}[The Symmetric Matrix that is Not Normal]
 \label{exc:symmetric_not_normal}
 Carry out the calculation Prof. Biran marks with \qt{check that $A A^* \neq A^* A$}: verify for $A = \left(\begin{smallmatrix} i & i \\ i & 1 \end{smallmatrix}\right)$ that the two products really do differ.
-\exinfo{This exercise is taken from Prof.~Biran's handwritten lecture notes.}
 \exsol{sol:symmetric_not_normal}
 \end{exercise}
 
@@ -450,7 +447,7 @@ Carry out the calculation Prof. Biran marks with \qt{check that $A A^* \neq A^* 
   (iii) True (since $A$ commutes with $A^*$).
   (iv) False (if $Av = \lambda v$, then $p(A)v = p(\lambda)v$, so $p(\lambda)$ is the eigenvalue, not $\lambda$).
   (v) True ($p(A)v = p(\lambda)v$).}
-  \exinfo{This exercise compiles the Multiple Choice problems from Problem Sheet 25, Linear Algebra II, Spring Semester 2026, ETH Zurich (Lecturer: Prof. P. Biran).}
+  \exinfo{Problem Sheet 25, Multiple Choice Questions.}
 \exsol{sol:algebra_self_adjoint_normal_mc}
 \end{exercise}
 % Extractor: Gemini 3.1 Pro

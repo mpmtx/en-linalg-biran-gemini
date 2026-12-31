@@ -117,7 +117,6 @@
     \end{pmatrix}. \qedhere
     \]
 \end{enumerate}
-\exinfo{Official Solution (Problem Sheet 13, Exercise 1). Explicitly inverts 4 matrices via Gauss-Jordan elimination on $(M \mid I)$.}
 \end{exercisesolution*}
 
 % Official Solution (Problem Sheet 13, Exercise 5)
@@ -171,7 +170,6 @@ The row echelon form has $4$ non-zero pivots if and only if the bottom right ent
 \alpha^2 - \alpha \ne 0 \iff \alpha(\alpha - 1) \ne 0 \iff \alpha \notin \{0, 1\}.
 \]
 Therefore, $M_\alpha$ is invertible if and only if $\alpha \in \mathbb{Q} \setminus \{0, 1\}$.
-\exinfo{Official Solution (Problem Sheet 13, Exercise 5). Performs parametric row reduction to determine values of $\alpha$ for matrix invertibility.}
 \end{exercisesolution*}
 
 % Solution: Gemini / Official Hybrid (Problem Sheet 13, Exercise 6)
@@ -205,7 +203,6 @@ Once every row has been processed, the only non-zero entries left are the $1$s i
 \[
 A = B P B', \qquad B := U^{-1} \in \mathcal{B}, \quad B' := (U')^{-1} \in \mathcal{B}. \qedhere
 \]
-\exinfo{Hybrid Solution (Gemini 3.7 Flash / Official Problem Sheet 13, Exercise 6). Establishes the Bruhat decomposition $A = B P B'$ for $\GL_n(K)$ using triangular row operations and permutation matrices.}
 \end{exercisesolution}
 
 % Official Solution (Problem Sheet 14, Multiple Choice Question 1)
@@ -231,5 +228,4 @@ Alternatively, applying the row operation $R_2 - 3R_1 \to R_2$ gives
 \]
 When $x = 2$, row 2 is $(0, -3, -1) = -R_3$, producing a zero row upon $R_3 + R_2 \to R_3$.
 Thus, $A$ is not invertible if and only if $x = 2$.
-\exinfo{Official Solution (Problem Sheet 14, Multiple Choice Question 1). Evaluates the non-invertibility condition $\det(A) = 0$ for a $3 \times 3$ parametric matrix.}
 \end{exercisesolution*}

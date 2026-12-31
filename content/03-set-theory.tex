@@ -14,64 +14,68 @@
 % original transcription.
 % ---------------------------------------------------------------------------
 
-\chapter{Set Theory}
+\chapter{Set Theory}\label{ch:set_theory}
 
-In this chapter, we formalize the language of sets, which provides the universal framework for all modern mathematical structures, including the vector spaces we will investigate later.
+Almost every object in this book is a set with some additional structure. A field is a set of numbers that we can add and multiply, and a vector space is a set of vectors that we can add and rescale. This chapter provides the language for all of them: we learn how to describe sets, how to form new sets from given ones, and how to show that two sets are equal.
 
-\subsection{Basic Definitions and Notation}
+At the end of the chapter, we look at a famous paradox. It explains why mathematicians are careful about what counts as a set.
+
+\subsection{Sets and Their Elements}
 
 \begin{definition}[Set]
 \label{def:set}
-A \newterm{set} is a collection of distinct objects, which are referred to as the \textit{elements} of the set.
+A \newterm{set} is a collection of distinct objects, which are called the \newterm[element of a set]{elements} of the set. If $x$ is an element of a set $M$, we write $x \in M$, and if it is not, we write $x \notin M$.
 \end{definition}
 
-In our notation, we denote sets typically by capital letters. If an object $x$ is an element of a set $M$, we write $x \in M$. If it is not, we write $x \notin M$.
-
-\begin{remark}
-Crucially, within a set, the order of elements is irrelevant, and repetitions do not contribute to the set's identity. For example:
+A small set can be described by a list of its elements in curly brackets. A set is determined by the objects that belong to it, so the order of the list and repetitions do not matter:
 \[
-M = \{1, 3, \text{moon}\} = \{3, \text{moon}, 1\}
+\{1, 3, \text{moon}\} = \{3, \text{moon}, 1\} \qquad \text{and} \qquad \{1, 1, 1\} = \{1\}.
 \]
+For larger sets, we state a property $A(x)$ that decides which objects $x$ belong to the set. We write
 \[
-M = \{1, 1, 1\} = \{1\}
+M = \{x \mid A(x)\} \qquad \text{or} \qquad M = \{x : A(x)\}
 \]
-\end{remark}
-
-We frequently define sets using a property or condition $A(x)$ that the elements must satisfy. The standard notation for this \qt{set-builder} form is:
-\[
-M = \{x \mid A(x)\} \quad \text{or} \quad M = \{x : A(x)\}
-\]
+for the set of all $x$ with the property $A(x)$. If only elements of a given set $X$ are considered, we write $\{x \in X \mid A(x)\}$.
 
 \begin{example}[Set-Builder Notation]
-The set of integers whose square is less than or equal to $9$ is written as:
+The set of all integers whose square is at most $9$ is
 \[
-\{x \in \mathbb{Z} \mid x^2 \le 9\} = \{-3, -2, -1, 0, 1, 2, 3\}
+\{x \in \mathbb{Z} \mid x^2 \le 9\} = \{-3, -2, -1, 0, 1, 2, 3\}.
 \]
 \end{example}
 
+Some sets of numbers have names of their own:
+\begin{itemize}
+    \item $\mathbb{N} = \{1, 2, 3, \dots\}$ is the set of natural numbers;
+    \item $\mathbb{Z} = \{\dots, -2, -1, 0, 1, 2, \dots\}$ is the set of integers;
+    \item $\mathbb{Q}$ is the set of rational numbers, that is, of all fractions $\frac{p}{q}$ with $p, q \in \mathbb{Z}$ and $q \ne 0$;
+    \item $\mathbb{R}$ is the set of real numbers.
+\end{itemize}
+The complex numbers $\mathbb{C}$ follow in \cref{ch:fields}.
+
 \begin{definition}[The Empty Set]
 \label{def:empty_set}
-The \newterm{empty set}, denoted by $\emptyset$ or $\{\}$, is the unique set containing no elements.
+The \newterm{empty set} is the set that has no elements. It is denoted by $\emptyset$ or $\{\}$.
 \end{definition}
 
-It is important to note that a set is allowed to contain another set as one of its elements. For instance, consider the set $M = \{1, \text{elephant}, \{a, 5\}\}$. Here, the set $\{a, 5\}$ is a single element of $M$. Similarly, we can define a set containing only the empty set: $M = \{\emptyset\}$, which is a set containing exactly one element.
+The elements of a set can be sets themselves. For example, the set $\{1, \text{elephant}, \{a, 5\}\}$ has three elements, and one of them is the set $\{a, 5\}$. The number $5$ is not an element of the large set, only of the small one. In the same way, $\{\emptyset\}$ is a set with exactly one element, namely the empty set. Hence, $\{\emptyset\}$ is not empty.
 
-\subsection{Subsets and Inclusion}
-
-We now define how sets relate to one another in terms of containment.
+\subsection{Subsets and Equality of Sets}
 
 \begin{definition}[Subset and Proper Subset]
 \label{def:subset}
 Let $P$ and $Q$ be sets.
-\begin{enumerate}
-    \item We say $P$ is a \newterm{subset} of $Q$, denoted $P \subseteq Q$, if every element of $P$ is also an element of $Q$. Formally: $\forall x \in P : x \in Q$.
-    \item We say $P$ is a \newterm{proper subset} of $Q$, denoted $P \subsetneq Q$, if $P \subseteq Q$ and $P \ne Q$. 
-    \item We write $P \not\subseteq Q$ to denote that $P$ is not a subset of $Q$, meaning $\neg(P \subseteq Q)$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item We call $P$ a \newterm{subset} of $Q$ and write $P \subseteq Q$ if every element of $P$ is also an element of $Q$.
+    \item We call $P$ a \newterm{proper subset} of $Q$ and write $P \subsetneq Q$ if $P \subseteq Q$ and $P \ne Q$.
+    \item We write $P \not\subseteq Q$ if $P$ is not a subset of $Q$.
 \end{enumerate}
 \end{definition}
 
+By \cref{prop:negating_quantifiers}, we have $P \not\subseteq Q$ if and only if there is at least one element of $P$ that does not belong to $Q$.
+
 \begin{remark}
-Note that some authors use $P \subset Q$ to denote proper subsets, while others use it for generic subsets.
+The sign $\subset$ is used in two ways: some books write $P \subset Q$ for every subset, others only for proper subsets. We avoid this sign.
 \end{remark}
 
 \begin{example}[Subsets and Non-Subsets]
@@ -80,27 +84,32 @@ We have
 \[
 \{-1, 2, 5\} \subsetneq \{x \mid x \text{ is an integer and } x^2 \le 30\},
 \]
-the inclusion being proper because, for instance, $0$ lies in the right-hand set but not in the left. On the other hand,
+because every element on the left is an integer whose square is at most $30$, and the set on the right also contains the number $0$. On the other hand,
 \[
 \{-1, 2, 5\} \not\subseteq \{x \mid x \text{ is an integer and } x^2 \le 20\},
 \]
-since $5^2 = 25 > 20$.
+because $5^2 = 25 > 20$.
 \end{example}
+
+Two sets $P$ and $Q$ are equal if they have the same elements, that is, if every element of $P$ belongs to $Q$ and every element of $Q$ belongs to $P$. In short,
+\[
+P = Q \iff P \subseteq Q \text{ and } Q \subseteq P.
+\]
+Many proofs in this book use this. To show that two sets are equal, we prove the two inclusions one after the other.
 
 \begin{claim*}
 \label{claim:empty_set_is_subset}
-For any set $Q$, the empty set is a subset of $Q$ (i.e., $\emptyset \subseteq Q$).
+The empty set is a subset of every set $Q$, that is, $\emptyset \subseteq Q$.
 \end{claim*}
 
-% Creator: Opus 5
 \begin{proof}
-By \cref{def:subset}, $\emptyset \subseteq Q$ means $\forall x \in \emptyset : x \in Q$. There is no $x \in \emptyset$, so the premise of that implication is never satisfied, and the statement is vacuously true in the sense of the Remark following \cref{def:implication}. It is worth pausing on this, because it is the first place where the convention that an implication with a false premise counts as True does real work rather than producing a curiosity about flat Earths.
+We have to check that every element of $\emptyset$ belongs to $Q$. Since $\emptyset$ has no elements, there is nothing that could violate this condition. In the language of \cref{rem:vacuously_true}, the implication \qt{if $x \in \emptyset$, then $x \in Q$} is vacuously true.
 \end{proof}
-% Extractor: Gemini 3.1 Pro
 
 \subsection{Set Operations}
 
-Just as we have logical operators for statements, we have operations to combine or modify sets.
+In \cref{ch:logic}, the words \emph{and}, \emph{or} and \emph{not} turned given statements into new ones. The same words turn given sets into new ones.
+
 
 % Creator: Opus 5
 % The four operations the whole book runs on, introduced in a bare list in
@@ -109,16 +118,28 @@ Just as we have logical operators for statements, we have operations to combine 
 % = replaced by := since each of them is a definition and not an identity.
 \begin{definition*}[Intersection, Union, Difference and Complement]
 \label{def:set_operations}
-\defterm{intersection}\defterm{union}\defterm{set difference}\defterm{complement of a set}
-Let $A$ and $B$ be subsets of a universal set $X$.
-% Extractor: Gemini 3.1 Pro
-\begin{enumerate}
-    \item \textbf{Intersection:} $A \cap B := \{x \in X \mid x \in A \wedge x \in B\}$.
-    \item \textbf{Union:} $A \cup B := \{x \in X \mid x \in A \vee x \in B\}$.
-    \item \textbf{Difference:} $A \setminus B := \{x \in X \mid x \in A \wedge x \notin B\}$.
-    \item \textbf{Complement:} The complement of $A$ in $X$ is $A^c := X \setminus A = \{x \in X \mid x \notin A\}$.
+Let $A$ and $B$ be subsets of a set $X$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item The \newterm{intersection} of $A$ and $B$ is $A \cap B := \{x \in X \mid x \in A \text{ and } x \in B\}$.
+    \item The \newterm{union} of $A$ and $B$ is $A \cup B := \{x \in X \mid x \in A \text{ or } x \in B\}$.
+    \item The \newterm[set difference]{difference} of $A$ and $B$ is $A \setminus B := \{x \in X \mid x \in A \text{ and } x \notin B\}$.
+    \item The \newterm[complement of a set]{complement} of $A$ in $X$ is $A^c := X \setminus A = \{x \in X \mid x \notin A\}$.
 \end{enumerate}
+The set $X$ is called the \newterm{ambient set}. Two sets $A$ and $B$ with $A \cap B = \emptyset$ are called \newterm{disjoint}.
 \end{definition*}
+
+The complement of $A$ depends on the ambient set: the complement of $\{1, 2\}$ in $\{1, 2, 3\}$ is $\{3\}$, but the complement of $\{1, 2\}$ in $\mathbb{N}$ is $\{3, 4, 5, \dots\}$. Some books write $\overline{A}$ instead of $A^c$. One more operation is useful from time to time.
+
+\begin{definition}[Symmetric Difference]
+\label{def:symmetric_difference}
+The \newterm{symmetric difference} of two sets $A$ and $B$ is
+\[
+A \bigtriangleup B := (A \cup B) \setminus (A \cap B).
+\]
+It contains the elements that belong to exactly one of the two sets.
+\end{definition}
+
+\Cref{fig:set_operations} shows all these operations.
 
 \begin{figure}[ht!]
   \centering
@@ -209,62 +230,58 @@ Let $A$ and $B$ be subsets of a universal set $X$.
     \caption{$A \bigtriangleup B$}
     \label{fig:venn_set_symdiff}
   \end{subfigure}
-  \caption{The set operations, drawn inside an ambient set $X$. In each panel the shaded region is the result of the operation. The last panel is the symmetric difference of \cref{def:symmetric_difference}, which is exactly the union with the intersection removed.}
+  \caption{The set operations inside an ambient set $X$. The shaded region is the result of the operation. The symmetric difference in the last picture is the union without the intersection.}
   \label{fig:set_operations}
 \end{figure}
 
-\begin{definition}[Symmetric Difference]
-\label{def:symmetric_difference}
-The \newterm{symmetric difference} of $A$ and $B$ is defined by
-\[
-A \bigtriangleup B := (A \cup B) \setminus (A \cap B).
-\]
-\end{definition}
+The laws of De Morgan from \cref{exer:de_morgan} hold for sets as well.
 
-\begin{notation}
-The set $X$ above is called the \newterm{ambient set}, or the underlying set (in German, \germanterm{Grundmenge}), of the discussion. The complement of $A$ in $X$ is sometimes also written $\overline{A}$ rather than $A^c$.
-\end{notation}
+\begin{exercise}[De Morgan's Laws for Sets]
+\label{exc:de_morgan_sets}
+\defterm{De Morgan's laws!for sets}
+Let $A$ and $B$ be subsets of a set $X$, and let all complements be taken in $X$. Show that:
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item $(A \cup B)^c = A^c \cap B^c$;
+    \item $(A \cap B)^c = A^c \cup B^c$.
+\end{enumerate}
+\exinfo{Problem Sheet 1, Problem 2 (b).}
+\exsol{sol:de_morgan_sets}
+\end{exercise}
 
 \subsection{Unions and Intersections of Families of Sets}
 
-The operations $\cap$ and $\cup$ are not restricted to two sets; they extend to arbitrary collections.
+Intersections and unions are not restricted to two sets. We can form them for any number of sets, even for infinitely many.
 
 \begin{definition}[Union and Intersection of a Family]
 \label{def:family_union_intersection}
 \defterm{union of a family}\defterm{intersection of a family}
-Let $\mathcal{A}$ be a family (that is, a set) of sets with $\mathcal{A} \ne \emptyset$. We define
+Let $\mathcal{A}$ be a non-empty set whose elements are sets; such a set is also called a \newterm{family of sets}. We define the union and the intersection of the family by
 \begin{align*}
-\bigcup_{A \in \mathcal{A}} A &:= \{ x \mid \exists A \in \mathcal{A} \text{ such that } x \in A \}, \\
-\bigcap_{A \in \mathcal{A}} A &:= \{ x \mid \forall A \in \mathcal{A} : x \in A \}.
+\bigcup_{A \in \mathcal{A}} A &:= \{ x \mid x \in A \text{ for at least one } A \in \mathcal{A} \}, \\
+\bigcap_{A \in \mathcal{A}} A &:= \{ x \mid x \in A \text{ for all } A \in \mathcal{A} \}.
 \end{align*}
 \end{definition}
 
-In practice, $\mathcal{A}$ sometimes merely parametrises, or indexes, a family of sets.
+For the empty family, the condition \qt{$x \in A$ for all $A \in \mathcal{A}$} would be vacuously true for every object $x$. This is why the family has to be non-empty.
+
+Often, the sets of a family carry an index: for every element $i$ of a set $I$, the \newterm{index set}, there is a set $A_i$. Then we write $\bigcup_{i \in I} A_i$ and $\bigcap_{i \in I} A_i$ for the union and the intersection.
 
 \begin{example}[An Indexed Family]
 \label{ex:indexed_family}
-Let $\mathcal{A} = \{2, 3, 4, \dots\}$ and, for every $n \in \mathcal{A}$, set
+Let $I := \{2, 3, 4, \dots\}$ and, for every $n \in I$, let
 \[
-A_n := \{ x \mid x \in \mathbb{Z}, \ x \ge 1, \text{ and } n^2 \text{ divides } x \}.
+A_n := \{ x \in \mathbb{Z} \mid x \ge 1 \text{ and } n^2 \text{ divides } x \}.
 \]
-Thus, $A_2 = \{4, 8, 12, \dots\}$, $A_3 = \{9, 18, 27, \dots\}$, and so on. Then
+For example, we have $A_2 = \{4, 8, 12, \dots\}$ and $A_3 = \{9, 18, 27, \dots\}$. The union consists of all positive integers that are divisible by the square of an integer $k \ge 2$:
 \[
-% Creator: Opus 5 (the scan writes k, r >= 1; corrected to k >= 2, recorded in the ainote below)
-\bigcup_{n \in \mathcal{A}} A_n = \{ a \in \mathbb{Z} \mid \exists k, r \in \mathbb{Z}, \ k \ge 2, \ r \ge 1, \text{ such that } a = k^2 \cdot r \},
-\qquad
-\bigcap_{n \in \mathcal{A}} A_n = \emptyset .
+\bigcup_{n \in I} A_n = \{ k^2 \cdot r \mid k, r \in \mathbb{Z}, \; k \ge 2, \; r \ge 1 \}.
 \]
-The union is drawn in \cref{fig:indexed_family}. The intersection is empty because no integer $x \ge 1$ is divisible by $n^2$ for \textit{every} $n$: any such $x$ would exceed every bound.
+The intersection is empty,
+\[
+\bigcap_{n \in I} A_n = \emptyset.
+\]
+Indeed, let $x$ be a positive integer. If $n$ is so large that $n^2 > x$, then $n^2$ does not divide $x$, so $x \notin A_n$. \Cref{fig:indexed_family} shows the first sets of the family.
 \end{example}
-
-% Creator: Opus 5
-\begin{ainote}
-The notes write the condition with $k, r \ge 1$, and the bound on $k$ has been raised to $k \ge 2$ above. With $k = 1$ the equation $a = k^2 \cdot r$ is satisfied by \textit{every} $a \ge 1$, so the right-hand side would be all of $\{a \in \mathbb{Z} \mid a \ge 1\}$ rather than the union of the $A_n$, whose index set is $\mathcal{A} = \{2, 3, \dots\}$. With $k \ge 2$,
-\[
-\bigcup_{n \in \mathcal{A}} A_n = \{ a \in \mathbb{Z} \mid a \ge 1 \text{ and } a \text{ is divisible by the square of some } k \ge 2 \},
-\]
-that is, the positive integers that are \textit{not} squarefree. This is what \cref{fig:indexed_family} shows.
-\end{ainote}
 
 \begin{figure}[ht!]
   \centering
@@ -289,29 +306,29 @@ that is, the positive integers that are \textit{not} squarefree. This is what \c
     \foreach \k in {1,...,24} \draw[gray!60] (\k,-2.78) -- (\k,-2.92);
     \foreach \k in {4,8,12,16,20,24} \node[below, font=\tiny] at (\k,-2.95) {\k};
   \end{tikzpicture}
-  \caption{The family $A_n$ of the preceding example, restricted to $1 \le x \le 24$. The set $A_n$ collects the positive multiples of $n^2$, so $A_5, A_6, \dots$ contribute nothing in this range. The union (in red) consists of $4, 8, 9, 12, 16, 18, 20, 24$: precisely the integers divisible by a square greater than $1$. Every row is eventually empty in any fixed range, which is why the intersection is empty.}
+  \caption{The sets $A_2$, $A_3$ and $A_4$ of \cref{ex:indexed_family} and the union of all sets $A_n$, drawn for the numbers from $1$ to $24$. In this range, the sets $A_5, A_6, \dots$ are empty.}
   \label{fig:indexed_family}
 \end{figure}
 
-\begin{exercise}[The Archimedean Principle and Countable Intersections]
+\begin{exercise}[An Intersection of Infinitely Many Intervals]
 \label{exc:archimedean_intersection}
-Let $\mathbb{N} = \{1, 2, 3, \dots\}$. Describe and determine the following intersection of closed intervals:
+Determine the intersection
 \[
-\bigcap_{n=1}^\infty \left\{ x \in \mathbb{R} \;\middle|\; -\frac{1}{n} \le x \le \frac{1}{n} \right\}.
+\bigcap_{n \in \mathbb{N}} \left\{ x \in \mathbb{R} \;\middle|\; -\frac{1}{n} \le x \le \frac{1}{n} \right\}.
 \]
-\exinfo{This exercise is Problem 2 of Problem Sheet 2, Linear Algebra I, Autumn Semester 2025. Taken from Prof.~Einsiedler's Analysis lecture notes.}
+\exinfo{Problem Sheet 2, Problem 2, after Prof.~Einsiedler's Analysis lecture notes.}
 \exsol{sol:archimedean_intersection}
 \end{exercise}
 
 \subsection{Cartesian Products}
 
-To handle ordered pairs and higher-dimensional structures, we introduce the Cartesian product.
+In a set, the order of the elements does not matter. For the coordinates of a point, it does: $(1, 2)$ and $(2, 1)$ are different points of the plane. An \newterm{ordered pair} $(x, y)$ has a first entry $x$ and a second entry $y$, and two ordered pairs $(x, y)$ and $(x', y')$ are equal if and only if $x = x'$ and $y = y'$.
 
 \begin{definition}[Cartesian Product]
 \label{def:cartesian_product}
-The \newterm{Cartesian product} of two sets $X$ and $Y$ is the set of all ordered pairs $(x, y)$ where $x \in X$ and $y \in Y$:
+The \newterm{Cartesian product} of two sets $X$ and $Y$ is the set of all ordered pairs $(x, y)$ with $x \in X$ and $y \in Y$:
 \[
-X \times Y := \{(x, y) \mid x \in X, y \in Y\}
+X \times Y := \{(x, y) \mid x \in X, \; y \in Y\}.
 \]
 \end{definition}
 
@@ -321,17 +338,15 @@ Let $X = \{1, 2, \text{elephant}\}$ and $Y = \{4, \text{dog}\}$. Then
 \[
 X \times Y = \{(1,4), \, (1,\text{dog}), \, (2,4), \, (2,\text{dog}), \, (\text{elephant},4), \, (\text{elephant},\text{dog})\}.
 \]
-The pairs are \textit{ordered}, and this matters: $(1,4) \in X \times Y$, whereas $(4,1) \notin X \times Y$.
+The order matters: $(1,4)$ is an element of $X \times Y$, but $(4,1)$ is not.
 \end{example}
 
-This construction generalizes to $n$ sets. We denote the $n$-fold product of a set $X$ with itself as $X^n$:
-\[
-X^n := \underbrace{X \times \dots \times X}_{n \text{ times}} = \{(x_1, \dots, x_n) \mid x_i \in X \text{ for } 1 \le i \le n\}
-\]
-The elements of $X^n$ are called $n$-tuples. For example, $X^2 := X \times X$, and $X^3 := X \times X \times X = \{(x_1, x_2, x_3) \mid x_1, x_2, x_3 \in X\}$, and so forth.
-
 \begin{example}[Cartesian Products in the Plane]
-If $X = \mathbb{R}$, then $X^2 = \mathbb{R} \times \mathbb{R} = \mathbb{R}^2$ represents the standard Euclidean plane. If we take $X = [0, 2]$ and $Y = [1, 2]$, then $X \times Y$ represents a rectangle in the plane with corners at $(0,1)$, $(2,1)$, $(0,2)$, and $(2,2)$, as drawn in \cref{fig:cartesian_rectangle}.
+The set $\mathbb{R} \times \mathbb{R}$ is the plane. For the intervals
+\[
+X = [0,2] := \{x \in \mathbb{R} \mid 0 \le x \le 2\} \qquad \text{and} \qquad Y = [1,2] := \{y \in \mathbb{R} \mid 1 \le y \le 2\},
+\]
+the product $X \times Y$ is the rectangle with the corners $(0,1)$, $(2,1)$, $(0,2)$ and $(2,2)$ (\cref{fig:cartesian_rectangle}).
 \end{example}
 
 \begin{figure}[ht!]
@@ -363,21 +378,27 @@ If $X = \mathbb{R}$, then $X^2 = \mathbb{R} \times \mathbb{R} = \mathbb{R}^2$ re
     \draw[gray!70] (0.07,1) -- (-0.07,1) node[left, black, font=\scriptsize] {$1$};
     \draw[gray!70] (0.07,2) -- (-0.07,2) node[left, black, font=\scriptsize] {$2$};
   \end{tikzpicture}
-  \caption{The Cartesian product $X \times Y$ of two intervals in $\mathbb{R}$. A point $(x,y)$ belongs to the product if and only if its first coordinate lies in $X$ and its second coordinate lies in $Y$.}
+  \caption{The Cartesian product $X \times Y$ of the intervals $X = [0,2]$ and $Y = [1,2]$. A point $(x,y)$ belongs to the product if and only if $x \in X$ and $y \in Y$.}
   \label{fig:cartesian_rectangle}
 \end{figure}
+
+The same construction works for $n$ sets $X_1, \dots, X_n$: the product $X_1 \times \dots \times X_n$ is the set of all \newterm[n-tuple@$n$-tuple]{$n$-tuples} $(x_1, \dots, x_n)$ with $x_i \in X_i$ for $1 \le i \le n$. If all sets are equal to $X$, we write
+\[
+X^n := \underbrace{X \times \dots \times X}_{n \text{ times}} = \{(x_1, \dots, x_n) \mid x_i \in X \text{ for } 1 \le i \le n\}.
+\]
+For example, $\mathbb{R}^2$ is the plane and $\mathbb{R}^3$ is three-di\-men\-sional space. The sets $\mathbb{R}^n$ and their relatives are the main examples of vector spaces (\cref{ch:vector_spaces}).
 
 \begin{exercise}[Distributivity of Cartesian Products over Intersections]
 \label{exc:cartesian_product_intersections}
 Let $X, Y$ be sets, let $A, A' \subseteq X$, and let $B, B' \subseteq Y$.
 \begin{enumerate}
-    \item Prove the identity:
+    \item Prove that
     \[
     (A \times B) \cap (A' \times B') = (A \cap A') \times (B \cap B').
     \]
-    \item Convince yourself (for example by drawing a diagram in the plane) that no analogous identity holds for unions of sets, that is, $(A \times B) \cup (A' \times B') \ne (A \cup A') \times (B \cup B')$ in general.
+    \item Show by an example that the corresponding formula for unions is false in general, that is, find sets with $(A \times B) \cup (A' \times B') \ne (A \cup A') \times (B \cup B')$.
 \end{enumerate}
-\exinfo{This exercise is Problem 3 of Problem Sheet 2, Linear Algebra I, Autumn Semester 2025. Taken from Prof.~Einsiedler's Analysis lecture notes.}
+\exinfo{Problem Sheet 2, Problem 3, after Prof.~Einsiedler's Analysis lecture notes.}
 \exsol{sol:cartesian_product_intersections}
 \end{exercise}
 
@@ -385,51 +406,50 @@ Let $X, Y$ be sets, let $A, A' \subseteq X$, and let $B, B' \subseteq Y$.
 
 \begin{definition}[Power Set]
 \label{def:power_set}
-Let $X$ be a set. The \newterm{power set} of $X$, denoted by $\mathcal{P}(X)$ or $2^X$, is the set of all subsets of $X$:
+The \newterm{power set} of a set $X$ is the set of all subsets of $X$. It is denoted by $\mathcal{P}(X)$ or $2^X$:
 \[
-\mathcal{P}(X) := \{Q \mid Q \subseteq X\}
+\mathcal{P}(X) := \{Q \mid Q \subseteq X\}.
 \]
 \end{definition}
 
 \begin{example}[Power Set of a Finite Set]
-For $X = \{1, 2, 3\}$, the power set is:
+The power set of $X = \{1, 2, 3\}$ is
 \[
-\mathcal{P}(X) = \{\emptyset, \{1\}, \{2\}, \{3\}, \{1, 2\}, \{1, 3\}, \{2, 3\}, \{1, 2, 3\}\}
+\mathcal{P}(X) = \bigl\{ \emptyset, \{1\}, \{2\}, \{3\}, \{1, 2\}, \{1, 3\}, \{2, 3\}, \{1, 2, 3\} \bigr\}.
 \]
-Note that $\mathcal{P}(X)$ contains $8$ elements.
+It has $8$ elements. The empty set and the set $X$ itself always belong to the power set of $X$.
 \end{example}
 
 \begin{definition}[Cardinality]
 \label{def:cardinality}
-If $X$ is a finite set, meaning a set with finitely many elements $X = \{x_1, \dots, x_n\}$, we say that the \newterm{cardinality} of $X$ is the number of elements in $X$, denoted by $|X| := n$ or $\text{card}(X) := n$.
+Let $X$ be a finite set, that is, a set with finitely many elements. The number of elements of $X$ is called the \newterm{cardinality} of $X$. It is denoted by $|X|$ or $\text{card}(X)$.
 \end{definition}
+
+The set $\{1,2,3\}$ has $3$ elements, and its power set has $8 = 2^3$ elements. This is no coincidence, and it explains the notation $2^X$.
 
 \begin{exercise}[Cardinality of the Power Set]
 \label{exc:power_set_cardinality}
-Let $A$ be a finite set. Prove by induction that the cardinality of its power set is given by:
+Let $A$ be a finite set. Prove by induction on the number of elements of $A$ that
 \[
-|\mathcal{P}(A)| = 2^{|A|}
+|\mathcal{P}(A)| = 2^{|A|}.
 \]
-\exinfo{This exercise is taken from Prof.~Biran's handwritten lecture notes.}
 \exsol{sol:power_set_cardinality}
 \end{exercise}
 
-\subsection{A Note on the Foundations: Russell's Paradox}
+\subsection{Russell's Paradox}
 
-In the early development of set theory, it was assumed that any property $A(x)$ could define a set (Naive Set Theory). However, Bertrand Russell showed that this leads to a contradiction.
+Does every property describe a set? In the early days of set theory, people took this for granted. In 1901, Bertrand Russell showed that it leads to a contradiction.
 
-Suppose there exists a \qt{set of all sets}, denoted by $S$. We then define a subset $R \subseteq S$ as follows:
+Suppose that there is a set $S$ of all sets. Then $S$ has an unusual property: since $S$ is itself a set, it is one of its own elements, $S \in S$. Most sets, such as $\{1, 2\}$, do not contain themselves. We collect all these sets in
 \[
-R := \{P \in S \mid P \notin P\},
+R := \{P \in S \mid P \notin P\}.
 \]
-that is, $R$ is the set of all sets that do not contain themselves. For example, $S$ itself is a set, so $S \in S$, and therefore $S \notin R$.
-
-Now, we ask: is $R$ an element of itself?
+Now we ask whether $R$ is an element of itself.
 \begin{itemize}
-    \item If $R \in R$, then by the definition of $R$, it must be that $R \notin R$. This is a contradiction.
-    \item If $R \notin R$, then by the definition of $R$, it must be that $R \in R$. This is also a contradiction.
+    \item If $R \in R$, then $R$ satisfies the condition in the definition of $R$, that is, $R \notin R$. This is a contradiction.
+    \item If $R \notin R$, then $R$ is a set that does not contain itself. Therefore, it satisfies the condition in the definition of $R$, that is, $R \in R$. This is also a contradiction.
 \end{itemize}
-The two implications close into the cycle drawn in \cref{fig:russell_cycle}: each of the only two possible answers forces the other one.
+Each of the two possible answers leads to the other one (\cref{fig:russell_cycle}).
 
 \begin{figure}[ht!]
   \centering
@@ -441,74 +461,23 @@ The two implications close into the cycle drawn in \cref{fig:russell_cycle}: eac
     \draw[->, ThemeAccent, thick] (out) to[bend left=28]
       node[below, font=\scriptsize, text=ThemeAccent] {by definition of $R$} (in);
   \end{tikzpicture}
-  \caption{Russell's paradox as a cycle. A statement and its negation imply one another, so neither can be assigned a truth value. The fault lies not in the reasoning but in the assumption that $S$ is a set.}
+  \caption{Russell's paradox: each of the two possible answers forces the other one.}
   \label{fig:russell_cycle}
 \end{figure}
 
 \begin{claim*}
 \label{claim:russell_no_set}
-Neither $S$ nor $R$ can be regarded as a set.
+Neither $S$ nor $R$ is a set.
 \end{claim*}
 
-% Creator: Opus 5
 \begin{proof}
-Both halves are the contradiction just derived, read backwards. If $R$ were a set, then \qt{$R \in R$} would be a mathematical statement in the sense of \cref{def:mathematical_statement}, and so would have exactly one of the truth values T and F; the two bullet points above show that each of them forces the other, so it has neither. Hence, $R$ is not a set. And if $S$ were a set, then $R$ would be one too, being carved out of $S$ by the property $P \notin P$, which is the only step in the construction of $R$ that needs justifying. So, $S$ is not a set either.
-
-Notice which assumption is being discarded. Nothing in the derivation is faulty: what fails is the naive principle that every property defines a set. The axiomatic theories mentioned below replace that principle by one that only allows a property to carve a subset out of a set already known to exist, which is exactly the step that this argument turns against itself.
+If $R$ were a set, then $R \in R$ would be a mathematical statement and therefore either true or false (\cref{def:mathematical_statement}). We have seen that both cases lead to a contradiction. Hence, $R$ is not a set. If $S$ were a set, then $R$ would be a set as well, because we may select the elements with a certain property from a given set. Therefore, $S$ is not a set either.
 \end{proof}
-% Extractor: Gemini 3.1 Pro
 
-This paradox led to the development of Axiomatic Set Theory (e.g., Zermelo-Fraenkel), which places specific restrictions on how sets can be constructed to ensure mathematical consistency.
+For this reason, modern set theory is based on axioms, named after Zermelo and Fraenkel, which say exactly how sets may be formed. For example, we may select from a given set the elements with a certain property, and we may form unions, products and power sets. We may not, however, collect \emph{all} objects with a certain property and call the result a set. All constructions in this book are of the first kind.
 
-% Creator: Opus 5
-\subsection{Solutions to the Exercises}
-\label{sec:solutions_set_theory}
-
-\begin{exercisesolution}[Proof of \cref{exc:power_set_cardinality}]
-\label{sol:power_set_cardinality}
-We induct on $n := |A|$, the cardinality of \cref{def:cardinality}.
-
-\textbf{Base, $n = 0$.} The only set with no elements is $\emptyset$, and its only subset is $\emptyset$ itself: it is one, by the Claim on \cpageref{claim:empty_set_is_subset}, and any other would have to contain an element of $\emptyset$, of which there are none. So, $\mathcal{P}(\emptyset) = \{\emptyset\}$, which has one element, and $2^0 = 1$.
-
-\textbf{Step.} Suppose the claim holds for every set of cardinality $n$, and let $|A| = n+1$. Since $n + 1 \ge 1$ we may pick an element $a \in A$; put $A' := A \setminus \{a\}$, so that $|A'| = n$. Split the subsets of $A$ according to whether they contain $a$:
-\[
-    \mathcal{P}(A) = \underbrace{\{Q \subseteq A \mid a \notin Q\}}_{=: \, \mathcal{Q}_0} \; \cup \; \underbrace{\{Q \subseteq A \mid a \in Q\}}_{=: \, \mathcal{Q}_1},
-\]
-and this union is disjoint, since no $Q$ can both contain $a$ and not contain it.
-
-A subset of $A$ avoiding $a$ is precisely a subset of $A'$, so $\mathcal{Q}_0 = \mathcal{P}(A')$ and $|\mathcal{Q}_0| = 2^n$ by the induction hypothesis. For $\mathcal{Q}_1$, the assignment
-\[
-    \mathcal{P}(A') \longrightarrow \mathcal{Q}_1, \qquad Q' \longmapsto Q' \cup \{a\},
-\]
-is a bijection: it lands in $\mathcal{Q}_1$; it is injective, because removing $a$ again recovers $Q'$; and it is surjective, because any $Q \in \mathcal{Q}_1$ is the image of $Q \setminus \{a\} \subseteq A'$. Hence, $|\mathcal{Q}_1| = |\mathcal{P}(A')| = 2^n$ as well.
-
-Adding the two disjoint parts,
-\[
-    |\mathcal{P}(A)| = 2^n + 2^n = 2^{n+1} = 2^{|A|},
-\]
-which completes the induction.
-
-The example above is the case $n = 3$: the eight subsets of $\{1,2,3\}$ split into the four that avoid $3$, which are the subsets of $\{1,2\}$, and the four obtained from those by adjoining $3$. This is also where the alternative notation $2^X$ for the power set comes from.
-\end{exercisesolution}
-
-\begin{ainote}
-A linear algebra course opens with set theory not because the theory is needed in
-any depth, but because three of its constructions are the raw material of
-everything after. The Cartesian product of \cref{def:cartesian_product} is what
-makes $K^n$ an object at all, and later the domain of a bilinear form
-$B \colon V \times V \to K$. The subset relation of \cref{def:subset} becomes the
-linear subspace, the most-used notion in the book, and with it the two-inclusion
-proof pattern that recurs on almost every page. The family union and intersection
-of \cref{def:family_union_intersection} are what let the span of an arbitrary set
-be defined as an intersection of subspaces in ch. 8, where the index family is
-genuinely infinite.
-
-Russell's paradox at the end is not a curiosity either. It is why every
-construction here carves a new object out of one already known to exist, rather
-than collecting everything with a given property. \qt{The set of all vector
-spaces} is not available, which is why the isomorphism results of chs. 15 and 18
-are always stated between two given spaces.
-\end{ainote}
+\begin{lookback}
+Sets are the language of this book. A vector space will be a set, its subspaces will be subsets, and the most important example $K^n$ is a Cartesian product (\cref{def:cartesian_product}). Two sets are equal if each of them is a subset of the other, and many proofs show these two inclusions. Intersections of infinitely many sets return in the definition of the span (\cref{ch:span}). So far, however, our sets stand side by side without any connection. The connections are the maps of the next chapter.
+\end{lookback}
 
 \input{content/03-set-theory-solutions.tex}
-

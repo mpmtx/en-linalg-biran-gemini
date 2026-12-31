@@ -1,117 +1,66 @@
 \renewcommand{\thetheorem}{6.\arabic{theorem}}
 \setcounter{theorem}{0}
 \setcounter{chapter}{5}
-% ---------------------------------------------------------------------------
-% Provenance of the prose in this file.
-%   % Extractor: <model>   the block below was transcribed from Prof. Biran's
-%                          handwritten notes by that model
-%   % Creator:   <model>   the block below was written by that model and has no
-%                          counterpart in the notes
-% A tag holds until the next tag.
-%
-% This chapter was written before the convention existed, so the prose carries
-% no tags except on the blocks added by later passes. Untagged prose is the
-% original transcription; the AI-Notes at the end record which figures and
-% expansions are the transcript's rather than the notes'.
-% ---------------------------------------------------------------------------
+\chapter{Systems of Linear Equations}\label{ch:linear_systems}
 
-\chapter{Systems of Linear Equations}
+In a \emph{linear equation} such as $2x + 3y = 5$, the unknowns are multiplied by constants and then added, and nothing else happens to them. Many questions lead to several linear equations that have to hold at the same time. Linear algebra grew out of the wish to understand such systems.
 
-\subsection{Fields (Körper)}
+In this chapter, we learn a method that solves every system of linear equations, over every field. We replace the system step by step by a simpler one with the same solutions, until we can read off the solutions. The method is called \emph{Gaussian elimination}. It works with the coefficients only, so we will write them into a rectangular table, a \emph{matrix}, and calculate with its rows.
 
-Before we solve systems of linear equations, we must fix the algebraic structure over which these equations are built. Throughout this course, we will work over a base \newterm{field} (in German: \qt{Körper}), usually denoted by $K$.
+Throughout the chapter, $K$ is a field (\cref{def:field}).
 
-A field is a set equipped with two operations (addition $+$ and multiplication $\cdot$) satisfying the ten axioms \textbf{(K1)}--\textbf{(K10)} of \cref{def:field}: commutativity, associativity and distributivity, together with the existence of the identities $0$ and $1$ and of additive and multiplicative inverses. We briefly recall the examples we will use most often.
+\subsection{A First Example}
 
-\begin{example}[Common Fields]
+We look for all real numbers $x$, $y$ and $z$ that satisfy the following two equations. We call them $R_1$ and $R_2$.
+\[
+\begin{linsys}{3}
+x & + & 3y & + & 4z & = & -1 \\
+2x & - & y & + & z & = & 5
+\end{linsys}
+\]
+We simplify the system by removing unknowns from the equations. First, we subtract twice the first equation from the second one, so that $x$ disappears there. We denote this step by $R_2 - 2 \cdot R_1 \to R_2$. It gives
+\[
+\begin{linsys}{3}
+x & + & 3y & + & 4z & = & -1 \\
+& - & 7y & - & 7z & = & 7
+\end{linsys}
+\]
+Next, we multiply the second equation by $-\frac{1}{7}$, that is, we perform the step $-\frac{1}{7} \cdot R_2 \to R_2$:
+\[
+\begin{linsys}{3}
+x & + & 3y & + & 4z & = & -1 \\
+& & y & + & z & = & -1
+\end{linsys}
+\]
+Finally, we use the second equation to remove $y$ from the first one. This is the step $R_1 - 3 \cdot R_2 \to R_1$:
+\[
+\begin{linsys}{3}
+x & & & + & z & = & 2 \\
+& & y & + & z & = & -1
+\end{linsys}
+\]
+Each of these steps can be undone by a similar step, so all four systems have the same solutions. We will prove this in \cref{thm:ero_preserve_solutions}. The last system is easy to solve: we can choose $z$ freely, and then the two equations determine $x$ and $y$. If $z = c$, then $x = 2 - c$ and $y = -1 - c$. Hence, the set of solutions is
+\begin{equation} \label{eq:motivating_solution_set}
+L = \{(2 - c, \, -1 - c, \, c) \mid c \in \mathbb{R}\}.
+\end{equation}
+For every real number $c$, we obtain one solution. This has a geometric meaning. An equation such as $x + 3y + 4z = -1$ describes a plane in space. The solutions of both equations are the points in which the two planes meet, and these points form a line, as in \cref{fig:two_planes}.
+
+\begin{example}[Adding a Third Equation]
+We add a third equation to the two equations above and insert the solutions \eqref{eq:motivating_solution_set} into it. Three different things can happen.
 \begin{itemize}
-    \item $\mathbb{Q} = \left\{a \mid a = \frac{m}{n}, \; m, n \in \mathbb{Z}, \, n \ne 0\right\}$ (the rational numbers)
-    \item $\mathbb{R}$ (the real numbers)
-    \item $\mathbb{C} = \{z \mid z = a + i \cdot b, \; a, b \in \mathbb{R}\}$, where $i \cdot i = -1$ (the complex numbers)
+    \item \textbf{Exactly one solution.} For $3x + 2y + z = 0$, we obtain
+    \[
+    3(2 - c) + 2(-1 - c) + c = 4 - 4c = 0,
+    \]
+    so $c = 1$. The only solution of the three equations is $(1, -2, 1)$.
+    \item \textbf{No solution.} For $3x + 2y + 5z = 0$, we obtain
+    \[
+    3(2 - c) + 2(-1 - c) + 5c = 4 = 0,
+    \]
+    which is false for every $c$. The three equations contradict each other.
+    \item \textbf{Infinitely many solutions.} For $3x + 2y + 5z = 4$, the same calculation gives $4 = 4$, which is true for every $c$. The third equation is the sum of the first two, so it does not tell us anything new.
 \end{itemize}
 \end{example}
-
-\begin{example}[Finite Fields]
-Fields do not have to be infinite. We will frequently use finite fields, where arithmetic is performed modulo a prime number.
-\begin{enumerate}
-    \item $\mathbb{F}_2 = \{0, 1\}$. Operations are done modulo $2$:
-    \[
-    \begin{array}{c|cc}
-    + & 0 & 1 \\
-    \hline
-    0 & 0 & 1 \\
-    1 & 1 & 0
-    \end{array}
-    \qquad\qquad
-    \begin{array}{c|cc}
-    \cdot & 0 & 1 \\
-    \hline
-    0 & 0 & 0 \\
-    1 & 0 & 1
-    \end{array}
-    \]
-    \item $\mathbb{F}_3 = \{0, 1, 2\}$. Operations are done modulo $3$:
-    \[
-    \begin{array}{c|ccc}
-    + & 0 & 1 & 2 \\
-    \hline
-    0 & 0 & 1 & 2 \\
-    1 & 1 & 2 & 0 \\
-    2 & 2 & 0 & 1
-    \end{array}
-    \qquad\qquad
-    \begin{array}{c|ccc}
-    \cdot & 0 & 1 & 2 \\
-    \hline
-    0 & 0 & 0 & 0 \\
-    1 & 0 & 1 & 2 \\
-    2 & 0 & 2 & 1
-    \end{array}
-    \]
-\end{enumerate}
-\end{example}
-
-\subsection{A Motivating Example}
-
-Let us solve a small system of linear equations over $\mathbb{R}$ by elimination:
-\begin{equation*}
-\begin{cases}
-R_1: \quad x + 3y + 4z = -1 \\
-R_2: \quad 2x - \phantom{3}y + \phantom{4}z = \phantom{-}5
-\end{cases}
-\end{equation*}
-
-We operate on the equations so as to eliminate variables one at a time. First, we remove $x$ from the second equation by $R_2 - 2 \cdot R_1 \to R_2$:
-\begin{equation*}
-\begin{cases}
-x + 3y + 4z = -1 \\
-\phantom{x} \; -7y - 7z = \phantom{-}7
-\end{cases}
-\end{equation*}
-Next, we normalise the second equation by $-\frac{1}{7} \cdot R_2 \to R_2$:
-\begin{equation*}
-\begin{cases}
-x + 3y + 4z = -1 \\
-\phantom{x + 3}y + \phantom{4}z = -1
-\end{cases}
-\end{equation*}
-Finally, instead of substituting backwards, we eliminate $y$ \emph{upwards} as well, using $R_1 - 3 \cdot R_2 \to R_1$:
-\begin{equation*}
-\begin{cases}
-x \phantom{{}+ 3y} + \phantom{4}z = \phantom{-}2 \\
-\phantom{x + 3}y + \phantom{4}z = -1
-\end{cases}
-\end{equation*}
-
-The system is now solved as far as it can be. There are three unknowns but only two equations, so one unknown remains free: let $z := c \in \mathbb{R}$ be an arbitrary real number. Then
-\[
-y = -1 - c, \qquad x = 2 - c,
-\]
-and the set of solutions is
-\begin{equation} \label{eq:motivating_solution_set}
-\{(x, y, z) \mid x = 2 - c, \; y = -1 - c, \; z = c, \; c \in \mathbb{R}\}.
-\end{equation}
-This is not a single point but an entire one-parameter family, geometrically, the line in which the two planes $x + 3y + 4z = -1$ and $2x - y + z = 5$ intersect, as sketched in \cref{fig:two_planes}.
 
 \begin{figure}[ht!]
   \centering
@@ -135,27 +84,44 @@ This is not a single point but an entire one-parameter family, geometrically, th
     \node[ThemeSecondary!75!black, anchor=south east] at (-4.6,1.5) {$R_1$};
     \node[ThemeGreen!62!black, anchor=south west] at (4.9,1.1) {$R_2$};
   \end{tikzpicture}
-  \caption{Schematic picture of the motivating example. Each equation cuts out a
-  plane in $\mathbb{R}^3$, and the solution set $L$ of the system is the line in
-  which the two planes meet, one free parameter $c$, exactly as
-  \eqref{eq:motivating_solution_set} records. Imposing a third independent
-  equation adds a third plane, which meets $L$ in a single point.}
+  \caption{The equations $R_1$ and $R_2$ describe two planes, and the solutions of the system are the points of the line $L$ in which the planes meet. A third equation can single out one point of this line.}
   \label{fig:two_planes}
 \end{figure}
 
-\begin{example}[One more equation removes the freedom]
-Suppose we append a third equation $R_3: 3x + 2y + z = 0$ to the system above. Substituting the parametrised solution \eqref{eq:motivating_solution_set} into it gives
-\[
-3(2 - c) + 2(-1 - c) + c = 4 - 4c = 0,
-\]
-so that $c = 1$ is forced. The freedom collapses and the system now has the unique solution
-\[
-(x, y, z) = (1, -2, 1),
-\]
-which is exactly the member of the family \eqref{eq:motivating_solution_set} with $c = 1$. A system may therefore have no solution, exactly one solution, or infinitely many; deciding which of these occurs is one of the goals of this chapter.
-\end{example}
+With two unknowns, we can draw the three cases in the plane, see \cref{fig:two_lines}.
+
+\begin{figure}[ht!]
+  \centering
+  \begin{tikzpicture}[scale=0.62, font=\small, >=Stealth]
+    \foreach \k/\t in {0/one solution, 1/no solution, 2/infinitely many solutions} {
+      \begin{scope}[shift={(6.8*\k,0)}]
+        \draw[->, gray] (-0.8,0) -- (4.1,0) node[right, black] {$x$};
+        \draw[->, gray] (0,-1.2) -- (0,3.9) node[above, black] {$y$};
+        \node[anchor=base] at (1.6,-2.2) {\t};
+      \end{scope}
+    }
+    % x + y = 3 and x - y = 1
+    \draw[very thick, ThemeSecondary] (-0.6,3.6) -- (3.9,-0.9);
+    \draw[very thick, ThemeGreen] (-0.1,-1.1) -- (4,3);
+    \fill[ThemeAccent] (2,1) circle (3.2pt);
+    % x + y = 3 and x + y = 1
+    \begin{scope}[shift={(6.8,0)}]
+      \draw[very thick, ThemeSecondary] (-0.6,3.6) -- (3.9,-0.9);
+      \draw[very thick, ThemeGreen] (-0.7,1.7) -- (2,-1);
+    \end{scope}
+    % x + y = 3 and 2x + 2y = 6
+    \begin{scope}[shift={(13.6,0)}]
+      \draw[very thick, ThemeSecondary] (-0.6,3.6) -- (3.9,-0.9);
+      \draw[very thick, ThemeGreen, dash pattern=on 5pt off 5pt] (-0.6,3.6) -- (3.9,-0.9);
+    \end{scope}
+  \end{tikzpicture}
+  \caption{A linear equation in two unknowns describes a line in the plane. Two lines can meet in one point, for example $x + y = 3$ and $x - y = 1$. They can be parallel, for example $x + y = 3$ and $x + y = 1$. And they can be equal, for example $x + y = 3$ and $2x + 2y = 6$.}
+  \label{fig:two_lines}
+\end{figure}
 
 \subsection{General Systems of Linear Equations}
+
+For the general case, we number the unknowns and call them $x_1, \dots, x_n$ instead of $x$, $y$ and $z$. We also call them \emph{variables}.
 
 \begin{definition}[Linear Equation]
 \label{def:linear_equation}
@@ -182,13 +148,17 @@ a_{2,1}x_1 + a_{2,2}x_2 + \dots + a_{2,n}x_n = b_2 \\
 a_{m,1}x_1 + a_{m,2}x_2 + \dots + a_{m,n}x_n = b_m
 \end{cases}
 \end{equation}
-with $a_{i,j} \in K$ for $1 \le i \le m$, $1 \le j \le n$, and $b_i \in K$ for $1 \le i \le m$. Here $i$ is the row index and $j$ is the column index.
+with coefficients $a_{i,j} \in K$ and constants $b_i \in K$ for $1 \le i \le m$ and $1 \le j \le n$.
 \end{definition}
+
+The first index $i$ of a coefficient $a_{i,j}$ is the number of the equation, and the second index $j$ is the number of the variable.
 
 \begin{definition}[Solution]
 \label{def:solution}
-A \newterm{solution} of the system is a tuple of scalars $s_1, \dots, s_n \in K$ that satisfies all $m$ equations simultaneously when we substitute $x_j = s_j$.
+A \newterm{solution} of the system is a tuple $(s_1, \dots, s_n) \in K^n$ such that all $m$ equations hold if we substitute $x_1 = s_1$, \dots, $x_n = s_n$.
 \end{definition}
+
+If all constants $b_1, \dots, b_m$ are zero, then the system is called \newterm[homogeneous system]{homogeneous}. A homogeneous system always has at least one solution, the \newterm{trivial solution} $(0, \dots, 0)$.
 
 \begin{definition}[Equivalence of Systems]
 \label{def:equivalent_systems}
@@ -197,47 +167,52 @@ Two systems of linear equations in the same variables are called \newterm[equiva
 
 \subsection{Matrices}
 
-To study systems of linear equations systematically, we strip away the variables and isolate the coefficients into a rectangular array.
+The names of the variables are not important for a system of linear equations. All information lies in the coefficients $a_{i,j}$ and the constants $b_i$. We therefore write the coefficients into a rectangular table.
 
 \begin{definition}[Matrix]
 \label{def:matrix}
-An $m \times n$ \newterm{matrix} over $K$ is a rectangular array consisting of $m \cdot n$ elements of $K$, arranged in $m$ rows and $n$ columns.
+An $m \times n$ \newterm{matrix} over $K$ is a rectangular table of $m \cdot n$ elements of $K$, arranged in $m$ rows and $n$ columns. The elements are called the \newterm[entry of a matrix]{entries} of the matrix.
 \end{definition}
 
 \begin{notation}
-We denote a matrix $A$ by its entries,
+We denote the entry of a matrix $A$ in row $i$ and column $j$ by $a_{i,j}$ or $a_{ij}$ and write
 \[
-A = (a_{i,j})_{1 \le i \le m, \, 1 \le j \le n} \quad \text{or simply} \quad (a_{ij}),
+A = (a_{ij})_{1 \le i \le m, \, 1 \le j \le n} =
+\begin{pmatrix}
+a_{11} & a_{12} & \dots & a_{1n} \\
+a_{21} & a_{22} & \dots & a_{2n} \\
+\vdots & \vdots & \ddots & \vdots \\
+a_{m1} & a_{m2} & \dots & a_{mn}
+\end{pmatrix}
 \]
-where $i$ denotes the row index and $j$ the column index.
+or simply $A = (a_{ij})$. The row index always comes first. The set of all $m \times n$ matrices over $K$ is denoted by $\M_{m \times n}(K)$.
 \end{notation}
-
-We define the set of all such matrices as
-\begin{equation*}
-    \M_{m \times n}(K) := \text{the set of all } m \times n \text{ matrices over } K.
-\end{equation*}
 
 \begin{definition}[Row and Column Vectors]
 \label{def:row_and_column_vectors}
-Special cases of matrices occur when one of the dimensions is $1$:
+Matrices with only one column or only one row have special names.
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item An $n \times 1$ matrix is called a \newterm{column vector}. The set of all column vectors of length $n$ is denoted by $K^n := \M_{n \times 1}(K)$:
+    \item An $n \times 1$ matrix is called a \newterm{column vector}. The set of all column vectors with $n$ entries is denoted by $K^n := \M_{n \times 1}(K)$:
     \[
     \begin{pmatrix} x_1 \\ x_2 \\ \vdots \\ x_n \end{pmatrix} \in K^n.
     \]
-    \item A $1 \times n$ matrix is called a \newterm{row vector}. The set of all row vectors of length $n$ is denoted by $K_{\text{row}}^n := \M_{1 \times n}(K)$:
+    \item A $1 \times n$ matrix is called a \newterm{row vector}. The set of all row vectors with $n$ entries is denoted by $K_{\text{row}}^n := \M_{1 \times n}(K)$:
     \[
     (x_1, x_2, \dots, x_n) \in K_{\text{row}}^n.
     \]
 \end{enumerate}
 \end{definition}
 
+In \cref{ch:set_theory}, we wrote $K^n$ for the set of all tuples $(x_1, \dots, x_n)$ of elements of $K$. A tuple and a column vector with the same entries contain the same information, so we use the notation $K^n$ for both. When we multiply a vector by a matrix, we always write it as a column.
+
 \subsection{Matrix-Vector Multiplication}
+
+On the left-hand side of the linear equation $a_1 x_1 + \dots + a_n x_n = b$, the first coefficient is multiplied by the first variable, the second coefficient by the second variable and so on, and the products are added. We now do this with every row of a matrix.
 
 \begin{definition}[Matrix-Vector Multiplication]
 \label{def:matrix_vector_multiplication}
 \defterm{matrix-vector multiplication}
-Let $A \in \M_{m \times n}(K)$ and $x \in K^n$. We define the product $A \cdot x$ to be the column vector in $K^m$ obtained by pairing each row of $A$ with the vector $x$:
+Let $A \in \M_{m \times n}(K)$ and $x \in K^n$. The product $A \cdot x$ is the column vector in $K^m$ that we obtain if we multiply each row of $A$ by the vector $x$ in this way:
 \[
 \begin{pmatrix}
 a_{1,1} & a_{1,2} & \dots & a_{1,n} \\
@@ -256,93 +231,92 @@ a_{m,1}x_1 + \dots + a_{m,n}x_n
 \]
 \end{definition}
 
-With this notation, the whole system \eqref{eq:general_system} collapses into a single matrix equation. We write
+The product is only defined if $A$ has as many columns as $x$ has entries. With this notation, we can write the whole system \eqref{eq:general_system} as a single equation:
 \begin{equation} \label{eq:matrix_equation}
-(S): \quad A x = b,
+(S): \quad A x = b.
 \end{equation}
-where $A \in \M_{m \times n}(K)$ is the \newterm{coefficient matrix}, $x \in K^n$ is the vector of variables, and $b \in K^m$ is the \newterm{constant vector}.
+Here $A \in \M_{m \times n}(K)$ is the \newterm{coefficient matrix}, $x \in K^n$ is the vector of the variables, and $b \in K^m$ is the \newterm{constant vector}.
 
 \begin{notation}
 \label{not:solution_set}
-For a system $(S)$ as in \eqref{eq:matrix_equation} we write
+For a system $(S)$ as in \eqref{eq:matrix_equation}, we write
 \[
-L(S) := \{(x_1, \dots, x_n) \mid x_i \in K, \; A x = b\} \subseteq K^n
+L(S) := \{x \in K^n \mid A x = b\}
 \]
-for its \newterm{set of solutions}. Two systems $(S)$ and $(S')$ in the same variables are equivalent (\cref{def:equivalent_systems}) precisely when $L(S) = L(S')$.
+for its \newterm{set of solutions}. Two systems $(S)$ and $(S')$ in the same variables are equivalent if and only if $L(S) = L(S')$.
 \end{notation}
 
-\begin{example}[The motivating example in matrix form]
-The system of the previous section can be rewritten first with indexed variables and then as a matrix equation:
+\begin{example}[The First Example in Matrix Form]
+The system at the beginning of this chapter has the matrix form
 \[
-\begin{cases}
-x + 3y + 4z = -1 \\
-2x - y + z = 5
-\end{cases}
-\iff
-\begin{cases}
-x_1 + 3x_2 + 4x_3 = -1 \\
-2x_1 - x_2 + x_3 = 5
-\end{cases}
-\iff
-\underbrace{\begin{pmatrix} 1 & 3 & 4 \\ 2 & -1 & 1 \end{pmatrix}}_{2 \times 3}
-\underbrace{\begin{pmatrix} x_1 \\ x_2 \\ x_3 \end{pmatrix}}_{3 \times 1}
-=
-\underbrace{\begin{pmatrix} -1 \\ 5 \end{pmatrix}}_{2 \times 1}.
+\begin{pmatrix} 1 & 3 & 4 \\ 2 & -1 & 1 \end{pmatrix}
+\begin{pmatrix} x \\ y \\ z \end{pmatrix}
+= \begin{pmatrix} -1 \\ 5 \end{pmatrix}.
+\]
+For the solution $(1, -2, 1)$, we can now check both equations at once:
+\[
+\begin{pmatrix} 1 & 3 & 4 \\ 2 & -1 & 1 \end{pmatrix}
+\begin{pmatrix} 1 \\ -2 \\ 1 \end{pmatrix}
+= \begin{pmatrix} 1 \cdot 1 + 3 \cdot (-2) + 4 \cdot 1 \\ 2 \cdot 1 + (-1) \cdot (-2) + 1 \cdot 1 \end{pmatrix}
+= \begin{pmatrix} -1 \\ 5 \end{pmatrix}.
 \]
 \end{example}
 
-\begin{goals}[Structure and Analysis of the Solution Set]
-\label{goals:solution_set}
-Our aim for the rest of this chapter is to study the set of solutions $L(S)$ of a system $A x = b$:
+For a system $(S)$ of linear equations, we ask three questions.
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item Does the system have a solution at all, and if so, how many?
-    \item How do we find \emph{all} of the solutions, systematically?
-    \item Does $L(S)$ carry a structure of its own?
+    \item Does the system have solutions, and if so, how many?
+    \item How can we find \emph{all} solutions in a systematic way?
+    \item Does the set $L(S)$ have a structure?
 \end{enumerate}
-\end{goals}
+The rest of this chapter answers the first two questions. The third question leads us to the notion of a vector space, which we introduce in \cref{ch:vector_spaces}.
 
 \subsection{Elementary Row Operations}
 
+In the first example, we only changed the coefficients and the constants, and we copied the letters $x$, $y$ and $z$ from one system to the next. The following notation saves this work.
+
 \begin{notation}
 \label{not:augmented_matrix}
-We do not need to write down the unknowns $x_1, \dots, x_n$ at every step: the coefficient matrix $A$ and the constant vector $b$ already carry all the information. We therefore record the system as its \newterm{augmented matrix} (or \newterm{extended matrix})
+The \newterm{augmented matrix} (or \newterm{extended matrix}) of the system $A x = b$ is the matrix
 \[
 (A \mid b) \in \M_{m \times (n+1)}(K),
 \]
-obtained by appending $b$ to $A$ as an extra column.
+which we obtain from $A$ if we add $b$ as a further column. We separate this column by a vertical line.
 \end{notation}
 
-\begin{example}[An augmented matrix]
+\begin{example}[An Augmented Matrix]
 The system
 \[
-\begin{cases}
-2x_1 - \phantom{1}x_2 + 3x_3 + 2x_4 = 0 \\
-\phantom{2}x_1 + 4x_2 \phantom{{}+ 3x_3} - \phantom{2}x_4 = 3 \\
-2x_1 + 6x_2 - \phantom{3}x_3 + 5x_4 = 9
-\end{cases}
+\begin{linsys}{4}
+2x_1 & - & x_2 & + & 3x_3 & + & 2x_4 & = & 0 \\
+x_1 & + & 4x_2 & & & - & x_4 & = & 3 \\
+2x_1 & + & 6x_2 & - & x_3 & + & 5x_4 & = & 9
+\end{linsys}
 \qquad \text{has the augmented matrix} \qquad
-\begin{pmatrix}
-2 & -1 & 3 & 2 & \big| & 0 \\
-1 & 4 & 0 & -1 & \big| & 3 \\
-2 & 6 & -1 & 5 & \big| & 9
-\end{pmatrix}.
+\begin{augmatrix}{4}{1}
+2 & -1 & 3 & 2 & 0 \\
+1 & 4 & 0 & -1 & 3 \\
+2 & 6 & -1 & 5 & 9
+\end{augmatrix}.
 \]
+In the second row, the entry $0$ stands for the variable $x_3$, which does not occur in the second equation.
 \end{example}
 
-The three operations below act on the equations of a system, and equally on the rows of its augmented matrix.
+In the first example, every step changed one equation, that is, one row of the augmented matrix. We now list the steps that we allow.
 
 \begin{definition}[Elementary Row Operations]
 \label{def:elementary_row_operations}
-Let $R_i$ denote the $i$-th equation of a system, equivalently the $i$-th row of its augmented matrix. The three \newterm{elementary row operations} (EROs) are:
+Let $R_i$ denote the $i$-th equation of a system, or equivalently the $i$-th row of its augmented matrix. The three \newterm{elementary row operations} are the following.
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item \textbf{Type 1 (scaling).} Choose $\lambda \in K \setminus \{0\}$ and multiply row $i$ by $\lambda$. \\
+    \item \textbf{Type 1 (scaling).} Multiply row $i$ by a scalar $\lambda \in K$ with $\lambda \ne 0$. \\
     Notation: $\lambda \cdot R_i \to R_i$.
-    \item \textbf{Type 2 (addition).} Choose $\lambda \in K$ and $1 \le i, j \le m$ with $i \ne j$, and replace row $j$ by row $j$ \emph{plus} $\lambda$ times row $i$. \\
+    \item \textbf{Type 2 (addition).} Add $\lambda$ times row $i$ to row $j$, where $\lambda \in K$ and $i \ne j$. \\
     Notation: $R_j + \lambda \cdot R_i \to R_j$.
-    \item \textbf{Type 3 (interchange).} Swap row $i$ and row $j$. \\
+    \item \textbf{Type 3 (interchange).} Interchange row $i$ and row $j$. \\
     Notation: $R_i \leftrightarrow R_j$.
 \end{enumerate}
 \end{definition}
+
+In this notation, the row behind the arrow is the one that changes. For example, the operation $R_2 - 2 \cdot R_1 \to R_2$ changes only the second row.
 
 \begin{definition}[Row Equivalence]
 \label{def:row_equivalence}
@@ -351,6 +325,8 @@ Let $C$ and $C'$ be $r \times s$ matrices with entries in $K$. We say that $C'$ 
 C = C_0 \longrightarrow C_1 \longrightarrow \dots \longrightarrow C_k = C'.
 \]
 \end{definition}
+
+Now we can prove what we used in the first example.
 
 \begin{theorem}[Row Operations Preserve the Solution Set]
 \label{thm:ero_preserve_solutions}
@@ -361,91 +337,58 @@ L(S') = L(S).
 \end{theorem}
 
 \begin{proof}
-We begin with three claims.
-
-\begin{claim*}[Claim 1, One Operation Gives One Inclusion]
-\label{claim:ero_one_inclusion}
-If $(S')$ is obtained from $(S)$ by one elementary row operation, then $L(S) \subseteq L(S')$.
-\end{claim*}
-
-\emph{Proof of Claim 1.} Let $(x_1, \dots, x_n) \in L(S)$. We must show that $(x_1, \dots, x_n) \in L(S')$. We treat the three types separately.
-
-\textbf{(a)} Operation $\lambda \cdot R_i \to R_i$ with $\lambda \ne 0$. All equations of $(S')$ coincide with those of $(S)$ except for equation $i$, which changes as
-\[
-a_{i,1}x_1 + \dots + a_{i,n}x_n = b_i
-\qquad \longrightarrow \qquad
-\lambda a_{i,1}x_1 + \dots + \lambda a_{i,n}x_n = \lambda b_i.
-\]
-If $(x_1, \dots, x_n)$ satisfies the left equation, then multiplying both sides by $\lambda$ shows that it satisfies the right one as well.
-
-\textbf{(b)} Operation $R_j + \lambda \cdot R_i \to R_j$. Again all equations of $(S)$ and $(S')$ coincide except for equation $j$:
-\begin{align*}
-\text{row } j \text{ in } (S): \quad & a_{j,1}x_1 + \dots + a_{j,n}x_n = b_j \\
-\longrightarrow \qquad \text{row } j \text{ in } (S'): \quad & \bigl(a_{j,1} + \lambda a_{i,1}\bigr)x_1 + \dots + \bigl(a_{j,n} + \lambda a_{i,n}\bigr)x_n = b_j + \lambda b_i
-\end{align*}
-If $(x_1, \dots, x_n)$ satisfies rows $i$ and $j$ of $(S)$, then adding $\lambda$ times the $i$-th equation to the $j$-th shows that it satisfies row $j$ of $(S')$ too.
-
-\textbf{(c)} Operation $R_i \leftrightarrow R_j$. Here we clearly have
-\[
-(x_1, \dots, x_n) \in L(S) \implies (x_1, \dots, x_n) \in L(S'),
-\]
-because the order in which the equations of a system are listed has no effect whatsoever on its set of solutions.
-
-This concludes the proof of Claim 1. \hfill $\diamond$
-
-\begin{claim*}[Claim 2, Every Operation is Reversible]
-\label{claim:ero_reversible}
-If $(S')$ is obtained from $(S)$ by one elementary row operation, then $(S)$ can be obtained from $(S')$ by one elementary row operation.
-\end{claim*}
-
-\emph{Proof of Claim 2.} There are three cases, and in each of them we exhibit the inverse operation explicitly:
+\textbf{Step 1: a single operation keeps all solutions.} Suppose that $(S')$ is obtained from $(S)$ by a single elementary row operation. We show that $L(S) \subseteq L(S')$. Let $(x_1, \dots, x_n) \in L(S)$. We have to check that $(x_1, \dots, x_n)$ satisfies all equations of $(S')$.
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item If $(S) \xrightarrow{\;\lambda \cdot R_i \to R_i\;} (S')$ with $\lambda \ne 0$, then $(S') \xrightarrow{\;\frac{1}{\lambda} \cdot R_i \to R_i\;} (S)$.
-    \item If $(S) \xrightarrow{\;R_j + \lambda \cdot R_i \to R_j\;} (S')$ with $i \ne j$, then $(S') \xrightarrow{\;R_j - \lambda \cdot R_i \to R_j\;} (S)$.
-    \item If $(S) \xrightarrow{\;R_i \leftrightarrow R_j\;} (S')$, then $(S') \xrightarrow{\;R_i \leftrightarrow R_j\;} (S)$: an interchange is its own inverse.
+    \item The operation $\lambda \cdot R_i \to R_i$ changes only equation $i$. The new equation is
+    \[
+    \lambda a_{i,1} x_1 + \dots + \lambda a_{i,n} x_n = \lambda b_i.
+    \]
+    It is the old equation $i$, multiplied by $\lambda$ on both sides, so it holds.
+    \item The operation $R_j + \lambda \cdot R_i \to R_j$ changes only equation $j$. The new equation is
+    \[
+    (a_{j,1} + \lambda a_{i,1}) x_1 + \dots + (a_{j,n} + \lambda a_{i,n}) x_n = b_j + \lambda b_i.
+    \]
+    It is the sum of the old equation $j$ and $\lambda$ times equation $i$. Both of them hold for $(x_1, \dots, x_n)$, so their sum holds too.
+    \item The operation $R_i \leftrightarrow R_j$ only changes the order of the equations.
 \end{enumerate}
-Note that case \textbf{(a)} is where the restriction $\lambda \ne 0$ in \cref{def:elementary_row_operations} earns its keep: without it, $\frac{1}{\lambda}$ would not exist and the operation would not be reversible. This concludes the proof of Claim 2. \hfill $\diamond$
 
-\begin{claim*}[Claim 3, One Operation Preserves the Solution Set]
-\label{claim:ero_equality}
-If $(S')$ is obtained from $(S)$ by one elementary row operation, then $L(S) = L(S')$.
-\end{claim*}
+\textbf{Step 2: every operation can be undone.} Suppose again that $(S')$ is obtained from $(S)$ by a single elementary row operation. Then $(S)$ is also obtained from $(S')$ by a single elementary row operation:
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item $\lambda \cdot R_i \to R_i$ is undone by $\frac{1}{\lambda} \cdot R_i \to R_i$. This is the reason why we do not allow $\lambda = 0$.
+    \item $R_j + \lambda \cdot R_i \to R_j$ is undone by $R_j - \lambda \cdot R_i \to R_j$. Since $i \ne j$, row $i$ has not changed in the meantime, and we subtract exactly what we added.
+    \item $R_i \leftrightarrow R_j$ is undone by the same operation.
+\end{enumerate}
 
-\emph{Proof of Claim 3.} By Claim 1, we have $L(S) \subseteq L(S')$. By Claim 2, $(S)$ is obtained from $(S')$ by one elementary row operation, and hence Claim 1 applies again with the roles of $(S)$ and $(S')$ reversed, giving $L(S') \subseteq L(S)$. The two inclusions together give equality. This concludes the proof of Claim 3. \hfill $\diamond$
-
-We are now in a position to prove the theorem. By assumption, there is a finite sequence of elementary row operations
+\textbf{Step 3: conclusion.} Let $(S')$ be obtained from $(S)$ by a single operation. By Step 1, we have $L(S) \subseteq L(S')$. By Step 2, we may exchange the roles of $(S)$ and $(S')$, so Step 1 also gives $L(S') \subseteq L(S)$. Hence, $L(S) = L(S')$. In general, there is a sequence of single operations
 \[
-(S) = (S_0) \longrightarrow (S_1) \longrightarrow \dots \longrightarrow (S_k) = (S').
+(S) = (S_0) \longrightarrow (S_1) \longrightarrow \dots \longrightarrow (S_k) = (S'),
 \]
-Applying Claim 3 to each single step gives
-\[
-L(S) = L(S_0) = L(S_1) = \dots = L(S_k) = L(S'). \qedhere
-\]
+and we obtain $L(S) = L(S_0) = L(S_1) = \dots = L(S_k) = L(S')$.
 \end{proof}
 
-\begin{exercise}[Converse of Solution Set Invariance under EROs]
+\begin{exercise}[The Converse]
 \label{exc:converse_ero_solution_set}
-We have seen in \cref{thm:ero_preserve_solutions} that if the augmented matrices $(A \mid b)$ and $(A' \mid b')$ of two linear systems of equations are row equivalent, then the two systems have the same solution set. Is the converse true: if two systems over a field $K$ have the same set of solutions, are their augmented matrices necessarily row equivalent? If yes, prove it; if not, provide a counterexample.
-\exinfo{This exercise is Problem 4 of Problem Sheet 4, Linear Algebra I, Autumn Semester 2025.}
+By \cref{thm:ero_preserve_solutions}, two systems of linear equations have the same set of solutions if their augmented matrices are row equivalent. Is the converse true? That is, if two systems over a field $K$ have the same set of solutions, are their augmented matrices row equivalent? Give a proof or a counterexample.
+\exinfo{Problem Sheet 4, Problem 4.}
 \exsol{sol:converse_ero_solution_set}
 \end{exercise}
 
 \subsection{Row-Reduced Matrices}
 
-\Cref{thm:ero_preserve_solutions} tells us that we may row-reduce as much as we like without changing the answer. It remains to decide \emph{how far} the reduction can be pushed. The next two definitions describe the two successive normal forms we aim for.
+We may now apply as many elementary row operations as we like. But which matrix should we aim for? In the last system of the first example, the variable $x$ occurs only in the first equation and the variable $y$ only in the second equation, both with the coefficient $1$. This made the system easy to solve. The next definition describes the matrices with this property.
 
 \begin{definition}[Row-Reduced Matrix]
 \label{def:row_reduced}
 An $m \times n$ matrix $A$ is called \newterm{row-reduced} if the following two conditions hold:
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item The first non-zero entry in each non-zero row of $A$ is $1$. This entry is called the \newterm{pivot} (or \newterm{leading term}) of that row.
-    \item Each column of $A$ which contains the leading non-zero entry of some row has all its other entries equal to $0$.
+    \item In every non-zero row of $A$, the first non-zero entry is $1$. This entry is called the \newterm{pivot} (or \newterm{leading term}) of the row.
+    \item If a column of $A$ contains the pivot of some row, then all other entries of this column are $0$.
 \end{enumerate}
 \end{definition}
 
-\begin{example}[Row-reduced and not row-reduced]
+\begin{example}[Row-Reduced or Not]
 \label{ex:row_reduced_examples}
-Consider the following four matrices over $\mathbb{Q}$, with the leading entry of each non-zero row ringed as Prof.~Biran rings it, so that both conditions can be checked by eye:
+In the following four matrices over $\mathbb{Q}$, a ring marks the first non-zero entry of each row.
 \[
 A = \begin{pmatrix}
 0 & 0 & 0 & \pivot{1} & 2 \\
@@ -473,10 +416,10 @@ D = \begin{pmatrix}
 \end{pmatrix}
 \]
 \begin{itemize}
-    \item $A$ \emph{is} row-reduced. The pivots sit in columns $4$ and $2$, and each of those columns is zero apart from its pivot.
-    \item $B$ is \emph{not} row-reduced. Its pivots sit in columns $1$, $2$ and $3$; but column $3$ contains the pivot of row $3$ and also the entry $-1$ in row $2$, so condition \textbf{(b)} fails.
-    \item $C$ is \emph{not} row-reduced. The first non-zero entry of row $1$ is $2$ and not $1$, so condition \textbf{(a)} already fails.
-    \item $D$ \emph{is} row-reduced. Its pivots sit in columns $3$, $1$ and $2$, and each of those columns is zero apart from its pivot. Note that the pivots do \emph{not} march to the right as we go down the rows, being row-reduced does not require this.
+    \item The matrix $A$ is row-reduced. Its pivots stand in columns $4$ and $2$, and all other entries of these two columns are $0$.
+    \item The matrix $B$ is \emph{not} row-reduced. Column $3$ contains the pivot of row $3$, but also the entry $-1$ in row $2$. Hence, condition \textbf{(b)} fails.
+    \item The matrix $C$ is \emph{not} row-reduced. The first non-zero entry of row $1$ is $2$ and not $1$. Hence, condition \textbf{(a)} fails.
+    \item The matrix $D$ is row-reduced. Its pivots stand in columns $3$, $1$ and $2$. The definition does not require that the pivots are in any particular order.
 \end{itemize}
 \end{example}
 
@@ -486,78 +429,42 @@ Every $m \times n$ matrix $A$ is row equivalent to a row-reduced matrix.
 \end{theorem}
 
 \begin{proof}
-Let $A = (a_{ij})$ with $1 \le i \le m$, $1 \le j \le n$ and $a_{ij} \in K$. We proceed row by row.
+We treat the rows of $A$ one after the other, from the first to the last. After we have treated a row, it has the following property, and it keeps this property until the end:
+\begin{itemize}
+    \item[($\ast$)] The row is zero, or its first non-zero entry is $1$, and all other entries in the column of this $1$ are $0$.
+\end{itemize}
+When all rows have been treated, the matrix is row-reduced.
 
-\textbf{Row $\#1$.} If all entries in the first row of $A$ are $0$, then condition \textbf{(a)} of \cref{def:row_reduced} is satisfied for row $\#1$ and there is nothing to do. Otherwise, let $k$ be the smallest index $j$ for which $a_{1j} \ne 0$, that is
+\textbf{How we treat row $s$.} If row $s$ is zero, then we do nothing. Otherwise, let $\mu \ne 0$ be the first non-zero entry of row $s$, and let $k$ be its column. The operation $\frac{1}{\mu} \cdot R_s \to R_s$ turns this entry into $1$. Then we perform the operations
 \[
-a_{1j} = 0 \quad \forall \, 1 \le j < k, \qquad a_{1k} \ne 0,
+R_i - a_{ik} \cdot R_s \to R_i \qquad \text{for all } i \ne s,
 \]
-so that the first row has the shape $(0, \dots, 0, a_{1k}, \ast, \dots, \ast)$. Multiply row $\#1$ by $\frac{1}{a_{1k}}$, that is, perform $\frac{1}{a_{1k}} \cdot R_1 \to R_1$; its leading entry is now $1$, and condition \textbf{(a)} holds for row $\#1$. Next, for each $2 \le i \le m$, subtract $a_{ik}$ times row $\#1$ from row $i$, that is, perform
-\[
-R_i - a_{ik} \cdot R_1 \to R_i.
-\]
-Schematically:
-\[
-\begin{pmatrix}
-0 & \dots & 0 & 1 & \dots \\
-& \vdots & & \vdots & \\
-a_{i1} & \dots & \dots & a_{ik} & \dots \\
-& \vdots & & \vdots &
-\end{pmatrix}
-\xrightarrow{\; R_i - a_{ik} \cdot R_1 \to R_i \;}
-\begin{pmatrix}
-0 & \dots & 0 & 1 & \dots \\
-& \vdots & & \vdots & \\
-a_{i1} & \dots & a_{i,k-1} & 0 & \dots \\
-& \vdots & & \vdots &
-\end{pmatrix}
-\]
-After these operations, column $k$ is zero apart from the $1$ in row $\#1$.
+where $a_{ik}$ denotes the entry of row $i$ in column $k$ at this moment. After that, all entries of column $k$ except the $1$ in row $s$ are $0$. So, row $s$ has the property ($\ast$).
 
-\textbf{Row $\#2$.} If all entries in row $\#2$ are $0$, we do nothing to this row. If some entry in row $\#2$ is non-zero, we multiply row $\#2$ by a scalar $\mu \ne 0$ so that its leading term becomes $1$, that is, we perform $\mu \cdot R_2 \to R_2$. Recall that row $\#1$ has its leading non-zero entry in column $k$. Since we have just made all other entries of column $k$ vanish, the leading non-zero term of row $\#2$ can \emph{not} lie in column $k$: it must appear in some other column, say column $k'$ with $k' \ne k$. We now add suitable multiples of row $\#2$ to all the other rows, performing $R_i - a_{ik'} \cdot R_2 \to R_i$ for each $i \ne 2$, until we obtain a matrix in which all entries of column $k'$ are $0$, except the one in row $\#2$. The two possible configurations are
-\[
-\begin{pmatrix}
-0 & \dots & 0 & \dots & 0 & 1 & \ast & \dots & \ast \\
-0 & \dots & 0 & 1 & \ast \dots \ast & 0 & \ast & \dots & \ast \\
-& & 0 & & & 0 & & & \\
-& & \vdots & & & \vdots & & &
-\end{pmatrix}
-\quad \text{or} \quad
-\begin{pmatrix}
-0 & \dots & 0 & 1 & \ast \dots \ast & 0 & \ast & \dots & \ast \\
-0 & \dots & 0 & \dots & 0 & 1 & \ast & \dots & \ast \\
-& & 0 & & & 0 & & & \\
-& & \vdots & & & \vdots & & &
-\end{pmatrix}
-\]
-according to whether $k' < k$ or $k < k'$.
-
-\begin{importantremark}
-\label{rem:row_reduction_does_not_undo}
-In the operations just performed using row $\#2$ we did \emph{not} change any of the entries of row $\#1$ lying in columns $1, \dots, k$; in particular, nothing was changed in column $k$. Also, in case row $\#1$ was zero, the operations using row $\#2$ do not affect row $\#1$ at all. This is what guarantees that the work already done is never undone by the later steps.
-\end{importantremark}
-
-We continue now to row $\#3$ and repeat the same procedure, and so on. After a finite number of elementary row operations we arrive at a row-reduced matrix.
+\textbf{Why the earlier rows keep the property.} Let row $i$ be a non-zero row that we have treated before, with its first non-zero entry $1$ in column $k_i$. All other entries of column $k_i$ are $0$, so row $s$ has a $0$ in this column. Therefore $k \ne k_i$, and adding multiples of row $s$ to other rows does not change column $k_i$. It remains to check that row $i$ still begins in column $k_i$.
+\begin{itemize}
+    \item If $k > k_i$, then the first $k - 1$ entries of row $s$ are $0$, so the first $k_i$ entries of row $i$ do not change.
+    \item If $k < k_i$, then $a_{ik} = 0$, because the first non-zero entry of row $i$ stands further to the right. So, row $i$ does not change at all.
+\end{itemize}
+In both cases, row $i$ keeps the property ($\ast$). Finally, a zero row stays zero, because its entry $a_{ik}$ is $0$.
 \end{proof}
 
 \subsection{Row-Reduced Echelon Matrices}
 
-The matrix $D$ of the example above is row-reduced, and yet its pivots appear in the disorderly column order $3, 1, 2$. Sorting the rows costs nothing and yields a genuine normal form.
+In a row-reduced matrix, the pivots can stand in any order, as in the matrix $D$ above. If we also sort the rows, then the pivots form a staircase.
 
 \begin{definition}[Row-Reduced Echelon Matrix]
 \label{def:row_reduced_echelon}
-An $m \times n$ matrix $A$ is called \newterm{row-reduced echelon} if the following hold:
+An $m \times n$ matrix $A$ is called \newterm{row-reduced echelon} if the following three conditions hold:
 \begin{enumerate}[label=\textbf{(\alph*)}]
     \item $A$ is row-reduced.
-    \item Every row of $A$ which has all its entries $0$ appears below every row which has a non-zero entry.
-    \item If rows $1, \dots, r$ are the non-zero rows of $A$, and if the leading non-zero entry of row $i$ occurs in column $k_i$ for $i = 1, \dots, r$, then
+    \item The zero rows of $A$ stand below all non-zero rows.
+    \item If rows $1, \dots, r$ are the non-zero rows of $A$, and if the pivot of row $i$ stands in column $k_i$ for $i = 1, \dots, r$, then
     \[
     k_1 < k_2 < \dots < k_r.
     \]
 \end{enumerate}
 \end{definition}
-
-Condition \textbf{(c)} is what produces the characteristic staircase shape shown in \cref{fig:echelon_staircase}.
 
 \begin{figure}[ht!]
   \centering
@@ -599,12 +506,7 @@ Condition \textbf{(c)} is what produces the characteristic staircase shape shown
     \foreach \c/\lab in {2/{k_1}, 4/{k_2}, 6/{k_3}}
       \node[ThemeAccent, anchor=south] at (\c-0.5,0.25) {$\lab$};
   \end{tikzpicture}
-  \caption{A row-reduced echelon matrix. The circled pivots are $1$; everything
-  below the green staircase is $0$, and each pivot column is $0$ apart from its
-  pivot. Because $k_1 < k_2 < k_3$, the pivots move strictly to the right as we
-  descend, and the $m - r$ zero rows are pushed to the bottom. The columns
-  carrying a $\ast$ are the ones without a pivot; they will turn into the free
-  variables when the matrix is read back as a system.}
+  \caption{A row-reduced echelon matrix with $r = 3$ non-zero rows. All entries below the green line are $0$. The pivots (red) move to the right from row to row, and the other entries of the pivot columns are $0$. In the remaining columns, the entries $\ast$ are arbitrary.}
   \label{fig:echelon_staircase}
 \end{figure}
 
@@ -614,125 +516,139 @@ Every $m \times n$ matrix $A$ is row equivalent to a row-reduced echelon matrix.
 \end{theorem}
 
 \begin{proof}
-By \cref{thm:row_reduction_exists} we already know that $A$ is row equivalent to a row-reduced matrix $A'$. Performing a finite number of row interchanges on $A'$ (an operation of Type 3, which preserves row equivalence), we may list the non-zero rows in increasing order of their pivot columns and move all zero rows to the bottom. The result satisfies conditions \textbf{(b)} and \textbf{(c)} of \cref{def:row_reduced_echelon}, and interchanging rows does not disturb condition \textbf{(a)}. Hence, we arrive at a row-reduced echelon matrix.
+By \cref{thm:row_reduction_exists}, the matrix $A$ is row equivalent to a row-reduced matrix $A'$. By condition \textbf{(b)} of \cref{def:row_reduced}, no column of $A'$ contains two pivots. We interchange the rows of $A'$ until the zero rows stand at the bottom and the non-zero rows are sorted by the columns of their pivots. The matrix is still row-reduced after this, because the conditions for a row-reduced matrix do not depend on the order of the rows. Hence, the result is a row-reduced echelon matrix.
 \end{proof}
 
-\begin{remark}
+\subsection{Gaussian Elimination}
+
+\Cref{thm:ero_preserve_solutions,thm:echelon_form_exists} together give the method that we announced at the beginning of the chapter.
+
+\begin{importantremark}[Gaussian Elimination]
 \label{rem:why_echelon_helps}
-Why is this useful for solving systems of equations? Let $A x = b$ be a system of linear equations and consider its augmented matrix $(A \mid b)$. We may perform on $(A \mid b)$ the same elementary operations that we perform on $A$, and so obtain a row-equivalent matrix $(A' \mid b')$ in which $A'$ is a row-reduced echelon matrix. By \cref{thm:ero_preserve_solutions}, the systems $A x = b$ and $A' x = b'$ have the same solutions, but $A' x = b'$ is far easier to solve, since each pivot expresses one variable directly in terms of the pivot-free ones.
-\end{remark}
+The following method finds all solutions of a system $A x = b$ of linear equations over a field. It is called \newterm{Gaussian elimination}.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Write down the augmented matrix $(A \mid b)$.
+    \item Use elementary row operations to bring it into the form $(A' \mid b')$, where $A'$ is a row-reduced echelon matrix. The system $A' x = b'$ has the same solutions as $A x = b$.
+    \item If $(A' \mid b')$ has a row of the form $(0, \dots, 0 \mid c)$ with $c \ne 0$, then this row stands for the equation $0 = c$, and the system has no solutions.
+    \item Otherwise, the system has solutions. The variables that belong to the columns of $A'$ without a pivot are called \newterm[free variable]{free variables}. Choose their values freely. Every non-zero row of $A'$ contains exactly one other variable, the one that belongs to its pivot, and the row determines the value of this variable.
+\end{enumerate}
+\end{importantremark}
 
-\subsection{Worked Examples}
+The method also gives the number of solutions. If a system has solutions and there are no free variables, then there is exactly one solution. If there are $f \ge 1$ free variables, then every choice of their values gives a different solution. Over an infinite field such as $\mathbb{R}$, there are infinitely many solutions in this case, and over $\mathbb{F}_p$, there are exactly $p^f$.
 
-\begin{example}[Solving a system by full reduction]
+When we calculate by hand, we do not have to treat the rows in the order of the proof of \cref{thm:row_reduction_exists}. It is usually best to go through the columns from left to right, and to interchange rows if this leads to simpler numbers.
+
+\begin{example}[A System with One Free Variable]
 \label{ex:full_reduction}
-Consider the system over $\mathbb{R}$ whose augmented matrix is
+We solve the system over $\mathbb{R}$ with the augmented matrix
 \[
-\begin{pmatrix}
-0 & -9 & 3 & 4 & \big| & 9 \\
-1 & 4 & 0 & -1 & \big| & 5 \\
-2 & 6 & -1 & 5 & \big| & -5
-\end{pmatrix}.
+\begin{augmatrix}{4}{1}
+0 & -9 & 3 & 4 & 9 \\
+1 & 4 & 0 & -1 & 5 \\
+2 & 6 & -1 & 5 & -5
+\end{augmatrix}.
 \]
-We first normalise the leading entry of the first row, and then clear its column:
+We treat the rows one after the other, as in the proof of \cref{thm:row_reduction_exists}. In row $1$, the first non-zero entry is $-9$. We turn it into $1$ and clear its column:
 \[
 \xrightarrow{-\frac{1}{9} \cdot R_1 \to R_1}
-\begin{pmatrix}
-0 & 1 & -\frac{1}{3} & -\frac{4}{9} & \big| & -1 \\
-1 & 4 & 0 & -1 & \big| & 5 \\
-2 & 6 & -1 & 5 & \big| & -5
-\end{pmatrix}
+\begin{augmatrix}{4}{1}
+0 & 1 & -\frac{1}{3} & -\frac{4}{9} & -1 \\
+1 & 4 & 0 & -1 & 5 \\
+2 & 6 & -1 & 5 & -5
+\end{augmatrix}
 \xrightarrow{\begin{subarray}{l} R_2 - 4 \cdot R_1 \to R_2 \\ R_3 - 6 \cdot R_1 \to R_3 \end{subarray}}
-\begin{pmatrix}
-0 & 1 & -\frac{1}{3} & -\frac{4}{9} & \big| & -1 \\
-1 & 0 & \frac{4}{3} & \frac{7}{9} & \big| & 9 \\
-2 & 0 & 1 & \frac{23}{3} & \big| & 1
-\end{pmatrix}
+\begin{augmatrix}{4}{1}
+0 & 1 & -\frac{1}{3} & -\frac{4}{9} & -1 \\
+1 & 0 & \frac{4}{3} & \frac{7}{9} & 9 \\
+2 & 0 & 1 & \frac{23}{3} & 1
+\end{augmatrix}
 \]
-Next, we clear the first column below row $2$ and normalise the third row:
+In row $2$, the first non-zero entry is already $1$. We clear its column, and then we turn the first non-zero entry of row $3$ into $1$:
 \[
 \xrightarrow{R_3 - 2 \cdot R_2 \to R_3}
-\begin{pmatrix}
-0 & 1 & -\frac{1}{3} & -\frac{4}{9} & \big| & -1 \\
-1 & 0 & \frac{4}{3} & \frac{7}{9} & \big| & 9 \\
-0 & 0 & -\frac{5}{3} & \frac{55}{9} & \big| & -17
-\end{pmatrix}
+\begin{augmatrix}{4}{1}
+0 & 1 & -\frac{1}{3} & -\frac{4}{9} & -1 \\
+1 & 0 & \frac{4}{3} & \frac{7}{9} & 9 \\
+0 & 0 & -\frac{5}{3} & \frac{55}{9} & -17
+\end{augmatrix}
 \xrightarrow{-\frac{3}{5} \cdot R_3 \to R_3}
-\begin{pmatrix}
-0 & 1 & -\frac{1}{3} & -\frac{4}{9} & \big| & -1 \\
-1 & 0 & \frac{4}{3} & \frac{7}{9} & \big| & 9 \\
-0 & 0 & 1 & -\frac{11}{3} & \big| & \frac{51}{5}
-\end{pmatrix}
+\begin{augmatrix}{4}{1}
+0 & 1 & -\frac{1}{3} & -\frac{4}{9} & -1 \\
+1 & 0 & \frac{4}{3} & \frac{7}{9} & 9 \\
+0 & 0 & 1 & -\frac{11}{3} & \frac{51}{5}
+\end{augmatrix}
 \]
-Now we clear the third column upwards, and finally sort the rows:
+Now we clear the third column. The matrix is then row-reduced, and it only remains to interchange two rows:
 \[
 \xrightarrow{\begin{subarray}{l} R_2 - \frac{4}{3} \cdot R_3 \to R_2 \\R_1 + \frac{1}{3} \cdot R_3 \to R_1 \end{subarray}}
-\begin{pmatrix}
-0 & 1 & 0 & -\frac{5}{3} & \big| & \frac{12}{5} \\
-1 & 0 & 0 & \frac{17}{3} & \big| & -\frac{23}{5} \\
-0 & 0 & 1 & -\frac{11}{3} & \big| & \frac{51}{5}
-\end{pmatrix}
+\begin{augmatrix}{4}{1}
+0 & 1 & 0 & -\frac{5}{3} & \frac{12}{5} \\
+1 & 0 & 0 & \frac{17}{3} & -\frac{23}{5} \\
+0 & 0 & 1 & -\frac{11}{3} & \frac{51}{5}
+\end{augmatrix}
 \xrightarrow{R_1 \leftrightarrow R_2}
-\begin{pmatrix}
-1 & 0 & 0 & \frac{17}{3} & \big| & -\frac{23}{5} \\
-0 & 1 & 0 & -\frac{5}{3} & \big| & \frac{12}{5} \\
-0 & 0 & 1 & -\frac{11}{3} & \big| & \frac{51}{5}
-\end{pmatrix}
+\begin{augmatrix}{4}{1}
+1 & 0 & 0 & \frac{17}{3} & -\frac{23}{5} \\
+0 & 1 & 0 & -\frac{5}{3} & \frac{12}{5} \\
+0 & 0 & 1 & -\frac{11}{3} & \frac{51}{5}
+\end{augmatrix}
 \]
-The last matrix is in row-reduced echelon form. Reading it back as a system gives
+The last matrix stands for the system
 \[
-\begin{cases}
-x_1 \phantom{{}+ x_2 + x_3} + \frac{17}{3}x_4 = -\frac{23}{5} \\
-\phantom{x_1 + {}} x_2 \phantom{{}+ x_3} - \frac{5}{3}x_4 = \phantom{-}\frac{12}{5} \\
-\phantom{x_1 + x_2 + {}} x_3 - \frac{11}{3}x_4 = \phantom{-}\frac{51}{5}
-\end{cases}
+\begin{linsys}{4}
+x_1 & & & & & + & \frac{17}{3} x_4 & = & -\frac{23}{5} \\
+& & x_2 & & & - & \frac{5}{3} x_4 & = & \frac{12}{5} \\
+& & & & x_3 & - & \frac{11}{3} x_4 & = & \frac{51}{5}
+\end{linsys}
 \]
-Column $4$ carries no pivot, so $x_4$ is free. Take $x_4 := a \in \mathbb{R}$ arbitrary. Then
+Column $4$ does not contain a pivot, so $x_4$ is a free variable. For $x_4 = a$ with $a \in \mathbb{R}$, we obtain
 \[
-x_3 = \frac{11}{3}a + \frac{51}{5}, \qquad
-x_2 = \frac{5}{3}a + \frac{12}{5}, \qquad
-x_1 = -\frac{17}{3}a - \frac{23}{5},
+x_1 = -\frac{17}{3} a - \frac{23}{5}, \qquad
+x_2 = \frac{5}{3} a + \frac{12}{5}, \qquad
+x_3 = \frac{11}{3} a + \frac{51}{5}.
 \]
-and these are \emph{all} the solutions of the original system, by \cref{thm:ero_preserve_solutions}.
+These are all solutions of the system.
 \end{example}
 
-\begin{exercise}[Gaussian Elimination on an Underdetermined System]
+\begin{exercise}[Two Equations with Four Unknowns]
 \label{exc:gauss_elimination_4vars}
-Using Gaussian elimination, find the set of all solutions in $\mathbb{R}^4$ to the following system of linear equations over $\mathbb{R}$:
+Use Gaussian elimination to find all solutions in $\mathbb{R}^4$ of the following system:
 \[
-\begin{cases}
-\phantom{3}x + 2y + 2z + \phantom{5}w = -1 \\
-3x + 6y + 2z + 5w = \phantom{-}1
-\end{cases}
+\begin{linsys}{4}
+x & + & 2y & + & 2z & + & w & = & -1 \\
+3x & + & 6y & + & 2z & + & 5w & = & 1
+\end{linsys}
 \]
-\exinfo{This exercise is Problem 1 of Problem Sheet 3, Linear Algebra I, Autumn Semester 2025.}
+\exinfo{Problem Sheet 3, Problem 1.}
 \exsol{sol:gauss_elimination_4vars}
 \end{exercise}
 
-\begin{exercise}[Simultaneous Row Reduction for Multiple Right-Hand Sides]
+\begin{exercise}[Two Systems with the Same Coefficients]
 \label{exc:simultaneous_row_reduction}
 Consider the following two systems of linear equations over $\mathbb{R}$:
 \[
-(S_1): \begin{cases}
-\phantom{2}x + \phantom{2}y + \phantom{2}z = 6 \\
-\phantom{2}x + 2y + 2z = 11 \\
-2x + 3y - 4z = 3
-\end{cases}
+(S_1): \begin{linsys}{3}
+x & + & y & + & z & = & 6 \\
+x & + & 2y & + & 2z & = & 11 \\
+2x & + & 3y & - & 4z & = & 3
+\end{linsys}
 \qquad\text{and}\qquad
-(S_2): \begin{cases}
-\phantom{2}x + \phantom{2}y + \phantom{2}z = 7 \\
-\phantom{2}x + 2y + 2z = 10 \\
-2x + 3y - 4z = 3
-\end{cases}
+(S_2): \begin{linsys}{3}
+x & + & y & + & z & = & 7 \\
+x & + & 2y & + & 2z & = & 10 \\
+2x & + & 3y & - & 4z & = & 3
+\end{linsys}
 \]
-Solve both systems simultaneously by row-reducing the single $3 \times 5$ augmented matrix $(A \mid b_1 \mid b_2)$.
-\exinfo{This exercise is Problem 3 of Problem Sheet 4, Linear Algebra I, Autumn Semester 2025.}
+They have the same coefficient matrix $A$. Solve both systems at the same time by row operations on the matrix $(A \mid b_1, b_2)$ with two additional columns.
+\exinfo{Problem Sheet 4, Problem 3.}
 \exsol{sol:simultaneous_row_reduction}
 \end{exercise}
 
-\begin{example}[Conditions for consistency]
+So far, the constants on the right-hand side were given numbers. We now ask for which constants a system has solutions.
+
+\begin{example}[Which Constants Are Possible]
 \label{ex:consistency_conditions}
-Let us now see how the solutions behave for a general choice of the constants $b_1, b_2, b_3 \in \mathbb{R}$ in the system
+Let $b_1, b_2, b_3 \in \mathbb{R}$. We consider the system
 \[
 \begin{pmatrix}
 1 & -2 & 1 \\
@@ -742,88 +658,81 @@ Let us now see how the solutions behave for a general choice of the constants $b
 \begin{pmatrix} x_1 \\ x_2 \\ x_3 \end{pmatrix}
 = \begin{pmatrix} b_1 \\ b_2 \\ b_3 \end{pmatrix}.
 \]
-We construct the augmented matrix and reduce it:
+We reduce the augmented matrix:
 \[
-\begin{pmatrix}
-1 & -2 & 1 & \big| & b_1 \\
-2 & 1 & 1 & \big| & b_2 \\
-0 & 5 & -1 & \big| & b_3
-\end{pmatrix}
+\begin{augmatrix}{3}{1}
+1 & -2 & 1 & b_1 \\
+2 & 1 & 1 & b_2 \\
+0 & 5 & -1 & b_3
+\end{augmatrix}
 \xrightarrow{R_2 - 2 \cdot R_1 \to R_2}
-\begin{pmatrix}
-1 & -2 & 1 & \big| & b_1 \\
-0 & 5 & -1 & \big| & b_2 - 2b_1 \\
-0 & 5 & -1 & \big| & b_3
-\end{pmatrix}
+\begin{augmatrix}{3}{1}
+1 & -2 & 1 & b_1 \\
+0 & 5 & -1 & b_2 - 2b_1 \\
+0 & 5 & -1 & b_3
+\end{augmatrix}
 \]
 \[
 \xrightarrow{R_3 - R_2 \to R_3}
-\begin{pmatrix}
-1 & -2 & 1 & \big| & b_1 \\
-0 & 5 & -1 & \big| & b_2 - 2b_1 \\
-0 & 0 & 0 & \big| & b_3 - b_2 + 2b_1
-\end{pmatrix}
+\begin{augmatrix}{3}{1}
+1 & -2 & 1 & b_1 \\
+0 & 5 & -1 & b_2 - 2b_1 \\
+0 & 0 & 0 & b_3 - b_2 + 2b_1
+\end{augmatrix}
 \xrightarrow{\frac{1}{5} \cdot R_2 \to R_2}
-\begin{pmatrix}
-1 & -2 & 1 & \big| & b_1 \\
-0 & 1 & -\frac{1}{5} & \big| & \frac{1}{5}(b_2 - 2b_1) \\
-0 & 0 & 0 & \big| & b_3 - b_2 + 2b_1
-\end{pmatrix}
+\begin{augmatrix}{3}{1}
+1 & -2 & 1 & b_1 \\
+0 & 1 & -\frac{1}{5} & \frac{1}{5}(b_2 - 2b_1) \\
+0 & 0 & 0 & b_3 - b_2 + 2b_1
+\end{augmatrix}
 \]
 \[
 \xrightarrow{R_1 + 2 \cdot R_2 \to R_1}
-\begin{pmatrix}
-1 & 0 & \frac{3}{5} & \big| & \frac{1}{5}(b_1 + 2b_2) \\
-0 & 1 & -\frac{1}{5} & \big| & \frac{1}{5}(b_2 - 2b_1) \\
-0 & 0 & 0 & \big| & b_3 - b_2 + 2b_1
-\end{pmatrix}
+\begin{augmatrix}{3}{1}
+1 & 0 & \frac{3}{5} & \frac{1}{5}(b_1 + 2b_2) \\
+0 & 1 & -\frac{1}{5} & \frac{1}{5}(b_2 - 2b_1) \\
+0 & 0 & 0 & b_3 - b_2 + 2b_1
+\end{augmatrix}
 \]
-The last matrix is in row-reduced echelon form, and the equivalent system reads
+The last matrix stands for the system
 \[
-\begin{cases}
-x_1 \phantom{{}+ x_2} + \frac{3}{5}x_3 = \frac{1}{5}(b_1 + 2b_2) \\
-\phantom{x_1 + {}} x_2 - \frac{1}{5}x_3 = \frac{1}{5}(b_2 - 2b_1) \\
-\phantom{x_1 + x_2 + \frac{3}{5}x_3 \; } 0 = b_3 - b_2 + 2b_1
-\end{cases}
+\begin{linsys}{3}
+x_1 & & & + & \frac{3}{5} x_3 & = & \frac{1}{5}(b_1 + 2b_2) \\
+& & x_2 & - & \frac{1}{5} x_3 & = & \frac{1}{5}(b_2 - 2b_1) \\
+& & & & 0 & = & b_3 - b_2 + 2b_1
+\end{linsys}
 \]
-Two cases arise from the last row.
+The last equation decides whether there are solutions.
 \begin{itemize}
-    \item If $b_3 - b_2 + 2b_1 \ne 0$, the third equation reads $0 = \text{non-zero}$, and the system has \emph{no} solutions.
-    \item If $b_3 - b_2 + 2b_1 = 0$, the third equation is vacuous and the system is equivalent to
+    \item If $b_3 - b_2 + 2b_1 \ne 0$, then the last equation is false, and the system has no solutions.
+    \item If $b_3 - b_2 + 2b_1 = 0$, then the last equation says $0 = 0$ and can be left out. The variable $x_3$ is free. For $x_3 = c$ with $c \in \mathbb{R}$, we obtain
     \[
-    \begin{cases}
-    x_1 + \frac{3}{5}x_3 = \frac{1}{5}(b_1 + 2b_2) \\
-    x_2 - \frac{1}{5}x_3 = \frac{1}{5}(b_2 - 2b_1)
-    \end{cases}
-    \]
-    Column $3$ carries no pivot, so $x_3$ is free. Take $x_3 := c \in \mathbb{R}$ arbitrary; then
-    \[
-    x_2 = \frac{1}{5}c + \frac{1}{5}(b_2 - 2b_1), \qquad
-    x_1 = -\frac{3}{5}c + \frac{1}{5}(b_1 + 2b_2).
+    x_1 = -\frac{3}{5} c + \frac{1}{5}(b_1 + 2b_2), \qquad
+    x_2 = \frac{1}{5} c + \frac{1}{5}(b_2 - 2b_1).
     \]
 \end{itemize}
-So, the constants $b_1, b_2, b_3$ cannot be chosen freely: the system is consistent if and only if $b_3 - b_2 + 2b_1 = 0$, and when it is, it has infinitely many solutions.
+Hence, the system has solutions if and only if $b_3 = b_2 - 2b_1$, and then it has infinitely many.
 \end{example}
 
-\begin{exercise}[Solvability and Solutions of a Two-Parameter System]
+\begin{exercise}[A System with Two Parameters]
 \label{exc:two_parameter_linear_system}
-For which values of the parameters $a \in \mathbb{R}$ and $b \in \mathbb{R}$ does the following system of linear equations admit at least one solution $(x, y, z) \in \mathbb{R}^3$?
+For which values of the parameters $a, b \in \mathbb{R}$ does the following system of linear equations have at least one solution $(x, y, z) \in \mathbb{R}^3$?
 \[
-\begin{cases}
-\phantom{-}x + 2y - 3z = 10 \\
-\phantom{-}3x + 7y - 9z = b \\
--3x - 5y + az = b \\
-\phantom{-}2x + 4y - 3z = 5
-\end{cases}
+\begin{linsys}{3}
+x & + & 2y & - & 3z & = & 10 \\
+3x & + & 7y & - & 9z & = & b \\
+-3x & - & 5y & + & az & = & b \\
+2x & + & 4y & - & 3z & = & 5
+\end{linsys}
 \]
-For all such pairs $(a, b)$, determine the complete solution set.
-\exinfo{This exercise is Problem 2 of Problem Sheet 4, Linear Algebra I, Autumn Semester 2025.}
+For these values of $a$ and $b$, find all solutions.
+\exinfo{Problem Sheet 4, Problem 2.}
 \exsol{sol:two_parameter_linear_system}
 \end{exercise}
 
-\begin{exercise}[Parametric Solvability of a Linear System]
+\begin{exercise}[A Condition on the Right-Hand Side]
 \label{exc:parametric_linear_system_solvability}
-Fix constants $b_1, b_2, b_3 \in \mathbb{R}$. Consider the system of linear equations
+Let $b_1, b_2, b_3 \in \mathbb{R}$. For which values of $b_1$, $b_2$ and $b_3$ does the system
 \[
 \begin{pmatrix}
 0 & 7 & -2 \\
@@ -833,80 +742,107 @@ Fix constants $b_1, b_2, b_3 \in \mathbb{R}$. Consider the system of linear equa
 \begin{pmatrix} x \\ y \\ z \end{pmatrix}
 = \begin{pmatrix} b_1 \\ b_2 \\ b_3 \end{pmatrix}.
 \]
-Determine necessary and sufficient conditions on $b_1, b_2, b_3$ for this system to possess at least one solution, and describe the solution set $S \subseteq \mathbb{R}^3$ when solutions exist.
-\exinfo{This exercise is Problem 4 of Problem Sheet 3, Linear Algebra I, Autumn Semester 2025.}
+have at least one solution? Find the set of all solutions in this case.
+\exinfo{Problem Sheet 3, Problem 4.}
 \exsol{sol:parametric_linear_system_solvability}
 \end{exercise}
 
-\begin{example}[A system with infinitely many solutions]
+\begin{example}[The Form of the Solutions]
 \label{ex:infinitely_many_solutions}
-As a final illustration, consider
-\begin{equation*}
-\begin{cases}
-x_1 - 2x_2 + \phantom{2}x_3 + \phantom{3}x_4 = 1 \\
-2x_1 - 4x_2 + \phantom{2}x_3 + 3x_4 = 2 \\
-x_1 - 2x_2 + 2x_3 - \phantom{3}x_4 = 1
-\end{cases}
-\end{equation*}
-We write the augmented matrix and apply EROs:
+We solve the system
 \[
-\begin{pmatrix}
-1 & -2 & 1 & 1 & \big| & 1 \\
-2 & -4 & 1 & 3 & \big| & 2 \\
-1 & -2 & 2 & -1 & \big| & 1
-\end{pmatrix}
+\begin{linsys}{4}
+x_1 & - & 2x_2 & + & x_3 & + & x_4 & = & 1 \\
+2x_1 & - & 4x_2 & + & x_3 & + & 3x_4 & = & 2 \\
+x_1 & - & 2x_2 & + & 2x_3 & - & x_4 & = & 1
+\end{linsys}
+\]
+over $\mathbb{R}$. Row operations give
+\[
+\begin{augmatrix}{4}{1}
+1 & -2 & 1 & 1 & 1 \\
+2 & -4 & 1 & 3 & 2 \\
+1 & -2 & 2 & -1 & 1
+\end{augmatrix}
 \xrightarrow{\begin{subarray}{l} R_2 - 2 \cdot R_1 \to R_2 \\ R_3 - R_1 \to R_3 \end{subarray}}
-\begin{pmatrix}
-1 & -2 & 1 & 1 & \big| & 1 \\
-0 & 0 & -1 & 1 & \big| & 0 \\
-0 & 0 & 1 & -2 & \big| & 0
-\end{pmatrix}
+\begin{augmatrix}{4}{1}
+1 & -2 & 1 & 1 & 1 \\
+0 & 0 & -1 & 1 & 0 \\
+0 & 0 & 1 & -2 & 0
+\end{augmatrix}
 \]
 \[
 \xrightarrow{R_3 + R_2 \to R_3}
-\begin{pmatrix}
-1 & -2 & 1 & 1 & \big| & 1 \\
-0 & 0 & -1 & 1 & \big| & 0 \\
-0 & 0 & 0 & -1 & \big| & 0
-\end{pmatrix}
+\begin{augmatrix}{4}{1}
+1 & -2 & 1 & 1 & 1 \\
+0 & 0 & -1 & 1 & 0 \\
+0 & 0 & 0 & -1 & 0
+\end{augmatrix}
 \]
-From the third row, $-x_4 = 0$, and therefore, $x_4 = 0$. From the second row, $-x_3 + x_4 = 0$, and therefore, $x_3 = 0$. Substituting into the first row gives $x_1 - 2x_2 = 1$, that is, $x_1 = 1 + 2x_2$.
-
-Here $x_2$ is the free variable. Let $x_2 := \alpha \in \mathbb{R}$. The general solution is
+We could go on until the matrix is in row-reduced echelon form, but the system is already easy to solve from the bottom to the top. The third row says $-x_4 = 0$, so $x_4 = 0$. The second row says $-x_3 + x_4 = 0$, so $x_3 = 0$. The first row then says $x_1 - 2x_2 = 1$. The variable $x_2$ is free. For $x_2 = \alpha$ with $\alpha \in \mathbb{R}$, we obtain
 \[
-x = \begin{pmatrix} x_1 \\ x_2 \\ x_3 \\ x_4 \end{pmatrix} = \begin{pmatrix} 1 + 2\alpha \\ \alpha \\ 0 \\ 0 \end{pmatrix} = \begin{pmatrix} 1 \\ 0 \\ 0 \\ 0 \end{pmatrix} + \alpha \begin{pmatrix} 2 \\ 1 \\ 0 \\ 0 \end{pmatrix}.
+\begin{pmatrix} x_1 \\ x_2 \\ x_3 \\ x_4 \end{pmatrix} = \begin{pmatrix} 1 + 2\alpha \\ \alpha \\ 0 \\ 0 \end{pmatrix} = \begin{pmatrix} 1 \\ 0 \\ 0 \\ 0 \end{pmatrix} + \alpha \begin{pmatrix} 2 \\ 1 \\ 0 \\ 0 \end{pmatrix}.
 \]
-Observe the shape of the answer: one particular solution plus an arbitrary multiple of a fixed vector. That the solution set of a system should always look like this is precisely the kind of structure our \textbf{(c)} question asked about, in the list of goals on \cpageref{goals:solution_set}, and we will return to it once we have the language of vector spaces. The promise is kept in ch. 17d, where \cref{cor:non_homogeneous_solutions} says exactly this for an arbitrary consistent system.
+Here, we have added vectors entry by entry and multiplied a vector by a number, also entry by entry. Written in this way, the solutions have a remarkable form: there is one fixed solution, and to it we may add all multiples of a fixed vector. This is not a coincidence. In \cref{cor:non_homogeneous_solutions}, we will see that the solutions of every system can be described in a similar way.
 \end{example}
 
-\begin{exercise}[Inconsistency in \texorpdfstring{$2 \times 2$}{2x2} Systems and Linear Dependence]
+\begin{exercise}[Systems with Two Equations and Two Unknowns]
 \label{exc:inconsistent_2x2_system}
-Let $A \in \M_{2 \times 2}(\mathbb{R})$ be a $2 \times 2$ real matrix and let $b \in \mathbb{R}^2$ be a vector such that the system of equations $Ax = b$ has no solutions. Show that one row of the matrix $A$ must be a scalar multiple of the other.
-\exinfo{This exercise is Problem 5 of Problem Sheet 4, Linear Algebra I, Autumn Semester 2025.}
+Let $A \in \M_{2 \times 2}(\mathbb{R})$ and $b \in \mathbb{R}^2$ be such that the system $A x = b$ has no solutions. Show that one row of $A$ is a scalar multiple of the other row.
+\exinfo{Problem Sheet 4, Problem 5.}
 \exsol{sol:inconsistent_2x2_system}
 \end{exercise}
 
-\begin{ainote}
-The chapter establishes exactly one thing the method needs,
-\cref{thm:ero_preserve_solutions}, that row operations change nothing about the
-solution set. Everything else here is bookkeeping in its service, and its proof
-through the three `claim*' blocks is the model for the reversibility arguments
-used again in ch. 17e.
+Our last example shows that the field matters.
 
-What it raises and cannot answer is worth noting, because the three worked
-examples exhibit three different behaviours and none is explained. Why those are
-the only shapes a solution set can take, why the number of free parameters is $n$
-minus the number of pivots, and why that number does not depend on which sequence
-of row operations was chosen, all wait for the rank of a matrix, in chs. 13 and
-17d.
+\begin{example}[The First Example over $\mathbb{F}_7$]
+We solve the system
+\[
+\begin{linsys}{3}
+x & + & 3y & + & 4z & = & -1 \\
+2x & - & y & + & z & = & 5
+\end{linsys}
+\]
+again, but this time over the field $\mathbb{F}_7$. As before, the step $R_2 - 2 \cdot R_1 \to R_2$ gives the second equation $-7y - 7z = 7$. In $\mathbb{F}_7$, we have $7 = 0$, so this is the equation $0 = 0$. We cannot divide it by $7$, and we do not need to. Only the first equation remains. The variables $y$ and $z$ are free, and the set of solutions is
+\[
+L = \{(-1 - 3b - 4c, \, b, \, c) \mid b, c \in \mathbb{F}_7\}.
+\]
+It has $7 \cdot 7 = 49$ elements. Over $\mathbb{F}_7$, the second equation is just twice the first one.
+\end{example}
 
-Two conventions are worth fixing in the mind before the computations begin.
-Prof. Biran writes the base field $F$, where this book writes $K$ throughout, as
-all the later chapters do. And in the three elementary row operations
-$c \cdot R_i \to R_i$, $R_j + c \cdot R_i \to R_j$ and
-$R_i \leftrightarrow R_j$, the row that changes always stands \emph{after} the
-arrow: the second of them alters $R_j$ and leaves $R_i$ exactly as it was, which
-is the reverse of what reading the expression left to right suggests.
-\end{ainote}
+\subsection{Uniqueness of the Result, beyond the lecture}
+
+There are many ways to reduce a matrix, because we can choose the row operations and their order. Do we always get the same row-reduced echelon matrix? The following proposition says that we do. The idea of the proof is that the matrix can be recovered from the solutions of the corresponding system.
+
+\begin{aiproposition}[Uniqueness of the Row-Reduced Echelon Matrix, beyond the lecture]
+\label{aiprop:rref_unique}
+Let $R$ and $R'$ be row-reduced echelon matrices in $\M_{m \times n}(K)$. If the systems $R x = 0$ and $R' x = 0$ have the same solutions, then $R = R'$. In particular, every matrix is row equivalent to exactly one row-reduced echelon matrix.
+\end{aiproposition}
+
+\begin{proof}
+Let $L$ be the set of solutions of $R x = 0$. We show that $L$ determines the matrix $R$. Let $r$ be the number of non-zero rows of $R$, and let $k_1 < \dots < k_r$ be the columns of the pivots. The $i$-th equation of the system has the form
+\[
+x_{k_i} + \sum_{j} r_{ij} x_j = 0,
+\]
+where the sum runs over the columns $j > k_i$ without a pivot.
+
+\textbf{The columns without a pivot.} Let $j$ be a column without a pivot. We set the free variable $x_j$ to $1$ and all other free variables to $0$. This gives a solution $v \in L$, and its pivot variables are
+\[
+x_{k_i} = -r_{ij} \qquad \text{for } i = 1, \dots, r.
+\]
+If $k_i > j$, then $r_{ij} = 0$, because row $i$ begins with its pivot. Hence, all entries of $v$ after the $j$-th one are $0$, and the $j$-th entry is $1$.
+
+\textbf{$L$ determines the pivot columns.} Column $j$ contains a pivot if and only if every solution $x \in L$ with $x_{j+1} = \dots = x_n = 0$ also satisfies $x_j = 0$. Indeed, if $j = k_i$ is a pivot column, then the $i$-th equation gives $x_j = 0$ for such a solution. If column $j$ does not contain a pivot, then $v$ is a solution of this kind with $x_j = 1$.
+
+\textbf{$L$ determines the entries.} The pivot columns are now known, and so are their entries: column $k_i$ has a $1$ in row $i$ and zeros elsewhere. For a column $j$ without a pivot, the vector $v$ is the only element of $L$ for which $x_j = 1$ and all other free variables are $0$. So, $L$ determines $v$ and with it the entries $r_{1j}, \dots, r_{rj}$. The rows $r + 1, \dots, m$ are zero.
+
+This proves the first claim. Now suppose that a matrix $A$ is row equivalent to two row-reduced echelon matrices $R$ and $R'$. By \cref{thm:ero_preserve_solutions}, the systems $R x = 0$ and $R' x = 0$ both have the same solutions as $A x = 0$. Hence, $R = R'$.
+\end{proof}
+
+In particular, the number of pivots depends only on the matrix $A$, and not on the way in which we reduce it. In \cref{ch:row_col_spaces}, we will see what this number means.
+
+\begin{lookback}
+Elementary row operations do not change the solutions of a system of linear equations, and they bring every matrix into row-reduced echelon form. These two facts solve every system of linear equations. Row reduction is also our most important tool for calculations in the following chapters: we will use it to decide whether vectors are linearly independent, to find bases, to invert matrices and to compute determinants. What we do not understand yet is the set of solutions itself. In our examples, it was a point, a line, or empty, and all solutions could be described with a few fixed vectors. The next chapter introduces the language for this.
+\end{lookback}
 
 \input{content/06-systems-of-linear-equations-solutions.tex}

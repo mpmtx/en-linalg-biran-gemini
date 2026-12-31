@@ -15,7 +15,7 @@
 % ---------------------------------------------------------------------------
 
 % Extractor: Gemini 3.1 Pro
-\chapter{Bilinear and Quadratic Forms}
+\chapter{Bilinear and Quadratic Forms}\label{ch:bilinear_forms}
 
 % Def. (27.a.1)
 \begin{definition}[Bilinear Form]
@@ -108,7 +108,6 @@ This implies:
 \begin{exercise}[A Symmetric Matrix Gives a Symmetric Bilinear Form]
 \label{exc:symmetric_matrix_symmetric_form}
 This is the step Prof. Biran marks with \qt{exc.} in the example above. Let $B \in \M_{n \times n}(K)$ with $B\transp = B$, and let $B \colon K^n \times K^n \to K$ be the bilinear form $B(v, w) := v\transp B w$. Show that it is symmetric, that is, $B(v, w) = B(w, v)$ for all $v, w \in K^n$.
-\exinfo{This exercise is taken from Prof.~Biran's handwritten lecture notes.}
 \exsol{sol:symmetric_matrix_symmetric_form}
 \end{exercise}
 % Extractor: Gemini 3.1 Pro
@@ -162,7 +161,6 @@ Subtracting the two versions of this identity gives $q(v+w) - q(v-w) = 4 B(v, w)
 \begin{exercise}[Invertibility of 2 and 4 in Characteristic \texorpdfstring{$\neq 2$}{\ne 2}]
 \label{exc:two_nonzero_four_nonzero}
 This is the question Prof. Biran annotates the Polarization Identity with. Let $K$ be a field in which $2 \neq 0$. Show that then also $4 \neq 0$, so that the divisions by $4$ in part \textbf{(a)} really are legitimate.
-\exinfo{This exercise is taken from Prof.~Biran's handwritten lecture notes.}
 \exsol{sol:two_nonzero_four_nonzero}
 \end{exercise}
 
@@ -173,7 +171,7 @@ This is the question Prof. Biran annotates the Polarization Identity with. Let $
   B(v, w) = \frac{1}{2} \big( q_B(v + w) - q_B(v) - q_B(w) \big).
   \]
   \exhint[Hint (Y. St\"aubli)]{Expand $q_B(v + w) = B(v + w, v + w) = B(v, v) + B(v, w) + B(w, v) + B(w, w)$ using bilinearity. By symmetry, $B(w, v) = B(v, w)$, so $q_B(v + w) = q_B(v) + 2B(v, w) + q_B(w)$. Subtracting $q_B(v) + q_B(w)$ from both sides and dividing by $2$ (which is valid since $\operatorname{char}(K) \neq 2$) gives the result.}
-  \exinfo{This exercise is Problem 1 of Problem Sheet 26, Linear Algebra II, Spring Semester 2026, ETH Zurich (Lecturer: Prof. P. Biran).}
+  \exinfo{Problem Sheet 26, Problem 1.}
 \exsol{sol:polarization_quadratic_forms_series26}
 \end{exercise}
 % Extractor: Gemini 3.1 Pro
@@ -290,14 +288,12 @@ which has dimension $n - (k + \ell)$, because $v_{k+\ell+1}, \dots, v_n$ belong 
 \begin{exercise}[Rescaling a Basis Leaves a Basis]
 \label{exc:scaled_family_is_basis}
 This is the step marked \qt{Exc.} in the proof above. Let $\mathcal{C}'' := (v''_1, \dots, v''_n)$ be a basis for $V$, let $c_1, \dots, c_n \in K \setminus \{0\}$, and put $v_i := c_i v''_i$. Show that $\mathcal{C} := (v_1, \dots, v_n)$ is again a basis for $V$.
-\exinfo{This exercise is taken from Prof.~Biran's handwritten lecture notes.}
 \exsol{sol:scaled_family_is_basis}
 \end{exercise}
 
 \begin{exercise}[Why Symmetry Cannot Be Dropped in \texorpdfstring{\cref{thm:sylvesters_inertia}}{Sylvester's Law of Inertia}]
 \label{exc:sylvester_needs_symmetry}
 Prof. Biran annotates the word \qt{symmetric} in the statement of \cref{thm:sylvesters_inertia} with \qt{explain}. Explain why the hypothesis cannot simply be dropped: show that if $[B]_{\mathcal{C}}$ has the form displayed in the theorem for \emph{some} basis $\mathcal{C}$, then $B$ is necessarily symmetric. (Hint: that displayed matrix is symmetric, and \cref{lem:change_of_basis_bilinear} tells you what happens to it under a change of basis). Then give a bilinear form on $\mathbb{R}^2$ for which the conclusion of the theorem fails.
-\exinfo{This exercise is taken from Prof.~Biran's handwritten lecture notes.}
 \exsol{sol:sylvester_needs_symmetry}
 \end{exercise}
 % Extractor: Gemini 3.1 Pro
@@ -350,7 +346,6 @@ since $Q \in \Orth(n)$, so that $Q\transp = Q^{-1}$ by \cref{lem:char_orthogonal
 \begin{exercise}[The Transition Matrix Between Two Orthonormal Bases]
 \label{exc:transition_between_orthonormal_bases}
 This is the step marked \qt{exc.} in the proof above, and it is what makes the whole argument work: it converts the congruence $Q\transp [B]_{\mathcal{D}'} Q$ of \cref{lem:change_of_basis_bilinear} into a similarity, so that eigenvalues are preserved. Let $V$ be a Euclidean space and let $\mathcal{D}, \mathcal{D}'$ be two orthonormal bases for $V$. Show that $[\id_V]_{\mathcal{D}'}^{\mathcal{D}} \in \Orth(n)$.
-\exinfo{This exercise is taken from Prof.~Biran's handwritten lecture notes.}
 \exsol{sol:transition_between_orthonormal_bases}
 \end{exercise}
 % Extractor: Gemini 3.1 Pro
@@ -403,7 +398,6 @@ Take $\mathcal{C} := (v_1, \dots, v_n)$. Since $v_1 \in W$ and $v_2, \dots, v_n 
 This is the step marked \qt{Exc.} in the proof above. With $B$, $V$ and $v_1$ as there, show that
 \[ W^{\perp_B} := \{ w \in V \mid B(v_1, w) = 0 \} \]
 is a linear subspace of $V$.
-\exinfo{This exercise is taken from Prof.~Biran's handwritten lecture notes.}
 \exsol{sol:orthogonal_complement_wrt_B}
 \end{exercise}
 % Extractor: Gemini 3.1 Pro
@@ -544,14 +538,12 @@ The proof of \qt{\textbf{(b)} $\implies$ \textbf{(a)}} follows now by induction.
 \begin{exercise}[Shifting the Last Basis Vector Leaves a Basis]
 \label{exc:shifted_family_is_basis}
 This is the step Prof. Biran marks with \qt{exc.\ show this is a basis. Hint: $w' \in W$} in the proof above. Let $\mathcal{C} := (e_1, \dots, e_n, e_{n+1})$ be a basis for $V$ and let $w' \in W := \Sp(e_1, \dots, e_n)$. Show that $\mathcal{C}' := (e_1, \dots, e_n, e_{n+1} - w')$ is again a basis for $V$.
-\exinfo{This exercise is taken from Prof.~Biran's handwritten lecture notes.}
 \exsol{sol:shifted_family_is_basis}
 \end{exercise}
 
 \begin{exercise}[Forward Implication of Sylvester's Criterion (\texorpdfstring{\cref{thm:sylvesters_criterion}}{Theorem~\ref{thm:sylvesters_criterion}})]
 \label{exc:sylvester_criterion_forward}
 This is the implication Prof. Biran leaves with \qt{Exc. Similar ideas.} Prove that \textbf{(a)} $\implies$ \textbf{(b)} in \cref{thm:sylvesters_criterion}: if $B$ is positive definite, then the principal minors $\det(B(e_j, e_k))_{j,k = 1, \dots, \ell}$ are positive for $1 \le \ell \le n$.
-\exinfo{This exercise is taken from Prof.~Biran's handwritten lecture notes.}
 \exsol{sol:sylvester_criterion_forward}
 \end{exercise}
 
@@ -567,7 +559,7 @@ This is the implication Prof. Biran leaves with \qt{Exc. Similar ideas.} Prove t
   For $A$: $\Delta_1 = 3 > 0$, but $\Delta_2 = \det\left(\begin{smallmatrix} 3 & 3 \\ 3 & 1 \end{smallmatrix}\right) = 3 - 9 = -6 < 0$, so $A$ is not positive definite.
   For $B$: $\Delta_1 = 6 > 0$, $\Delta_2 = 42 - 9 = 33 > 0$, and $\det(B) = 6(56-9) - 3(24-12) + 4(9-28) = 282 - 36 - 76 = 170 > 0$, so $B$ is positive definite.
   For $C$: compute the successive leading principal minors $\Delta_1, \Delta_2, \Delta_3, \Delta_4 > 0$ to verify that $C$ is positive definite.}
-  \exinfo{This exercise is Problem 3 of Problem Sheet 26, Linear Algebra II, Spring Semester 2026, ETH Zurich (Lecturer: Prof. P. Biran).}
+  \exinfo{Problem Sheet 26, Problem 3.}
 \exsol{sol:sylvester_criterion_matrix_tests}
 \end{exercise}
 
@@ -583,7 +575,7 @@ This is the implication Prof. Biran leaves with \qt{Exc. Similar ideas.} Prove t
   (A) $\implies$ (B): If $(\lambda, v)$ is an eigenvalue-eigenvector pair with $v \neq 0$, then $0 < v\transp A v = v\transp (\lambda v) = \lambda \|v\|^2 \implies \lambda > 0$.
   (B) $\implies$ (C): By the Spectral Theorem for symmetric matrices (\cref{thm:spectral_thm_matrices}), $A = O D O\transp$ with $O \in \Orth(n)$ and $D = \diag(\lambda_1, \dots, \lambda_n)$ where each $\lambda_i > 0$. Set $\sqrt{D} := \diag(\sqrt{\lambda_1}, \dots, \sqrt{\lambda_n})$ and $S := O \sqrt{D} O\transp$. Then $S\transp = S$, $S^2 = O D O\transp = A$, and $\det(S) = \prod \sqrt{\lambda_i} > 0$, so $S$ is invertible.
   (C) $\implies$ (A): For any $v \ne 0$, $v\transp A v = v\transp S^2 v = v\transp S\transp S v = \|Sv\|^2$. Since $S$ is invertible and $v \ne 0$, $Sv \ne 0$, hence $\|Sv\|^2 > 0$.}
-  \exinfo{This exercise is Problem 4 of Problem Sheet 26, Linear Algebra II, Spring Semester 2026, ETH Zurich (Lecturer: Prof. P. Biran).}
+  \exinfo{Problem Sheet 26, Problem 4.}
 \exsol{sol:positive_definite_equivalent_characterizations}
 \end{exercise}
 % Extractor: Gemini 3.1 Pro
@@ -600,7 +592,7 @@ This is the implication Prof. Biran leaves with \qt{Exc. Similar ideas.} Prove t
   \]
   Find a matrix $P \in \Orth(3)$ such that $P^{-1} A P$ is diagonal.
   \exhint[Hint (Y. St\"aubli)]{You only have to find the eigenvectors and make sure that they are orthonormal.}
-  \exinfo{This exercise is Problem 1 of Problem Sheet 27, Linear Algebra II, Spring Semester 2026, ETH Zurich (Lecturer: Prof. P. Biran). It is set a second time, word for word, as Problem 1 of Problem Sheet 28.}
+  \exinfo{Problem Sheet 27, Problem 1, and Problem Sheet 28, Problem 1.}
 \exsol{sol:orthogonal_diagonalization_sheet27}
 \end{exercise}
 
@@ -629,7 +621,7 @@ This is the implication Prof. Biran leaves with \qt{Exc. Similar ideas.} Prove t
     \item The subset $\{x \in M \mid s(x, x) = 0\}$ is called the \newterm{light cone} of $M$. Prove the \qt{relativistic football theorem}: every linear isometry $\varphi$ of $M$ with $\det(\varphi) = 1$ has an eigenvector in the light cone.
   \end{enumerate}
   \exhint[Hint (Y. St\"aubli)]{\textbf{(c)} is very hard. \textbf{(a)} Show that $F$ has trivial kernel, for instance by using, for $v = \sum_i x_i e_i$, that $\pm x_i = s(v, e_i) = \dots$ \textbf{(b)} Just compute.}
-  \exinfo{This exercise is Problem 2 of Problem Sheet 27, Linear Algebra II, Spring Semester 2026, ETH Zurich (Lecturer: Prof. P. Biran). For $c \to \infty$ the light cone approaches the subspace $\{t = 0\}$ and the statement reduces to the classical case.}
+  \exinfo{Problem Sheet 27, Problem 2.}
 \exsol{sol:minkowski_space}
 \end{exercise}
 
@@ -646,7 +638,7 @@ This is the implication Prof. Biran leaves with \qt{Exc. Similar ideas.} Prove t
     \item Let $V_2$ be the set of all $A \in V$ with $\Tr(A) = 0$ and $A^* = -A$, where $A^* = \overline{A}\transp$, and let $f_2$ be the restriction of $f$ to $V_2$. Show that $f_2$ is negative definite, that is, $f_2(A, A) < 0$ for every $A \in V_2 \setminus \{0\}$.
   \end{enumerate}
   \exhint[Hint (Y. St\"aubli)]{\textbf{(b)} Find a matrix $A \ne 0$ with $f(A, B) = 0$ for every $B$. For $f_1$ you then have to show that an $A \in V_1$ with $f_1(A, B) = 0$ for every $B \in V_1$ must be $0$. \textbf{(c)} Compute $f_2(A, A)$ directly.}
-  \exinfo{This exercise is Problem 3 of Problem Sheet 27, Linear Algebra II, Spring Semester 2026, ETH Zurich (Lecturer: Prof. P. Biran).}
+  \exinfo{Problem Sheet 27, Problem 3.}
 \exsol{sol:trace_form_matrices}
 \end{exercise}
 
