@@ -1,84 +1,55 @@
-% Official Solution (Problem Sheet 13, Exercise 4)
-\begin{exercisesolution}[Solution to \cref{exc:similarity_of_matrix_products}]
-\label{sol:similarity_of_matrix_products}
-\begin{enumerate}[label=\textbf{(\alph*)}]
-    \item \textbf{At least one factor is invertible:}
-    Suppose without loss of generality that $A \in \GL_n(K)$. Then:
-    \[
-    B A = A^{-1} (A B) A.
-    \]
-    Setting $P := A \in \GL_n(K)$, this shows that $BA = P^{-1} (AB) P$, so $AB$ and $BA$ are similar.
-    If instead $B \in \GL_n(K)$, then $AB = B^{-1} (BA) B$, so $AB$ and $BA$ are again similar.
+\subsection{Solutions to the Exercises}
+\label{sec:solutions_change_of_basis}
 
-    \item \textbf{General case (neither factor invertible):}
-    The conclusion does \textbf{not} hold in general.
-    
-    \textbf{Counterexample:} Let $n = 2$ and $K = \mathbb{R}$. Consider the matrices:
-    \[
-    A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}, \qquad B = \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}.
-    \]
-    Neither $A$ nor $B$ is invertible (each has a zero row, so $AX \ne I_2$ and $BX \ne I_2$ for every $X$). Computing their products:
-    \[
-    AB = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}, \qquad
-    BA = \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix} \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} = \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}.
-    \]
-    The only matrix similar to the zero matrix $0$ is $0$ itself ($P^{-1} 0 P = 0$ for all $P \in \GL_2(\mathbb{R})$). Since $AB \ne 0$, $AB$ and $BA$ cannot be similar.
-\end{enumerate}
-\end{exercisesolution}
-
-% Official Solution (Problem Sheet 13, Multiple Choice Question 2)
-\begin{exercisesolution*}[Solution to \cref{exc:rank_invariance_similarity_mc}]
-\label{sol:rank_invariance_similarity_mc}
-Let $A \in \M_{n \times n}(K)$ and $P \in \GL_n(K)$.
-\begin{itemize}
-    \item Note that:
-    \[
-    P A P^{-1} - I_n = P A P^{-1} - P I_n P^{-1} = P (A - I_n) P^{-1}.
-    \]
-    Since $P$ and $P^{-1}$ are invertible matrices, multiplication by $P$ and $P^{-1}$ preserves rank (\cref{cor:matrix_rank_equivalence_classification}). Therefore:
-    \[
-    s = \rank\big(P(A - I_n)P^{-1}\big) = \rank(A - I_n) = r.
-    \]
-    Thus statement \textbf{(a)} ($r = s$) is true, and statements \textbf{(b)}, \textbf{(c)}, \textbf{(d)} are false.
-
-    \item If $r = \rank(A - I_n) < n$, then by the Rank-Nullity Theorem applied to $T_{A - I_n}$:
-    \[
-    \dim \ker(A - I_n) = n - \rank(A - I_n) = n - r > 0.
-    \]
-    Thus $\ker(A - I_n)$ contains a non-zero vector $v \in K^n \setminus \{0\}$, which satisfies:
-    \[
-    (A - I_n) v = 0 \iff Av = v.
-    \]
-    Thus statement \textbf{(e)} is true.
-\end{itemize}
-The true statements are \textbf{(a)} and \textbf{(e)}.
-\end{exercisesolution*}
-
-% Official Solution (Problem Sheet 13, Multiple Choice Question 1)
 \begin{exercisesolution*}[Solution to \cref{exc:change_of_basis_polynomials_mc}]
 \label{sol:change_of_basis_polynomials_mc}
-The change of basis matrix $Q = [\id]_{\mathcal{B}}^{\mathcal{C}}$ has as its $j$-th column the coordinates $[c_j]_{\mathcal{B}}$ of the $j$-th element of $\mathcal{C} = (c_1, c_2, c_3)$ expressed in the basis $\mathcal{B} = (1, x, x^2)$:
-\begin{align*}
-c_1 &= x^2 = 0 \cdot 1 + 0 \cdot x + 1 \cdot x^2 \implies [c_1]_{\mathcal{B}} = \begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix}, \\
-c_2 &= (x+1)^2 = 1 + 2x + x^2 = 1 \cdot 1 + 2 \cdot x + 1 \cdot x^2 \implies [c_2]_{\mathcal{B}} = \begin{pmatrix} 1 \\ 2 \\ 1 \end{pmatrix}, \\
-c_3 &= (x+2)^2 = 4 + 4x + x^2 = 4 \cdot 1 + 4 \cdot x + 1 \cdot x^2 \implies [c_3]_{\mathcal{B}} = \begin{pmatrix} 4 \\ 4 \\ 1 \end{pmatrix}.
-\end{align*}
-Arranging these column vectors into a matrix gives:
+The columns of $Q$ are the coordinate vectors of the vectors of $\mathcal{C}$ with respect to $\mathcal{B} = (1, x, x^2)$. We have
 \[
-Q = [\id_{\mathbb{R}[x]_2}]_{\mathcal{B}}^{\mathcal{C}} = \begin{pmatrix} 0 & 1 & 4 \\ 0 & 2 & 4 \\ 1 & 1 & 1 \end{pmatrix}.
+x^2 = 0 \cdot 1 + 0 \cdot x + 1 \cdot x^2, \qquad (x+1)^2 = 1 + 2x + x^2, \qquad (x+2)^2 = 4 + 4x + x^2,
+\]
+and therefore
+\[
+Q = \begin{pmatrix} 0 & 1 & 4 \\ 0 & 2 & 4 \\ 1 & 1 & 1 \end{pmatrix}. \qedhere
 \]
 \end{exercisesolution*}
 
-% Official Solution (Problem Sheet 13, Single Choice Question 1)
-\begin{exercisesolution*}[Solution to \cref{exc:linear_maps_and_base_changes_sc}]
+\begin{exercisesolution}[Solution to \cref{exc:linear_maps_and_base_changes_sc}]
 \label{sol:linear_maps_and_base_changes_sc}
-Statement \textbf{(c)} is \textbf{false} in general.
-For any linear map $f \colon K^n \to K^m$, its rank satisfies $\rank(f) \le \min\{n, m\}$ (since $\Img(f) \subseteq K^m$ and $\dim \Img(f) \le \dim K^n$), not $\ge \min\{n, m\}$. For example, the zero map $f(v) = 0$ has rank $0 < \min\{n, m\}$ whenever $n, m \ge 1$.
+Statement \textbf{(c)} is false. The zero map has rank $0$, and this is smaller than $\min\{n, m\}$ if $n, m \ge 1$. In fact, the rank is always \emph{at most} $\min\{n, m\}$ by \cref{cor:matrix_equivalence_normal_form}.
 
-Statements \textbf{(a)}, \textbf{(b)}, and \textbf{(d)} are all standard true results:
-\begin{itemize}
-    \item \textbf{(a)} True by definition of change of basis matrix (\cref{def:change_of_basis_matrix}).
-    \item \textbf{(b)} True by \cref{cor:vs_isomorphic_to_kn}.
-    \item \textbf{(d)} True by \cref{prop:invertibility_isomorphism_equivalence}.
-\end{itemize}
-\end{exercisesolution*}
+The other statements are true. Statement \textbf{(a)} is \cref{def:change_of_basis_matrix}, statement \textbf{(b)} is \cref{cor:vs_isomorphic_to_kn}, and statement \textbf{(d)} is \cref{prop:representation_of_isomorphisms}.
+\end{exercisesolution}
+
+\begin{exercisesolution}[Solution to \cref{exc:equivalence_similarity_properties}]
+\label{sol:equivalence_similarity_properties}
+We check that the relations are reflexive, symmetric and transitive. We use that products and inverses of invertible matrices are invertible (\cref{prop:gl_group_structure}).
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Since $A = I_m A I_n$, every matrix $A$ is equivalent to itself. If $B = PAQ$, then $A = P^{-1} B Q^{-1}$, so the relation is symmetric. If $B = PAQ$ and $C = P'BQ'$, then $C = (P'P) A (QQ')$, so the relation is transitive.
+    \item Since $A = I_n^{-1} A I_n$, every matrix $A$ is similar to itself. If $B = P^{-1} A P$, then $A = P B P^{-1} = (P^{-1})^{-1} B P^{-1}$, so the relation is symmetric. If $B = P^{-1} A P$ and $C = R^{-1} B R$, then $C = R^{-1} P^{-1} A P R = (PR)^{-1} A (PR)$, so the relation is transitive. \qedhere
+\end{enumerate}
+\end{exercisesolution}
+
+\begin{exercisesolution}[Solution to \cref{exc:similarity_of_matrix_products}]
+\label{sol:similarity_of_matrix_products}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item If $A$ is invertible, then $BA = A^{-1} (AB) A$, so $AB$ and $BA$ are similar. If $B$ is invertible, then $AB = B^{-1} (BA) B$, and again the two products are similar.
+    \item No. For the matrices
+    \[
+    A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \qquad \text{and} \qquad B = \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix},
+    \]
+    we have
+    \[
+    AB = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \qquad \text{and} \qquad BA = \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}.
+    \]
+    Since $P^{-1} \cdot 0 \cdot P = 0$ for every invertible matrix $P$, only the zero matrix is similar to the zero matrix. Hence, $AB$ and $BA$ are not similar. \qedhere
+\end{enumerate}
+\end{exercisesolution}
+
+\begin{exercisesolution}[Solution to \cref{exc:rank_invariance_similarity_mc}]
+\label{sol:rank_invariance_similarity_mc}
+The statements \textbf{(a)} and \textbf{(e)} are true, and the other ones are false.
+
+Since $I_n = P I_n P^{-1}$, we have $P A P^{-1} - I_n = P (A - I_n) P^{-1}$. Hence, the two matrices $A - I_n$ and $P A P^{-1} - I_n$ are equivalent, and they have the same rank by \cref{cor:matrix_rank_equivalence_classification}. This shows that \textbf{(a)} is true, while \textbf{(b)}, \textbf{(c)} and \textbf{(d)} are false.
+
+Let $r < n$. By \cref{ex:rank_nullity_matrix}, the solutions of the homogeneous system $(A - I_n) x = 0$ form a linear subspace of dimension $n - r > 0$. Thus, there is a solution $v \ne 0$. It satisfies $Av - v = 0$, that is, $Av = v$. Therefore, \textbf{(e)} is true.
+\end{exercisesolution}

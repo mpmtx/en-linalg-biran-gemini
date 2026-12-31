@@ -1,233 +1,287 @@
 \renewcommand{\thetheorem}{16.\arabic{theorem}}
 \setcounter{theorem}{0}
-
-\setcounter{chapter}{15} % Sets chapter counter so the next chapter is 16
-
-% ---------------------------------------------------------------------------
-% Provenance of the prose in this file.
-%   % Extractor: <model>   the block below was transcribed from Prof. Biran's
-%                          handwritten notes by that model
-%   % Creator:   <model>   the block below was written by that model and has no
-%                          counterpart in the notes
-% A tag holds until the next tag.
-% ---------------------------------------------------------------------------
+\setcounter{chapter}{15}
 
 \chapter{Linear Maps and Bases}\label{ch:linear_maps_and_bases}
 
-% Extractor: Gemini 3.1 Pro
-\subsection{Writing Linear Maps Using Bases and Coordinates}
+With a linear map $T_A \colon K^n \to K^m$, we know how to compute. A value is a product $A \cdot x$, and we find the kernel and the image with Gaussian elimination. How can we compute with a linear map between other vector spaces, for example with the derivative of polynomials?
 
+The answer is to choose bases. With a basis of $V$, we can describe every vector of $V$ by $n$ numbers, its coordinates. The vectors become columns of numbers, and a linear map $T \colon V \to W$ becomes a matrix. In this chapter, we will see how to find this matrix, how to compute the values of $T$ with it, and which matrix belongs to a composition of two linear maps. The last question leads to the multiplication of matrices, the topic of the next chapter.
 
-In this lecture, we will assume all vector spaces to be \qt{finite-di\-men\-sional} unless otherwise stated. We will write bases of a vector space $V$ as an ordered list (or tuple) $\mathcal{B} = (v_1, \dots, v_n)$.
+Throughout this chapter, all vector spaces are finite-di\-men\-sional vector spaces over a field $K$, unless we say otherwise. We write a basis as a list $\mathcal{B} = (v_1, \dots, v_n)$, because the order of its vectors matters here.
+
+\subsection{Coordinates}
+
+Let $\mathcal{B} = (v_1, \dots, v_n)$ be a basis of $V$. Every vector of $V$ can be written as a linear combination of $v_1, \dots, v_n$ in exactly one way (\cref{aiprop:unique_coefficients}). Hence, the coefficients describe the vector completely, and we collect them in a column.
 
 % def:16.1
 \begin{definition}[Coordinate Vector]
 \label{def:coordinate_vector}
-Let $V$ be a vector space over $K$, and let $\mathcal{B} = (v_1, \dots, v_n)$ be a basis of $V$. Let $v \in V$. We define the \newterm{coordinate vector} of $v$ with respect to the basis $\mathcal{B}$ as
+Let $\mathcal{B} = (v_1, \dots, v_n)$ be a basis of $V$, and let $v \in V$. The \newterm{coordinate vector} of $v$ with respect to $\mathcal{B}$ is
 \[
-[v]_{\mathcal{B}} := 
-\begin{pmatrix}
-a_1 \\
-\vdots \\
-a_n
-\end{pmatrix}
-\in K^n,
+[v]_{\mathcal{B}} := \begin{pmatrix} a_1 \\ \vdots \\ a_n \end{pmatrix} \in K^n,
 \]
-where $a_1, \dots, a_n \in K$ are the unique scalars in $K$ such that $v = a_1 v_1 + \dots + a_n v_n$.
+where $a_1, \dots, a_n \in K$ are the unique scalars with $v = a_1 v_1 + \dots + a_n v_n$. We call $a_1, \dots, a_n$ the \newterm{coordinates} of $v$ with respect to $\mathcal{B}$.
 \end{definition}
 
-\begin{remark}
-Note that $[v]_{\mathcal{B}}$ is uniquely defined, since every $v \in V$ has a unique representation as a linear combination of the basis vectors $v_1, \dots, v_n$.
-\end{remark}
-
-% Creator: Opus 5
-% The notes introduce $\Phi_{\mathcal{B}}$ in running prose and never name it,
-% although the proposition below is titled after it and chapter 18 calls it
-% "the coordinate map" and uses it throughout. Unnumbered, so that Prof.
-% Biran's numbering 16.1--16.4 is left untouched; cite it with \cpageref.
-\begin{definition*}[Coordinate Map]
-\label{def:coordinate_map}
-Let $V$ be a vector space over $K$, and let $\mathcal{B} = (v_1, \dots, v_n)$ be a basis of $V$.
-% Extractor: Gemini 3.1 Pro
-Define a map $\Phi_{\mathcal{B}}: V \to K^n$ given by:
+For example, the $j$-th vector of the basis is $v_j = 0 \cdot v_1 + \dots + 1 \cdot v_j + \dots + 0 \cdot v_n$, so its coordinate vector is the $j$-th standard vector:
 \[
-\Phi_{\mathcal{B}}(v) := [v]_{\mathcal{B}} \in K^n.
+[v_j]_{\mathcal{B}} = e_j.
 \]
-% Creator: Opus 5
-We call $\Phi_{\mathcal{B}}$ the \newterm{coordinate map} of the basis $\mathcal{B}$.
-\end{definition*}
-% Extractor: Gemini 3.1 Pro
+
+\begin{example}[Coordinate Vectors in the Plane]
+\label{ex:coordinate_vector_calculation}
+Let $V = \mathbb{R}^2$. With respect to the standard basis $\mathcal{E} = (e_1, e_2)$, every vector is its own coordinate vector, because $(x, y) = x \cdot e_1 + y \cdot e_2$.
+
+Now, let $\mathcal{B} = (v_1, v_2)$ with $v_1 = (1, 1)$ and $v_2 = (1, -1)$. Neither of the two vectors is a multiple of the other one, so they are linearly independent and form a basis of $\mathbb{R}^2$. The coordinates $a$ and $b$ of a vector $(x, y)$ with respect to $\mathcal{B}$ satisfy $(x, y) = a \cdot v_1 + b \cdot v_2$, that is,
+\[
+a + b = x \qquad \text{and} \qquad a - b = y.
+\]
+If we add the two equations, we obtain $2a = x + y$, and if we subtract them, we obtain $2b = x - y$. Hence,
+\[
+\left[ \begin{pmatrix} x \\ y \end{pmatrix} \right]_{\mathcal{B}} = \begin{pmatrix} \frac{x + y}{2} \\[2pt] \frac{x - y}{2} \end{pmatrix}.
+\]
+For example, the vector $v = (3, 1)$ has the coordinates $3$ and $1$ with respect to $\mathcal{E}$, but the coordinates $2$ and $1$ with respect to $\mathcal{B}$. The vector is the same in both cases. Only the grid in which we read off its coordinates has changed, see \cref{fig:coordinates_two_bases}.
+\end{example}
+
+\begin{figure}[ht!]
+  \centering
+  \begin{tikzpicture}[font=\small, >=Stealth]
+    \begin{scope}[x={(0.95cm,0cm)}, y={(0cm,0.95cm)}]
+      \foreach \i in {0,1,2,3} \draw[gray!45] (\i,-1.4) -- (\i,2.4);
+      \foreach \j in {-1,0,1,2} \draw[gray!45] (-0.4,\j) -- (3.4,\j);
+      \draw[dashed, thick, ThemeSecondary] (1,0) -- (3,0);
+      \draw[dashed, thick, ThemeGreen] (3,0) -- (3,1);
+      \draw[->, very thick, ThemeSecondary] (0,0) -- (1,0) node[below, inner sep=5pt] {$e_1$};
+      \draw[->, very thick, ThemeGreen] (0,0) -- (0,1) node[left, inner sep=5pt] {$e_2$};
+      \draw[->, very thick, ThemeAccent] (0,0) -- (3,1) node[above right, inner sep=2pt] {$v$};
+      \fill (0,0) circle (1.6pt);
+      \node[below] at (1.5,-1.6) {$v = 3 \cdot e_1 + 1 \cdot e_2$};
+    \end{scope}
+    \begin{scope}[shift={(6.6,0)}, x={(0.95cm,0.95cm)}, y={(0.95cm,-0.95cm)}]
+      \foreach \i in {0,1,2} \draw[gray!45] (\i,-0.7) -- (\i,1.45);
+      \foreach \j in {0,1} \draw[gray!45] (-0.4,\j) -- (2.4,\j);
+      \draw[dashed, thick, ThemeSecondary] (1,0) -- (2,0);
+      \draw[dashed, thick, ThemeGreen] (2,0) -- (2,1);
+      \draw[->, very thick, ThemeSecondary] (0,0) -- (1,0) node[above left, inner sep=2pt] {$v_1$};
+      \draw[->, very thick, ThemeGreen] (0,0) -- (0,1) node[below left, inner sep=2pt] {$v_2$};
+      \draw[->, very thick, ThemeAccent] (0,0) -- (2,1) node[right, inner sep=4pt] {$v$};
+      \fill (0,0) circle (1.6pt);
+    \end{scope}
+    \begin{scope}[shift={(6.6,0)}, x={(0.95cm,0cm)}, y={(0cm,0.95cm)}]
+      \node[below] at (1.5,-1.6) {$v = 2 \cdot v_1 + 1 \cdot v_2$};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{The vector $v = (3, 1)$ in the grid of the standard basis (left) and in the grid of the basis $\mathcal{B} = (v_1, v_2)$ with $v_1 = (1, 1)$ and $v_2 = (1, -1)$ (right).}
+  \label{fig:coordinates_two_bases}
+\end{figure}
+
+For a fixed basis $\mathcal{B}$, we obtain a map that sends every vector to its coordinate vector.
+
+\begin{aidefinition}[Coordinate Map]
+\label{def:coordinate_map}
+Let $\mathcal{B} = (v_1, \dots, v_n)$ be a basis of $V$. The map
+\[
+\Phi_{\mathcal{B}} \colon V \to K^n, \qquad \Phi_{\mathcal{B}}(v) := [v]_{\mathcal{B}},
+\]
+is called the \newterm{coordinate map} of $\mathcal{B}$.
+\end{aidefinition}
 
 % prop:16.2
-\begin{proposition}[Isomorphism of the Coordinate Map]
+\begin{proposition}[The Coordinate Map Is an Isomorphism]
 \label{prop:coordinate_map_isomorphism}
-The map $\Phi_{\mathcal{B}}$ is an isomorphism.
+Let $\mathcal{B} = (v_1, \dots, v_n)$ be a basis of $V$. The coordinate map $\Phi_{\mathcal{B}} \colon V \to K^n$ is an isomorphism. Its inverse map is
+\[
+\Phi_{\mathcal{B}}^{-1} \colon K^n \to V, \qquad \Phi_{\mathcal{B}}^{-1} \begin{pmatrix} a_1 \\ \vdots \\ a_n \end{pmatrix} = a_1 v_1 + \dots + a_n v_n.
+\]
 \end{proposition}
 
 \begin{proof}
-We first show that $\Phi_{\mathcal{B}}$ is a linear map. Let $a, b \in K$, and let $v, v' \in V$. Write $v$ and $v'$ as linear combinations of the elements of $\mathcal{B}$:
+\textbf{The map $\Phi_{\mathcal{B}}$ is linear.} Let $v = a_1 v_1 + \dots + a_n v_n$ and $w = b_1 v_1 + \dots + b_n v_n$ be two vectors in $V$, and let $\alpha, \beta \in K$. Then $\alpha v + \beta w = (\alpha a_1 + \beta b_1) v_1 + \dots + (\alpha a_n + \beta b_n) v_n$, and therefore
 \[
-v = a_1 v_1 + \dots + a_n v_n, \quad \text{and} \quad v' = b_1 v_1 + \dots + b_n v_n,
+\Phi_{\mathcal{B}}(\alpha v + \beta w) = \begin{pmatrix} \alpha a_1 + \beta b_1 \\ \vdots \\ \alpha a_n + \beta b_n \end{pmatrix} = \alpha \begin{pmatrix} a_1 \\ \vdots \\ a_n \end{pmatrix} + \beta \begin{pmatrix} b_1 \\ \vdots \\ b_n \end{pmatrix} = \alpha \cdot \Phi_{\mathcal{B}}(v) + \beta \cdot \Phi_{\mathcal{B}}(w).
 \]
-with $a_i, b_i \in K$. By definition, we have:
-\[
-[v]_{\mathcal{B}} = 
-\begin{pmatrix}
-a_1 \\
-\vdots \\
-a_n
-\end{pmatrix},
-\quad \text{and} \quad
-[v']_{\mathcal{B}} = 
-\begin{pmatrix}
-b_1 \\
-\vdots \\
-b_n
-\end{pmatrix}.
-\]
-Now, $a v + b v' = (a a_1 + b b_1) v_1 + \dots + (a a_n + b b_n) v_n$, and hence:
-\[
-\Phi_{\mathcal{B}}(a v + b v') = [a v + b v']_{\mathcal{B}} = 
-\begin{pmatrix}
-a a_1 + b b_1 \\
-\vdots \\
-a a_n + b b_n
-\end{pmatrix}
-= a 
-\begin{pmatrix}
-a_1 \\
-\vdots \\
-a_n
-\end{pmatrix}
-+ b
-\begin{pmatrix}
-b_1 \\
-\vdots \\
-b_n
-\end{pmatrix}
-= a \Phi_{\mathcal{B}}(v) + b \Phi_{\mathcal{B}}(v').
-\]
-This proves that $\Phi_{\mathcal{B}}$ is linear. 
 
-We now claim that $\Phi_{\mathcal{B}}$ is an isomorphism. By previous results (\cref{lem:bijective_is_iso}), it is enough to show $\Phi_{\mathcal{B}}$ is bijective. Indeed, if $v \in \ker(\Phi_{\mathcal{B}})$, then $v = 0 v_1 + \dots + 0 v_n = 0$, which implies $\ker(\Phi_{\mathcal{B}}) = \{0\}$. This shows that $\Phi_{\mathcal{B}}$ is injective. 
-
-For the surjectivity of $\Phi_{\mathcal{B}}$, let $(a_1, \dots, a_n)\transp \in K^n$. Put $v := a_1 v_1 + \dots + a_n v_n \in V$. Then, $\Phi_{\mathcal{B}}(v) = (a_1, \dots, a_n)\transp$, which implies $\Img(\Phi_{\mathcal{B}}) = K^n$.
+\textbf{The map $\Phi_{\mathcal{B}}$ is bijective.} Let $\Psi \colon K^n \to V$ be the map that sends $(a_1, \dots, a_n)$ to $a_1 v_1 + \dots + a_n v_n$. If we start with a vector $v \in V$, take its coordinates and form the linear combination, then we obtain $v$ again, so $\Psi(\Phi_{\mathcal{B}}(v)) = v$. If we start with scalars $a_1, \dots, a_n$, then these are the coordinates of the vector $a_1 v_1 + \dots + a_n v_n$, so $\Phi_{\mathcal{B}}(\Psi(a_1, \dots, a_n)) = (a_1, \dots, a_n)$. Hence, $\Psi$ is the inverse map of $\Phi_{\mathcal{B}}$. A bijective linear map is an isomorphism by \cref{lem:bijective_is_iso}.
 \end{proof}
 
-\begin{remark}
-The inverse map to $\Phi_{\mathcal{B}}$ is given by:
+Since $\Phi_{\mathcal{B}}$ is linear, we may compute with the coordinate vectors instead of the vectors themselves:
 \[
-\Phi_{\mathcal{B}}^{-1}: K^n \to V, \quad \Phi_{\mathcal{B}}^{-1}
-\begin{pmatrix}
-a_1 \\
-\vdots \\
-a_n
-\end{pmatrix}
-:= a_1 v_1 + \dots + a_n v_n.
+[v + w]_{\mathcal{B}} = [v]_{\mathcal{B}} + [w]_{\mathcal{B}} \qquad \text{and} \qquad [\alpha v]_{\mathcal{B}} = \alpha \cdot [v]_{\mathcal{B}}.
 \]
-% Creator: Opus 5
-Exhibiting this map is in fact a second, shorter proof that $\Phi_{\mathcal{B}}$ is bijective: both composites are the identity, since $\mathcal{B}$ is a basis, and hence every $v \in V$ is recovered from its own coordinates by $a_1 v_1 + \dots + a_n v_n$, while every tuple $(a_1, \dots, a_n)\transp \in K^n$ is by \cref{def:coordinate_vector} the coordinate vector of that same combination.
-% Extractor: Gemini 3.1 Pro
+In \cref{ex:coordinate_vector_calculation}, for instance, it is enough to know the coordinate vectors of $e_1$ and $e_2$ with respect to $\mathcal{B}$. These are $\bigl(\frac{1}{2}, \frac{1}{2}\bigr)$ and $\bigl(\frac{1}{2}, -\frac{1}{2}\bigr)$, and for all $x, y \in \mathbb{R}$, we obtain
+\[
+\left[ \begin{pmatrix} x \\ y \end{pmatrix} \right]_{\mathcal{B}} = x \cdot [e_1]_{\mathcal{B}} + y \cdot [e_2]_{\mathcal{B}} = x \begin{pmatrix} \frac{1}{2} \\[2pt] \frac{1}{2} \end{pmatrix} + y \begin{pmatrix} \frac{1}{2} \\[2pt] -\frac{1}{2} \end{pmatrix}.
+\]
+
+By \cref{cor:iso_iff_equal_dimension}, every $n$-di\-men\-sional vector space is isomorphic to $K^n$. The coordinate map gives a second proof, and it shows such an isomorphism explicitly.
+
+% cor:16.3
+\begin{corollary}[Classification of Finite-Dimensional Vector Spaces]
+\label{cor:vs_isomorphic_to_kn}
+Let $V$ be a vector space over $K$ with $\dim V = n < \infty$. Then $V \cong K^n$.
+\end{corollary}
+
+\begin{proof}
+Choose a basis $\mathcal{B}$ of $V$. Then $\Phi_{\mathcal{B}} \colon V \to K^n$ is an isomorphism.
+\end{proof}
+
+\begin{remark}[What the Corollary Does Not Say]
+\label{rem:no_canonical_coordinates}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item The isomorphism $\Phi_{\mathcal{B}}$ depends on the basis $\mathcal{B}$. In general, no basis is better than the others, so there is no canonical isomorphism from $V$ to $K^n$ in the sense of \cref{rem:significance_of_iso}.
+    \item An infinite-di\-men\-sional vector space such as $K[x]$ is not isomorphic to any $K^n$, because isomorphic vector spaces have the same dimension.
+\end{enumerate}
 \end{remark}
 
-\begin{remark}
-The previous \cref{prop:coordinate_map_isomorphism} gives yet another proof for the following Corollary.
-\end{remark}
-
-\begin{exercise}[Properties of Coordinate Maps and Endomorphisms]
+\begin{exercise}[Statements about Coordinate Maps and Linear Maps]
 \label{exc:properties_coordinate_maps_mc}
 Which of the following statements are true?
-\begin{enumerate}
-    \item Let $V$ be an $n$-dimensional vector space over $\mathbb{R}$. The coordinate map $V \to \mathbb{R}^n$, $v \mapsto [v]_{\mathcal{B}}$, with respect to any chosen basis $\mathcal{B}$ of $V$, is linear.
-    \item Let $f \colon \mathbb{R}^2 \to \mathbb{R}^2$ be a linear map with $\ker(f) \ne \{0\}$ and $\Img(f) \ne \{0\}$. Then there always exists a non-zero vector $v \in \mathbb{R}^2$ such that $v \in \ker(f) \cap \Img(f)$.
-    \item If the kernel of a linear map $f \colon \mathbb{R}^n \to \mathbb{R}^n$ is trivial, then the map $f$ is invertible.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Let $V$ be an $n$-di\-men\-sional vector space over $\mathbb{R}$. For every basis $\mathcal{B}$ of $V$, the map $V \to \mathbb{R}^n$ with $v \mapsto [v]_{\mathcal{B}}$ is linear.
+    \item Let $f \colon \mathbb{R}^2 \to \mathbb{R}^2$ be a linear map with $\ker(f) \neq \{0\}$ and $\Img(f) \neq \{0\}$. Then there is always a non-zero vector $v \in \ker(f) \cap \Img(f)$.
+    \item If the kernel of a linear map $f \colon \mathbb{R}^n \to \mathbb{R}^n$ is $\{0\}$, then $f$ is invertible.
 \end{enumerate}
 \exinfo{Problem Sheet 11, Multiple Choice Question 2.}
 \exsol{sol:properties_coordinate_maps_mc}
 \end{exercise}
 
-% cor:16.3
-\begin{corollary}[Classification of Finite-Dimensional Vector Spaces]
-\label{cor:vs_isomorphic_to_kn}
-Let $V$ be a vector space over $K$ with $\dim V = n \in \mathbb{Z}_{\ge 0}$. Then, $V \cong K^n$.
-\end{corollary}
+\subsection{Representation Matrices}
+
+Let $T \colon V \to W$ be a linear map. We choose a basis $\mathcal{B}$ of $V$ with $n$ vectors and a basis $\mathcal{C}$ of $W$ with $m$ vectors. The coordinate maps translate the vectors of $V$ into elements of $K^n$ and the vectors of $W$ into elements of $K^m$. What does $T$ become in this translation? We start with coordinates in $K^n$, pass to the vector of $V$ that has these coordinates, apply $T$, and read off the coordinates of the result. This gives the map $\Phi_{\mathcal{C}} \circ T \circ \Phi_{\mathcal{B}}^{-1} \colon K^n \to K^m$ in the lower row of the following diagram.
+\begin{center}
+\begin{tikzcd}[row sep=large, column sep=huge]
+    V \arrow[r, "T"] \arrow[d, "\Phi_{\mathcal{B}}"'] & W \arrow[d, "\Phi_{\mathcal{C}}"] \\
+    K^n \arrow[r, "\Phi_{\mathcal{C}} \circ T \circ \Phi_{\mathcal{B}}^{-1}"'] & K^m
+\end{tikzcd}
+\end{center}
+This map is a composition of linear maps, so it is linear by \cref{lem:composition_linear}. By \cref{lem:all_linear_maps_are_matrices}, it is equal to $T_A$ for exactly one matrix $A \in \M_{m \times n}(K)$. This matrix describes $T$.
+
+\begin{aidefinition}[Representation Matrix]
+\label{def:representation_matrix}
+Let $T \colon V \to W$ be a linear map, let $\mathcal{B}$ be a basis of $V$ with $n$ vectors, and let $\mathcal{C}$ be a basis of $W$ with $m$ vectors. The unique matrix $A \in \M_{m \times n}(K)$ with
+\[
+T_A = \Phi_{\mathcal{C}} \circ T \circ \Phi_{\mathcal{B}}^{-1}
+\]
+is called the \newterm{representation matrix} of $T$ with respect to $\mathcal{B}$ and $\mathcal{C}$. We denote it by $[T]_{\mathcal{C}}^{\mathcal{B}}$, and we say that it \emph{represents} $T$ with respect to $\mathcal{B}$ and $\mathcal{C}$.
+\end{aidefinition}
+
+In the notation $[T]_{\mathcal{C}}^{\mathcal{B}}$, the basis of the domain stands at the top and the basis of the codomain at the bottom. The matrix has $\dim V$ columns and $\dim W$ rows.
+
+The equation in the definition says that $T_A \circ \Phi_{\mathcal{B}} = \Phi_{\mathcal{C}} \circ T$. In the diagram, both paths from $V$ to $K^m$ lead to the same result: we may first apply $T$ and then pass to coordinates, or first pass to coordinates and then multiply by $A$. A diagram with this property is called \newterm[commutative diagram]{commutative}.
+
+We can also solve the equation for $T$ and obtain $T = \Phi_{\mathcal{C}}^{-1} \circ T_A \circ \Phi_{\mathcal{B}}$. Hence, a linear map is determined by its representation matrix, and every matrix $A \in \M_{m \times n}(K)$ represents exactly one linear map $V \to W$.
+
+How do we find the entries of the representation matrix? We only have to compute the images of the vectors of $\mathcal{B}$ and write down their coordinates with respect to $\mathcal{C}$.
+
+\begin{aiproposition}[Columns of the Representation Matrix]
+\label{prop:columns_of_representation_matrix}
+Let $T \colon V \to W$ be a linear map, let $\mathcal{B} = (v_1, \dots, v_n)$ be a basis of $V$, and let $\mathcal{C} = (w_1, \dots, w_m)$ be a basis of $W$. The $j$-th column of $[T]_{\mathcal{C}}^{\mathcal{B}}$ is the coordinate vector of $T(v_j)$ with respect to $\mathcal{C}$:
+\[
+[T]_{\mathcal{C}}^{\mathcal{B}} = \begin{pmatrix} | & & | \\ [T(v_1)]_{\mathcal{C}} & \dots & [T(v_n)]_{\mathcal{C}} \\ | & & | \end{pmatrix}.
+\]
+In other words, the entries $a_{ij}$ of $[T]_{\mathcal{C}}^{\mathcal{B}}$ are the scalars with
+\[
+T(v_j) = \sum_{i=1}^m a_{ij} w_i \qquad \text{for all } 1 \le j \le n.
+\]
+\end{aiproposition}
 
 \begin{proof}
-Choose a basis $\mathcal{B}$ for $V$. Then, $\Phi_{\mathcal{B}}: V \to K^n$ is an isomorphism.
+Let $A := [T]_{\mathcal{C}}^{\mathcal{B}}$. By \cref{lem:all_linear_maps_are_matrices}, the $j$-th column of $A$ is $T_A(e_j)$. Since $[v_j]_{\mathcal{B}} = e_j$, we have $\Phi_{\mathcal{B}}^{-1}(e_j) = v_j$. Therefore,
+\[
+T_A(e_j) = \Phi_{\mathcal{C}}\bigl(T\bigl(\Phi_{\mathcal{B}}^{-1}(e_j)\bigr)\bigr) = \Phi_{\mathcal{C}}(T(v_j)) = [T(v_j)]_{\mathcal{C}}.
+\]
+By \cref{def:coordinate_vector}, this means that $T(v_j) = a_{1j} w_1 + \dots + a_{mj} w_m$, where $a_{1j}, \dots, a_{mj}$ are the entries of the $j$-th column.
 \end{proof}
 
-\begin{remark}
-\begin{itemize}
-    \item The Corollary does NOT hold for $\dim V = \infty$, at least not as stated.
-    \item We have seen that $V \cong K^n$ where $n = \dim V < \infty$, but in general, there does not exist a \qt{canonical} (or preferred) isomorphism $V \to K^n$. For example, $\Phi_{\mathcal{B}}$ depends on a choice of a basis $\mathcal{B}$.
-\end{itemize}
-\end{remark}
+\begin{example}[Representation Matrices]
+\label{ex:representation_matrices}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Let $A \in \M_{m \times n}(K)$, and let $\mathcal{E}_n$ and $\mathcal{E}_m$ be the standard bases of $K^n$ and $K^m$. The $j$-th column of $A$ is $T_A(e_j)$, and with respect to $\mathcal{E}_m$, this vector is its own coordinate vector. Hence,
+    \[
+    [T_A]_{\mathcal{E}_m}^{\mathcal{E}_n} = A.
+    \]
 
-% ex:16.a
-\begin{example}[Coordinate Vector Calculation]
-\label{ex:coordinate_vector_calculation}
-Consider $V = \mathbb{R}^2$, let $\mathcal{E} = \left(\left(\begin{smallmatrix} 1 \\ 0 \end{smallmatrix}\right), \left(\begin{smallmatrix} 0 \\ 1 \end{smallmatrix}\right)\right)$ be the standard basis, and let $\mathcal{B} = \left(\left(\begin{smallmatrix} 1 \\ 1 \end{smallmatrix}\right), \left(\begin{smallmatrix} 1 \\ -1 \end{smallmatrix}\right)\right)$ be another basis (check that $\mathcal{B}$ is indeed a basis!). We have
-\[
-\left[\begin{pmatrix} x \\ y \end{pmatrix}\right]_{\mathcal{E}} = \begin{pmatrix} x \\ y \end{pmatrix}, \quad \text{and we want to find} \quad \left[\begin{pmatrix} x \\ y \end{pmatrix}\right]_{\mathcal{B}} = \begin{pmatrix} a \\ b \end{pmatrix} = ?
-\]
-Let us first try to determine $\left[\left(\begin{smallmatrix} 1 \\ 0 \end{smallmatrix}\right)\right]_{\mathcal{B}}$ and $\left[\left(\begin{smallmatrix} 0 \\ 1 \end{smallmatrix}\right)\right]_{\mathcal{B}}$. We set $\left[\left(\begin{smallmatrix} 1 \\ 0 \end{smallmatrix}\right)\right]_{\mathcal{B}} = \left(\begin{smallmatrix} a_1 \\ a_2 \end{smallmatrix}\right)$, where
-\[
-a_1 \begin{pmatrix} 1 \\ 1 \end{pmatrix} + a_2 \begin{pmatrix} 1 \\ -1 \end{pmatrix} = \begin{pmatrix} 1 \\ 0 \end{pmatrix}.
-\]
-This leads to the system of linear equations:
-\[
-\begin{cases}
-a_1 + a_2 = 1 \\
-a_1 - a_2 = 0
-\end{cases}
-\]
-Solving this system yields $a_1 = a_2 = \frac{1}{2}$, and therefore, $\left[\left(\begin{smallmatrix} 1 \\ 0 \end{smallmatrix}\right)\right]_{\mathcal{B}} = \left(\begin{smallmatrix} 1/2 \\ 1/2 \end{smallmatrix}\right)$.
+    \item Let $D \colon K[x]_3 \to K[x]_2$ be the derivative, and let $\mathcal{B} := (1, x, x^2, x^3)$ and $\mathcal{C} := (1, x, x^2)$. We compute the images of the vectors of $\mathcal{B}$ and write them as linear combinations of the vectors of $\mathcal{C}$:
+    \begin{align*}
+    D(1) &= 0 = 0 \cdot 1 + 0 \cdot x + 0 \cdot x^2, & D(x^2) &= 2x = 0 \cdot 1 + 2 \cdot x + 0 \cdot x^2, \\
+    D(x) &= 1 = 1 \cdot 1 + 0 \cdot x + 0 \cdot x^2, & D(x^3) &= 3x^2 = 0 \cdot 1 + 0 \cdot x + 3 \cdot x^2.
+    \end{align*}
+    The coefficients are the columns of the representation matrix:
+    \[
+    [D]_{\mathcal{C}}^{\mathcal{B}} = \begin{pmatrix} 0 & 1 & 0 & 0 \\ 0 & 0 & 2 & 0 \\ 0 & 0 & 0 & 3 \end{pmatrix}.
+    \]
 
-Similarly, for the second standard basis vector, we set
-\[
-\left[\begin{pmatrix} 0 \\ 1 \end{pmatrix}\right]_{\mathcal{B}} = \begin{pmatrix} b_1 \\ b_2 \end{pmatrix}, \quad \text{where} \quad b_1 \begin{pmatrix} 1 \\ 1 \end{pmatrix} + b_2 \begin{pmatrix} 1 \\ -1 \end{pmatrix} = \begin{pmatrix} 0 \\ 1 \end{pmatrix}.
-\]
-The resulting system is:
-\[
-\begin{cases}
-b_1 + b_2 = 0 \\
-b_1 - b_2 = 1
-\end{cases}
-\]
-Solving this yields $b_1 = \frac{1}{2}$ and $b_2 = -\frac{1}{2}$, so $\left[\left(\begin{smallmatrix} 0 \\ 1 \end{smallmatrix}\right)\right]_{\mathcal{B}} = \left(\begin{smallmatrix} 1/2 \\ -1/2 \end{smallmatrix}\right)$.
-
-Finally, using the fact that $\Phi_{\mathcal{B}}$ is linear, we calculate:
-\[
-\left[\begin{pmatrix} x \\ y \end{pmatrix}\right]_{\mathcal{B}} = x \left[\begin{pmatrix} 1 \\ 0 \end{pmatrix}\right]_{\mathcal{B}} + y \left[\begin{pmatrix} 0 \\ 1 \end{pmatrix}\right]_{\mathcal{B}} = \begin{pmatrix} x/2 \\ x/2 \end{pmatrix} + \begin{pmatrix} y/2 \\ -y/2 \end{pmatrix} = \begin{pmatrix} \frac{x+y}{2} \\ \frac{x-y}{2} \end{pmatrix}.
-\]
+    \item We can also regard the derivative as a map $\tilde{D} \colon K[x]_3 \to K[x]_3$. By \cref{def:equality_of_functions}, this is a different map, because its codomain is different. With the basis $\mathcal{B}$ on both sides, its representation matrix has an additional zero row, since $x^3$ does not occur in any derivative:
+    \[
+    [\tilde{D}]_{\mathcal{B}}^{\mathcal{B}} = \begin{pmatrix} 0 & 1 & 0 & 0 \\ 0 & 0 & 2 & 0 \\ 0 & 0 & 0 & 3 \\ 0 & 0 & 0 & 0 \end{pmatrix}.
+    \]
+\end{enumerate}
 \end{example}
 
-\begin{exercise}[Geometric Interpretations of Representation Matrices]
-\label{exc:geometric_interpretation_matrix_mc}
-Let $\mathcal{A}$ and $\mathcal{B}$ be bases of $\mathbb{R}^2$, and denote by $(e_1, e_2)$ the standard basis. Let $f \colon \mathbb{R}^2 \to \mathbb{R}^2$ be the linear map whose representation matrix with respect to $\mathcal{A}$ in the domain and $\mathcal{B}$ in the codomain is
+The representation matrix depends on the chosen bases. With a good choice, it can become very simple.
+
+\begin{example}[One Map, Two Matrices]
+\label{ex:reflection_two_bases}
+Let $T \colon \mathbb{R}^2 \to \mathbb{R}^2$ be the linear map with $T(x, y) := (y, x)$. It is the reflection of the plane across the line $y = x$. With respect to the standard basis $\mathcal{E} = (e_1, e_2)$, we have $T(e_1) = e_2$ and $T(e_2) = e_1$. For the basis $\mathcal{B} = (v_1, v_2)$ with $v_1 = (1, 1)$ and $v_2 = (1, -1)$ from \cref{ex:coordinate_vector_calculation}, we have $T(v_1) = v_1$ and $T(v_2) = -v_2$. Hence,
 \[
-M = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}.
+[T]_{\mathcal{E}}^{\mathcal{E}} = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \qquad \text{and} \qquad [T]_{\mathcal{B}}^{\mathcal{B}} = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}.
+\]
+From the second matrix, we can read off what $T$ does. It leaves the direction of $v_1$ unchanged and reverses the direction of $v_2$. In \cref{sec:change_of_basis}, we will see how the matrices of one map with respect to different bases are related.
+\end{example}
+
+We found the representation matrix from the images of the basis vectors. Now, we can use it to compute the image of every vector.
+
+% prop:16.4
+\begin{proposition}[Computing with the Representation Matrix]
+\label{prop:matrix_evaluation}
+Let $T \colon V \to W$ be a linear map, let $\mathcal{B}$ be a basis of $V$, and let $\mathcal{C}$ be a basis of $W$. Then
+\[
+[T]_{\mathcal{C}}^{\mathcal{B}} \cdot [v]_{\mathcal{B}} = [T(v)]_{\mathcal{C}} \qquad \text{for all } v \in V.
+\]
+\end{proposition}
+
+\begin{proof}
+Let $A := [T]_{\mathcal{C}}^{\mathcal{B}}$. By \cref{def:representation_matrix}, we have $T_A \circ \Phi_{\mathcal{B}} = \Phi_{\mathcal{C}} \circ T$. If we apply both sides to $v$, then we obtain $T_A([v]_{\mathcal{B}}) = [T(v)]_{\mathcal{C}}$, and $T_A([v]_{\mathcal{B}})$ is the product $A \cdot [v]_{\mathcal{B}}$.
+\end{proof}
+
+We can also see this from the columns. If $\mathcal{B} = (v_1, \dots, v_n)$ and $v = x_1 v_1 + \dots + x_n v_n$, then $T(v) = x_1 T(v_1) + \dots + x_n T(v_n)$. Hence, $[T(v)]_{\mathcal{C}}$ is the linear combination of the columns $[T(v_1)]_{\mathcal{C}}, \dots, [T(v_n)]_{\mathcal{C}}$ with the coefficients $x_1, \dots, x_n$, and this is the product of the matrix with the vector $[v]_{\mathcal{B}} = (x_1, \dots, x_n)$. The notation helps us to remember the statement: the basis $\mathcal{B}$ at the top of the matrix meets the basis $\mathcal{B}$ of the vector, and the basis $\mathcal{C}$ is left.
+
+\begin{example}[A Derivative with a Matrix]
+\label{ex:derivative_with_matrix}
+Let $D \colon \mathbb{R}[x]_3 \to \mathbb{R}[x]_2$ be the derivative, with the bases $\mathcal{B}$ and $\mathcal{C}$ of \cref{ex:representation_matrices} \textbf{(b)}. The polynomial $f = 5 - x + 4x^3$ has the coordinate vector $[f]_{\mathcal{B}} = (5, -1, 0, 4)$, and
+\[
+\begin{pmatrix} 0 & 1 & 0 & 0 \\ 0 & 0 & 2 & 0 \\ 0 & 0 & 0 & 3 \end{pmatrix} \cdot \begin{pmatrix} 5 \\ -1 \\ 0 \\ 4 \end{pmatrix} = \begin{pmatrix} -1 \\ 0 \\ 12 \end{pmatrix}.
+\]
+The result contains the coordinates of $D(f)$ with respect to $\mathcal{C} = (1, x, x^2)$. Thus, $D(f) = -1 + 12 x^2$, as expected.
+\end{example}
+
+\begin{exercise}[Which Map Belongs to the Matrix?]
+\label{exc:geometric_interpretation_matrix_mc}
+Let $\mathcal{A}$ and $\mathcal{B}$ be bases of $\mathbb{R}^2$, and let $f \colon \mathbb{R}^2 \to \mathbb{R}^2$ be the linear map with
+\[
+[f]_{\mathcal{B}}^{\mathcal{A}} = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}.
 \]
 Which of the following statements are true?
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item If $\mathcal{A} = \mathcal{B} = (e_1, e_2)$, then $f$ is a rotation around the origin by angle $\pi/2$.
-    \item If $\mathcal{A}$ is the standard basis and $\mathcal{B} = (e_2, -e_1)$, then $f$ is the point reflection (symmetry) with respect to the origin $(0, 0)$.
-    \item If $\mathcal{A}$ is the standard basis and $f$ is the identity map, then $\mathcal{B} = (-e_2, e_1)$.
-    \item If $\mathcal{B}$ is the standard basis and $f$ is the reflection across the $y$-axis, then $\mathcal{A} = (e_2, e_1)$.
+    \item If $\mathcal{A} = \mathcal{B} = (e_1, e_2)$, then $f$ is the counterclockwise rotation by the angle $\frac{\pi}{2}$ around the origin.
+    \item If $\mathcal{A} = (e_1, e_2)$ and $\mathcal{B} = (e_2, -e_1)$, then $f$ is the point reflection at the origin, that is, $f(v) = -v$ for all $v \in \mathbb{R}^2$.
+    \item If $\mathcal{A} = (e_1, e_2)$ and $f$ is the identity map, then $\mathcal{B} = (-e_2, e_1)$.
+    \item If $\mathcal{B} = (e_1, e_2)$ and $f$ is the reflection across the $y$-axis, then $\mathcal{A} = (e_2, e_1)$.
 \end{enumerate}
 \exinfo{Problem Sheet 11, Multiple Choice Question 1.}
 \exsol{sol:geometric_interpretation_matrix_mc}
 \end{exercise}
 
-\begin{exercise}[Complex Multiplication as a Real Linear Map]
+\begin{exercise}[A Real Linear Map on the Complex Numbers]
 \label{exc:complex_multiplication_real_linear_map_sc}
-Consider $\mathbb{C}$ as a real two-dimensional vector space with ordered basis $\mathcal{B} := (1, i)$. The matrix
+We regard $\mathbb{C}$ as a two-di\-men\-sional vector space over $\mathbb{R}$ with the basis $\mathcal{B} = (1, i)$. Which of the following linear maps $\mathbb{C} \to \mathbb{C}$ has the representation matrix
 \[
-[\dots]_{\mathcal{B}}^{\mathcal{B}} := \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}
+\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}
 \]
-is the representation matrix with respect to $\mathcal{B}$ of the linear map $\mathbb{C} \to \mathbb{C}$ given by:
-\begin{enumerate}
-    \item Complex conjugation $z \mapsto \bar{z}$
+with respect to $\mathcal{B}$ and $\mathcal{B}$?
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item the complex conjugation $z \mapsto \bar{z}$
     \item $z \mapsto \Rea(z)$
     \item $z \mapsto \Ima(z)$
     \item $z \mapsto iz$
@@ -236,348 +290,102 @@ is the representation matrix with respect to $\mathcal{B}$ of the linear map $\m
 \exsol{sol:complex_multiplication_real_linear_map_sc}
 \end{exercise}
 
-\subsection{Representation Matrices}
-
-Now we arrive at the main question. Let $V$ and $W$ be vector spaces over $K$, let $n := \dim V$ and $m := \dim W$, and let $T: V \to W$ be a linear map. Fix a basis $\mathcal{B}$ for $V$ and a basis $\mathcal{C}$ for $W$. Consider the following diagram, in which the two paths from $V$ to $K^m$ agree, so that the diagram is commutative (the lower arrow is defined to be that very composition, so that commutativity holds by construction):
-\begin{center}
-\begin{tikzcd}[row sep=large, column sep=large]
-V \arrow[r, "T"] \arrow[d, "\Phi_{\mathcal{B}}"'] & W \arrow[d, "\Phi_{\mathcal{C}}"] \\
-K^n \arrow[r, "\Phi_{\mathcal{C}} \circ T \circ \Phi_{\mathcal{B}}^{-1}"'] & K^m
-\end{tikzcd}
-\end{center}
-Since $\Phi_{\mathcal{B}}^{-1}$, $T$, and $\Phi_{\mathcal{C}}$ are all linear maps, the map $\Phi_{\mathcal{C}} \circ T \circ \Phi_{\mathcal{B}}^{-1}: K^n \to K^m$ is also linear. By previous results (\cref{lem:all_linear_maps_are_matrices}), any linear map $K^n \to K^m$ can be written using a matrix $A \in \M_{m \times n}(K)$. In other words, there exists a unique matrix $A \in \M_{m \times n}(K)$ such that $\Phi_{\mathcal{C}} \circ T \circ \Phi_{\mathcal{B}}^{-1} = T_A$.
-
-% Creator: Opus 5
-% The central object of the whole book, and the notes define it in running
-% prose only. Unnumbered, to leave Prof. Biran's numbering 16.1--16.4 intact;
-% the hypotheses and the defining identity are restated so that the block
-% stands on its own, the naming sentences are the transcript's, verbatim.
-\begin{definition*}[Representation Matrix]
-\label{def:representation_matrix}
-Let $V$ and $W$ be finite-di\-men\-sional vector spaces over $K$, put $n := \dim V$ and $m := \dim W$, let $T: V \to W$ be a linear map, and fix a basis $\mathcal{B}$ for $V$ and a basis $\mathcal{C}$ for $W$. The unique matrix $A \in \M_{m \times n}(K)$ satisfying
-\[
-T_A = \Phi_{\mathcal{C}} \circ T \circ \Phi_{\mathcal{B}}^{-1}
-\]
-is called the \newterm{representation matrix} of $T$ with respect to the bases $\mathcal{B}$ and $\mathcal{C}$. We also say that $A$ represents $T$ in the bases $\mathcal{B}$ and $\mathcal{C}$. We denote this matrix by $[T]_{\mathcal{C}}^{\mathcal{B}} \in \M_{m \times n}(K)$.
-\end{definition*}
-% Extractor: Gemini 3.1 Pro
-
-\begin{question}
-\begin{enumerate}
-    \item How can we calculate the entries of $A$?
-    \item How does $A$ depend on different choices of the bases $\mathcal{B}$ and $\mathcal{C}$?
-    \item If we have three vector spaces $V, W, U$ with bases $\mathcal{B}, \mathcal{C}, \mathcal{D}$ respectively, and $T: V \to W$ and $S: W \to U$ are linear maps where $T$ is represented by the matrix $M$ and $S$ by the matrix $N$, then what is the matrix representing $S \circ T: V \to U$ with respect to the bases $\mathcal{B}$ and $\mathcal{D}$?
-\end{enumerate}
-\end{question}
-
-Let $T: V \to W$ be a linear map, let $\mathcal{B} = (v_1, \dots, v_n)$ be a basis for $V$, and let $\mathcal{C} = (w_1, \dots, w_m)$ be a basis for $W$. We wish to determine the entries of its representation matrix $A := [T]_{\mathcal{C}}^{\mathcal{B}} \in \M_{m \times n}(K)$. By definition (see \cpageref{def:representation_matrix}), $A$ is the unique matrix such that the linear map $T_A: K^n \to K^m$, given by left-multiplication by $A$, satisfies $T_A = \Phi_{\mathcal{C}} \circ T \circ \Phi_{\mathcal{B}}^{-1}$.
-
-% Creator: Opus 5
-% The single most-used formula of the book: chapters 17b, 18, 22a and 25 all
-% appeal to it, and every one of them calls it "the definition of the
-% representation matrix", although it is a derived fact and the notes leave it
-% in running prose. Stated here so those passages have something to point at.
-% Unnumbered, to leave Prof. Biran's numbering 16.1--16.4 intact.
-\begin{proposition*}[Columns of the Representation Matrix]
-\label{prop:columns_of_representation_matrix}
-Let $T: V \to W$ be a linear map, let $\mathcal{B} = (v_1, \dots, v_n)$ be a basis for $V$, let $\mathcal{C} = (w_1, \dots, w_m)$ be a basis for $W$, and put $A := [T]_{\mathcal{C}}^{\mathcal{B}}$.
-% Extractor: Gemini 3.1 Pro
-Then, the $j$-th column of the representation matrix $[T]_{\mathcal{C}}^{\mathcal{B}}$ is precisely the coordinate vector of $T(v_j)$ with respect to the basis $\mathcal{C}$. Thus, we can write $A$ in block-column form as:
-\[
-A = [T]_{\mathcal{C}}^{\mathcal{B}} =
-\begin{pmatrix}
-| & & | \\
-[T(v_1)]_{\mathcal{C}} & \dots & [T(v_n)]_{\mathcal{C}} \\
-| & & |
-\end{pmatrix}
-\in \M_{m \times n}(K).
-\]
-Equivalently, if we write $A = (a_{ij}) \in \M_{m \times n}(K)$, the entries $a_{ij}$ of the $j$-th column are determined by expressing $T(v_j) \in W$ as a linear combination of the basis vectors $\mathcal{C} = (w_1, \dots, w_m)$:
-\[
-T(v_j) = a_{1j} w_1 + a_{2j} w_2 + \dots + a_{mj} w_m = \sum_{i=1}^m a_{ij} w_i.
-\]
-\end{proposition*}
-
-\begin{proof}
-Recall that the $j$-th column of $A$ is given by $T_A(e_j)$, where $e_j \in K^n$ is the $j$-th standard basis vector. We can evaluate $T_A(e_j)$ using the commutative diagram, which Prof.~Biran draws with the element being chased carried alongside each space:
-
-% Extractor: Opus 5
-\begin{center}
-\begin{tikzcd}[row sep=large, column sep=huge]
-v_j \in V \arrow[r, "T"] \arrow[d, "\Phi_{\mathcal{B}}"']
-  & W \ni T(v_j) \arrow[d, "\Phi_{\mathcal{C}}"] \\
-e_j \in K^n \arrow[r, "T_A"']
-  & K^m \ni [T(v_j)]_{\mathcal{C}}
-\end{tikzcd}
-\end{center}
-% Extractor: Gemini 3.1 Pro
-
-The bottom arrow is by definition the composition $\Phi_{\mathcal{C}} \circ T \circ \Phi_{\mathcal{B}}^{-1}$, so
-\[
-T_A(e_j) = \left( \Phi_{\mathcal{C}} \circ T \circ \Phi_{\mathcal{B}}^{-1} \right)(e_j) = \Phi_{\mathcal{C}}\left( T\left( \Phi_{\mathcal{B}}^{-1}(e_j) \right) \right).
-\]
-Recall that the coordinate vector of the basis vector $v_j \in V$ with respect to its own basis $\mathcal{B}$ is the $j$-th standard basis vector $e_j \in K^n$, meaning $\Phi_{\mathcal{B}}(v_j) = [v_j]_{\mathcal{B}} = e_j$. Applying the inverse coordinate map gives $\Phi_{\mathcal{B}}^{-1}(e_j) = v_j$. Substituting this into our expression, we have:
-\[
-T_A(e_j) = \Phi_{\mathcal{C}}(T(v_j)) = [T(v_j)]_{\mathcal{C}}.
-\]
-% Creator: Opus 5
-Since the $j$-th column of $A$ is $T_A(e_j)$, this is exactly the asserted block-column form. The description by entries is the same statement read coordinate by coordinate: writing $[T(v_j)]_{\mathcal{C}} = (a_{1j}, \dots, a_{mj})\transp$ says, by \cref{def:coordinate_vector}, that $T(v_j) = \sum_{i=1}^m a_{ij} w_i$.
-\end{proof}
-% Extractor: Gemini 3.1 Pro
-
-% prop:16.4
-\begin{proposition}[Evaluation via Representation Matrix]
-\label{prop:matrix_evaluation}
-Let $T: V \to W$ be a linear map between two finite-di\-men\-sional vector spaces $V$ and $W$. Let $\mathcal{B}$ and $\mathcal{C}$ be bases for $V$ and $W$, respectively. Then, for all $v \in V$:
-\[
-[T]_{\mathcal{C}}^{\mathcal{B}} \cdot [v]_{\mathcal{B}} = [T(v)]_{\mathcal{C}}.
-\]
-\end{proposition}
-
-\begin{proof}
-% Creator: Gemini 3.1 Pro , the notes give only the structural proof below
-\textbf{First Proof (Computational):} Let $v \in V$ be an arbitrary vector. We can express $v$ uniquely as a linear combination of the basis vectors in $\mathcal{B} = (v_1, \dots, v_n)$:
-\[
-v = \sum_{j=1}^n x_j v_j.
-\]
-By definition, the coordinate vector of $v$ with respect to $\mathcal{B}$ is $[v]_{\mathcal{B}} = (x_1, \dots, x_n)\transp \in K^n$. Since $T$ is linear, we can apply it to $v$:
-\[
-T(v) = T\left( \sum_{j=1}^n x_j v_j \right) = \sum_{j=1}^n x_j T(v_j).
-\]
-Now, we take the coordinate vector of $T(v)$ with respect to the basis $\mathcal{C}$. Since the coordinate map $\Phi_{\mathcal{C}}$ is an isomorphism, it is linear, and we obtain:
-\[
-[T(v)]_{\mathcal{C}} = \Phi_{\mathcal{C}}(T(v)) = \Phi_{\mathcal{C}}\left( \sum_{j=1}^n x_j T(v_j) \right) = \sum_{j=1}^n x_j [T(v_j)]_{\mathcal{C}}.
-\]
-Observe that this last expression is exactly the definition of the matrix-vector product of the matrix $[T]_{\mathcal{C}}^{\mathcal{B}}$ (whose columns are $[T(v_j)]_{\mathcal{C}}$, see \cpageref{prop:columns_of_representation_matrix}) and the column vector $[v]_{\mathcal{B}}$ (whose entries are $x_j$):
-\[
-\sum_{j=1}^n x_j [T(v_j)]_{\mathcal{C}} = 
-\begin{pmatrix}
-| & & | \\
-[T(v_1)]_{\mathcal{C}} & \dots & [T(v_n)]_{\mathcal{C}} \\
-| & & |
-\end{pmatrix}
-\begin{pmatrix}
-x_1 \\ \vdots \\ x_n
-\end{pmatrix}
-= [T]_{\mathcal{C}}^{\mathcal{B}} \cdot [v]_{\mathcal{B}}.
-\]
-Therefore, we conclude that $[T]_{\mathcal{C}}^{\mathcal{B}} \cdot [v]_{\mathcal{B}} = [T(v)]_{\mathcal{C}}$.
-
-% Extractor: Gemini 3.1 Pro
-\textbf{Second Proof (Structural):} Recall that the representation matrix $A := [T]_{\mathcal{C}}^{\mathcal{B}}$ is uniquely defined by the relation $T_A = \Phi_{\mathcal{C}} \circ T \circ \Phi_{\mathcal{B}}^{-1}$. Evaluating the linear transformation $T_A$ at the coordinate vector $[v]_{\mathcal{B}} = \Phi_{\mathcal{B}}(v) \in K^n$ yields:
-\[
-T_A([v]_{\mathcal{B}}) = \left(\Phi_{\mathcal{C}} \circ T \circ \Phi_{\mathcal{B}}^{-1}\right) (\Phi_{\mathcal{B}}(v)) = \Phi_{\mathcal{C}}\left(T\left(\Phi_{\mathcal{B}}^{-1}(\Phi_{\mathcal{B}}(v))\right)\right) = \Phi_{\mathcal{C}}(T(v)) = [T(v)]_{\mathcal{C}}.
-\]
-On the other hand, the map $T_A$ acts on vectors in $K^n$ by left-multiplication by the matrix $A$. Thus, we also have:
-\[
-T_A([v]_{\mathcal{B}}) = A \cdot [v]_{\mathcal{B}} = [T]_{\mathcal{C}}^{\mathcal{B}} \cdot [v]_{\mathcal{B}}.
-\]
-Equating both expressions gives $[T]_{\mathcal{C}}^{\mathcal{B}} \cdot [v]_{\mathcal{B}} = [T(v)]_{\mathcal{C}}$, which completes the proof.
-\end{proof}
-
-\begin{example}[Examples of Representation Matrices]
-\label{ex:representation_matrices}
-\begin{enumerate}
-    \item  Let $V = K^n$ and $W = K^m$, and let $T: K^n \to K^m$ be given by $T = T_A$ for $A \in \M_{m \times n}(K)$, so $T(v) = A \cdot v$. Take $\mathcal{B} := (e_1, \dots, e_n)$ and $\mathcal{C} := (e_1, \dots, e_m)$ to be the standard bases. Then, $[T]_{\mathcal{C}}^{\mathcal{B}} = A$. \textit{(Check the details!)}
-    \item  Let $V = K[x]_3$ and $W = K[x]_2$, and let $D: V \to W$ be the derivative map defined by $D(p(x)) = p'(x)$. Let $\mathcal{B} := (1, x, x^2, x^3)$ and $\mathcal{C} := (1, x, x^2)$. We calculate:
-    \begin{align*}
-    D(1) &= 0 = 0 \cdot 1 + 0 \cdot x + 0 \cdot x^2 \\
-    D(x) &= 1 = 1 \cdot 1 + 0 \cdot x + 0 \cdot x^2 \\
-    D(x^2) &= 2x = 0 \cdot 1 + 2 \cdot x + 0 \cdot x^2 \\
-    D(x^3) &= 3x^2 = 0 \cdot 1 + 0 \cdot x + 3 \cdot x^2
-    \end{align*}
-    Therefore, the representation matrix is:
-    \[
-    [D]_{\mathcal{C}}^{\mathcal{B}} = 
-    \begin{pmatrix}
-    0 & 1 & 0 & 0 \\
-    0 & 0 & 2 & 0 \\
-    0 & 0 & 0 & 3
-    \end{pmatrix}.
-    \]
-    \item  Revisiting the previous item, suppose we view $D$ as a linear map $D: K[x]_3 \to K[x]_3$, so that the same map is now given the same basis on both sides (strictly, by \cref{def:equality_of_functions} this is a \emph{different} map, since the target has changed; only the rule $p \mapsto p'$ is unchanged, and the effect of enlarging the target is exactly the extra zero row below). Then,
-    \[
-    [D]_{\mathcal{B}}^{\mathcal{B}} = 
-    \begin{pmatrix}
-    0 & 1 & 0 & 0 \\
-    0 & 0 & 2 & 0 \\
-    0 & 0 & 0 & 3 \\
-    0 & 0 & 0 & 0
-    \end{pmatrix}.
-    \]
-\end{enumerate}
-\end{example}
-
-\begin{exercise}[Representation Matrix of a Polynomial Differential Operator]
+\begin{exercise}[A Map Built from Derivatives]
 \label{exc:polynomial_differential_operator_matrix}
-Let $\mathbb{R}[X]_n$ be the vector space of polynomials of degree $\le n$ with real coefficients.
-\begin{enumerate}
-    \item Show that the map $F \colon \mathbb{R}[X]_n \to \mathbb{R}[X]_n$, $p \mapsto p'' + p'$ is linear, where $p'$ and $p''$ denote the first and second derivatives of $p$.
-    \item Determine the representation matrix $[F]_{\mathcal{B}}^{\mathcal{B}}$ with respect to the standard monomial basis $\mathcal{B} = (1, X, X^2, \dots, X^n)$ of $\mathbb{R}[X]_n$.
+Let $n \in \mathbb{N}$, and let $F \colon \mathbb{R}[x]_n \to \mathbb{R}[x]_n$ be the map with $F(p) := p'' + p'$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Show that $F$ is linear.
+    \item Find the representation matrix $[F]_{\mathcal{B}}^{\mathcal{B}}$ with respect to the basis $\mathcal{B} = (1, x, x^2, \dots, x^n)$.
 \end{enumerate}
 \exinfo{Problem Sheet 11, Problem 2.}
 \exsol{sol:polynomial_differential_operator_matrix}
 \end{exercise}
 
-\begin{exercise}[Differentiation Matrix Under Customized Bases]
+\begin{exercise}[Bases for a Given Matrix]
 \label{exc:differentiation_customized_bases}
-Let $\mathbb{R}[x]_d$ denote the real vector space of polynomials of degree $\le d$, and let $D \in \Hom_\mathbb{R}(\mathbb{R}[x]_3, \mathbb{R}[x]_2)$ be the differentiation map $D(p) = p'$.
-Find an explicit basis $\mathcal{B}$ of $\mathbb{R}[x]_3$ and a basis $\mathcal{C}$ of $\mathbb{R}[x]_2$ such that the representation matrix of $D$ is
+Let $D \colon \mathbb{R}[x]_3 \to \mathbb{R}[x]_2$ be the derivative. Find a basis $\mathcal{B}$ of $\mathbb{R}[x]_3$ and a basis $\mathcal{C}$ of $\mathbb{R}[x]_2$ such that
 \[
-[D]_{\mathcal{C}}^{\mathcal{B}} =
-\begin{pmatrix}
-0 & 1 & -1 & -1 \\
-0 & 0 & 2 & -1 \\
-0 & 0 & 0 & 3
-\end{pmatrix}.
+[D]_{\mathcal{C}}^{\mathcal{B}} = \begin{pmatrix} 0 & 1 & -1 & -1 \\ 0 & 0 & 2 & -1 \\ 0 & 0 & 0 & 3 \end{pmatrix}.
 \]
 \exinfo{Problem Sheet 11, Problem 7.}
 \exsol{sol:differentiation_customized_bases}
 \end{exercise}
 
+\subsection{The Matrix of a Composition}
 
-\subsection{Representing Composition of Linear Maps by Matrices}
+Let $T \colon V \to W$ and $S \colon W \to U$ be linear maps. If we know the representation matrices of $T$ and $S$, how do we find the representation matrix of the composition $S \circ T \colon V \to U$? For this question, we need a basis of each of the three spaces, and we use the same basis of $W$ for both maps.
 
-Let $T: V \to W$ and $S: W \to U$ be linear maps. Let $\mathcal{A} = (v_1, \dots, v_n)$ be a basis for $V$, let $\mathcal{B} = (w_1, \dots, w_m)$ be a basis for $W$, and let $\mathcal{C} = (u_1, \dots, u_p)$ be a basis for $U$. The dimensions are thus $n = \dim V$, $m = \dim W$, and $p = \dim U$.
-
-Consider the composition $S \circ T: V \longrightarrow U$.
-
-\begin{question}
-What is the matrix $[S \circ T]_{\mathcal{C}}^{\mathcal{A}}$? How is it related to the matrices $[T]_{\mathcal{B}}^{\mathcal{A}}$ and $[S]_{\mathcal{C}}^{\mathcal{B}}$?
-\end{question}
-
-To answer this, let us write the representation matrices as follows:
-\[
-[T]_{\mathcal{B}}^{\mathcal{A}} = (a_{ij}), \quad [S]_{\mathcal{C}}^{\mathcal{B}} = (b_{ij}), \quad [S \circ T]_{\mathcal{C}}^{\mathcal{A}} = (c_{ij}).
-\]
-By definition (recall the column description of a representation matrix on \cpageref{prop:columns_of_representation_matrix}), the images of the basis vectors are given by:
-\begin{equation}
-\label{eq:T_basis_image}
-T(v_j) = \sum_{k=1}^m a_{kj} w_k, \quad \forall \, 1 \le j \le n,
-\end{equation}
-\begin{equation}
-\label{eq:S_basis_image}
-S(w_k) = \sum_{i=1}^p b_{ik} u_i, \quad \forall \, 1 \le k \le m,
-\end{equation}
-\begin{equation}
-\label{eq:composition_basis_image}
-(S \circ T)(v_j) = \sum_{i=1}^p c_{ij} u_i, \quad \forall \, 1 \le j \le n.
-\end{equation}
-
-But we can also calculate $(S \circ T)(v_j)$ using \eqref{eq:T_basis_image} and \eqref{eq:S_basis_image}:
-\begin{align*}
-(S \circ T)(v_j) &= S \left( \sum_{k=1}^m a_{kj} w_k \right) \\
-&= \sum_{k=1}^m a_{kj} S(w_k) \\
-&= \sum_{k=1}^m a_{kj} \left( \sum_{i=1}^p b_{ik} u_i \right) \\
-&= \sum_{k=1}^m \sum_{i=1}^p a_{kj} b_{ik} u_i = \sum_{i=1}^p \left( \sum_{k=1}^m b_{ik} a_{kj} \right) \cdot u_i.
-\end{align*}
-Comparing this with \eqref{eq:composition_basis_image} (the coefficients of a vector with respect to the basis $\mathcal{C} = (u_1, \dots, u_p)$ are unique, so the two representations must agree term by term), we find that $c_{ij} = \sum_{k=1}^m b_{ik} a_{kj}$. In other words, row $i$ of $[S]_{\mathcal{C}}^{\mathcal{B}}$ multiplied by column $j$ of $[T]_{\mathcal{B}}^{\mathcal{A}}$ yields the entry $c_{ij}$:
-\[
-\begin{pmatrix}
-b_{i1} & \dots & b_{im}
-\end{pmatrix}
-\cdot 
-\begin{pmatrix}
-a_{1j} \\
-\vdots \\
-a_{mj}
-\end{pmatrix}
-= c_{ij}.
-\]
-This reveals the following.
-
-% Creator: Opus 5
-% The composition rule is the punchline of the chapter and is used constantly
-% from chapter 17 onwards, yet the notes leave it in running prose. Stated in
-% terms of entries, which is what the computation above actually establishes:
-% the product notation of the displayed identity is only introduced in the
-% next chapter. Unnumbered, to leave Prof. Biran's numbering 16.1--16.4 intact.
-\begin{proposition*}[Representation Matrix of a Composition]
+\begin{aiproposition}[Representation Matrix of a Composition]
 \label{prop:representation_matrix_of_composition}
-Let $T: V \to W$ and $S: W \to U$ be linear maps between finite-di\-men\-sional vector spaces, and let $\mathcal{A}$, $\mathcal{B}$, and $\mathcal{C}$ be bases for $V$, $W$, and $U$, respectively, with $n := \dim V$, $m := \dim W$, and $p := \dim U$. Write $[T]_{\mathcal{B}}^{\mathcal{A}} = (a_{ij})$, $[S]_{\mathcal{C}}^{\mathcal{B}} = (b_{ij})$, and $[S \circ T]_{\mathcal{C}}^{\mathcal{A}} = (c_{ij})$. Then,
+Let $T \colon V \to W$ and $S \colon W \to U$ be linear maps, and let $\mathcal{A}$, $\mathcal{B}$ and $\mathcal{C}$ be bases of $V$, $W$ and $U$ with $n$, $m$ and $p$ vectors. Let $[T]_{\mathcal{B}}^{\mathcal{A}} = (a_{ij})$ and $[S]_{\mathcal{C}}^{\mathcal{B}} = (b_{ij})$. Then the entries of the matrix $[S \circ T]_{\mathcal{C}}^{\mathcal{A}} = (c_{ij})$ are
 \[
 c_{ij} = \sum_{k=1}^m b_{ik} a_{kj} \qquad \text{for all } 1 \le i \le p \text{ and } 1 \le j \le n.
 \]
-% Extractor: Gemini 3.1 Pro
-In the notation introduced in the next chapter, this reads
+\end{aiproposition}
+
+\begin{proof}
+Let $\mathcal{A} = (v_1, \dots, v_n)$. By \cref{prop:columns_of_representation_matrix}, the $j$-th column of $[S \circ T]_{\mathcal{C}}^{\mathcal{A}}$ is the coordinate vector of $S(T(v_j))$. We compute it with \cref{prop:matrix_evaluation}, applied to $S$ and the vector $T(v_j) \in W$:
 \[
-[S]_{\mathcal{C}}^{\mathcal{B}} \cdot [T]_{\mathcal{B}}^{\mathcal{A}} = [S \circ T]_{\mathcal{C}}^{\mathcal{A}},
+[S(T(v_j))]_{\mathcal{C}} = [S]_{\mathcal{C}}^{\mathcal{B}} \cdot [T(v_j)]_{\mathcal{B}}.
 \]
-where the matrix dimensions follow $(p \times m) \cdot (m \times n) = (p \times n)$.
-\end{proposition*}
+Here, $[T(v_j)]_{\mathcal{B}}$ is the $j$-th column of $[T]_{\mathcal{B}}^{\mathcal{A}}$, and its entries are $a_{1j}, \dots, a_{mj}$. Hence, the $i$-th entry of the product is $b_{i1} a_{1j} + \dots + b_{im} a_{mj}$.
+\end{proof}
 
-% Creator: Opus 5
-\begin{remark}
-There is a shorter route to the same statement, in the spirit of the second proof of \cref{prop:matrix_evaluation}. Put $A := [T]_{\mathcal{B}}^{\mathcal{A}}$, $B := [S]_{\mathcal{C}}^{\mathcal{B}}$, and $C := [S \circ T]_{\mathcal{C}}^{\mathcal{A}}$. Each of the three matrices is defined by the corresponding commutative diagram, and therefore,
+The proof tells us what to do. We multiply the matrix $[S]_{\mathcal{C}}^{\mathcal{B}}$ by each column of $[T]_{\mathcal{B}}^{\mathcal{A}}$, and the results are the columns of $[S \circ T]_{\mathcal{C}}^{\mathcal{A}}$. For a single entry, we need one row of the first matrix and one column of the second one:
 \[
-T_C = \Phi_{\mathcal{C}} \circ (S \circ T) \circ \Phi_{\mathcal{A}}^{-1} = \left( \Phi_{\mathcal{C}} \circ S \circ \Phi_{\mathcal{B}}^{-1} \right) \circ \left( \Phi_{\mathcal{B}} \circ T \circ \Phi_{\mathcal{A}}^{-1} \right) = T_B \circ T_A,
+c_{ij} = \begin{pmatrix} b_{i1} & \dots & b_{im} \end{pmatrix} \cdot \begin{pmatrix} a_{1j} \\ \vdots \\ a_{mj} \end{pmatrix}.
 \]
-where the middle equality holds because $\Phi_{\mathcal{B}}^{-1} \circ \Phi_{\mathcal{B}} = \id_W$. So, $C$ is the unique matrix whose associated map is the composition $T_B \circ T_A$, and the computation above merely reads off its entries. This is also the reason why the new operation, once it is defined, has to be defined the way it is.
-\end{remark}
-% Extractor: Gemini 3.1 Pro
 
-In order to obtain $[S \circ T]_{\mathcal{C}}^{\mathcal{A}}$ from $[T]_{\mathcal{B}}^{\mathcal{A}}$ and $[S]_{\mathcal{C}}^{\mathcal{B}}$, we need to use a new operation on matrices. It is called \qt{matrix multiplication}. But is this operation really new?
+\begin{example}[The Second Derivative]
+\label{ex:second_derivative_matrix}
+We apply the derivative twice, first $D_1 \colon \mathbb{R}[x]_3 \to \mathbb{R}[x]_2$ and then $D_2 \colon \mathbb{R}[x]_2 \to \mathbb{R}[x]_1$. With respect to the bases $(1, x, x^2, x^3)$, $(1, x, x^2)$ and $(1, x)$, the representation matrices of $D_2$ and $D_1$ are
+\[
+\begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 2 \end{pmatrix} \qquad \text{and} \qquad \begin{pmatrix} 0 & 1 & 0 & 0 \\ 0 & 0 & 2 & 0 \\ 0 & 0 & 0 & 3 \end{pmatrix}.
+\]
+We multiply the first matrix by the four columns of the second one and obtain the representation matrix of $D_2 \circ D_1$:
+\[
+\begin{pmatrix} 0 & 0 & 2 & 0 \\ 0 & 0 & 0 & 6 \end{pmatrix}.
+\]
+Indeed, the second derivatives of $1$, $x$, $x^2$ and $x^3$ are $0$, $0$, $2$ and $6x$.
+\end{example}
 
-\medskip
-\noindent--- Yes, but not entirely\dots
+There is also a reason that needs no computation. Let $A := [T]_{\mathcal{B}}^{\mathcal{A}}$, $B := [S]_{\mathcal{C}}^{\mathcal{B}}$ and $C := [S \circ T]_{\mathcal{C}}^{\mathcal{A}}$. We place the diagrams of $T$ and $S$ side by side.
+\begin{center}
+\begin{tikzcd}[row sep=large, column sep=huge]
+    V \arrow[r, "T"] \arrow[d, "\Phi_{\mathcal{A}}"'] & W \arrow[r, "S"] \arrow[d, "\Phi_{\mathcal{B}}"'] & U \arrow[d, "\Phi_{\mathcal{C}}"] \\
+    K^n \arrow[r, "T_A"'] & K^m \arrow[r, "T_B"'] & K^p
+\end{tikzcd}
+\end{center}
+Both squares are commutative, so the outer rectangle is commutative as well: $(T_B \circ T_A) \circ \Phi_{\mathcal{A}} = \Phi_{\mathcal{C}} \circ (S \circ T)$. By the definition of the representation matrix, this means that $T_C = T_B \circ T_A$. Hence, $C$ is the matrix that describes the composition of $T_A$ and $T_B$.
 
-\begin{exercise}[Change of Bases and Composition of Linear Maps]
+We have found a new operation that combines two matrices into a third one. In the next chapter, we give it a name, the \emph{multiplication of matrices}. Then the statement of \cref{prop:representation_matrix_of_composition} takes a short form that is easy to remember:
+\[
+[S \circ T]_{\mathcal{C}}^{\mathcal{A}} = [S]_{\mathcal{C}}^{\mathcal{B}} \cdot [T]_{\mathcal{B}}^{\mathcal{A}}.
+\]
+
+\begin{exercise}[Representation Matrices and Composition]
 \label{exc:change_of_bases_composition}
-Consider the linear maps $f \colon \mathbb{R}^4 \to \mathbb{R}^2$ and $g \colon \mathbb{R}^2 \to \mathbb{R}^3$ defined by
+Let $f \colon \mathbb{R}^4 \to \mathbb{R}^2$ and $g \colon \mathbb{R}^2 \to \mathbb{R}^3$ be the linear maps with
 \[
-f\begin{pmatrix} x_1 \\ x_2 \\ x_3 \\ x_4 \end{pmatrix} = \begin{pmatrix} x_1 + 2x_2 + x_3 \\ x_1 - x_4 \end{pmatrix}, \qquad
-g\begin{pmatrix} x_1 \\ x_2 \end{pmatrix} = \begin{pmatrix} x_1 + x_2 \\ x_1 - x_2 \\ 3x_1 \end{pmatrix}.
+f\begin{pmatrix} x_1 \\ x_2 \\ x_3 \\ x_4 \end{pmatrix} = \begin{pmatrix} x_1 + 2x_2 + x_3 \\ x_1 - x_4 \end{pmatrix} \qquad \text{and} \qquad g\begin{pmatrix} x_1 \\ x_2 \end{pmatrix} = \begin{pmatrix} x_1 + x_2 \\ x_1 - x_2 \\ 3x_1 \end{pmatrix}.
 \]
-Consider the ordered bases:
+Let $\mathcal{B}$ be the standard basis of $\mathbb{R}^2$, and let
 \[
-\mathcal{A} = \left( \begin{pmatrix} 1 \\ 0 \\ 1 \\ 0 \end{pmatrix}, \begin{pmatrix} 1 \\ 4 \\ 2 \\ 2 \end{pmatrix}, \begin{pmatrix} 1 \\ 1 \\ 1 \\ 1 \end{pmatrix}, \begin{pmatrix} 2 \\ 0 \\ 3 \\ 0 \end{pmatrix} \right), \quad
-\mathcal{B} = \text{standard basis of } \mathbb{R}^2, \quad
+\mathcal{A} = \left( \begin{pmatrix} 1 \\ 0 \\ 1 \\ 0 \end{pmatrix}, \begin{pmatrix} 1 \\ 4 \\ 2 \\ 2 \end{pmatrix}, \begin{pmatrix} 1 \\ 1 \\ 1 \\ 1 \end{pmatrix}, \begin{pmatrix} 2 \\ 0 \\ 3 \\ 0 \end{pmatrix} \right) \qquad \text{and} \qquad
 \mathcal{C} = \left( \begin{pmatrix} 1 \\ 3 \\ 4 \end{pmatrix}, \begin{pmatrix} 2 \\ 0 \\ 1 \end{pmatrix}, \begin{pmatrix} 1 \\ 1 \\ 2 \end{pmatrix} \right).
 \]
-\begin{enumerate}
-    \item Show that $\mathcal{A}$ is a basis of $\mathbb{R}^4$ and $\mathcal{C}$ is a basis of $\mathbb{R}^3$.
-    \item Determine the formula for the composition $g \circ f \colon \mathbb{R}^4 \to \mathbb{R}^3$.
-    \item Compute the representation matrices:
-    \begin{enumerate}[label=\textbf{(\roman*)}]
-        \item $[f]_{\mathcal{B}}^{\mathcal{A}}$ of $f$ with respect to $\mathcal{A}$ and $\mathcal{B}$;
-        \item $[g]_{\mathcal{C}}^{\mathcal{B}}$ of $g$ with respect to $\mathcal{B}$ and $\mathcal{C}$;
-        \item $[g \circ f]_{\mathcal{C}}^{\mathcal{A}}$ of $g \circ f$ with respect to $\mathcal{A}$ and $\mathcal{C}$, and verify $[g \circ f]_{\mathcal{C}}^{\mathcal{A}} = [g]_{\mathcal{C}}^{\mathcal{B}} [f]_{\mathcal{B}}^{\mathcal{A}}$.
-    \end{enumerate}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Show that $\mathcal{A}$ is a basis of $\mathbb{R}^4$ and that $\mathcal{C}$ is a basis of $\mathbb{R}^3$.
+    \item Find a formula for the composition $g \circ f \colon \mathbb{R}^4 \to \mathbb{R}^3$.
+    \item Compute the representation matrices $[f]_{\mathcal{B}}^{\mathcal{A}}$ and $[g]_{\mathcal{C}}^{\mathcal{B}}$.
+    \item Compute $[g \circ f]_{\mathcal{C}}^{\mathcal{A}}$ with \cref{prop:representation_matrix_of_composition}, and check the first column with the formula from \textbf{(b)}.
 \end{enumerate}
 \exinfo{Problem Sheet 11, Problem 5.}
 \exsol{sol:change_of_bases_composition}
 \end{exercise}
 
+\begin{lookback}
+A basis of $V$ gives an isomorphism from $V$ to $K^n$, the coordinate map. With a basis of the domain and a basis of the codomain, every linear map becomes a matrix, whose columns are the coordinate vectors of the images of the basis vectors. We can compute the values of the map with this matrix, and the composition of two maps corresponds to a new operation on matrices. This operation is the topic of the next chapter. All these matrices depend on the chosen bases. Since we are free to choose the bases, we can ask for a choice that makes the matrix as simple as possible, for instance diagonal as in \cref{ex:reflection_two_bases}. We will return to this question in \cref{sec:change_of_basis,ch:eigenvalues,ch:spectral_theorems,ch:jordan}.
+\end{lookback}
+
 \input{content/16-linear-maps-and-bases-solutions.tex}
-
-% Creator: Opus 5
-\begin{ainote}
-Four of the things this chapter is most used for are not among its numbered
-statements. They are the coordinate map $\Phi_{\mathcal{B}}$, which
-\cref{prop:coordinate_map_isomorphism} is named after and which ch. 18 uses
-throughout; the representation matrix itself; the column description of
-$[T]_{\mathcal{C}}^{\mathcal{B}}$, which chs. 17b, 18, 22a and 25 all cite as
-\qt{the definition of the representation matrix} although it is a derived fact;
-and the composition rule that is the chapter's punchline. Prof. Biran gives all
-four in running prose. Each has an environment of its own here, left unnumbered
-so that 16.1--16.4 keep his numbers, and that is why they are cited by page
-rather than by number wherever they are used later.
-
-One warning, because the third example invites the mistake. It calls
-$D \colon K[x]_3 \to K[x]_3$ \qt{the same map} as $D \colon K[x]_3 \to K[x]_2$,
-which \cref{def:equality_of_functions} expressly denies: the target is part of
-the data of a map, and the extra zero row in that example is precisely what the
-enlarged target records.
-
-\Cref{prop:matrix_evaluation} repays being read twice, because there is less to
-it than its first proof suggests. The identity
-$[T]_{\mathcal{C}}^{\mathcal{B}} \cdot [v]_{\mathcal{B}} = [T(v)]_{\mathcal{C}}$
-is not a consequence of the definition of the representation matrix; it
-\emph{is} that definition, read as a commutative square, and that is the whole
-of Prof. Biran's argument. The computational proof preceding it is a way of
-watching the same fact happen in coordinates, useful for anyone who wants to see
-where the columns go, but it establishes nothing the structural proof does not.
-
-The chapter also stops mid-thought. The abrupt final line is Prof. Biran's own:
-his notes break off there, and ch. 17 resumes the sentence.
-\end{ainote}

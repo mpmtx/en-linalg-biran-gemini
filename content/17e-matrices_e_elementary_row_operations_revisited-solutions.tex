@@ -1,231 +1,123 @@
-% Official Solution (Problem Sheet 13, Exercise 1)
+\subsection{Solutions to the Exercises}
+\label{sec:solutions_eros_revisited}
+
+\begin{exercisesolution}[Solution to \cref{exc:permutation_matrix_form}]
+\label{sol:permutation_matrix_form}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Let $T$ be an $n \times n$ matrix. By \cref{prop:columns_rows_of_product}, the $i$-th row of $E_{ij} \cdot T$ is the $j$-th row of $T$, and all other rows are $0$, because the only non-zero entry of $E_{ij}$ stands in row $i$ and column $j$. For $T = E_{k\ell}$, the $j$-th row is $0$ if $j \ne k$. If $j = k$, then it has a single entry $1$ in column $\ell$, so the product is $E_{i\ell}$.
+    \item The sum of all $E_{kk}$ is $I_n$. Hence, $I_n - E_{ii} - E_{jj}$ is the identity matrix without the ones in the rows $i$ and $j$. Then, we add a $1$ in row $i$ and column $j$ and a $1$ in row $j$ and column $i$. The result is the identity matrix with the rows $i$ and $j$ interchanged, and this is $P_{ij}$. \qedhere
+\end{enumerate}
+\end{exercisesolution}
+
 \begin{exercisesolution*}[Solution to \cref{exc:explicit_inversion_matrices}]
 \label{sol:explicit_inversion_matrices}
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item \textbf{Matrix $A$:}
-    \[
-    A = \begin{pmatrix} 1 & 1 & 1 \\ 1 & 1 & 1 \\ 1 & 1 & 1 \end{pmatrix}.
-    \]
-    Applying the row operations $R_2 - R_1 \to R_2$ and $R_3 - R_1 \to R_3$ yields:
-    \[
-    \begin{pmatrix} 1 & 1 & 1 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}.
-    \]
-    Since $\rank(A) = 1 < 3$, the matrix $A$ is \textbf{not invertible}.
+    \item All rows of $A$ are equal, so $\rank(A) = 1 < 3$. Hence, $A$ is not invertible.
 
-    \item \textbf{Matrix $B$:}
-    \[
-    B = \begin{pmatrix} 1 & 0 & 0 \\ 1 & 1 & 0 \\ 1 & 1 & 1 \end{pmatrix}.
-    \]
-    Form the augmented matrix $(B \mid I_3)$ and perform Gaussian elimination:
+    \item The row operations are
     \begin{align*}
-    \left(\begin{array}{ccc|ccc}
-    1 & 0 & 0 & 1 & 0 & 0 \\
-    1 & 1 & 0 & 0 & 1 & 0 \\
-    1 & 1 & 1 & 0 & 0 & 1
-    \end{array}\right)
-    &\xrightarrow{\substack{R_2 - R_1 \to R_2 \\ R_3 - R_1 \to R_3}}
-    \left(\begin{array}{ccc|ccc}
-    1 & 0 & 0 & 1 & 0 & 0 \\
-    0 & 1 & 0 & -1 & 1 & 0 \\
-    0 & 1 & 1 & -1 & 0 & 1
-    \end{array}\right) \\
+    \begin{augmatrix}{3}{3} 1 & 0 & 0 & 1 & 0 & 0 \\ 1 & 1 & 0 & 0 & 1 & 0 \\ 1 & 1 & 1 & 0 & 0 & 1 \end{augmatrix}
+    &\xrightarrow{\begin{subarray}{l} R_2 - R_1 \to R_2 \\ R_3 - R_1 \to R_3 \end{subarray}}
+    \begin{augmatrix}{3}{3} 1 & 0 & 0 & 1 & 0 & 0 \\ 0 & 1 & 0 & -1 & 1 & 0 \\ 0 & 1 & 1 & -1 & 0 & 1 \end{augmatrix} \\
     &\xrightarrow{R_3 - R_2 \to R_3}
-    \left(\begin{array}{ccc|ccc}
-    1 & 0 & 0 & 1 & 0 & 0 \\
-    0 & 1 & 0 & -1 & 1 & 0 \\
-    0 & 0 & 1 & 0 & -1 & 1
-    \end{array}\right).
+    \begin{augmatrix}{3}{3} 1 & 0 & 0 & 1 & 0 & 0 \\ 0 & 1 & 0 & -1 & 1 & 0 \\ 0 & 0 & 1 & 0 & -1 & 1 \end{augmatrix}.
     \end{align*}
-    Thus $B$ is invertible with inverse:
+    Hence, $B$ is invertible, and
     \[
     B^{-1} = \begin{pmatrix} 1 & 0 & 0 \\ -1 & 1 & 0 \\ 0 & -1 & 1 \end{pmatrix}.
     \]
 
-    \item \textbf{Matrix $C$:}
+    \item Each column of $C$ has the sum $5$. Therefore, we begin by adding the rows $2$, $3$ and $4$ to the first row. The first row of $(C \mid I_4)$ becomes $(5 \; 5 \; 5 \; 5 \mid 1 \; 1 \; 1 \; 1)$, and we multiply it by $\frac{1}{5}$:
     \[
-    C = \begin{pmatrix} 2 & 1 & 1 & 1 \\ 1 & 2 & 1 & 1 \\ 1 & 1 & 2 & 1 \\ 1 & 1 & 1 & 2 \end{pmatrix}.
+    \begin{augmatrix}{4}{4} 2 & 1 & 1 & 1 & 1 & 0 & 0 & 0 \\ 1 & 2 & 1 & 1 & 0 & 1 & 0 & 0 \\ 1 & 1 & 2 & 1 & 0 & 0 & 1 & 0 \\ 1 & 1 & 1 & 2 & 0 & 0 & 0 & 1 \end{augmatrix}
+    \longrightarrow
+    \begin{augmatrix}{4}{4} 1 & 1 & 1 & 1 & \frac{1}{5} & \frac{1}{5} & \frac{1}{5} & \frac{1}{5} \\ 1 & 2 & 1 & 1 & 0 & 1 & 0 & 0 \\ 1 & 1 & 2 & 1 & 0 & 0 & 1 & 0 \\ 1 & 1 & 1 & 2 & 0 & 0 & 0 & 1 \end{augmatrix}.
     \]
-    Notice $C = I_4 + J_4$ where $J_4$ is the $4 \times 4$ all-ones matrix.
-    Sum the other three rows into the first, one operation at a time, by
-    $R_1 + R_2 \to R_1$, then $R_1 + R_3 \to R_1$, then $R_1 + R_4 \to R_1$. Since every
-    column of $C$ sums to $5$, the first row becomes
+    Next, we subtract the first row from all other rows. After this, we subtract the rows $2$, $3$ and $4$ from the first row:
     \[
-    (5, 5, 5, 5 \mid 1, 1, 1, 1).
+    \longrightarrow
+    \begin{augmatrix}{4}{4} 1 & 1 & 1 & 1 & \frac{1}{5} & \frac{1}{5} & \frac{1}{5} & \frac{1}{5} \\ 0 & 1 & 0 & 0 & -\frac{1}{5} & \frac{4}{5} & -\frac{1}{5} & -\frac{1}{5} \\ 0 & 0 & 1 & 0 & -\frac{1}{5} & -\frac{1}{5} & \frac{4}{5} & -\frac{1}{5} \\ 0 & 0 & 0 & 1 & -\frac{1}{5} & -\frac{1}{5} & -\frac{1}{5} & \frac{4}{5} \end{augmatrix}
+    \longrightarrow
+    \begin{augmatrix}{4}{4} 1 & 0 & 0 & 0 & \frac{4}{5} & -\frac{1}{5} & -\frac{1}{5} & -\frac{1}{5} \\ 0 & 1 & 0 & 0 & -\frac{1}{5} & \frac{4}{5} & -\frac{1}{5} & -\frac{1}{5} \\ 0 & 0 & 1 & 0 & -\frac{1}{5} & -\frac{1}{5} & \frac{4}{5} & -\frac{1}{5} \\ 0 & 0 & 0 & 1 & -\frac{1}{5} & -\frac{1}{5} & -\frac{1}{5} & \frac{4}{5} \end{augmatrix}.
     \]
-    Now $\frac{1}{5} \cdot R_1 \to R_1$ gives $(1, 1, 1, 1 \mid \frac{1}{5}, \frac{1}{5}, \frac{1}{5}, \frac{1}{5})$.
-    Subtracting this new first row from each of the others, by $R_i - R_1 \to R_i$ for $i = 2, 3, 4$, gives $e_i\transp \mid -\frac{1}{5}, \dots, \frac{4}{5}, \dots$.
-    Finally $R_1 - R_2 \to R_1$, then $R_1 - R_3 \to R_1$, then $R_1 - R_4 \to R_1$ leaves $I_4$ on the left.
-    Thus $C$ is invertible with inverse:
+    Hence, $C$ is invertible, and
     \[
-    C^{-1} = \frac{1}{5} \begin{pmatrix}
-    4 & -1 & -1 & -1 \\
-    -1 & 4 & -1 & -1 \\
-    -1 & -1 & 4 & -1 \\
-    -1 & -1 & -1 & 4
-    \end{pmatrix}.
+    C^{-1} = \frac{1}{5} \begin{pmatrix} 4 & -1 & -1 & -1 \\ -1 & 4 & -1 & -1 \\ -1 & -1 & 4 & -1 \\ -1 & -1 & -1 & 4 \end{pmatrix}.
     \]
 
-    \item \textbf{Matrix $D$:}
-    \[
-    D = \begin{pmatrix} 1 & 2 & -3 & 1 \\ -1 & 3 & -3 & -2 \\ 2 & 0 & 1 & 5 \\ 3 & 1 & -2 & 6 \end{pmatrix}.
-    \]
-    Applying row elimination to $(D \mid I_4)$ with compact notation:
+    \item We choose the operations such that fractions appear as late as possible:
     \begin{align*}
-    (D \mid I_4) &=
-    \left(\begin{array}{cccc|cccc}
-    1 & 2 & -3 & 1 & 1 & 0 & 0 & 0 \\
-    -1 & 3 & -3 & -2 & 0 & 1 & 0 & 0 \\
-    2 & 0 & 1 & 5 & 0 & 0 & 1 & 0 \\
-    3 & 1 & -2 & 6 & 0 & 0 & 0 & 1
-    \end{array}\right) \\
-    &\xrightarrow{\substack{R_2 + R_1 \to R_2 \\ R_3 - 2R_1 \to R_3 \\ R_4 - 3R_1 \to R_4}}
-    \left(\begin{array}{cccc|cccc}
-    1 & 2 & -3 & 1 & 1 & 0 & 0 & 0 \\
-    0 & 5 & -6 & -1 & 1 & 1 & 0 & 0 \\
-    0 & -4 & 7 & 3 & -2 & 0 & 1 & 0 \\
-    0 & -5 & 7 & 3 & -3 & 0 & 0 & 1
-    \end{array}\right) \\
-    &\xrightarrow{\substack{R_4 + R_2 \to R_4 \\ R_3 + \frac{4}{5}R_2 \to R_3}}
-    \left(\begin{array}{cccc|cccc}
-    1 & 2 & -3 & 1 & 1 & 0 & 0 & 0 \\
-    0 & 5 & -6 & -1 & 1 & 1 & 0 & 0 \\
-    0 & 0 & \frac{11}{5} & \frac{11}{5} & -\frac{6}{5} & \frac{4}{5} & 1 & 0 \\
-    0 & 0 & 1 & 2 & -2 & 1 & 0 & 1
-    \end{array}\right) \\
-    &\xrightarrow{\frac{5}{11}R_3 \to R_3}
-    \left(\begin{array}{cccc|cccc}
-    1 & 2 & -3 & 1 & 1 & 0 & 0 & 0 \\
-    0 & 5 & -6 & -1 & 1 & 1 & 0 & 0 \\
-    0 & 0 & 1 & 1 & -\frac{6}{11} & \frac{4}{11} & \frac{5}{11} & 0 \\
-    0 & 0 & 1 & 2 & -2 & 1 & 0 & 1
-    \end{array}\right) \\
-    &\xrightarrow{R_4 - R_3 \to R_4}
-    \left(\begin{array}{cccc|cccc}
-    1 & 2 & -3 & 1 & 1 & 0 & 0 & 0 \\
-    0 & 5 & -6 & -1 & 1 & 1 & 0 & 0 \\
-    0 & 0 & 1 & 1 & -\frac{6}{11} & \frac{4}{11} & \frac{5}{11} & 0 \\
-    0 & 0 & 0 & 1 & -\frac{16}{11} & \frac{7}{11} & -\frac{5}{11} & 1
-    \end{array}\right).
+    &\begin{augmatrix}{4}{4} 1 & 2 & -3 & 1 & 1 & 0 & 0 & 0 \\ -1 & 3 & -3 & -2 & 0 & 1 & 0 & 0 \\ 2 & 0 & 1 & 5 & 0 & 0 & 1 & 0 \\ 3 & 1 & -2 & 6 & 0 & 0 & 0 & 1 \end{augmatrix}
+    \xrightarrow{\begin{subarray}{l} R_2 + R_1 \to R_2 \\ R_3 - 2 \cdot R_1 \to R_3 \\ R_4 - 3 \cdot R_1 \to R_4 \end{subarray}}
+    \begin{augmatrix}{4}{4} 1 & 2 & -3 & 1 & 1 & 0 & 0 & 0 \\ 0 & 5 & -6 & -1 & 1 & 1 & 0 & 0 \\ 0 & -4 & 7 & 3 & -2 & 0 & 1 & 0 \\ 0 & -5 & 7 & 3 & -3 & 0 & 0 & 1 \end{augmatrix} \\
+    &\quad \xrightarrow{\begin{subarray}{l} R_2 + R_3 \to R_2 \\ R_3 + 4 \cdot R_2 \to R_3 \\ R_4 + 5 \cdot R_2 \to R_4 \end{subarray}}
+    \begin{augmatrix}{4}{4} 1 & 2 & -3 & 1 & 1 & 0 & 0 & 0 \\ 0 & 1 & 1 & 2 & -1 & 1 & 1 & 0 \\ 0 & 0 & 11 & 11 & -6 & 4 & 5 & 0 \\ 0 & 0 & 12 & 13 & -8 & 5 & 5 & 1 \end{augmatrix} \\
+    &\quad \xrightarrow{\begin{subarray}{l} R_4 - R_3 \to R_4 \\ R_3 - 11 \cdot R_4 \to R_3 \end{subarray}}
+    \begin{augmatrix}{4}{4} 1 & 2 & -3 & 1 & 1 & 0 & 0 & 0 \\ 0 & 1 & 1 & 2 & -1 & 1 & 1 & 0 \\ 0 & 0 & 0 & -11 & 16 & -7 & 5 & -11 \\ 0 & 0 & 1 & 2 & -2 & 1 & 0 & 1 \end{augmatrix}.
     \end{align*}
-    Back-substituting upwards yields the reduced identity matrix $(I_4 \mid D^{-1})$:
+    Now, we interchange the last two rows and multiply the new last row by $-\frac{1}{11}$. It becomes $\frac{1}{11} (0 \; 0 \; 0 \; 11 \mid {-16} \; 7 \; {-5} \; 11)$. With this row, we clear the fourth column, then with the third row the third column, and at last the second column. The result is
     \[
-    D^{-1} = \frac{1}{11} \begin{pmatrix}
-    35 & -16 & 13 & -22 \\
-    11 & 0 & 11 & -11 \\
-    10 & -3 & 10 & -11 \\
-    -16 & 7 & -5 & 11
-    \end{pmatrix}. \qedhere
+    D^{-1} = \frac{1}{11} \begin{pmatrix} 35 & -16 & 13 & -22 \\ 11 & 0 & 11 & -11 \\ 10 & -3 & 10 & -11 \\ -16 & 7 & -5 & 11 \end{pmatrix}. \qedhere
     \]
 \end{enumerate}
 \end{exercisesolution*}
 
-% Official Solution (Problem Sheet 13, Exercise 5)
+\begin{exercisesolution*}[Solution to \cref{exc:parametric_3x3_invertibility_mc}]
+\label{sol:parametric_3x3_invertibility_mc}
+We bring $A$ to upper triangular form:
+\[
+\begin{pmatrix} 1 & x & 1 \\ 3 & 3 & x \\ 0 & 3 & 1 \end{pmatrix}
+\xrightarrow{\begin{subarray}{l} R_2 - 3 \cdot R_1 \to R_2 \\ R_2 \leftrightarrow R_3 \end{subarray}}
+\begin{pmatrix} 1 & x & 1 \\ 0 & 3 & 1 \\ 0 & 3 - 3x & x - 3 \end{pmatrix}
+\xrightarrow{R_3 - (1 - x) \cdot R_2 \to R_3}
+\begin{pmatrix} 1 & x & 1 \\ 0 & 3 & 1 \\ 0 & 0 & 2x - 4 \end{pmatrix}.
+\]
+Row operations are multiplications by invertible matrices. Hence, $A$ is invertible if and only if the last matrix is, and by \cref{aiprop:invertible_triangular_matrices}, this holds if and only if $2x - 4 \ne 0$. Therefore, $A$ is not invertible exactly for $x = 2$.
+\end{exercisesolution*}
+
 \begin{exercisesolution*}[Solution to \cref{exc:parametric_gaussian_elimination_invertibility}]
 \label{sol:parametric_gaussian_elimination_invertibility}
-We apply Gaussian elimination to the parameter-dependent matrix $M_\alpha$:
-\[
-M_\alpha = \begin{pmatrix}
-1 & 3 & -4 & 2 \\
-2 & 1 & -2 & 1 \\
-3 & -1 & -2 & -2\alpha \\
--6 & 2 & 1 & \alpha^2
-\end{pmatrix}
-\xrightarrow{\substack{R_2 - 2R_1 \to R_2 \\ R_3 - 3R_1 \to R_3 \\ R_4 + 6R_1 \to R_4}}
+We bring $M_\alpha$ to upper triangular form:
+\begin{align*}
+M_\alpha
+&\xrightarrow{\begin{subarray}{l} R_2 - 2 \cdot R_1 \to R_2 \\ R_3 - 3 \cdot R_1 \to R_3 \\ R_4 + 6 \cdot R_1 \to R_4 \end{subarray}}
 \begin{pmatrix}
 1 & 3 & -4 & 2 \\
 0 & -5 & 6 & -3 \\
 0 & -10 & 10 & -2\alpha - 6 \\
 0 & 20 & -23 & \alpha^2 + 12
-\end{pmatrix}.
-\]
-Next, eliminate the second column below the second pivot:
-\[
-\xrightarrow{\substack{R_3 - 2R_2 \to R_3 \\ R_4 + 4R_2 \to R_4}}
+\end{pmatrix}
+\xrightarrow{\begin{subarray}{l} R_3 - 2 \cdot R_2 \to R_3 \\ R_4 + 4 \cdot R_2 \to R_4 \end{subarray}}
 \begin{pmatrix}
 1 & 3 & -4 & 2 \\
 0 & -5 & 6 & -3 \\
 0 & 0 & -2 & -2\alpha \\
 0 & 0 & 1 & \alpha^2
-\end{pmatrix}
-\xrightarrow{-\frac{1}{2}R_3 \to R_3}
+\end{pmatrix} \\
+&\xrightarrow{R_4 + \frac{1}{2} \cdot R_3 \to R_4}
 \begin{pmatrix}
 1 & 3 & -4 & 2 \\
 0 & -5 & 6 & -3 \\
-0 & 0 & 1 & \alpha \\
-0 & 0 & 1 & \alpha^2
-\end{pmatrix}.
-\]
-Finally, eliminate the third column in the fourth row:
-\[
-\xrightarrow{R_4 - R_3 \to R_4}
-\begin{pmatrix}
-1 & 3 & -4 & 2 \\
-0 & -5 & 6 & -3 \\
-0 & 0 & 1 & \alpha \\
+0 & 0 & -2 & -2\alpha \\
 0 & 0 & 0 & \alpha^2 - \alpha
 \end{pmatrix}.
-\]
-The row echelon form has $4$ non-zero pivots if and only if the bottom right entry is non-zero:
-\[
-\alpha^2 - \alpha \ne 0 \iff \alpha(\alpha - 1) \ne 0 \iff \alpha \notin \{0, 1\}.
-\]
-Therefore, $M_\alpha$ is invertible if and only if $\alpha \in \mathbb{Q} \setminus \{0, 1\}$.
+\end{align*}
+By \cref{aiprop:invertible_triangular_matrices}, this matrix is invertible if and only if $\alpha^2 - \alpha = \alpha (\alpha - 1) \ne 0$. Hence, $M_\alpha$ is invertible for all $\alpha \in \mathbb{Q}$ except $\alpha = 0$ and $\alpha = 1$.
 \end{exercisesolution*}
 
-% Solution: Gemini / Official Hybrid (Problem Sheet 13, Exercise 6)
 \begin{exercisesolution}[Solution to \cref{exc:bruhat_decomposition}]
 \label{sol:bruhat_decomposition}
-Let $A \in \GL_n(K)$ and let $\mathcal{B} \subseteq \GL_n(K)$ denote the set of invertible upper triangular matrices (which is closed under multiplication by \cref{lemma:triangular_multiplication_closure}, and contains every upper triangular elementary matrix and its inverse by \cref{lemma:elementary_matrix_inverses}). It suffices to produce $U, U' \in \mathcal{B}$ and a permutation matrix $P$ with $U A U' = P$: then $B := U^{-1}$ and $B' := (U')^{-1}$ lie in $\mathcal{B}$ and $A = B P B'$.
+We say that a row has $z$ leading zeros if its first $z$ entries are $0$ and the next entry is not $0$.
 
-Everything rests on which elementary operations are available. By \cref{lemma:row_operations_matrix_multiplication}, left multiplication by $Q_{ij}(\alpha) = I_n + \alpha E_{ij}$ performs $R_i + \alpha R_j \to R_i$, and that matrix is upper triangular exactly when $i < j$. So, the admissible \emph{row} operations are: \emph{add a multiple of a lower row to a higher one}, and scale a row. Dually, right multiplication by $Q_{pq}(\beta)$ performs the column operation $C_q + \beta C_p \to C_q$, upper triangular exactly when $p < q$: the admissible \emph{column} operations \emph{add a multiple of a further-left column to a further-right one}. Note that no row or column \emph{swaps} are available; that is precisely what the permutation matrix $P$ will absorb.
+\textbf{Step 1: The choice of $U$.} For every invertible upper triangular matrix $U$, the matrix $UA$ is invertible. Hence, none of its rows is $0$, and every row has at most $n - 1$ leading zeros. The total number of leading zeros of $UA$ is at most $n(n-1)$, so we can choose $U$ such that this number is as large as possible. Let $M := UA$, and let $z_i$ be the number of leading zeros of the $i$-th row of $M$.
 
-\textbf{Step 1: the row phase, from the bottom up.} We process the rows in the order $i = n, n-1, \dots, 1$, and construct along the way distinct column indices $\sigma(n), \sigma(n-1), \dots, \sigma(1)$.
+\textbf{Step 2: The numbers $z_1, \dots, z_n$ are all different.} Suppose that $z_i = z_j$ with $i < j$. Let $\alpha$ and $\beta$ be the first non-zero entries of the $i$-th row and of the $j$-th row. They stand in the same column. We perform the row operation $R_i - \alpha \beta^{-1} \cdot R_j \to R_i$. Then, the $i$-th row has more leading zeros than before, and the other rows do not change. On the other hand, this operation is the multiplication by $Q_{ij}(-\alpha \beta^{-1})$ from the left, and this matrix is upper triangular because $i < j$. Hence, $U' := Q_{ij}(-\alpha \beta^{-1}) \cdot U$ is an invertible upper triangular matrix, and $U'A$ has more leading zeros than $UA$. This contradicts the choice of $U$.
 
-Suppose rows $n, \dots, i+1$ have been processed, each row $k$ carrying a leading $1$ in column $\sigma(k)$, with zeros to the left of it and zeros in the columns $\sigma(k+1), \dots, \sigma(n)$. Now clear row $i$ in the columns already claimed, taking them in the order $k = n, n-1, \dots, i+1$: to kill the entry in column $\sigma(k)$, apply $R_i - M_{i, \sigma(k)} R_k \to R_i$, which is admissible because $i < k$. This does not disturb the columns $\sigma(k+1), \dots, \sigma(n)$ of row $i$, already cleared, because row $k$ has zeros there.
+\textbf{Step 3: Sorting the rows.} The numbers $z_1, \dots, z_n$ are $n$ different elements of $\{0, \dots, n - 1\}$, so each of these $n$ numbers occurs exactly once. We sort the rows of $M$ such that the row with $k - 1$ leading zeros becomes the $k$-th row. The result is an upper triangular matrix $B'$. Sorting the rows is the multiplication by a permutation matrix $Q$ from the left: if the $i$-th row of $M$ becomes the $k$-th row of $B'$, then the $k$-th row of $Q$ has its entry $1$ in column $i$. Thus, $B' = QM = QUA$.
 
-The resulting row $i$ is not the zero row: every operation used so far is invertible, so the matrix is still invertible and has no zero row. Let $\sigma(i)$ be the leftmost column in which row $i$ is non-zero and scale that row to make the entry $1$. Since the columns $\sigma(i+1), \dots, \sigma(n)$ of row $i$ are now zero, $\sigma(i)$ differs from all of them.
-
-After the last step, $\sigma$ is an injective, hence bijective, map $\{1, \dots, n\} \to \{1, \dots, n\}$, that is, a permutation, and $M := UA$ satisfies
-\begin{enumerate}[label=\textbf{(\roman*)}]
-    \item $M_{i, \sigma(i)} = 1$ for every $i$;
-    \item $M_{i, c} = 0$ whenever $c < \sigma(i)$;
-    \item $M_{i, \sigma(k)} = 0$ whenever $k > i$.
-\end{enumerate}
-Here $U \in \mathcal{B}$, being a product of upper triangular elementary matrices.
-
-\textbf{Step 2: the column phase, from the top down.} We now clear the remaining entries, processing the rows in the order $i = 1, 2, \dots, n$.
-
-Let $c \ne \sigma(i)$ be a column in which row $i$ is still non-zero. By \textbf{(ii)} we have $c > \sigma(i)$, so the operation $C_c - M_{i,c} C_{\sigma(i)} \to C_c$ is admissible, and since $M_{i, \sigma(i)} = 1$ it replaces $M_{i,c}$ by $0$. It touches no other entry of row $i$, so the entries of row $i$ can be cleared one column at a time.
-
-Crucially, this leaves the rows above untouched. By \textbf{(iii)}, column $\sigma(i)$ has a zero in every row $m < i$, so subtracting a multiple of it changes nothing in those rows. The rows $1, \dots, i-1$, already reduced, therefore stay reduced, and in particular the entries $M_{m, \sigma(m)} = 1$ survive.
-
-Once every row has been processed, the only non-zero entries left are the $1$s in positions $(i, \sigma(i))$. That matrix is exactly the permutation matrix $P$ with $P_{i, \sigma(i)} = 1$, and the column operations amount to right multiplication by some $U' \in \mathcal{B}$. Hence, $U A U' = P$ and
+\textbf{Step 4: The decomposition.} The entry of $Q \cdot Q\transp$ in row $k$ and column $\ell$ is the product of the $k$-th row and the $\ell$-th row of $Q$. It is $1$ for $k = \ell$ and $0$ for $k \ne \ell$, because different rows of $Q$ have their entry $1$ in different columns. Hence, $Q \cdot Q\transp = I_n$, so $Q$ is invertible, and $Q^{-1} = Q\transp$ is a permutation matrix as well. In particular, $B' = QUA$ is invertible. We solve this equation for $A$ and obtain
 \[
-A = B P B', \qquad B := U^{-1} \in \mathcal{B}, \quad B' := (U')^{-1} \in \mathcal{B}. \qedhere
+A = U^{-1} \cdot Q^{-1} \cdot B' = B P B' \qquad \text{with } B := U^{-1} \text{ and } P := Q^{-1}.
 \]
+By \cref{aiprop:invertible_triangular_matrices} \textbf{(b)}, the matrix $B$ is upper triangular.
 \end{exercisesolution}
-
-% Official Solution (Problem Sheet 14, Multiple Choice Question 1)
-\begin{exercisesolution*}[Solution to \cref{exc:parametric_3x3_invertibility_mc}]
-\label{sol:parametric_3x3_invertibility_mc}
-Let
-\[
-A = \begin{pmatrix} 1 & x & 1 \\ 3 & 3 & x \\ 0 & 3 & 1 \end{pmatrix} \in \M_{3 \times 3}(\mathbb{R}).
-\]
-\inlinemetanote{Uses later theory. The determinant, its Laplace expansion and the criterion \qt{$A$ is invertible if and only if $\det A \ne 0$} are \cref{cor:cofactor_expansion,thm:inverse_adjoint} in ch.~20. The row reduction given afterwards needs none of this.}
-We compute the determinant of $A$ by expanding along the first column:
-\begin{align*}
-\det(A) &= 1 \cdot \det\begin{pmatrix} 3 & x \\ 3 & 1 \end{pmatrix} - 3 \cdot \det\begin{pmatrix} x & 1 \\ 3 & 1 \end{pmatrix} + 0 \\
-&= (3 - 3x) - 3(x - 3) = 3 - 3x - 3x + 9 = 12 - 6x.
-\end{align*}
-A square matrix is not invertible if and only if its determinant is zero:
-\[
-\det(A) = 0 \iff 12 - 6x = 0 \iff 6x = 12 \iff x = 2.
-\]
-Alternatively, applying the row operation $R_2 - 3R_1 \to R_2$ gives
-\[
-\begin{pmatrix} 1 & x & 1 \\ 0 & 3-3x & x-3 \\ 0 & 3 & 1 \end{pmatrix}.
-\]
-When $x = 2$, row 2 is $(0, -3, -1) = -R_3$, producing a zero row upon $R_3 + R_2 \to R_3$.
-Thus, $A$ is not invertible if and only if $x = 2$.
-\end{exercisesolution*}

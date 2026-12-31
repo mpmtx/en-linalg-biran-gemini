@@ -16,9 +16,12 @@ yardstick any more and need not be checked (user, 2026-12-31).
 
 ## State of the revision (2026-12-31)
 
-The title page, the contents, the source lines of the exercises and Chapters 1 to 11 follow `gemini.md`. Still
-in the old style: Chapters 12 to 28 and `content/00-about-this-book.tex`. For each of these chapters, text and
-solutions: read everything, check every proof, rewrite, build, look at the pages. Chapters 5 to 11 are the model.
+The title page, the contents, the source lines of the exercises and Chapters 1 to 17 follow `gemini.md`. Still
+in the old style: Chapters 18 to 28 and `content/00-about-this-book.tex`. For each of these chapters, text and
+solutions: read everything, check every proof, rewrite, build, look at the pages. Chapters 5 to 17 are the model.
+
+The page size (A4), the spacing, the heading *Proof*, and the marks Q.E.D. and Solved are those of the Algebra
+book (`algebra-1-book-fall-2026/preamble`). The headings keep their hanging indents.
 
 - **Boxes.** The `ainote` boxes become a `lookback` box before the solutions, or ordinary explanation where they
   stand inside the text. `question`, `answer`, `conclusion`, `goals`, `warmup` and `\inlinemetanote` go too. Then
@@ -26,15 +29,15 @@ solutions: read everything, check every proof, rewrite, build, look at the pages
 - **Solutions** all belong in the `-solutions.tex` file, which starts with the heading and its label.
 - **References.** Every chapter has a label `ch:...`; use it instead of "ch. 21". Write "Gaussian elimination" and
   "elementary row operations".
-- **Titles** of added statements (`ailemma`, `aiproposition`, `aidefinition`) end in ", beyond the lecture".
+- **Statements without a number** in the lecture (`definition*`, `proposition*`, ...) become lettered ones, see
+  section 2 of `gemini.md`. Done in Chapters 12 to 17; still open in Chapters 3, 7, 10 and from 18 on. The titles
+  of new statements end in ", beyond the lecture".
 - **Notation.** `\subseteq` instead of `\subset`, "codomain" instead of "target", `\chr` for the characteristic,
   no `\operatorname`, no `\germanterm`; `linsys` for systems of equations, `augmatrix` for augmented matrices.
-- **Chapter 12:** show the linear subspaces of R^2 and R^3. **Chapters 13 and 17.d** can use the uniqueness of the
-  row-reduced echelon form (end of Chapter 6). **Chapter 21:** label the statement on the number of zeros of a
-  polynomial and cite it in Chapter 7. **Chapter 25:** the last steps of the solution to Problem Sheet 27 can be
-  shorter (the inverse of A is J A^T J).
-- **Missing exercises:** Problem Sheet 28 for Chapter 28 (text in `exercises/`), and exercises for Chapters 13 and
-  26, among them a worked singular value decomposition.
+- **Chapter 21:** label the statement on the number of zeros of a polynomial and cite it in Chapter 7.
+  **Chapter 25:** the last steps of the solution to Problem Sheet 27 can be shorter (the inverse of A is J A^T J).
+- **Missing exercises:** Problem Sheet 28 for Chapter 28 (text in `exercises/`), and exercises for Chapter 26,
+  among them a worked singular value decomposition.
 - **`00-about-this-book.tex`:** what the book is and where it comes from, the two parts, what the reader should
   know before, the marks ", beyond the lecture" and *Looking back*, why the numbers 10.a and 11.b look like that.
 - **At the end:** remove the header comments ("Provenance of the prose", `% Extractor`, `% Creator`) from the

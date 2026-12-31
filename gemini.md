@@ -37,12 +37,15 @@ sentence has to help the reader. The sister book, `algebra-1-book-fall-2026`, fo
   (*Theorem 17.a.4*; *Lemma 14.2* in a chapter without sections). They **never shift**. Each file sets its
   format at the top: `\renewcommand{\thetheorem}{17.a.\arabic{theorem}}` and `\setcounter{theorem}{0}`. The
   section letter in the heading and the one in the numbers must agree.
-- A statement that is added uses `aitheorem`, `ailemma`, `aiproposition`, `aicorollary` or `aidefinition`.
-  These are numbered by letters on a counter of their own (*Lemma 13.A*). Their titles, and the titles of
-  added sections, examples and exercises, end in **", beyond the lecture"**:
-  `\begin{ailemma}[Associativity of Composition, beyond the lecture]`. The title says it; the text does not.
-- The unnumbered forms `definition*`, `proposition*`, ... are cited by name and page: `the Definition on
-  \cpageref{def:...}`. `\cref` would silently print the number of the section.
+- A statement that has no number in the lecture uses `aitheorem`, `ailemma`, `aiproposition`, `aicorollary` or
+  `aidefinition`. These are numbered by letters on a counter of their own (*Lemma 13.A*) and cited with `\cref`
+  like all others. There are two kinds:
+  - The lecture makes the statement in the running text or orally. It has an ordinary title.
+  - The statement is really new. Its title ends in **", beyond the lecture"**:
+    `\begin{ailemma}[Associativity of Composition, beyond the lecture]`. The same holds for the titles of new
+    sections, examples and exercises. The title says it; the text does not.
+- The unnumbered forms `definition*`, `proposition*`, ... are not used: `\cref` would silently print the number
+  of the section.
 - `remark`, `importantremark`, `notation`, `example`, `summary` and `exercise` have counters of their own, so
   adding one never moves a theorem. `importantremark` is for what the reader must not miss.
 - A box earns its place: no box that only repeats the paragraph next to it.

@@ -1,339 +1,294 @@
 \renewcommand{\thetheorem}{13.\arabic{theorem}}
 \setcounter{theorem}{0}
-\setcounter{chapter}{12} % Sets chapter counter so the current chapter is 13
+\setcounter{chapter}{12}
 
 \chapter{Row and Column Spaces}\label{ch:row_col_spaces}
 
-In this chapter, we bridge the abstract theory of vector spaces with the algorithmic power of matrix theory. We use Gauss elimination as a scalpel to dissect the structure of coordinate spaces.
+We can read a matrix in two ways: as a list of rows or as a list of columns. Each of the two lists spans a linear subspace. How large are these subspaces, and what happens to them when we reduce the matrix?
 
-\subsection{Linear Combinations and Matrix Equations}
+In this chapter, we will see that row operations do not change the span of the rows. They do change the span of the columns, but they preserve every linear relation between the columns. These two facts allow us to find a basis of the span of any list of vectors in $K^n$ with Gaussian elimination. They also lead to a surprising result: the two subspaces always have the same dimension. This number is called the \emph{rank} of the matrix, and it will accompany us from now on.
 
-Consider the vector space $K^{m}$ over a field $K$. Let $w_{1}, \dots, w_{n} \in K^{m}$ be a collection of vectors. We begin by addressing three fundamental questions that govern our understanding of these spaces.
+\subsection{Describing a Span by Equations}
 
-\begin{question}[The Three Fundamental Questions]
-\label{q:foundational_questions}
-\begin{enumerate}
-    \item How can we systematically determine if a given vector $w \in K^{m}$ belongs to the span $\Sp(w_{1}, \dots, w_{n})$?
-    \item Can we describe the subspace $\Sp(w_{1}, \dots, w_{n})$ precisely using algebraic conditions?
-    \item How can we determine whether the vectors $w_{1}, \dots, w_{n}$ are linearly independent?
-\end{enumerate}
-\end{question}
+Let $v_1, \dots, v_n \in K^m$, and let $A \in \M_{m \times n}(K)$ be the matrix with the columns $v_1, \dots, v_n$. By \cref{thm:span_iff_consistent}, a vector $b \in K^m$ lies in $\Sp(v_1, \dots, v_n)$ if and only if the system $A \cdot x = b$ has a solution. For a single vector $b$, we can decide this with Gaussian elimination. Now we want to describe the whole span at once. For this, we do the same calculation with a general vector $b = (b_1, \dots, b_m)$ whose entries are variables.
 
-\begin{answer}[To Questions 1 and 2]
-By definition, $w \in \Sp(w_{1}, \dots, w_{n})$ if and only if there exist scalars $x_{1}, \dots, x_{n} \in K$ such that $w = x_{1} w_{1} + \dots + x_{n} w_{n}$. We can assemble the vectors $w_{j}$ as columns of an $m \times n$ matrix $A$. This abstract linear combination is equivalent to the matrix equation:
-\[
-\underbrace{\begin{pmatrix} | & & | \\ w_{1} & \dots & w_{n} \\ | & & | \end{pmatrix}}_{A} \cdot \begin{pmatrix} x_{1} \\ \vdots \\ x_{n} \end{pmatrix} = \begin{pmatrix} | \\ w \\ | \end{pmatrix}
-\]
-Thus, $w$ is in the span if and only if the linear system $Ax = w$ is \qt{consistent} (i.e., it possesses at least one valid solution vector $x$). We analyze this by applying Gauss elimination on the \qt{augmented matrix} $(A \mid w)$. 
-
-To answer the second question and describe the entire span precisely, we replace the specific target $w$ with a general, variable vector $b = (b_{1}, \dots, b_{m})\transp$ and reduce the augmented matrix $(A \mid b)$ to a row-reduced echelon form $(A' \mid b')$. 
-
-Two cases have to be distinguished. Suppose first that $A'$ has no zero rows at all, so that every row of $A'$ carries a pivot. Then the system $A'x = b'$ can be solved no matter what the right-hand side $b'$ is, and by \cref{thm:ero_preserve_solutions} the original system $Ax = b$ is then solvable as well. Since this argument applies to every $b \in K^{m}$, we conclude that in this case
-\[
-\Sp(w_{1}, \dots, w_{n}) = K^{m}.
-\]
-
-In the remaining case, $A'$ does have zero rows. This row operation procedure transforms our original problem into a much simpler, equivalent linear system $A'x = b'$. As shown in Prof. Biran's notes, the resulting matrix generally has the following characteristic block structure:
+We reduce the augmented matrix $(A \mid b)$ until the part on the left is a row-reduced echelon matrix $A'$. The entries $b'_1, \dots, b'_m$ on the right are then linear combinations of $b_1, \dots, b_m$. If $A'$ has $r$ pivots, then its rows $r + 1, \dots, m$ are zero rows:
 \begin{equation}
 \label{eq:block_consistency}
-(A' \mid b') = \left( 
+(A' \mid b') = \left(
 \begin{array}{ccc|c}
-* & \dots & * & b'_{1} \\
-\vdots & \text{\footnotesize Rows with pivots} & \vdots & \vdots \\
-* & \dots & * & b'_{r} \\ \hline
+\ast & \dots & \ast & b'_1 \\
+\vdots & & \vdots & \vdots \\
+\ast & \dots & \ast & b'_r \\ \hline
 0 & \dots & 0 & b'_{r+1} \\
-\vdots & \text{\footnotesize Zero rows} & \vdots & \vdots \\
-0 & \dots & 0 & b'_{m}
-\end{array} 
-\right)
+\vdots & & \vdots & \vdots \\
+0 & \dots & 0 & b'_m
+\end{array}
+\right).
 \end{equation}
-In this reduced block structure, any row of $A'$ consisting entirely of zeros translates to an algebraic equation of the form $0 = b'_{i}$. For the overall system to be consistent (meaning a solution actually exists), it is an absolute requirement that the right-hand side of these specific equations also evaluates to zero. 
-
-In other words, the system is consistent if and only if the entries in $b'$ corresponding to the zero-rows of $A'$ strictly vanish. Therefore, we can concisely describe the span as the set of all vectors satisfying these constraints:
+The last $m - r$ rows are the equations $0 = b'_{r+1}, \, \dots, \, 0 = b'_m$. If they hold, then the system has a solution, because each of the first $r$ equations contains a pivot. Hence,
 \[
-\Sp(w_{1}, \dots, w_{n}) = \left\{ b \in K^{m} \;\middle|\; b'_{r+1} = \dots = b'_{m} = 0 \right\}.
+\Sp(v_1, \dots, v_n) = \left\{ b \in K^m \;\middle|\; b'_{r+1} = \dots = b'_m = 0 \right\}.
 \]
-\end{answer}
+In this way, we obtain a homogeneous system of $m - r$ linear equations whose set of solutions is the span. If $r = m$, then there is no condition, and the span is the whole space $K^m$.
 
-% ex:13.1
-\begin{example}[Calculating a Specific Span]
+\begin{example}[The Equation of a Plane]
 \label{ex:span_calc}
-Let $v_{1} = (1, 1, 1)\transp$ and $v_{2} = (1, 0, -1)\transp \in K^{3}$. To describe $\Sp(v_{1}, v_{2})$, we set up the augmented matrix with a general vector $b$ and row-reduce:
+Let $v_1 = (1, 1, 1)$ and $v_2 = (1, 0, -1)$ in $K^3$. We reduce the augmented matrix with a general right-hand side:
 \begin{align*}
-\left( \begin{array}{cc|c} 1 & 1 & b_{1} \\ 1 & 0 & b_{2} \\ 1 & -1 & b_{3} \end{array} \right)
-&\xrightarrow[\; R_{3} - R_{1} \to R_{3} \;]{\; R_{2} - R_{1} \to R_{2} \;}
-\left( \begin{array}{cc|c} 1 & 1 & b_{1} \\ 0 & -1 & b_{2}-b_{1} \\ 0 & -2 & b_{3}-b_{1} \end{array} \right) \\[0.5em]
-&\xrightarrow{\; -1 \cdot R_{2} \to R_{2} \;}
-\left( \begin{array}{cc|c} 1 & 1 & b_{1} \\ 0 & 1 & b_{1}-b_{2} \\ 0 & -2 & b_{3}-b_{1} \end{array} \right) \\[0.5em]
-&\xrightarrow{\;R_{3} + 2 \cdot R_{2} \to R_{3} \;}
-\left( \begin{array}{cc|c} 1 & 1 & b_{1} \\ 0 & 1 & b_{1}-b_{2} \\ \hline 0 & 0 & b_{1}-2b_{2}+b_{3} \end{array} \right) \\[0.5em]
-&\xrightarrow{\; R_{1} - R_{2} \to R_{1} \;}
-\left( \begin{array}{cc|c} 1 & 0 & b_{2} \\ 0 & 1 & b_{1}-b_{2} \\ \hline 0 & 0 & b_{1}-2b_{2}+b_{3} \end{array} \right)
+\begin{augmatrix}{2}{1} 1 & 1 & b_1 \\ 1 & 0 & b_2 \\ 1 & -1 & b_3 \end{augmatrix}
+&\xrightarrow{\begin{subarray}{l} R_2 - R_1 \to R_2 \\ R_3 - R_1 \to R_3 \end{subarray}}
+\begin{augmatrix}{2}{1} 1 & 1 & b_1 \\ 0 & -1 & b_2 - b_1 \\ 0 & -2 & b_3 - b_1 \end{augmatrix}
+\xrightarrow{(-1) \cdot R_2 \to R_2}
+\begin{augmatrix}{2}{1} 1 & 1 & b_1 \\ 0 & 1 & b_1 - b_2 \\ 0 & -2 & b_3 - b_1 \end{augmatrix} \\[0.4em]
+&\xrightarrow{\begin{subarray}{l} R_3 + 2 \cdot R_2 \to R_3 \\ R_1 - R_2 \to R_1 \end{subarray}}
+\begin{augmatrix}{2}{1} 1 & 0 & b_2 \\ 0 & 1 & b_1 - b_2 \\ 0 & 0 & b_1 - 2 b_2 + b_3 \end{augmatrix}.
 \end{align*}
-The last step clears the entry above the second pivot, which is what makes the left block row-reduced and not merely echelon; it does not affect the zero row, and it has the pleasant side effect that the solution can now be read off directly, as $x_{1} = b_{2}$ and $x_{2} = b_{1} - b_{2}$.
-
-The system is consistent if and only if the expression corresponding to the zero-row evaluates to zero. Thus, the span is perfectly described by that single plane equation:
+The last row is the equation $0 = b_1 - 2 b_2 + b_3$. Hence,
 \[
-\Sp(v_{1}, v_{2}) = \{ (b_{1}, b_{2}, b_{3})\transp \in K^{3} \mid b_{1} - 2b_{2} + b_{3} = 0 \}.
+\Sp(v_1, v_2) = \{ (b_1, b_2, b_3) \in K^3 \mid b_1 - 2 b_2 + b_3 = 0 \}.
 \]
+The other two rows give the coefficients: every vector $b$ in the span is equal to $b_2 \cdot v_1 + (b_1 - b_2) \cdot v_2$.
 \end{example}
 
-\begin{answer}[To Question 3]
-The vectors are linearly independent if and only if the homogeneous equation $Ax = 0$ has only the trivial solution (i.e., $x_1 = \dots = x_n = 0$). 
+If we only count the pivots, we obtain a second proof of \cref{thm:wrong_length_lists} for the vector space $V = K^m$. It uses no abstract theory, only Gaussian elimination.
 
-This occurs if and only if the row-reduced echelon form $A'$ has a pivot in every column. If even a single column lacks a pivot, the corresponding variable becomes \qt{free} (e.g., it can be parameterized to take on any scalar value). The existence of a free variable immediately allows for non-trivial solutions, which by definition means the vectors are linearly dependent.
-\end{answer}
-
-The machinery just developed gives a second, entirely computational proof of the two counting statements of \cref{thm:wrong_length_lists}, now specialised to the concrete space $K^{m}$. It is instructive to compare the two arguments: the earlier one was extracted from the abstract theory of bases, whereas the one below simply counts pivots.
-
-% thm:13.2
-\begin{theorem}[Fundamental Constraints on Coordinate Vectors]
+\begin{theorem}[Too Many or Too Few Vectors in $K^m$]
 \label{thm:coordinate_constraints}
-Let $v_{1}, \dots, v_{n} \in K^{m}$.
+Let $v_1, \dots, v_n \in K^m$.
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item If $n > m$, then the vectors $v_{1}, \dots, v_{n}$ are linearly dependent.
-    \item If $n < m$, then the vectors $v_{1}, \dots, v_{n}$ cannot span $K^{m}$.
+    \item If $n > m$, then $v_1, \dots, v_n$ are linearly dependent.
+    \item If $n < m$, then $v_1, \dots, v_n$ do not generate $K^m$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
+Let $A$ be the matrix with the columns $v_1, \dots, v_n$, and let $A'$ be a row-reduced echelon matrix that is row equivalent to $A$.
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item Let $A = (v_{1} \mid \dots \mid v_{n})$. The number of pivots in $A'$ is bounded by the number of rows $m$. If $n > m$, at least $n - m$ columns are forced to be without pivots. These free variables guarantee non-trivial solutions to $Ax = 0$, hence dependence.
-    \item The number of pivots is bounded by the number of columns $n$. If $n < m$, there are at least $m - n$ zero-rows in $A'$. By the logic of equation \eqref{eq:block_consistency}, we can easily choose a vector $b$ such that the resulting $b'$ has non-zero entries in those bottom rows, making the system inconsistent.
+    \item Every row of $A'$ contains at most one pivot, so there are at most $m$ pivots. If $n > m$, then there is a column without a pivot. Hence, the system $A \cdot x = 0$ has a free variable and therefore a solution $x \ne 0$. This means that $v_1, \dots, v_n$ are linearly dependent.
 
-    It is worth recording what the elimination produces here in slightly more detail. Applying Gauss elimination to the extended matrix $(v_{1} \mid \dots \mid v_{n} \mid b)$ yields a matrix whose left block is in row-reduced echelon form and whose last column splits into two parts: an upper part $b'$, sitting next to the rows with pivots, and a lower part $b''$, sitting next to the zero rows. Every entry of $b''$ is an expression of the form $\alpha_{1} b_{1} + \dots + \alpha_{m} b_{m}$ with $\alpha_{1}, \dots, \alpha_{m} \in K$, where the coefficients $\alpha_{i}$ may of course differ from entry to entry. The span is therefore
-    \[
-    \Sp(v_{1}, \dots, v_{n}) = \left\{ b \in K^{m} \;\middle|\; b'' = 0 \right\} \subsetneq K^{m},
-    \]
-    The inclusion is strict: $b''$ has at least one entry, and the linear form $\alpha_{1} b_{1} + \dots + \alpha_{m} b_{m}$ computing it cannot have all its coefficients equal to zero, since the row operations leading to it are reversible and hence cannot annihilate a whole row. (Spelled out: those operations act on the last column alone as a map $b \mapsto \left(\begin{smallmatrix} b' \\ b'' \end{smallmatrix}\right)$ of $K^{m}$ to itself, and each of the three types of \cref{def:elementary_row_operations} can be undone by another one, so the map is a bijection. Were some coordinate of the image identically zero, the image would lie in a proper subspace of $K^{m}$ and the map could not be onto.) Choosing $b$ with that entry of $b''$ non-zero therefore gives an inconsistent system, and such a $b$ exists.
+    \item Every column of $A'$ contains at most one pivot, so there are at most $n$ pivots. If $n < m$, then the last row of $A'$ is a zero row, and the system $A' \cdot x = e_m$ has no solution, because its last equation is $0 = 1$. Now we undo the row operations that lead from $A$ to $A'$, one after the other. This transforms $(A' \mid e_m)$ into $(A \mid b)$ for some $b \in K^m$. By \cref{thm:ero_preserve_solutions}, the system $A \cdot x = b$ has no solution either. Hence, $b \notin \Sp(v_1, \dots, v_n)$. \qedhere
 \end{enumerate}
 \end{proof}
 
-\subsection{Row and Column Spaces}
+\subsection{The Row Space and the Column Space}
 
-% def:13.4
-\begin{definition}[Subspaces of a Matrix]
+\begin{definition}[Row Space and Column Space]
 \label{def:matrix_subspaces}
-Let $A \in \M_{m \times n}(K)$, and denote by $u_{1}, \dots, u_{m} \in K^{n}$ the rows of $A$ and by $v_{1}, \dots, v_{n} \in K^{m}$ the columns of $A$, so that
+Let $A \in \M_{m \times n}(K)$. Let $u_1, \dots, u_m \in K^n$ be the rows and $v_1, \dots, v_n \in K^m$ the columns of $A$:
 \[
-A = \begin{pmatrix} \text{---} & u_{1} & \text{---} \\ & \vdots & \\ \text{---} & u_{m} & \text{---} \end{pmatrix} = \begin{pmatrix} | & & | \\ v_{1} & \dots & v_{n} \\ | & & | \end{pmatrix}.
+A = \begin{pmatrix} \text{---} & u_1 & \text{---} \\ & \vdots & \\ \text{---} & u_m & \text{---} \end{pmatrix} = \begin{pmatrix} | & & | \\ v_1 & \dots & v_n \\ | & & | \end{pmatrix}.
 \]
-\begin{enumerate}
-\item The \newterm{column space} $\ColS(A) \subseteq K^{m}$ is the span of the columns of $A$, that is, $\ColS(A) := \Sp(v_{1}, \dots, v_{n})$.
-\item The \newterm{row space} $\RowS(A) \subseteq K^{n}$ is the span of the rows of $A$, that is, $\RowS(A) := \Sp(u_{1}, \dots, u_{m})$.
-\end{enumerate}
+The \newterm{row space} $\RowS(A) := \Sp(u_1, \dots, u_m) \subseteq K^n$ is the span of the rows, and the \newterm{column space} $\ColS(A) := \Sp(v_1, \dots, v_n) \subseteq K^m$ is the span of the columns.
 \end{definition}
 
-Note the difference in the ambient spaces: the rows of $A$ have $n$ entries and are viewed as row vectors, so that $\RowS(A)$ is a subspace of $K^{n}$, while the columns have $m$ entries and are viewed as column vectors, so that $\ColS(A)$ is a subspace of $K^{m}$.
+The two spaces are subspaces of different vector spaces, because the rows have $n$ entries and the columns have $m$ entries. By \eqref{eq:product_is_combination}, the linear combinations of the columns are the products of $A$ with a vector:
+\[
+\ColS(A) = \{ A \cdot x \mid x \in K^n \}.
+\]
+Therefore, the system $A \cdot x = b$ has a solution if and only if $b \in \ColS(A)$.
 
-% prop:13.5
-\begin{proposition}[Invariance of Row Space]
+\begin{example}[Two Lines]
+\label{ex:row_and_column_line}
+Consider the matrix
+\[
+A = \begin{pmatrix} 1 & 2 & 3 \\ 2 & 4 & 6 \end{pmatrix} \in \M_{2 \times 3}(\mathbb{R}).
+\]
+The second row is twice the first one, so $\RowS(A) = \Sp\bigl((1, 2, 3)\bigr)$ is a line in $\mathbb{R}^3$. All three columns are multiples of $(1, 2)$, so $\ColS(A) = \Sp\bigl((1, 2)\bigr)$ is a line in $\mathbb{R}^2$. The two spaces have little in common, but their dimensions are equal. We will see that this is no coincidence.
+\end{example}
+
+What happens to these spaces when we apply row operations? For the row space, the answer is simple.
+
+\begin{proposition}[Row Operations Preserve the Row Space]
 \label{prop:row_space_invariance}
-Elementary row operations do not change the row space: $\RowS(A) = \RowS(A')$. More generally, if $A, B \in \M_{m \times n}(K)$ are row-equivalent matrices in the sense of \cref{def:row_equivalence}, then $\RowS(A) = \RowS(B)$.
+If the matrices $A, B \in \M_{m \times n}(K)$ are row equivalent, then $\RowS(A) = \RowS(B)$.
 \end{proposition}
 
 \begin{proof}
-New rows are, simply, linear combinations of the old rows, and because elementary operations are reversible, the spans remain identical. We now carry this out for each of the three types of \cref{def:elementary_row_operations}. Let $M \in \M_{m \times n}(K)$ be a matrix with rows $w_{1}, \dots, w_{m} \in K^{n}$.
+By \cref{def:row_equivalence}, we obtain $B$ from $A$ by finitely many elementary row operations. It is enough to show that a single operation does not change the row space. Let $u_1, \dots, u_m$ be the rows before the operation, and let $u'_1, \dots, u'_m$ be the rows after it.
 
-\textbf{Type 3 ($R_{i} \leftrightarrow R_{j}$).} Exchanging two rows of $M$ merely reorders the list $w_{1}, \dots, w_{m}$, and the span of a list does not depend on the order of its members. Hence, $\RowS(M)$ is unchanged by such an operation.
-
-\textbf{Type 1 ($\lambda \cdot R_{i} \to R_{i}$, with $\lambda \in K \setminus \{0\}$).} Replacing $w_{i}$ by $\lambda w_{i}$ does not change the span of the rows either: the new row lies in $\Sp(w_{1}, \dots, w_{m})$, and conversely $w_{i} = \lambda^{-1} (\lambda w_{i})$ lies in the span of the new list, which is where the hypothesis $\lambda \neq 0$ enters. So, $\RowS(M)$ is left unchanged by such an operation as well.
-
-\textbf{Type 2 ($R_{i} + \lambda \cdot R_{j} \to R_{i}$, with $i \neq j$ and $\lambda \in K$).} Here we claim that
-\[
-\Sp(w_{1}, \dots, w_{i}, \dots, w_{m}) = \Sp(w_{1}, \dots, w_{i} + \lambda w_{j}, \dots, w_{m}),
-\]
-where on the right-hand side the $i$-th member of the list has been replaced by $w_{i} + \lambda w_{j}$ and all other members are unchanged. Indeed, the inclusion
-\[
-\Sp(w_{1}, \dots, w_{i} + \lambda w_{j}, \dots, w_{m}) \subseteq \Sp(w_{1}, \dots, w_{i}, \dots, w_{m})
-\]
-holds because every linear combination of the vectors on the left is obviously also a linear combination of $w_{1}, \dots, w_{m}$. But we also have the reverse inclusion
-\[
-\Sp(w_{1}, \dots, w_{i}, \dots, w_{m}) \subseteq \Sp(w_{1}, \dots, w_{i} + \lambda w_{j}, \dots, w_{m}),
-\]
-because $w_{i} = (w_{i} + \lambda w_{j}) - \lambda w_{j}$, and since $i \neq j$, the vector $w_{j}$ itself is still one of the members of the list on the right. Consequently, whenever we write a linear combination of $w_{1}, \dots, w_{m}$, we may substitute this expression for $w_{i}$ and obtain a linear combination of $w_{1}, \dots, w_{i} + \lambda w_{j}, \dots, w_{m}$. This proves the claim, and with it that an operation of Type 2 does not change $\RowS(M)$ either.
-
-Finally, let $A$ and $B$ be row-equivalent. By \cref{def:row_equivalence}, there exists a finite sequence of matrices
-\[
-A = A_{0} \longrightarrow A_{1} \longrightarrow \dots \longrightarrow A_{r-1} \longrightarrow A_{r} = B
-\]
-such that $A_{i+1}$ is obtained from $A_{i}$ by a single elementary row operation for every $0 \le i \le r-1$. By what we have just proved, each of these steps leaves the row space unchanged, and therefore
-\[
-\RowS(A) = \RowS(A_{0}) = \RowS(A_{1}) = \dots = \RowS(A_{r}) = \RowS(B). \qedhere
-\]
+Each new row is a linear combination of the old rows. Indeed, it is one of the old rows, a multiple $\lambda u_i$ of an old row, or a sum $u_j + \lambda u_i$ of an old row and a multiple of another one. Therefore, $\Sp(u'_1, \dots, u'_m) \subseteq \Sp(u_1, \dots, u_m)$. Every elementary row operation can be undone by an elementary row operation, as we have seen in the proof of \cref{thm:ero_preserve_solutions}. Hence, the old rows are also linear combinations of the new rows, and the other inclusion holds as well.
 \end{proof}
 
-\begin{importantremark}
+\begin{importantremark}[Row Operations Change the Column Space]
 \label{rem:row_ops_and_columns}
-Row operations \textbf{do} change the column space, as seen by $\left(\begin{smallmatrix} 1 & 1 \\ 1 & 1 \end{smallmatrix}\right) \to \left(\begin{smallmatrix} 1 & 1 \\ 0 & 0 \end{smallmatrix}\right)$. However, they \textbf{preserve} the linear relations between columns: writing $w_1, \dots, w_n$ for the columns of $A$ and $w'_1, \dots, w'_n$ for the columns of $A'$, we have $\sum \alpha_{i} w_{i} = 0 \iff \sum \alpha_{i} w'_{i} = 0$.
+For the column space, there is no such statement. For example, the operation
+\[
+\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix} \xrightarrow{R_2 - R_1 \to R_2} \begin{pmatrix} 1 & 1 \\ 0 & 0 \end{pmatrix}
+\]
+replaces the column space $\Sp\bigl((1, 1)\bigr)$ by a different line, $\Sp\bigl((1, 0)\bigr)$.
 \end{importantremark}
 
-The second assertion of \cref{rem:row_ops_and_columns} carries the entire weight of \cref{thm:basis_col_space} below, which transfers a statement about the echelon form back to the original matrix. The notes do not prove it, so we record it here, together with the two consequences in which it is actually used.
+In this example, one thing has not changed: the two columns are equal before and after the operation. In general, all linear relations between the columns remain the same.
 
-\begin{ailemma}[Row Operations Preserve the Relations Between Columns]
+\begin{ailemma}[Row Operations Preserve the Relations between the Columns, beyond the lecture]
 \label{ailem:column_relations_preserved}
-Let $A, A' \in \M_{m \times n}(K)$ be row-equivalent matrices, and denote by $w_{1}, \dots, w_{n}$ the columns of $A$ and by $w'_{1}, \dots, w'_{n}$ the columns of $A'$. Then, for all scalars $\alpha_{1}, \dots, \alpha_{n} \in K$,
+Let $A, A' \in \M_{m \times n}(K)$ be row equivalent. Let $v_1, \dots, v_n$ be the columns of $A$, and let $v'_1, \dots, v'_n$ be the columns of $A'$. For all $\alpha_1, \dots, \alpha_n \in K$, we have
 \[
-\alpha_{1} w_{1} + \dots + \alpha_{n} w_{n} = 0 \quad \text{if and only if} \quad \alpha_{1} w'_{1} + \dots + \alpha_{n} w'_{n} = 0.
+\alpha_1 v_1 + \dots + \alpha_n v_n = 0 \qquad \text{if and only if} \qquad \alpha_1 v'_1 + \dots + \alpha_n v'_n = 0.
 \]
-Consequently, for every subset of indices $S \subseteq \{1, \dots, n\}$:
+In particular, the following holds for every set $S \subseteq \{1, \dots, n\}$ of indices.
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item the columns $(w_{i})_{i \in S}$ are linearly independent if and only if the columns $(w'_{i})_{i \in S}$ are linearly independent;
-    \item for every index $j$, we have $w_{j} \in \Sp\left( (w_{i})_{i \in S} \right)$ if and only if $w'_{j} \in \Sp\left( (w'_{i})_{i \in S} \right)$.
+    \item The columns $v_i$ with $i \in S$ are linearly independent if and only if the columns $v'_i$ with $i \in S$ are linearly independent.
+    \item For every index $j$, the column $v_j$ is a linear combination of the columns $v_i$ with $i \in S$ if and only if $v'_j$ is a linear combination of the columns $v'_i$ with $i \in S$. The coefficients are the same.
 \end{enumerate}
 \end{ailemma}
 
 \begin{proof}
-Writing $x := (\alpha_{1}, \dots, \alpha_{n})\transp$, the equation $\alpha_{1} w_{1} + \dots + \alpha_{n} w_{n} = 0$ says precisely that $Ax = 0$, and likewise $\alpha_{1} w'_{1} + \dots + \alpha_{n} w'_{n} = 0$ says precisely that $A'x = 0$. Performing on $(A \mid 0)$ the very sequence of elementary row operations that leads from $A$ to $A'$ produces $(A' \mid 0)$, since a zero column stays a zero column under any row operation. So, the two augmented matrices are row-equivalent, and \cref{thm:ero_preserve_solutions} gives the two homogeneous systems the same solution set. This is the asserted equivalence.
-
-For \textbf{(a)}, a linear relation among the columns indexed by $S$ is the same thing as a linear relation among all $n$ columns whose coefficients vanish outside $S$. The equivalence just proved matches such relations for $A$ with such relations for $A'$ coefficient by coefficient, so one family admits a non-trivial relation exactly when the other does.
-
-For \textbf{(b)}, an expression $w_{j} = \sum_{i \in S} \gamma_{i} w_{i}$ is the relation $\sum_{i \in S} \gamma_{i} w_{i} - w_{j} = 0$, which again has vanishing coefficients outside $S \cup \{j\}$. Applying the equivalence to it, and reading the resulting relation in the other direction, gives $w'_{j} = \sum_{i \in S} \gamma_{i} w'_{i}$, with the same coefficients $\gamma_{i}$; and symmetrically.
+Let $x$ be the column with the entries $\alpha_1, \dots, \alpha_n$. The first equation says that $A \cdot x = 0$, and the second one says that $A' \cdot x = 0$. The row operations that transform $A$ into $A'$ also transform $(A \mid 0)$ into $(A' \mid 0)$, because a column of zeros does not change. By \cref{thm:ero_preserve_solutions}, the two systems have the same solutions, and this is the first claim.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item The columns $v_i$ with $i \in S$ are linearly dependent if and only if there is a relation $\alpha_1 v_1 + \dots + \alpha_n v_n = 0$ in which not all coefficients are $0$, but $\alpha_i = 0$ for all $i \notin S$. By the first claim, the same relation holds for the columns of $A'$, and conversely.
+    \item The equation $v_j = \sum_{i \in S} \gamma_i v_i$ is also a linear relation between the columns of $A$. Hence, it holds if and only if $v'_j = \sum_{i \in S} \gamma_i v'_i$. \qedhere
+\end{enumerate}
 \end{proof}
 
-Both spaces now have a dimension, and these two numbers deserve names of their own.
+We want to compute the dimensions of the two spaces, so we give them names.
 
-% def:13.6
 \begin{definition}[Row Rank and Column Rank]
 \label{def:row_and_column_rank}
-Let $A \in \M_{m \times n}(K)$. We define the \newterm{row rank} and the \newterm{column rank} of $A$ as
+Let $A \in \M_{m \times n}(K)$. The \newterm{row rank} and the \newterm{column rank} of $A$ are the dimensions
 \[
-\rankrow(A) := \dim \RowS(A), \qquad \rankcol(A) := \dim \ColS(A).
+\rankrow(A) := \dim \RowS(A) \qquad \text{and} \qquad \rankcol(A) := \dim \ColS(A).
 \]
 \end{definition}
 
-\begin{remark}
-The notes flag right here that these two numbers always coincide, $\rankrow(A) = \rankcol(A)$, and postpone the proof. In this chapter the equality already falls out of the two basis theorems below, in \cref{thm:rank_equality}; we return to it in \cref{thm:rank_row_column_equality}, where it is proved once more, this time from the theory of linear maps and without any appeal to Gauss elimination.
-\end{remark}
+\subsection{Bases of the Two Spaces}
 
-\subsection{Constructing Bases}
-
-% thm:13.7
-\begin{theorem}[Basis for the Column Space]
+\begin{theorem}[A Basis of the Column Space]
 \label{thm:basis_col_space}
-The columns of $A$ that correspond to the \qt{pivot columns} of its row-reduced echelon form $B$ constitute a basis for $\ColS(A)$.
+Let $A \in \M_{m \times n}(K)$, and let $B$ be the row-reduced echelon matrix that is row equivalent to $A$. The columns of $A$ at the positions of the pivots of $B$ form a basis of $\ColS(A)$.
 \end{theorem}
 
 \begin{proof}
-By the principle that row operations preserve the linear dependence relations between columns (\cref{ailem:column_relations_preserved}), we have:
-\[
-\sum_{i=1}^n \alpha_i w_i = 0 \iff \sum_{i=1}^n \alpha_i w'_i = 0.
-\]
-Thus, a set of columns in $A$ is linearly independent (or spans the column space) if and only if the corresponding set of columns in $B$ possesses the same property in $\ColS(B)$.
+Let $r$ be the number of pivots of $B$, and let $k_1 < \dots < k_r$ be the columns that contain them. In a row-reduced echelon matrix, the pivot of row $i$ is $1$, and all other entries of its column are $0$. Hence, the columns $k_1, \dots, k_r$ of $B$ are the standard vectors $e_1, \dots, e_r$, and these are linearly independent. Moreover, the rows $r + 1, \dots, m$ of $B$ are zero rows. Therefore, only the first $r$ entries of a column of $B$ can be different from $0$, and every column of $B$ is a linear combination of $e_1, \dots, e_r$.
 
-Consider the row-reduced echelon matrix $B \in \M_{m \times n}(K)$ with $r$ pivots. We visualize its block structure and the specific indices of its pivot columns $j_1, j_2, \dots, j_r$:
-
-\begin{equation}
-\label{eq:matrix_B_rigorous}
-B = \left( 
-\begin{array}{ccccccccc}
- & \text{\tiny col } j_1 & & \text{\tiny col } j_2 & & \text{\tiny col } j_r & & & \\
- & \downarrow & & \downarrow & & \downarrow & & & \\
-\dots & \mathbf{1} & * & \mathbf{0} & * & \mathbf{0} & * & \dots & \leftarrow 1 \\
-\dots & \mathbf{0} & \dots & \mathbf{1} & \dots & \mathbf{0} & * & \dots & \leftarrow 2 \\
- & \vdots & & \vdots & \ddots & \vdots & \vdots & & \vdots \\
-\dots & \mathbf{0} & \dots & \mathbf{0} & \dots & \mathbf{1} & * & \dots & \leftarrow r \\ \hline
- & 0 & & 0 & & 0 & 0 & \dots & \\
- & \vdots & & \vdots & & \vdots & \vdots & \ddots & \\
- & 0 & & 0 & & 0 & 0 & \dots & 
-\end{array} 
-\right)
-\end{equation}
-
-In this echelon form, the pivot columns are precisely the first $r$ standard basis vectors of $K^m$:
-\[
-e_1 = \begin{pmatrix} 1 \\ 0 \\ \vdots \\ 0 \\ \vdots \\ 0 \end{pmatrix}, \quad 
-e_2 = \begin{pmatrix} 0 \\ 1 \\ \vdots \\ 0 \\ \vdots \\ 0 \end{pmatrix}, \quad \dots, \quad 
-e_r = \begin{pmatrix} 0 \\ \vdots \\ 1 \\ 0 \\ \vdots \\ 0 \end{pmatrix}
-\]
-where for each $e_i$, the entry $1$ is located at the $i$-th row. Because $B$ is in row-reduced echelon form, every entry in every column $w'_j$ that lies below the $r$-th row must be zero. This implies that:
-\[
-w'_j \in K^r \times \{0\}^{m-r} = \left\{ (x_1, \dots, x_r, 0, \dots, 0)\transp \in K^m \right\}.
-\]
-Since the standard basis vectors $e_1, \dots, e_r$ are clearly linearly independent and they span the subspace $K^r \times \{0\}^{m-r}$, we establish the following chain of inclusions:
-\[
-K^r \times \{0\}^{m-r} = \Sp(e_1, \dots, e_r) \subseteq \ColS(B) \subseteq K^r \times \{0\}^{m-r}.
-\]
-This double inclusion forces the equality $\ColS(B) = \Sp(e_1, \dots, e_r) = K^r \times \{0\}^{m-r}$. Consequently, the pivot columns of $B$ form a basis for its column space. By the preservation of linear relations, the corresponding columns in the original matrix $A$ form a basis for $\ColS(A)$: they are linearly independent by part \textbf{(a)} of \cref{ailem:column_relations_preserved}, and every other column of $A$ lies in their span by part \textbf{(b)}, since this is so for $B$.
+By \cref{ailem:column_relations_preserved}, both statements carry over to $A$: the columns $k_1, \dots, k_r$ of $A$ are linearly independent, and every column of $A$ is a linear combination of them. Hence, they form a basis of $\ColS(A)$.
 \end{proof}
 
-% thm:13.8
-\begin{theorem}[Basis for the Row Space]
+The matrix $B$ tells us only \emph{which} columns we have to take. The basis itself consists of columns of $A$ and not of columns of $B$, because the column space of $B$ is a different space in general.
+
+\begin{theorem}[A Basis of the Row Space]
 \label{thm:row_basis}
-The non-zero rows of the row-reduced echelon matrix $B$ form a basis for $\RowS(A)$.
+Let $A$ and $B$ be as in \cref{thm:basis_col_space}. The non-zero rows of $B$ form a basis of $\RowS(A)$.
 \end{theorem}
 
 \begin{proof}
-By \cref{prop:row_space_invariance}, $\RowS(A) = \RowS(B)$. Let $r$ be the number of pivots in $B$. The non-zero rows of $B$ are $u'_1, \dots, u'_r$, the zero rows of a row-reduced echelon matrix standing below them. They span $\RowS(B)$: by \cref{def:matrix_subspaces} that space is spanned by \emph{all} rows of $B$, and discarding the zero ones changes no linear combination.
+By \cref{prop:row_space_invariance}, we have $\RowS(A) = \RowS(B)$. Let $u_1, \dots, u_r$ be the non-zero rows of $B$. They generate $\RowS(B)$, because the zero rows contribute nothing to the span.
 
-To show linear independence, consider the indices of the pivot columns $j_1, \dots, j_r$. For each row $i \in \{1, \dots, r\}$, the entry in the $j_i$-th column is $1$, while in all other rows $k \neq i$, the entry in the $j_i$-th column is $0$. 
-Suppose $\sum_{i=1}^r \alpha_i u'_i = 0$. Looking at the $j_k$-th component of this vector sum, we have:
-\[ \sum_{i=1}^r \alpha_i B_{i, j_k} = \alpha_k \cdot 1 + \sum_{i \neq k} \alpha_i \cdot 0 = \alpha_k = 0. \]
-Since this holds for all $k$, all coefficients must be zero. Thus, the non-zero rows are linearly independent and form a basis.
+To show that they are linearly independent, suppose that $\alpha_1 u_1 + \dots + \alpha_r u_r = 0$. We look at the entry of this vector in the column of the $i$-th pivot. There, the row $u_i$ has the entry $1$, and all other rows have the entry $0$. Hence, the entry of the sum is $\alpha_i$, and therefore $\alpha_i = 0$. This holds for every $i$.
 \end{proof}
 
-\begin{corollary}[Rank Invariance]
-\label{cor:rank_invariance}
-The number of pivots is independent of the sequence of row operations, as it always equals $\dim \RowS(A)$.
-\end{corollary}
-
-\begin{proof}
-By \cref{thm:row_basis}, the non-zero rows of any row-reduced echelon form $B$ of $A$ form a basis for $\RowS(A)$. The number of such rows is exactly the number of pivots. Since the dimension of a vector space is a fixed property, the number of pivots must be the same regardless of the specific row-reduction process used to reach an echelon form.
-\end{proof}
-
-The row basis theorem is not merely a structural statement; read in the right direction, it is a recipe. It answers the practical question of how to produce a basis for a subspace that has been handed to us as a span.
-
-\begin{corollary}[Algorithm for Finding a Basis]
-\label{cor:basis_algorithm}
-Let $U := \Sp(u_{1}, \dots, u_{m}) \subseteq K^{n}$ be the subspace spanned by a list of vectors $u_{1}, \dots, u_{m} \in K^{n}$, which we regard as row vectors. Form the matrix
+\begin{example}[Bases from One Reduction]
+\label{ex:bases_of_row_and_column_space}
+We reduce the matrix
 \[
-A := \begin{pmatrix} \text{---} & u_{1} & \text{---} \\ & \vdots & \\ \text{---} & u_{m} & \text{---} \end{pmatrix} \in \M_{m \times n}(K),
+A = \begin{pmatrix} 1 & 2 & 3 & 1 \\ 2 & 3 & 5 & 1 \\ 1 & 1 & 2 & 0 \end{pmatrix}
+\xrightarrow{\begin{subarray}{l} R_2 - 2 \cdot R_1 \to R_2 \\ R_3 - R_1 \to R_3 \end{subarray}}
+\begin{pmatrix} 1 & 2 & 3 & 1 \\ 0 & -1 & -1 & -1 \\ 0 & -1 & -1 & -1 \end{pmatrix}
+\xrightarrow{\begin{subarray}{l} R_3 - R_2 \to R_3 \\ (-1) \cdot R_2 \to R_2 \\ R_1 - 2 \cdot R_2 \to R_1 \end{subarray}}
+\begin{pmatrix} 1 & 0 & 1 & -1 \\ 0 & 1 & 1 & 1 \\ 0 & 0 & 0 & 0 \end{pmatrix} = B
 \]
-and apply Gauss elimination to $A$ until a row-reduced echelon matrix $M$ is reached. Then the non-zero rows of $M$ form a basis for $U$.
+over $\mathbb{R}$. The non-zero rows $(1, 0, 1, -1)$ and $(0, 1, 1, 1)$ of $B$ form a basis of $\RowS(A)$. The pivots stand in the first two columns, so the first two columns $v_1 = (1, 2, 1)$ and $v_2 = (2, 3, 1)$ of $A$ form a basis of $\ColS(A)$.
+
+By \cref{ailem:column_relations_preserved} \textbf{(b)}, we can also read off how the other two columns depend on them. In $B$, the third column is the sum of the first two, and the fourth column is the second one minus the first one. Hence, the same holds in $A$: we have $v_3 = v_1 + v_2$ and $v_4 = v_2 - v_1$.
+\end{example}
+
+\begin{corollary}[The Number of Pivots]
+\label{cor:rank_invariance}
+Let $A \in \M_{m \times n}(K)$. In every reduction of $A$ to a row-reduced echelon matrix, the number of pivots is $\dim \RowS(A)$. In particular, it does not depend on the choice of the row operations.
 \end{corollary}
 
 \begin{proof}
-By construction, $U = \RowS(A)$. The matrix $M$ is row-equivalent to $A$, so $\RowS(A) = \RowS(M)$ by \cref{prop:row_space_invariance}, and the non-zero rows of $M$ form a basis for that space by \cref{thm:row_basis}.
+By \cref{thm:row_basis}, the non-zero rows of the row-reduced echelon matrix form a basis of $\RowS(A)$, and each of them contains exactly one pivot.
 \end{proof}
 
-% thm:13.13
-\begin{theorem}[The Rank Equality]
-\label{thm:rank_equality}
-For any $A \in \M_{m \times n}(K)$, $\dim \RowS(A) = \dim \ColS(A)$, or equivalently, in the terminology of \cref{def:row_and_column_rank}, $\rankrow(A) = \rankcol(A)$. This shared dimension is the \newterm{rank} of $A$, denoted $\rank(A)$.
-\end{theorem}
+By \cref{aiprop:rref_unique}, we already know that every reduction leads to the same row-reduced echelon matrix. Now we also know the meaning of the number of its pivots: it is a dimension.
+
+If we want to find a basis of the span of some given vectors, we can write them as the rows of a matrix.
+
+\begin{corollary}[Finding a Basis with Gaussian Elimination]
+\label{cor:basis_algorithm}
+Let $U := \Sp(u_1, \dots, u_m) \subseteq K^n$. Let $A \in \M_{m \times n}(K)$ be the matrix with the rows $u_1, \dots, u_m$, and let $B$ be the row-reduced echelon matrix that is row equivalent to $A$. Then the non-zero rows of $B$ form a basis of $U$.
+\end{corollary}
+
 \begin{proof}
-Let $r$ be the number of pivots in the RREF of $A$. By \cref{thm:basis_col_space}, $\dim \ColS(A) = r$. By \cref{thm:row_basis}, $\dim \RowS(A) = r$. Thus, the dimensions are exactly equal.
+We have $U = \RowS(A)$, so this is \cref{thm:row_basis}.
+\end{proof}
+
+\begin{example}[Two Bases of the Same Plane]
+\label{ex:two_methods_for_a_basis}
+Let $U \subseteq \mathbb{R}^3$ be the span of the vectors $(1, 2, 1)$, $(2, 3, 1)$, $(3, 5, 2)$ and $(1, 1, 0)$. They are the columns of the matrix in \cref{ex:bases_of_row_and_column_space}, so $(1, 2, 1)$ and $(2, 3, 1)$ form a basis of $U$. This method selects some of the given vectors. For the method of \cref{cor:basis_algorithm}, we write the vectors as rows:
+\[
+\begin{pmatrix} 1 & 2 & 1 \\ 2 & 3 & 1 \\ 3 & 5 & 2 \\ 1 & 1 & 0 \end{pmatrix}
+\xrightarrow{\begin{subarray}{l} R_2 - 2 \cdot R_1 \to R_2 \\ R_3 - 3 \cdot R_1 \to R_3 \\ R_4 - R_1 \to R_4 \end{subarray}}
+\begin{pmatrix} 1 & 2 & 1 \\ 0 & -1 & -1 \\ 0 & -1 & -1 \\ 0 & -1 & -1 \end{pmatrix}
+\longrightarrow
+\begin{pmatrix} 1 & 0 & -1 \\ 0 & 1 & 1 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}.
+\]
+We obtain the basis $(1, 0, -1)$, $(0, 1, 1)$ of $U$. These are new vectors, but they have many entries $0$, so they are easy to work with. For example, we see at once that the first two entries of a vector in $U$ are its coefficients with respect to this basis.
+\end{example}
+
+\subsection{The Rank of a Matrix}
+
+Both bases above have one element for each pivot. This gives us the main result of this chapter.
+
+\begin{theorem}[Row Rank Equals Column Rank]
+\label{thm:rank_equality}
+For every matrix $A \in \M_{m \times n}(K)$, we have $\rankrow(A) = \rankcol(A)$. This number is called the \newterm[rank!of a matrix]{rank} of $A$, and we denote it by $\rank(A)$. It is the number of pivots of the row-reduced echelon matrix that is row equivalent to $A$.
+\end{theorem}
+
+\begin{proof}
+Let $r$ be the number of these pivots. The basis of $\ColS(A)$ in \cref{thm:basis_col_space} and the basis of $\RowS(A)$ in \cref{thm:row_basis} both have $r$ elements.
+\end{proof}
+
+At first sight, there is no reason why the rows and the columns of a matrix should span spaces of the same dimension. In \cref{thm:rank_row_column_equality}, we will give a second proof, which uses linear maps instead of Gaussian elimination.
+
+The rank answers two of our standard questions about the columns of a matrix.
+
+\begin{aicorollary}[What the Rank Says about the Columns, beyond the lecture]
+\label{aicor:rank_and_columns}
+Let $A \in \M_{m \times n}(K)$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item We have $\rank(A) \le m$ and $\rank(A) \le n$.
+    \item The columns of $A$ are linearly independent if and only if $\rank(A) = n$.
+    \item The columns of $A$ generate $K^m$ if and only if $\rank(A) = m$.
+\end{enumerate}
+\end{aicorollary}
+
+\begin{proof}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Every row and every column of a row-reduced echelon matrix contains at most one pivot, so there are at most $m$ and at most $n$ pivots.
+    \item The $n$ columns generate $\ColS(A)$. If they are linearly independent, then they form a basis, so $\rank(A) = \dim \ColS(A) = n$. Conversely, if $\dim \ColS(A) = n$, then the $n$ columns generate a space of dimension $n$, so they are linearly independent by \cref{thm:basis_equivalent_characterizations}.
+    \item The column space is a linear subspace of $K^m$. By \cref{prop:subspace_dimension_constraints}, it is equal to $K^m$ if and only if its dimension is $m$. \qedhere
+\end{enumerate}
 \end{proof}
 
 \subsection{The Transpose of a Matrix}
 
-The row space and the column space of a matrix are built from two different readings of the same array of scalars. The operation that turns one reading into the other is the transpose, which we introduce here and will use constantly from now on.
+If we write the rows of a matrix as columns, we obtain a new matrix, the transpose. It turns every statement about rows into a statement about columns.
 
-% def:13.14
 \begin{definition}[Transpose of a Matrix]
 \label{def:transpose}
-Let $A = (a_{ij}) \in \M_{m \times n}(K)$. The \newterm{transposed matrix} of $A$ is the matrix $A\transp := (b_{ij}) \in \M_{n \times m}(K)$ whose entries are given by
+Let $A = (a_{ij}) \in \M_{m \times n}(K)$. The \newterm[transposed matrix]{transpose} of $A$ is the matrix $A\transp = (b_{ij}) \in \M_{n \times m}(K)$ with the entries
 \[
-b_{ij} := a_{ji} \qquad \text{for all } 1 \le i \le n, \; 1 \le j \le m.
+b_{ij} := a_{ji} \qquad \text{for all } 1 \le i \le n \text{ and } 1 \le j \le m.
 \]
 \end{definition}
 
-\begin{notation}
-The transposed matrix is sometimes also denoted by $A^{t}$.
-\end{notation}
+Some books write $A^t$ instead of $A\transp$.
 
 \begin{example}[Transposing a Rectangular Matrix]
 \label{ex:transpose_computation}
-Transposing turns the rows of a matrix into columns and its columns into rows:
+The first row becomes the first column, the second row becomes the second column, and so on:
 \[
 \begin{pmatrix} 1 & 2 \\ 3 & 4 \\ 5 & 6 \end{pmatrix}\transp = \begin{pmatrix} 1 & 3 & 5 \\ 2 & 4 & 6 \end{pmatrix}.
 \]
+In particular, the transpose of a row is a column. In running text, we often write a column vector in the form $(x_1, \dots, x_n)\transp$, because this takes less space.
 \end{example}
 
-% prop:13.16
-\begin{proposition}[Simple Properties of the Transpose]
+\begin{proposition}[Properties of the Transpose]
 \label{prop:transpose_properties}
-For all matrices $A, B \in \M_{m \times n}(K)$ and every scalar $\lambda \in K$, the following hold:
+Let $A, B \in \M_{m \times n}(K)$ and $\lambda \in K$.
 \begin{enumerate}[label=\textbf{(\alph*)}]
     \item $(A + B)\transp = A\transp + B\transp$.
     \item $(\lambda A)\transp = \lambda \cdot A\transp$.
@@ -343,47 +298,57 @@ For all matrices $A, B \in \M_{m \times n}(K)$ and every scalar $\lambda \in K$,
 \end{proposition}
 
 \begin{proof}
+Let $A = (a_{ij})$ and $B = (b_{ij})$. For \textbf{(a)} to \textbf{(c)}, we compare the entries in row $i$ and column $j$.
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item The entry of $(A+B)\transp$ in position $(i,j)$ is the entry of $A + B$ in position $(j,i)$, namely $a_{ji} + b_{ji}$, which is exactly the entry of $A\transp + B\transp$ in position $(i,j)$.
-    \item Likewise, the entry of $(\lambda A)\transp$ in position $(i,j)$ is $\lambda a_{ji}$, which is the entry of $\lambda \cdot A\transp$ in position $(i,j)$.
-    \item Transposing twice returns the entry in position $(i,j)$ to $a_{ij}$.
-    \item By \cref{def:transpose}, the $i$-th row of $A\transp$ consists of the entries $a_{1i}, \dots, a_{mi}$, that is, it is the $i$-th column of $A$ written as a row vector. The rows of $A\transp$ are therefore precisely the columns of $A$, so the two spans agree: $\RowS(A\transp) = \ColS(A)$. The second identity follows by applying the first one to $A\transp$ and using \textbf{(c)}. \qedhere
+    \item On both sides, the entry is $a_{ji} + b_{ji}$.
+    \item On both sides, the entry is $\lambda a_{ji}$.
+    \item If we exchange the two indices twice, we return to $a_{ij}$.
+    \item The rows of $A\transp$ are the columns of $A$, and the columns of $A\transp$ are the rows of $A$. Hence, their spans are equal. \qedhere
 \end{enumerate}
 \end{proof}
 
-\begin{remark}
-Statement \textbf{(d)} is the reason the transpose is the natural bookkeeping device for the two ranks. Taking dimensions in \cref{prop:transpose_properties} \textbf{(d)} gives
+By \textbf{(d)}, the row rank of $A\transp$ is the column rank of $A$. Together with \cref{thm:rank_equality}, this means that a matrix and its transpose have the same rank:
 \[
-\rankrow(A\transp) = \rankcol(A), \qquad \rankcol(A\transp) = \rankrow(A),
+\rank(A\transp) = \rank(A).
 \]
-and therefore, every statement about row rank is a statement about the column rank of the transposed matrix, and conversely.
-\end{remark}
 
-\begin{ainote}
-Two pieces of notation arrive later in this chapter than a reader expects them
-to. The transpose is defined only in the closing section
-(\cref{def:transpose}), although $A\transp$ is used from here on through
-fourteen chapters; and the two ranks are named in
-\cref{def:row_and_column_rank}, just before the theorem that identifies them.
-Both are worth locating on a first pass, since almost nothing later stops to
-recall either.
+\subsection{Exercises}
 
-One step of the argument is not Prof. Biran's and is marked accordingly.
-\Cref{thm:basis_col_space}, which says that the columns of $A$ sitting over the
-pivots of its row-reduced form are a basis of $\ColS(A)$, rests on the principle
-that row operations preserve the linear relations among columns. The notes state
-that principle in a remark and use it without proof, and it carries real weight:
-it is the entire reason a computation performed on the rows says anything at all
-about the columns. It appears here as
-\cref{ailem:column_relations_preserved}, proved from
-\cref{thm:ero_preserve_solutions}. Prof. Biran also defers
-$\rankrow(A) = \rankcol(A)$ to a later lecture, whereas this chapter reaches it
-already, in \cref{thm:rank_equality}.
+\begin{exercise}[Bases of the Row Space and of the Column Space, beyond the lecture]
+\label{exc:row_and_column_space_bases}
+Consider the matrix
+\[
+A = \begin{pmatrix} 1 & 2 & 1 & 1 \\ 1 & 2 & 2 & 3 \\ 2 & 4 & 1 & 0 \end{pmatrix} \in \M_{3 \times 4}(\mathbb{R}).
+\]
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Find a basis of $\RowS(A)$ and a basis of $\ColS(A)$.
+    \item Write the remaining columns of $A$ as linear combinations of the columns in this basis.
+    \item Find a linear equation whose set of solutions is $\ColS(A) \subseteq \mathbb{R}^3$.
+\end{enumerate}
+\exsol{sol:row_and_column_space_bases}
+\end{exercise}
 
-One oddity is left as it stands, deliberately. The rank of a matrix is named
-inside the statement of \cref{thm:rank_equality} rather than in a definition of
-its own. The notion stays citable, that theorem being numbered, and nothing
-later appeals to a definition of matrix rank that does not exist: the two places
-in ch. 17c that say \qt{by definition, $\rank(\cdot)$} mean the rank of a linear
-map, which \cref{def:rank_linear_map} supplies.
-\end{ainote}
+\begin{exercise}[The Rank Depends on the Field, beyond the lecture]
+\label{exc:rank_depends_on_field}
+Let $A$ be the matrix
+\[
+A = \begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 1 \\ 1 & 0 & 1 \end{pmatrix}.
+\]
+Its entries $0$ and $1$ are elements of every field. Determine the rank of $A$ over $\mathbb{R}$ and over $\mathbb{F}_2$.
+\exsol{sol:rank_depends_on_field}
+\end{exercise}
+
+\begin{exercise}[Matrices of Rank One, beyond the lecture]
+\label{exc:rank_one_matrices}
+Let $A = (a_{ij}) \in \M_{m \times n}(K)$ with $A \ne 0$. Show that $\rank(A) = 1$ if and only if there are $x_1, \dots, x_m \in K$ and $y_1, \dots, y_n \in K$ with
+\[
+a_{ij} = x_i \cdot y_j \qquad \text{for all } 1 \le i \le m \text{ and } 1 \le j \le n.
+\]
+\exsol{sol:rank_one_matrices}
+\end{exercise}
+
+\begin{lookback}
+Gaussian elimination now answers all our questions about lists of vectors in $K^m$. If we write the vectors as the columns of a matrix and reduce it, then the pivots tell us which of the vectors form a basis of the span, and the row-reduced matrix shows how the other vectors depend on them. The number of pivots is the rank of the matrix. It is the dimension of the row space and at the same time the dimension of the column space. In \cref{ch:linear_maps}, we will see that the rank is also the dimension of the image of a linear map, and in \cref{ch:matrices}, it will tell us which systems of linear equations have a solution and which matrices are invertible.
+\end{lookback}
+
+\input{content/13-row-and-col-space-solutions.tex}

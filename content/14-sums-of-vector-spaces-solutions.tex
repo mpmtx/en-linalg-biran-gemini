@@ -1,156 +1,76 @@
-% Official Solution (Problem Sheet 6, Exercise 3)
-\begin{exercisesolution*}[Solution to \cref{exc:subspaces_distributivity}]
+\subsection{Solutions to the Exercises}\label{sec:solutions_sums}
+
+\begin{exercisesolution}[Solution to \cref{exc:subspaces_distributivity}]
 \label{sol:subspaces_distributivity}
-Neither distributive law holds in general, but in each case one of the two inclusions always does. Note that they run in opposite directions: in \textbf{(a)} it is the right-hand side that is contained in the left, in \textbf{(b)} the left-hand side that is contained in the right.
-
+Neither of the two equations holds in general, but in both cases, one inclusion is always true. For both counterexamples, we use the lines
+\[
+V_1 := \Sp\bigl((1, 0)\bigr), \qquad V_2 := \Sp\bigl((0, 1)\bigr), \qquad U := \Sp\bigl((1, 1)\bigr)
+\]
+in $\mathbb{R}^2$. The intersection of two of these lines is $\{0\}$, and the sum of two of them is $\mathbb{R}^2$.
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item \textbf{Distributivity of Intersection over Sum:}
-    Does $U \cap (V_1 + V_2) = (U \cap V_1) + (U \cap V_2)$ hold?
-    \begin{itemize}
-        \item \textbf{Always valid inclusion:} $(U \cap V_1) + (U \cap V_2) \subseteq U \cap (V_1 + V_2)$.
-        Indeed, $U \cap V_1 \subseteq U$ and $U \cap V_1 \subseteq V_1 \subseteq V_1 + V_2$, so $U \cap V_1 \subseteq U \cap (V_1 + V_2)$. Similarly, $U \cap V_2 \subseteq U \cap (V_1 + V_2)$. Since $U \cap (V_1 + V_2)$ is a subspace, it contains the sum $(U \cap V_1) + (U \cap V_2)$.
-        \item \textbf{Counterexample to equality:} Let $V = \mathbb{R}^2$. Consider the three $1$-dimensional subspaces:
-        \[
-        V_1 = \Sp\left(\begin{pmatrix} 1 \\ 0 \end{pmatrix}\right), \qquad V_2 = \Sp\left(\begin{pmatrix} 0 \\ 1 \end{pmatrix}\right), \qquad U = \Sp\left(\begin{pmatrix} 1 \\ 1 \end{pmatrix}\right).
-        \]
-        Then $V_1 + V_2 = \mathbb{R}^2$, so $U \cap (V_1 + V_2) = U \cap \mathbb{R}^2 = U$ (dimension $1$).
-        However, $U \cap V_1 = \{0\}$ and $U \cap V_2 = \{0\}$, so $(U \cap V_1) + (U \cap V_2) = \{0\}$ (dimension $0$).
-        Thus $U \cap (V_1 + V_2) \ne (U \cap V_1) + (U \cap V_2)$.
-    \end{itemize}
+    \item We always have $(U \cap V_1) + (U \cap V_2) \subseteq U \cap (V_1 + V_2)$. Indeed, $U \cap V_1$ and $U \cap V_2$ are contained in $U$ and in $V_1 + V_2$. Hence, they are contained in the linear subspace $U \cap (V_1 + V_2)$, and so is their sum. For the three lines, the two sides are different:
+    \[
+    U \cap (V_1 + V_2) = U \cap \mathbb{R}^2 = U, \qquad (U \cap V_1) + (U \cap V_2) = \{0\} + \{0\} = \{0\}.
+    \]
 
-    \item \textbf{Distributivity of Sum over Intersection:}
-    Does $U + (V_1 \cap V_2) = (U + V_1) \cap (U + V_2)$ hold?
-    \begin{itemize}
-        \item \textbf{Always valid inclusion:} $U + (V_1 \cap V_2) \subseteq (U + V_1) \cap (U + V_2)$.
-        Indeed, $U \subseteq U + V_1$ and $U \subseteq U + V_2$, so $U \subseteq (U + V_1) \cap (U + V_2)$. Moreover, $V_1 \cap V_2 \subseteq V_1 \subseteq U + V_1$ and $V_1 \cap V_2 \subseteq V_2 \subseteq U + V_2$, so $V_1 \cap V_2 \subseteq (U + V_1) \cap (U + V_2)$. Thus, the sum is contained in the intersection.
-        \item \textbf{Counterexample to equality:} Using the same three subspaces in $\mathbb{R}^2$:
-        $V_1 \cap V_2 = \{0\}$, so $U + (V_1 \cap V_2) = U + \{0\} = U$ (dimension $1$).
-        On the other hand, $U + V_1 = \mathbb{R}^2$ and $U + V_2 = \mathbb{R}^2$, so $(U + V_1) \cap (U + V_2) = \mathbb{R}^2 \cap \mathbb{R}^2 = \mathbb{R}^2$ (dimension $2$).
-        Thus $U + (V_1 \cap V_2) \ne (U + V_1) \cap (U + V_2)$.
-    \end{itemize}
+    \item We always have $U + (V_1 \cap V_2) \subseteq (U + V_1) \cap (U + V_2)$. Indeed, $U$ and $V_1 \cap V_2$ are both contained in $U + V_1$ and in $U + V_2$. Hence, they are contained in the linear subspace $(U + V_1) \cap (U + V_2)$, and so is their sum. For the three lines, the two sides are different:
+    \[
+    U + (V_1 \cap V_2) = U + \{0\} = U, \qquad (U + V_1) \cap (U + V_2) = \mathbb{R}^2 \cap \mathbb{R}^2 = \mathbb{R}^2. \qedhere
+    \]
 \end{enumerate}
-\end{exercisesolution*}
+\end{exercisesolution}
 
-% Official Solution (Problem Sheet 9, Exercise 3)
 \begin{exercisesolution}[Solution to \cref{exc:intersection_four_dim_subspaces}]
 \label{sol:intersection_four_dim_subspaces}
-Let $U, V \subseteq \mathbb{C}^6$ be $4$-dimensional linear subspaces over $\mathbb{C}$. By the dimension formula for sums of subspaces (\cref{prop:properties_of_sums}):
+The sum $U + W$ is a linear subspace of $\mathbb{C}^6$, so $\dim(U + W) \le 6$. We solve the dimension formula of \cref{prop:properties_of_sums} for the dimension of the intersection:
 \[
-\dim_{\mathbb{C}}(U + V) = \dim_{\mathbb{C}} U + \dim_{\mathbb{C}} V - \dim_{\mathbb{C}}(U \cap V).
+\dim(U \cap W) = \dim U + \dim W - \dim(U + W) \ge 4 + 4 - 6 = 2.
 \]
-Since $U + V \subseteq \mathbb{C}^6$, we have $\dim_{\mathbb{C}}(U + V) \le \dim_{\mathbb{C}} \mathbb{C}^6 = 6$. Therefore,
-\[
-\dim_{\mathbb{C}}(U \cap V) = \dim_{\mathbb{C}} U + \dim_{\mathbb{C}} V - \dim_{\mathbb{C}}(U + V) \ge 4 + 4 - 6 = 2.
-\]
-Because $\dim_{\mathbb{C}}(U \cap V) \ge 2$, the subspace $U \cap V$ contains a linearly independent pair of vectors $\{u_1, u_2\}$ (for example, the first two vectors of any basis of $U \cap V$).
-By linear independence, $u_1 \ne 0$, $u_2 \ne 0$, and neither vector is a scalar multiple of the other.
+Hence, a basis of $U \cap W$ has at least two elements. Two different elements of a basis are linearly independent, so neither of them is a multiple of the other one.
 \end{exercisesolution}
 
-% Official Solution (Problem Sheet 9, Exercise 7)
 \begin{exercisesolution*}[Solution to \cref{exc:hyperplane_and_diagonal_subspaces}]
 \label{sol:hyperplane_and_diagonal_subspaces}
-Write $\mathbf{1} := (1, \dots, 1) \in K^n$, so that $D = \Sp(\mathbf{1})$.
+\textbf{The space $D$.} Let $d := (1, \dots, 1)$. Then $D = \Sp(d)$ and $d \ne 0$. Hence, $d$ is a basis of $D$, and $\dim D = 1$.
 
-\textbf{A basis and the dimension of $D$.} The single vector $\mathbf{1}$ spans $D$ by definition, and it is non-zero because $1 \ne 0$ in a field, so $(\mathbf{1})$ is a basis and $\dim D = 1$. This holds in every characteristic.
-
-\textbf{A basis and the dimension of $U$.} For $1 \le i \le n-1$ put
+\textbf{The space $U$.} We can choose the entries $\alpha_1, \dots, \alpha_{n-1}$ freely, and then $\alpha_n = -(\alpha_1 + \dots + \alpha_{n-1})$. Therefore, the elements of $U$ are the vectors
 \[
-    u_i := e_i - e_n \in K^n .
+\alpha_1 (e_1 - e_n) + \alpha_2 (e_2 - e_n) + \dots + \alpha_{n-1} (e_{n-1} - e_n).
 \]
-Each $u_i$ lies in $U$, since its coordinates sum to $1 + (-1) = 0$. They span $U$: if $x \in U$, then $x_n = -\sum_{i=1}^{n-1} x_i$, and therefore
-\[
-    \sum_{i=1}^{n-1} x_i \, u_i = \sum_{i=1}^{n-1} x_i e_i - \Bigl( \sum_{i=1}^{n-1} x_i \Bigr) e_n = \sum_{i=1}^{n-1} x_i e_i + x_n e_n = x .
-\]
-And they are independent: in a relation $\sum_{i=1}^{n-1} a_i u_i = 0$, reading off coordinate $i$ for $i < n$ gives $a_i = 0$, because $e_n$ contributes nothing to those coordinates. So, $(u_1, \dots, u_{n-1})$ is a basis of $U$ and $\dim U = n-1$, again in every characteristic.
+The vectors $e_i - e_n$ with $1 \le i \le n - 1$ generate $U$. They are linearly independent, because the first $n - 1$ entries of the linear combination are its coefficients. Hence, they form a basis of $U$, and $\dim U = n - 1$.
 
-\textbf{The intersection.} A vector $v = \lambda \mathbf{1} \in D$ belongs to $U$ if and only if
-\[
-\sum_{i=1}^n \lambda = (n \cdot 1_K) \lambda = 0,
-\]
-so everything turns on whether the scalar $n \cdot 1_K$ vanishes. We distinguish the two cases:
-
-\begin{enumerate}[label=\textbf{(\alph*)}]
-    \item \textbf{Case 1: $n \cdot 1_K \ne 0$ in $K$ (i.e., $\operatorname{char}(K) \nmid n$).}
-    Then $(n \cdot 1_K) \lambda = 0 \iff \lambda = 0$.
-    \begin{itemize}
-        \item \textbf{Intersection:} $U \cap D = \{0\}$, whose basis is the empty family and whose dimension is $0$.
-        \item \textbf{Sum:} By the dimension formula (\cref{prop:properties_of_sums}), $\dim(U + D) = \dim U + \dim D - \dim(U \cap D) = (n - 1) + 1 - 0 = n$.
-        Since $U + D \subseteq K^n$ has dimension $n$, $U + D = K^n$, with basis the standard basis $(e_1, \dots, e_n)$, and the sum is direct: $K^n = U \oplus D$. Concatenating the two bases found above gives a second, less familiar basis of $K^n$, namely $(u_1, \dots, u_{n-1}, \mathbf{1})$.
-    \end{itemize}
-
-    \item \textbf{Case 2: $n \cdot 1_K = 0$ in $K$ (i.e., $\operatorname{char}(K) \mid n$).}
-    Then $(n \cdot 1_K) \lambda = 0$ holds for all $\lambda \in K$, which means $D \subseteq U$.
-    \begin{itemize}
-        \item \textbf{Intersection:} $U \cap D = D$, with basis $(\mathbf{1})$ and $\dim(U \cap D) = 1$.
-        \item \textbf{Sum:} Since $D \subseteq U$, we have $U + D = U$, with basis $(u_1, \dots, u_{n-1})$ and $\dim(U + D) = n - 1$.
-    \end{itemize}
-\end{enumerate}
-
-The smallest instance of Case 2 is $K = \mathbb{F}_2$, $n = 2$: there $\mathbf{1} = (1,1)$ has coordinate sum $1 + 1 = 0$, so the diagonal line lies inside the zero-sum hyperplane, and indeed $U = D = \Sp((1,1))$ is one-dimensional inside $\mathbb{F}_2^2$.
+\textbf{The intersection and the sum.} Let $s := 1 + \dots + 1 \in K$ be the sum with $n$ summands. The sum of the entries of the vector $\alpha \cdot d$ is $s \cdot \alpha$. Hence, $\alpha \cdot d$ lies in $U$ if and only if $s \cdot \alpha = 0$.
+\begin{itemize}
+    \item \textbf{The case $s \ne 0$.} Then $s \cdot \alpha = 0$ only for $\alpha = 0$, so $U \cap D = \{0\}$. This space has the basis $\emptyset$ and the dimension $0$. By the dimension formula, $\dim(U + D) = (n - 1) + 1 - 0 = n$. Hence, $U + D = K^n$, and the standard vectors form a basis.
+    \item \textbf{The case $s = 0$.} Then $s \cdot \alpha = 0$ for all $\alpha \in K$, so $D \subseteq U$. Hence, $U \cap D = D$ and $U + D = U$. We have already found bases of these spaces, and the dimensions are $1$ and $n - 1$.
+\end{itemize}
+The second case occurs if the characteristic of $K$ divides $n$. For example, we have $1 + 1 = 0$ in $\mathbb{F}_2$, and for $n = 2$, both spaces are equal to $\{(0, 0), (1, 1)\}$.
 \end{exercisesolution*}
 
-% Official Solution (Problem Sheet 9, Exercise 5)
 \begin{exercisesolution}[Solution to \cref{exc:pairwise_trivial_vs_direct_sum}]
 \label{sol:pairwise_trivial_vs_direct_sum}
-The condition that $U_i \cap U_j = \{0\}$ for all $i \ne j$ does \textbf{not} imply that $V = U_1 \oplus U_2 \oplus U_3$ is a direct sum.
-
-\textbf{Counterexample:}
-Let $V = \mathbb{R}^2$, and consider the three $1$-dimensional subspaces:
+No. In $V = \mathbb{R}^2$, consider the three lines
 \[
-U_1 = \Sp\left(\begin{pmatrix} 1 \\ 0 \end{pmatrix}\right), \qquad
-U_2 = \Sp\left(\begin{pmatrix} 0 \\ 1 \end{pmatrix}\right), \qquad
-U_3 = \Sp\left(\begin{pmatrix} 1 \\ 1 \end{pmatrix}\right).
+U_1 := \Sp\bigl((1, 0)\bigr), \qquad U_2 := \Sp\bigl((0, 1)\bigr), \qquad U_3 := \Sp\bigl((1, 1)\bigr).
 \]
-\begin{itemize}
-    \item $U_1 + U_2 + U_3 = \mathbb{R}^2 = V$.
-    \item Pairwise intersections are all trivial: $U_1 \cap U_2 = \{0\}$, $U_1 \cap U_3 = \{0\}$, and $U_2 \cap U_3 = \{0\}$.
-    \item However, $(U_1 + U_2) \cap U_3 = \mathbb{R}^2 \cap U_3 = U_3 \ne \{0\}$.
-    \item Alternatively, $\dim U_1 + \dim U_2 + \dim U_3 = 1 + 1 + 1 = 3 > 2 = \dim V$, and the zero vector admits a non-trivial representation:
-    \[
-    \begin{pmatrix} 1 \\ 0 \end{pmatrix} + \begin{pmatrix} 0 \\ 1 \end{pmatrix} - \begin{pmatrix} 1 \\ 1 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix},
-    \]
-    with non-zero components in $U_1, U_2, U_3$.
-\end{itemize}
-Thus, $V = U_1 + U_2 + U_3$ is not a direct sum. For $k \ge 3$ subspaces, a direct sum requires the stronger condition $U_i \cap \sum_{j \ne i} U_j = \{0\}$ for all $i$.
+Then $U_1 + U_2 + U_3 = \mathbb{R}^2$, and the intersection of any two of the lines is $\{0\}$. But the vector $(1, 1)$ has two different decompositions:
+\[
+(1, 1) = (1, 0) + (0, 1) + (0, 0) = (0, 0) + (0, 0) + (1, 1).
+\]
+For three subspaces, the conditions $U_1 \cap U_2 = \{0\}$ and $(U_1 + U_2) \cap U_3 = \{0\}$ are enough. In this case, we can apply \cref{cor:trivial_intersection} twice: first, the vector $v$ determines $u_1 + u_2$ and $u_3$, and then $u_1 + u_2$ determines $u_1$ and $u_2$.
 \end{exercisesolution}
 
-% Solution: Gemini / Official Hybrid (Problem Sheet 9, Exercise 1)
 \begin{exercisesolution*}[Solution to \cref{exc:linear_complements_matrix_subspaces}]
 \label{sol:linear_complements_matrix_subspaces}
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item \textbf{Complement of Upper Triangular Matrices $U_{\mathrm{UT}}$:}
-    Let $U_{\mathrm{SLT}} \subseteq \M_{n \times n}(F)$ denote the subspace of \emph{strictly lower triangular} matrices:
+    \item We choose the space $L$ of all matrices whose entries on and above the diagonal are $0$. They are called \emph{strictly lower triangular}. Every matrix is the sum of an upper triangular matrix, which takes over the entries on and above the diagonal, and a matrix in $L$, which takes over the entries below the diagonal. If a matrix is upper triangular and lies in $L$, then all its entries are $0$. Hence, $L$ is a complement of the space of upper triangular matrices.
+
+    \item We choose the space of all \newterm[skew-symmetric matrix]{skew-symmetric} matrices, that is, of all matrices $B$ with $B\transp = -B$. Since $\chr(K) \ne 2$, we may divide by $2$, and every matrix $C$ can be written as
     \[
-    U_{\mathrm{SLT}} := \{A = (a_{ij}) \in \M_{n \times n}(F) \mid a_{ij} = 0 \text{ for all } i \le j\}.
+    C = \frac{1}{2} \left( C + C\transp \right) + \frac{1}{2} \left( C - C\transp \right).
     \]
-    We verify that $\M_{n \times n}(F) = U_{\mathrm{UT}} \oplus U_{\mathrm{SLT}}$:
-    \begin{itemize}
-        \item \textbf{Trivial Intersection:} If $A \in U_{\mathrm{UT}} \cap U_{\mathrm{SLT}}$, then $a_{ij} = 0$ for all $i > j$ (from $U_{\mathrm{UT}}$) and $a_{ij} = 0$ for all $i \le j$ (from $U_{\mathrm{SLT}}$). Hence, $a_{ij} = 0$ for all $i, j$, so $A = 0$.
-        \item \textbf{Sum:} For any matrix $M = (m_{ij}) \in \M_{n \times n}(F)$, define $U = (u_{ij})$ and $L = (l_{ij})$ by:
-        \[
-        u_{ij} := \begin{cases} m_{ij} & \text{if } i \le j, \\ 0 & \text{if } i > j, \end{cases}
-        \qquad
-        l_{ij} := \begin{cases} 0 & \text{if } i \le j, \\ m_{ij} & \text{if } i > j. \end{cases}
-        \]
-        Then $U \in U_{\mathrm{UT}}$, $L \in U_{\mathrm{SLT}}$, and $M = U + L$.
-    \end{itemize}
-    Thus $U_{\mathrm{SLT}}$ is an explicit linear complement of $U_{\mathrm{UT}}$.
+    By \cref{prop:transpose_properties}, the first summand is symmetric, and the second one is skew-symmetric. If a matrix $A$ is symmetric and skew-symmetric, then $A = A\transp = -A$, so $2A = 0$ and $A = 0$. Hence, the two spaces are complements of each other.
 
-    \item \textbf{Complement of Symmetric Matrices $U_{\mathrm{Sym}}$:}
-    There are two standard, natural choices of complement:
-    \begin{itemize}
-        \item \textbf{Method 1 (Valid over any field $F$, including $\operatorname{char}(F) = 2$):}
-        Take again the subspace $U_{\mathrm{SLT}}$ of strictly lower triangular matrices.
-        Any matrix $C = (c_{ij}) \in \M_{n \times n}(F)$ decomposes as $C = A + B$, where $A = (a_{ij}) \in U_{\mathrm{Sym}}$ is defined by $a_{ij} := c_{\min(i,j), \max(i,j)}$, and $B = C - A \in U_{\mathrm{SLT}}$ has entries $b_{ij} = c_{ij} - c_{ji}$ for $i > j$ and $0$ for $i \le j$.
-        If $M \in U_{\mathrm{Sym}} \cap U_{\mathrm{SLT}}$, its strictly lower triangular entries are zero (from $U_{\mathrm{Sym}}$ by symmetry with the upper part) and its diagonal and upper entries are zero (from $U_{\mathrm{SLT}}$), so $M = 0$. Thus, $\M_{n \times n}(F) = U_{\mathrm{Sym}} \oplus U_{\mathrm{SLT}}$.
-
-        \item \textbf{Method 2 (When $\operatorname{char}(F) \ne 2$):}
-        Let $U_{\mathrm{Skew}}$ denote the subspace of skew-symmetric matrices $\{A \in \M_{n \times n}(F) \mid A\transp = -A\}$.
-        Since $2 \in F^\times$, every matrix $M$ decomposes uniquely as:
-        \[
-        M = \underbrace{\frac{M + M\transp}{2}}_{\in U_{\mathrm{Sym}}} + \underbrace{\frac{M - M\transp}{2}}_{\in U_{\mathrm{Skew}}}.
-        \]
-        If $A \in U_{\mathrm{Sym}} \cap U_{\mathrm{Skew}}$, then $A = A\transp = -A \implies 2A = 0 \implies A = 0$. Thus, $\M_{n \times n}(F) = U_{\mathrm{Sym}} \oplus U_{\mathrm{Skew}}$.
-    \end{itemize}
+    There are other solutions. The space $L$ from \textbf{(a)} is also a complement of the space of symmetric matrices: for a given matrix $C$, there is exactly one symmetric matrix $A$ that has the same entries as $C$ on and above the diagonal, and then $C - A$ lies in $L$. This even works for $\chr(K) = 2$. \qedhere
 \end{enumerate}
 \end{exercisesolution*}

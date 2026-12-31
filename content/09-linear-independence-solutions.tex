@@ -24,7 +24,7 @@
     \[
     x_1 \cdot (1, 0, 0, 1) + x_2 \cdot (0, 1, 1, 0) + x_3 \cdot (0, 1, -1, 0) + x_4 \cdot (1, 0, 0, -1) = (0, 0, 0, 0).
     \]
-    The first and the last entry give $x_1 + x_4 = 0$ and $x_1 - x_4 = 0$, so $x_1 = x_4 = 0$. The other two entries give $x_2 + x_3 = 0$ and $x_2 - x_3 = 0$, so $x_2 = x_3 = 0$. Hence, $S_2$ is linearly independent.
+    The first and the last entry give $x_1 + x_4 = 0$ and $x_1 - x_4 = 0$, so $x_1 = x_4 = 0$. The other two entries give $x_2 + x_3 = 0$ and $x_2 - x_3 = 0$, so $x_2 = x_3 = 0$. Hence, $S_2$ is linearly independent. \qedhere
 \end{enumerate}
 \end{exercisesolution*}
 
@@ -92,6 +92,6 @@ The set does not generate $K^\infty$. A linear combination has only finitely man
     \]
     Suppose that $\alpha_1 A_1 + \alpha_2 A_2 + \alpha_3 A_3 = 0$. The first entry of the second row is $\alpha_3$, so $\alpha_3 = 0$, and then $\alpha_1 = \alpha_2 = 0$ by \textbf{(a)}.
 
-    Three matrices never generate $\M_{2 \times 3}(\mathbb{R})$. To see this, we write each matrix as a column with its six entries. Then we have three vectors in $\mathbb{R}^6$, and we collect them in a matrix $A \in \M_{6 \times 3}(\mathbb{R})$. By \cref{thm:span_iff_consistent}, they generate $\mathbb{R}^6$ only if the system $A \cdot x = w$ has a solution for every $w \in \mathbb{R}^6$. Let $R$ be the row-reduced echelon form of $A$. It has only three columns and therefore at most three pivots, so its last row is zero. The system with the augmented matrix $(R \mid e_6)$ has no solution, because its last row says $0 = 1$. Now we undo the row operations. Then $R$ becomes $A$, and $e_6$ becomes a vector $w$ for which $A \cdot x = w$ has no solution.
+    Three matrices never generate $\M_{2 \times 3}(\mathbb{R})$. To see this, we write each matrix as a column with its six entries. Then we have three vectors in $\mathbb{R}^6$, and we collect them in a matrix $A \in \M_{6 \times 3}(\mathbb{R})$. By \cref{thm:span_iff_consistent}, they generate $\mathbb{R}^6$ only if the system $A \cdot x = w$ has a solution for every $w \in \mathbb{R}^6$. Let $R$ be the row-reduced echelon form of $A$. It has only three columns and therefore at most three pivots, so its last row is zero. The system with the augmented matrix $(R \mid e_6)$ has no solution, because its last row says $0 = 1$. Now we undo the row operations. Then $R$ becomes $A$, and $e_6$ becomes a vector $w$ for which $A \cdot x = w$ has no solution. \qedhere
 \end{enumerate}
 \end{exercisesolution}

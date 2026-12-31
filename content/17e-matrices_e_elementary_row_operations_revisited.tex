@@ -1,438 +1,294 @@
 \renewcommand{\thetheorem}{17.e.\arabic{theorem}}
 \setcounter{theorem}{0}
 
-% ---------------------------------------------------------------------------
-% Provenance of the prose in this file.
-%   % Extractor: <model>   the block below was transcribed from Prof. Biran's
-%                          handwritten notes by that model
-%   % Creator:   <model>   the block below was written by that model and has no
-%                          counterpart in the notes
-% A tag holds until the next tag.
-% ---------------------------------------------------------------------------
-
-% Extractor: Gemini 3.1 Pro
 \section{Elementary Row Operations Revisited}
 \label{sec:eros_revisited}
 
-Let $A \in \M_{n \times p}(K)$. We have previously learned about elementary row operations, which are utilized as an integral part of the Gaussian elimination algorithm. The main point of this section is to demonstrate that all of these operations can be expressed through matrix multiplications.
+Since \cref{ch:linear_systems}, row operations have been our most important tool for computations. In this section, we will see that every elementary row operation is the multiplication by an invertible matrix from the left. This connects Gaussian elimination with the theory of this chapter, and it has two consequences: every invertible matrix is a product of very simple matrices, and there is an algorithm that computes the inverse of a matrix.
 
-\begin{notation}
+\subsection{Elementary Matrices}
+
+The simplest matrices different from $0$ are those with a single entry $1$.
+
+\begin{notation}[Matrix Units]
 \label{not:matrix_units}
-Let $n \in \mathbb{Z}_{\ge 1}$, and let $1 \le i \le n$, $1 \le j \le n$. We denote by $E_{ij} \in \M_{n \times n}(K)$ the matrix whose entries are all zero, except for the entry in the $i$-th row and $j$-th column, which is equal to $1$.
+We denote by $E_{ij}$ the matrix whose entry in row $i$ and column $j$ is $1$ and whose other entries are all $0$. The matrices $E_{ij}$ are called \newterm[matrix unit]{matrix units}. If nothing else is said, $E_{ij}$ is an $n \times n$ matrix.
 \end{notation}
 
-% Extractor: Opus 5
-Prof.~Biran pictures $E_{ij}$ as a pair of cross-hairs, the marked row and the marked column meeting at the single non-zero entry, with the four remaining regions of the matrix identically zero:
+For example, for $n = 2$, we have
+\[
+E_{11} = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}, \qquad
+E_{12} = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}, \qquad
+E_{21} = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}, \qquad
+E_{22} = \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}.
+\]
+Every matrix $A = (a_{ij})$ is a linear combination of matrix units, because it is the sum of all matrices $a_{ij} E_{ij}$.
 
-\begin{center}
-\begin{tikzpicture}[baseline=(E.center)]
-  \matrix (E) [matrix of math nodes,
-               nodes in empty cells,
-               left delimiter=(, right delimiter=),
-               nodes={minimum width=2.2em, minimum height=1.7em, inner sep=1pt},
-               column sep=0pt, row sep=0pt]
-  {
-    & & 0 & & \\
-    & & \vdots & & \\
-    0 & \dots & 1 & \dots & 0 \\
-    & & \vdots & & \\
-    & & 0 & & \\
-  };
-  % The four regions away from row i and column j, all of them zero.
-  \foreach \ra/\ca/\rb/\cb in {1/1/2/2, 1/4/2/5, 4/1/5/2, 4/4/5/5}
-    \node[draw=ThemeSecondary, ellipse, inner sep=0pt,
-          minimum width=3.2em, minimum height=2.6em]
-      at ($(E-\ra-\ca)!0.5!(E-\rb-\cb)$) {$0$};
-  % Row i and column j.
-  \draw[ThemeAccent1, thick, rounded corners=2pt]
-    ([xshift=-2pt, yshift=2pt]E-3-1.north west) rectangle
-    ([xshift=2pt, yshift=-2pt]E-3-5.south east);
-  \draw[EmphBlue, thick, rounded corners=2pt]
-    ([xshift=-2pt, yshift=2pt]E-1-3.north west) rectangle
-    ([xshift=2pt, yshift=-2pt]E-5-3.south east);
-  \node[EmphBlue, above=10pt] (collab) at (E-1-3.north) {col.\ $j$};
-  \draw[->, EmphBlue] (collab.south) -- ++(0,-7pt);
-  \node[ThemeAccent1, right=22pt] (rowlab) at (E-3-5.east) {row $i$};
-  \draw[->, ThemeAccent1] (rowlab.west) -- ++(-9pt,0);
-\end{tikzpicture}
-\end{center}
-% Extractor: Gemini 3.1 Pro
+We obtain an elementary matrix if we apply one elementary row operation to the identity matrix. Since there are three kinds of row operations (\cref{def:elementary_row_operations}), there are also three kinds of elementary matrices.
 
-We will now define three types of elementary matrices in $\M_{n \times n}(K)$. The notes introduce them without a number of their own, so that the numbering of this section starts at \cref{lemma:row_operations_matrix_multiplication} below.
-
-% The notes present the three types under "Notation", unnumbered; keeping this
-% definition unnumbered is what makes 17.e.1--17.e.5 below line up with them.
-\begin{definition*}[Elementary Matrices]
-\defterm{elementary matrix}
-We define the following three types of elementary matrices:
-\begin{enumerate}
-    \item \textbf{Type I:} Let $1 \le i \le n$, $1 \le j \le n$ with $i \neq j$, and let $\alpha \in K$. We define $Q_{ij}(\alpha)$ to be the matrix obtained from $I_n$ by applying the row operation $R_i + \alpha R_j \longrightarrow R_i$ (i.e., replacing the $i$-th row by the sum of the $i$-th row and $\alpha$ times the $j$-th row). Explicitly, we have:
-    \begin{equation*}
-        Q_{ij}(\alpha) = I_n + \alpha \cdot E_{ij}
-    \end{equation*}
-    
-    \item \textbf{Type II:} Let $1 \le i \le n$, $1 \le j \le n$ with $i \neq j$. We define $P_{ij}$ to be the matrix obtained from $I_n$ by permuting (exchanging) the $i$-th row and the $j$-th row, denoted by $R_i \leftrightarrow R_j$.
-    
-    \item \textbf{Type III:} Let $1 \le i \le n$, and let $0 \neq \alpha \in K$. We denote by $S_i(\alpha)$ the matrix obtained from $I_n$ by applying the row operation $\alpha R_i \longrightarrow R_i$ (i.e., multiplying the $i$-th row by the non-zero scalar $\alpha$).
+\begin{aidefinition}[Elementary Matrices]
+\label{def:elementary_matrices}
+Let $1 \le i, j \le n$. The following matrices in $\M_{n \times n}(K)$ are called \newterm[elementary matrix]{elementary matrices}.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item For $i \ne j$ and $\alpha \in K$, let $Q_{ij}(\alpha)$ be the matrix that arises from $I_n$ by the row operation $R_i + \alpha \cdot R_j \to R_i$. In other words, $Q_{ij}(\alpha) = I_n + \alpha E_{ij}$.
+    \item For $i \ne j$, let $P_{ij}$ be the matrix that arises from $I_n$ by the row operation $R_i \leftrightarrow R_j$.
+    \item For $\alpha \in K$ with $\alpha \ne 0$, let $S_i(\alpha)$ be the matrix that arises from $I_n$ by the row operation $\alpha \cdot R_i \to R_i$.
 \end{enumerate}
-\end{definition*}
+\end{aidefinition}
 
-\begin{exercise}[Explicit Form of the Permutation Matrix]
-\label{exc:permutation_matrix_form}
-Show that the Type II elementary matrix can be written explicitly as $P_{ij} = I_n - E_{ii} - E_{jj} + E_{ij} + E_{ji}$.
-\exsol{sol:permutation_matrix_form}
-\end{exercise}
-
-\begin{example}[Examples of Elementary Matrices]
-Consider the space $\M_{4 \times 4}(K)$. Examples of the three types of elementary matrices are:
-\begin{align*}
-    Q_{1,3}(\alpha) &= \begin{pmatrix} 1 & 0 & \alpha & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix} \\
-    P_{2,4} &= \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & 1 & 0 \\ 0 & 1 & 0 & 0 \end{pmatrix} \\
-    S_3(\alpha) &= \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & \alpha & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix}
-\end{align*}
+\begin{example}[One Elementary Matrix of Each Kind]
+\label{ex:elementary_matrices}
+For $n = 4$, we have
+\[
+Q_{13}(\alpha) = \begin{pmatrix} 1 & 0 & \alpha & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix}, \quad
+P_{24} = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & 1 & 0 \\ 0 & 1 & 0 & 0 \end{pmatrix}, \quad
+S_3(\alpha) = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & \alpha & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix}.
+\]
 \end{example}
 
-\begin{lemma}[Matrix Multiplication and Row Operations]
+Now, we show that the multiplication by an elementary matrix performs the row operation on an arbitrary matrix.
+
 % lemma:17.e.1
+\begin{lemma}[Row Operations Are Multiplications]
 \label{lemma:row_operations_matrix_multiplication}
-Let $A \in \M_{n \times p}(K)$. Multiplying $A$ from the left by an elementary matrix performs the corresponding elementary row operation on $A$:
-\begin{enumerate}
-    \item Multiplying $A$ from the left with $Q_{ij}(\alpha)$ results in the row operation $R_i + \alpha R_j \longrightarrow R_i$:
-    \begin{equation*}
-        A \xrightarrow{R_i + \alpha R_j \longrightarrow R_i} Q_{ij}(\alpha) \cdot A
-    \end{equation*}
-    \item Multiplying $A$ from the left with $P_{ij}$ results in the row operation $R_i \leftrightarrow R_j$:
-    \begin{equation*}
-        A \xrightarrow{R_i \leftrightarrow R_j} P_{ij} \cdot A
-    \end{equation*}
-    \item Multiplying $A$ from the left with $S_i(\alpha)$ results in the row operation $\alpha R_i \longrightarrow R_i$:
-    \begin{equation*}
-        A \xrightarrow{\alpha R_i \longrightarrow R_i} S_i(\alpha) \cdot A
-    \end{equation*}
+Let $A \in \M_{n \times p}(K)$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item The matrix $Q_{ij}(\alpha) \cdot A$ arises from $A$ by the row operation $R_i + \alpha \cdot R_j \to R_i$.
+    \item The matrix $P_{ij} \cdot A$ arises from $A$ by the row operation $R_i \leftrightarrow R_j$.
+    \item The matrix $S_i(\alpha) \cdot A$ arises from $A$ by the row operation $\alpha \cdot R_i \to R_i$.
 \end{enumerate}
 \end{lemma}
 
-% Creator: Opus 5
-% The elementary matrices were defined in \M_{n x n}(K), which is what the
-% lemma above needs, since it multiplies A in \M_{n x p}(K) from the left.
-% Here they multiply A from the right, so they have to be the p x p ones:
-% otherwise none of the three products below is defined, unless n = p.
-\begin{importantremark}[Column Operations]
-\label{rem:column_operations}
-% Extractor: Gemini 3.1 Pro
-The same principle holds true for elementary column operations, but via right-multiplication.
-% Creator: Opus 5
-Here the elementary matrices are the ones of $\M_{p \times p}(K)$, that is, their indices run over $1 \le i \le p$, $1 \le j \le p$: it is the $p$ columns of $A \in \M_{n \times p}(K)$ that are being operated on, and a product such as $A \cdot Q_{ij}(\alpha)$ is defined only for a $p \times p$ factor on the right.
-% Extractor: Gemini 3.1 Pro
-\begin{enumerate}[label=\textbf{(\alph*')}]
-    \item Multiplying $A$ from the right with $Q_{ij}(\alpha)$ results in the column operation $C_j + \alpha C_i \longrightarrow C_j$:
-    \begin{equation*}
-        A \xrightarrow{C_j + \alpha C_i \longrightarrow C_j} A \cdot Q_{ij}(\alpha)
-    \end{equation*}
-    \item Multiplying $A$ from the right with $P_{ij}$ results in the column operation $C_i \leftrightarrow C_j$:
-    \begin{equation*}
-        A \xrightarrow{C_i \leftrightarrow C_j} A \cdot P_{ij}
-    \end{equation*}
-    \item Multiplying $A$ from the right with $S_i(\alpha)$ results in the column operation $\alpha C_i \longrightarrow C_i$:
-    \begin{equation*}
-        A \xrightarrow{\alpha C_i \longrightarrow C_i} A \cdot S_i(\alpha)
-    \end{equation*}
+\begin{proof}
+Let $a_1, \dots, a_n$ be the rows of $A$. By \cref{prop:columns_rows_of_product}, the $k$-th row of a product $T \cdot A$ is the linear combination of $a_1, \dots, a_n$ whose coefficients stand in the $k$-th row of $T$. In particular, if the $k$-th row of $T$ is equal to the $k$-th row of $I_n$, then the $k$-th row of $T \cdot A$ is $a_k$. Hence, we only have to look at the rows in which the elementary matrix differs from $I_n$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item The $i$-th row of $Q_{ij}(\alpha)$ has the entry $1$ in column $i$, the entry $\alpha$ in column $j$ and zeros elsewhere. Hence, the $i$-th row of the product is $a_i + \alpha a_j$.
+    \item The $i$-th row of $P_{ij}$ has its entry $1$ in column $j$, and the $j$-th row has its entry $1$ in column $i$. Hence, the $i$-th row of the product is $a_j$, and the $j$-th row is $a_i$.
+    \item The $i$-th row of $S_i(\alpha)$ has the entry $\alpha$ in column $i$ and zeros elsewhere. Hence, the $i$-th row of the product is $\alpha a_i$. \qedhere
 \end{enumerate}
-\end{importantremark}
-
-% Creator: Opus 5
-% The single proof below argues (a)--(c) of the lemma and (a')--(c') of the
-% remark, with the remark standing between the lemma and it; the title says so,
-% since otherwise the reader cannot tell what is being proved.
-\begin{proof}[Proof of \cref{lemma:row_operations_matrix_multiplication} and of \cref{rem:column_operations}]
-% Extractor: Gemini 3.1 Pro
-Statements \textbf{(a)}, \textbf{(b)}, and \textbf{(c)} can be proven directly by calculating the matrix multiplications; the notes leave this calculation to the reader, and it is carried out for \textbf{(a)} among the solutions at the end of the section (see \cpageref{sol:row_operations_matrix_multiplication_a}).
-
-Statements \textbf{(a')}, \textbf{(b')}, and \textbf{(c')} can be deduced from the row operation versions by passing to the transposed matrix. For example, to prove \textbf{(a')}:
-\begin{equation*}
-    (A \cdot Q_{ij}(\alpha))\transp = Q_{ij}(\alpha)\transp \cdot A\transp = Q_{ji}(\alpha) \cdot A\transp
-\end{equation*}
-By part \textbf{(a)}, applied to $A\transp \in \M_{p \times n}(K)$ with the roles of $n$ and $p$ interchanged, this is exactly the matrix obtained from $A\transp$ after applying to it the row operation $R_j + \alpha R_i \longrightarrow R_j$.
-% Creator: Opus 5
-Now the rows of $A\transp$ are the columns of $A$, so performing that row operation on $A\transp$ is the same as performing the column operation $C_j + \alpha C_i \longrightarrow C_j$ on $A$ and transposing the result. Hence, the matrix above is equal to:
-% Extractor: Gemini 3.1 Pro
-\begin{equation*}
-    \left( \text{matrix obtained from } A \text{ after applying } C_j + \alpha C_i \longrightarrow C_j \right)\transp
-\end{equation*}
-Taking the transpose of both sides, it follows that $A \cdot Q_{ij}(\alpha)$ is the matrix obtained from $A$ after the column operation $C_j + \alpha C_i \longrightarrow C_j$. The proofs for \textbf{(b')} and \textbf{(c')} follow a similar logic, using that $P_{ij}\transp = P_{ij}$ and $S_i(\alpha)\transp = S_i(\alpha)$ in place of $Q_{ij}(\alpha)\transp = Q_{ji}(\alpha)$.
 \end{proof}
 
-\begin{lemma}[Inverses of Elementary Matrices]
+\begin{importantremark}[Column Operations]
+\label{rem:column_operations}
+If we multiply from the \emph{right}, then we perform an operation on the columns. Let $A \in \M_{n \times p}(K)$ be a matrix with the columns $C_1, \dots, C_p$. For the elementary matrices of size $p \times p$, we have:
+\begin{enumerate}[label=\textbf{(\alph*')}]
+    \item The matrix $A \cdot Q_{ij}(\alpha)$ arises from $A$ by the column operation $C_j + \alpha \cdot C_i \to C_j$.
+    \item The matrix $A \cdot P_{ij}$ arises from $A$ by the column operation $C_i \leftrightarrow C_j$.
+    \item The matrix $A \cdot S_i(\alpha)$ arises from $A$ by the column operation $\alpha \cdot C_i \to C_i$.
+\end{enumerate}
+Note that $i$ and $j$ exchange their roles in \textbf{(a')}. The matrix $Q_{ij}(\alpha)$ changes the $i$-th row if it stands on the left, but the $j$-th column if it stands on the right.
+
+These statements follow from the lemma if we pass to the transposes. For example, we have
+\[
+\left( A \cdot Q_{ij}(\alpha) \right)\transp = Q_{ij}(\alpha)\transp \cdot A\transp = Q_{ji}(\alpha) \cdot A\transp.
+\]
+By the lemma, this matrix arises from $A\transp$ by the row operation $R_j + \alpha \cdot R_i \to R_j$. The rows of $A\transp$ are the columns of $A$, and we obtain \textbf{(a')}. For \textbf{(b')} and \textbf{(c')}, we use that $P_{ij}$ and $S_i(\alpha)$ are equal to their transposes.
+\end{importantremark}
+
+Every elementary row operation can be undone by an operation of the same kind. For the matrices, this means the following.
+
 % lemma:17.e.2
+\begin{lemma}[Inverses of Elementary Matrices]
 \label{lemma:elementary_matrix_inverses}
-Every elementary matrix is invertible, and the inverse of each is an elementary matrix of the exact same type:
-\begin{equation*}
-    Q_{ij}(\alpha)^{-1} = Q_{ij}(-\alpha), \quad P_{ij}^{-1} = P_{ij}, \quad \text{and} \quad S_i(\alpha)^{-1} = S_i(\alpha^{-1})
-\end{equation*}
+Every elementary matrix is invertible, and its inverse is an elementary matrix of the same kind:
+\[
+Q_{ij}(\alpha)^{-1} = Q_{ij}(-\alpha), \qquad P_{ij}^{-1} = P_{ij}, \qquad S_i(\alpha)^{-1} = S_i(\alpha^{-1}).
+\]
 \end{lemma}
 
-% Extractor: Opus 5
-\begin{exercise}[Proof of \cref{lemma:elementary_matrix_inverses}]
-\label{exc:elementary_matrix_inverses}
-The notes leave this proof as an exercise. \textit{(Hint:} Note that $P_{ij} \cdot P_{ij}$ is the matrix obtained from $P_{ij}$ by exchanging rows $i$ and $j$, which brings us immediately back to $I_n$. Apply similar logical steps for the other types.\textit{)}
-\exsol{sol:elementary_matrix_inverses}
-\end{exercise}
+\begin{proof}
+By \cref{lemma:row_operations_matrix_multiplication}, the matrix $Q_{ij}(-\alpha) \cdot Q_{ij}(\alpha)$ arises from $I_n$ if we first add $\alpha$ times the $j$-th row to the $i$-th row and then subtract $\alpha$ times the $j$-th row again. The $j$-th row does not change in the first step, because $i \ne j$. Hence, the result is $I_n$. If we replace $\alpha$ by $-\alpha$, we also obtain $Q_{ij}(\alpha) \cdot Q_{ij}(-\alpha) = I_n$.
 
-% Creator: Opus 5
-% The two theorems below both lean on this, in opposite directions: the proof of
-% 17.e.3 opens with "A is invertible, and hence rank(A) = n", and the proof of
-% 17.e.4 closes with "A must have rank n, which means that A is invertible".
-% The equivalence is nowhere stated in the notes, in either direction: it is a
-% step of a transcribed proof being made citable, which is what the ai-family
-% is for. It runs on the AI counter, so 17.e.1--17.e.5 are untouched.
-\begin{aiproposition}[Invertibility and Full Rank]
-\label{aiprop:invertible_iff_full_rank}
-Let $A \in \M_{n \times n}(K)$. Then $A$ is invertible if and only if $\rank(A) = n$.
+If we interchange the same two rows of $I_n$ twice, then we are back at $I_n$, so $P_{ij} \cdot P_{ij} = I_n$. If we multiply a row of $I_n$ by $\alpha$ and then by $\alpha^{-1}$, or in the opposite order, then we also get $I_n$. Hence, $S_i(\alpha^{-1}) \cdot S_i(\alpha) = S_i(\alpha) \cdot S_i(\alpha^{-1}) = I_n$.
+\end{proof}
+
+\subsection{Invertible Matrices as Products}
+
+Every product of elementary matrices is invertible, because its factors are. The next theorem says that we obtain every invertible matrix in this way.
+
+% thm:17.e.3
+\begin{theorem}[Invertible Matrices Are Products of Elementary Matrices]
+\label{thm:elementary_matrix_decomposition}
+For every invertible matrix $A \in \GL_n(K)$, there are elementary matrices $T_1, \dots, T_k$ with
+\[
+T_k \cdots T_2 \cdot T_1 \cdot A = I_n.
+\]
+In this case, we have $A^{-1} = T_k \cdots T_1$ and $A = T_1^{-1} \cdots T_k^{-1}$. In particular, every invertible matrix is a product of elementary matrices.
+\end{theorem}
+
+\begin{proof}
+By \cref{thm:echelon_form_exists}, elementary row operations bring $A$ to a row-reduced echelon matrix $A'$. The number of its pivots is $\rank(A)$ by \cref{thm:rank_equality}, and $\rank(A) = n$ by \cref{aiprop:invertible_iff_full_rank}. Hence, $A'$ has $n$ pivots. They stand in $n$ different columns and move to the right from row to row. Since there are only $n$ columns, the pivot of the $i$-th row stands in the $i$-th column for every $i$. All other entries of a pivot column are $0$, so $A' = I_n$.
+
+By \cref{lemma:row_operations_matrix_multiplication}, each of these row operations is the multiplication by an elementary matrix from the left. If $T_1, \dots, T_k$ are the matrices of the operations in the order in which we perform them, then $T_k \cdots T_1 \cdot A = I_n$. (If $A = I_n$, then no operation is necessary, and we take $k = 1$ and $T_1 = S_1(1) = I_n$.)
+
+We multiply this equation by $A^{-1}$ from the right and obtain $T_k \cdots T_1 = A^{-1}$. By \cref{prop:gl_group_structure}, the inverse of this product is $A = T_1^{-1} \cdots T_k^{-1}$. The matrices $T_1^{-1}, \dots, T_k^{-1}$ are elementary matrices by \cref{lemma:elementary_matrix_inverses}.
+\end{proof}
+
+\subsection{An Algorithm for the Inverse}
+
+The last proof also shows how to compute the inverse of $A$: it is the product $T_k \cdots T_1$ of the elementary matrices that bring $A$ to $I_n$. We do not even have to write down these matrices. Because of $T_k \cdots T_1 \cdot I_n = A^{-1}$, we only have to perform the same row operations on $I_n$. This method is called the \newterm{matrix inversion algorithm}. We write the two matrices next to each other: we denote by $(A \mid I_n) \in \M_{n \times 2n}(K)$ the matrix whose first $n$ columns are the columns of $A$ and whose last $n$ columns are the columns of $I_n$.
+
+% thm:17.e.4
+\begin{theorem}[Matrix Inversion Algorithm]
+\label{thm:matrix_inversion_algorithm}
+A matrix $A \in \M_{n \times n}(K)$ is invertible if and only if elementary row operations bring the matrix $(A \mid I_n)$ to the form $(I_n \mid B)$ for some matrix $B \in \M_{n \times n}(K)$. In this case, $A^{-1} = B$.
+\end{theorem}
+
+For the proof, we need to know what a multiplication does with two matrices that stand next to each other.
+
+% lemma:17.e.5
+\begin{lemma}[Multiplying Two Matrices Next to Each Other]
+\label{lemma:block_matrix_multiplication}
+For all $B, C, D \in \M_{n \times n}(K)$, we have
+\[
+B \cdot (C \mid D) = (B C \mid B D).
+\]
+\end{lemma}
+
+\begin{proof}
+By \cref{prop:columns_rows_of_product}, we multiply $B$ by a matrix by multiplying $B$ by each of its columns. Hence, the first $n$ columns of $B \cdot (C \mid D)$ are the columns of $BC$, and the last $n$ columns are the columns of $BD$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:matrix_inversion_algorithm}]
+Let $A$ be invertible, and let $T_1, \dots, T_k$ be elementary matrices with $T_k \cdots T_1 \cdot A = I_n$ as in \cref{thm:elementary_matrix_decomposition}. By \cref{lemma:block_matrix_multiplication}, we have
+\[
+T_k \cdots T_1 \cdot (A \mid I_n) = (T_k \cdots T_1 \cdot A \mid T_k \cdots T_1) = (I_n \mid A^{-1}).
+\]
+By \cref{lemma:row_operations_matrix_multiplication}, this means that the corresponding row operations bring $(A \mid I_n)$ to the form $(I_n \mid A^{-1})$.
+
+Conversely, suppose that the row operations with the elementary matrices $T_1, \dots, T_k$ bring $(A \mid I_n)$ to the form $(I_n \mid B)$, and let $T := T_k \cdots T_1$. Then
+\[
+(I_n \mid B) = T \cdot (A \mid I_n) = (T A \mid T).
+\]
+Hence, $T = B$ and $BA = TA = I_n$. As a product of elementary matrices, $B$ is invertible. We multiply $BA = I_n$ by $B^{-1}$ from the left and obtain $A = B^{-1}$. Therefore, $A$ is invertible, and $A^{-1} = B$.
+\end{proof}
+
+\begin{example}[The Inverse of a $2 \times 2$ Matrix]
+\label{ex:inverse_2x2_algorithm}
+We compute the inverse of
+\[
+A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix} \in \M_{2 \times 2}(\mathbb{Q}).
+\]
+The row operations are
+\begin{align*}
+\begin{augmatrix}{2}{2} 1 & 2 & 1 & 0 \\ 3 & 4 & 0 & 1 \end{augmatrix}
+&\xrightarrow{R_2 - 3 \cdot R_1 \to R_2}
+\begin{augmatrix}{2}{2} 1 & 2 & 1 & 0 \\ 0 & -2 & -3 & 1 \end{augmatrix}
+\xrightarrow{-\frac{1}{2} \cdot R_2 \to R_2}
+\begin{augmatrix}{2}{2} 1 & 2 & 1 & 0 \\[2pt] 0 & 1 & \frac{3}{2} & -\frac{1}{2} \end{augmatrix} \\
+&\xrightarrow{R_1 - 2 \cdot R_2 \to R_1}
+\begin{augmatrix}{2}{2} 1 & 0 & -2 & 1 \\[2pt] 0 & 1 & \frac{3}{2} & -\frac{1}{2} \end{augmatrix}.
+\end{align*}
+Now, the left half is $I_2$, and the right half is the inverse of $A$:
+\[
+A^{-1} = \begin{pmatrix} -2 & 1 \\[2pt] \frac{3}{2} & -\frac{1}{2} \end{pmatrix}.
+\]
+We can check the result by computing $A \cdot A^{-1} = I_2$.
+
+The three row operations are the multiplications by $T_1 = Q_{21}(-3)$, $T_2 = S_2(-\tfrac{1}{2})$ and $T_3 = Q_{12}(-2)$. By \cref{thm:elementary_matrix_decomposition}, we can write $A = T_1^{-1} T_2^{-1} T_3^{-1}$ as a product of elementary matrices:
+\[
+\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}
+= Q_{21}(3) \cdot S_2(-2) \cdot Q_{12}(2)
+= \begin{pmatrix} 1 & 0 \\ 3 & 1 \end{pmatrix} \begin{pmatrix} 1 & 0 \\ 0 & -2 \end{pmatrix} \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}.
+\]
+\end{example}
+
+The algorithm also tells us when a matrix is not invertible. In this case, $\rank(A) < n$, and at some point, a zero row appears in the left half. Then we can stop.
+
+For triangular matrices, we do not need any computation to see whether they are invertible.
+
+\begin{aiproposition}[Invertible Triangular Matrices, beyond the lecture]
+\label{aiprop:invertible_triangular_matrices}
+Let $A = (a_{ij}) \in \M_{n \times n}(K)$ be an upper triangular matrix.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item The matrix $A$ is invertible if and only if all entries $a_{11}, \dots, a_{nn}$ on the diagonal are different from $0$.
+    \item If $A$ is invertible, then $A^{-1}$ is also upper triangular.
+\end{enumerate}
+The same holds for lower triangular matrices.
 \end{aiproposition}
 
 \begin{proof}
-By \cref{lemma:invertible_iff_T_A_iso}, $A$ is invertible if and only if the associated map $T_A: K^n \to K^n$ is an isomorphism. Source and target here have the same dimension $n$, so by \cref{cor:equal_dim_iso} \textbf{(c)} this happens if and only if $T_A$ is surjective, that is, if and only if $\Img(T_A) = K^n$. Since $\Img(T_A)$ is a subspace of $K^n$, \cref{prop:subspace_dimension_constraints} turns that last condition into $\dim \Img(T_A) = n$. Finally, $\dim \Img(T_A) = \rankcol(A) = \rank(A)$ by \cref{rem:rank_notation_and_properties} \textbf{(c)} and \textbf{(a)}.
+\textbf{All diagonal entries are different from $0$.} We bring $A$ to $I_n$ by row operations. First, we multiply the $i$-th row by $a_{ii}^{-1}$ for every $i$, so that all diagonal entries become $1$. Then, we clear the columns above the diagonal, beginning with the last column. When we come to the $j$-th column, the $j$-th row has only its entry $1$ on the diagonal left. We subtract multiples of this row from the rows above it, and all entries of the $j$-th column above the diagonal become $0$. In the end, we arrive at $I_n$.
+
+The elementary matrices of these row operations are $S_i(a_{ii}^{-1})$ and matrices of the form $Q_{ij}(\alpha)$ with $i < j$. All of them are upper triangular. Hence, $A$ is invertible, and $A^{-1}$ is a product of upper triangular matrices. By \cref{lemma:triangular_multiplication_closure}, $A^{-1}$ is upper triangular.
+
+\textbf{A diagonal entry is $0$.} Suppose that $a_{ii} = 0$ for some $i$. Then the first $i$ columns of $A$ can have non-zero entries only in the first $i - 1$ rows. Hence, these $i$ columns are vectors in $\Sp(e_1, \dots, e_{i-1})$. This linear subspace has dimension $i - 1$, so the $i$ columns are linearly dependent, and $A$ is not invertible by \cref{aiprop:invertible_iff_full_rank}.
+
+This proves \textbf{(a)} and \textbf{(b)}. If $A$ is lower triangular, then $A\transp$ is upper triangular with the same diagonal, and $(A\transp)^{-1} = (A^{-1})\transp$ by \cref{prop:transpose_of_product} \textbf{(b)}. Hence, the statements for $A$ follow from those for $A\transp$.
 \end{proof}
 
-% Extractor: Gemini 3.1 Pro
-\begin{theorem}[Decomposition into Elementary Matrices]
-% thm:17.e.3
-\label{thm:elementary_matrix_decomposition}
-For every invertible matrix $A \in \GL_n(K)$, there exists an integer $k \ge 1$ and a sequence of elementary matrices $T_1, \dots, T_k$ such that:
-\begin{equation*}
-    T_k \cdot T_{k-1} \dots T_1 \cdot A = I_n
-\end{equation*}
-Furthermore, we have $A = T_1^{-1} \dots T_k^{-1}$ and $A^{-1} = T_k \dots T_1$. In particular, any invertible matrix $A$ can be written as a finite product of elementary matrices (recall from \cref{lemma:elementary_matrix_inverses} that each $T_{\ell}^{-1}$ is again an elementary matrix).
-\end{theorem}
-
-\begin{proof}
-We already know that every matrix $A \in \M_{n \times n}(K)$ can be brought to a row-reduced echelon matrix, which we will call $A'$, using the Gaussian elimination algorithm (\cref{thm:echelon_form_exists}).
-
-In our case, $A$ is invertible, and hence $\rank(A) = n$ by \cref{aiprop:invertible_iff_full_rank}. Because row operations do not change the rank (row-equivalent matrices have the same row space by \cref{prop:row_space_invariance}, hence the same row rank, which is the rank by \cref{rem:rank_notation_and_properties} \textbf{(a)}), we have $\rank(A') = \rank(A)$, which implies that $\rank(A') = n$. The only $n \times n$ row-reduced echelon matrix with rank $n$ is the identity matrix, meaning $A' = I_n$. Indeed, the rank of $A'$ is its number of pivots by \cref{rem:rank_notation_and_properties} \textbf{(b)}, so $A'$ carries $n$ pivots in $n$ columns, one in each; since the pivots move strictly to the right as one descends the rows, the pivot of the $\ell$-th row lies in the $\ell$-th column, and since $A'$ is row-reduced, that pivot is the only non-zero entry of its column.
-
-Since each step in the Gaussian elimination algorithm corresponds to an elementary operation, we can deduce from \cref{lemma:row_operations_matrix_multiplication} that there exist elementary matrices $T_1, \dots, T_k$ (of types I, II, and III) such that:
-\begin{equation*}
-    T_k \cdot T_{k-1} \dots T_1 \cdot A = I_n
-\end{equation*}
-% Creator: Opus 5
-(If $A = I_n$ to begin with, the algorithm performs no operation at all and this argument produces no matrices; the statement still holds as written, with $k := 1$ and $T_1 := S_1(1) = I_n$, which is an elementary matrix of Type III because $1 \neq 0$.)
-% Extractor: Gemini 3.1 Pro
-By left-multiplying successively with the inverses of these elementary matrices, which exist by \cref{lemma:elementary_matrix_inverses}, we isolate $A$ and deduce that $A = T_1^{-1} \dots T_k^{-1}$. Taking the inverse of $A$ yields $A^{-1} = T_k \dots T_1$, since inverting a product reverses its order and undoes each factor, by \cref{prop:gl_group_structure}.
-\end{proof}
-
-\begin{theorem}[Matrix Inversion Algorithm]
-\defterm{matrix inversion algorithm}
-% thm:17.e.4
-\label{thm:matrix_inversion_algorithm}
-Let $A \in \M_{n \times n}(K)$. Construct the augmented matrix by placing $A$ alongside $I_n$, denoted as $(A \mid I_n) \in \M_{n \times 2n}(K)$, that is, the matrix whose first $n$ columns are those of $A$ and whose last $n$ columns are those of $I_n$. Then, $A$ is invertible if and only if $(A \mid I_n)$ can be brought, via a sequence of elementary row operations, to the form $(I_n \mid B)$ for some matrix $B \in \M_{n \times n}(K)$. Furthermore, if this is the case, we have $A^{-1} = B$.
-\end{theorem}
-
-Before proving this theorem, we require an intermediate technical result.
-
-\begin{lemma}[Block Matrix Multiplication]
-% lemma:17.e.5
-\label{lemma:block_matrix_multiplication}
-Let $B, C, D \in \M_{n \times n}(K)$. Then:
-\begin{equation*}
-    B \cdot \left(C \mid D\right) = \left(B \cdot C \mid B \cdot D\right)
-\end{equation*}
-\end{lemma}
-
-% Extractor: Opus 5
-\begin{exercise}[Proof of \cref{lemma:block_matrix_multiplication}]
-\label{exc:block_matrix_multiplication}
-The notes leave this proof as an exercise: it follows directly from the definition of matrix multiplication. \textit{(Hint:} Consider the $(k,\ell)$-th entry of $B \cdot (C \mid D)$ and show that it matches the $(k,\ell)$-th entry of $(B \cdot C \mid B \cdot D)$.\textit{)}
-\exsol{sol:block_matrix_multiplication}
+\begin{exercise}[Computing with Matrix Units]
+\label{exc:permutation_matrix_form}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Show that $E_{ij} \cdot E_{k\ell} = E_{i\ell}$ if $j = k$, and $E_{ij} \cdot E_{k\ell} = 0$ if $j \ne k$.
+    \item Show that $P_{ij} = I_n - E_{ii} - E_{jj} + E_{ij} + E_{ji}$ for $i \ne j$.
+\end{enumerate}
+\exsol{sol:permutation_matrix_form}
 \end{exercise}
 
-\begin{proof}[Proof of \Cref{thm:matrix_inversion_algorithm}]
-Assume that $A$ is invertible. By \Cref{thm:elementary_matrix_decomposition}, there exist elementary matrices $T_1, \dots, T_k$ such that $T_k \dots T_1 \cdot A = I_n$. Using \cref{lemma:block_matrix_multiplication}, we can multiply the augmented matrix $(A \mid I_n)$ from the left by this chain of elementary matrices:
-\begin{equation*}
-    T_k \dots T_1 \cdot \left(A \mid I_n\right) = \left(T_k \dots T_1 \cdot A \mid T_k \dots T_1 \cdot I_n\right) = \left(I_n \mid T_k \dots T_1\right)
-\end{equation*}
-% Creator: Opus 5
-Left-multiplying by $T_1$, then by $T_2$, and so on up to $T_k$ is, by \cref{lemma:row_operations_matrix_multiplication}, nothing other than performing the corresponding $k$ elementary row operations in that order. So, $(A \mid I_n)$ can indeed be brought to the required form by a sequence of elementary row operations.
-% Extractor: Gemini 3.1 Pro
-
-Let us define $B := T_k \dots T_1$. We can clearly see that:
-\begin{equation*}
-    B \cdot A = (T_k \dots T_1) \cdot A = I_n
-\end{equation*}
-and using the decomposition of $A$ provided by \cref{thm:elementary_matrix_decomposition},
-\begin{equation*}
-    A \cdot B = (T_1^{-1} \dots T_k^{-1}) \cdot (T_k \dots T_1) = I_n
-\end{equation*}
-This explicitly implies that $A^{-1} = B$.
-
-Conversely, assume that $(A \mid I_n)$ can be brought to $(I_n \mid B)$ by a sequence of elementary row operations, for some matrix $B \in \M_{n \times n}(K)$. This directly implies that the matrix $A$ itself is row-equivalent to $I_n$: each of those operations is left-multiplication by an elementary matrix (\cref{lemma:row_operations_matrix_multiplication}), and by \cref{lemma:block_matrix_multiplication} such a multiplication acts on the two blocks separately, so the left-hand block undergoes on its own exactly the same sequence of row operations, ending at $I_n$. Consequently, $A$ must have rank $n$, again because row operations leave the row space, and with it the rank, unchanged (\cref{prop:row_space_invariance} and \cref{rem:rank_notation_and_properties} \textbf{(a)}), which inherently means that $A$ is invertible by \cref{aiprop:invertible_iff_full_rank}. This concludes the proof.
-\end{proof}
-
-\begin{example}[Computing the Inverse of a Two-by-Two Matrix]
-Let us find the inverse of the matrix $A = \left(\begin{smallmatrix} 1 & 2 \\ 3 & 4 \end{smallmatrix}\right) \in \M_{2 \times 2}(\mathbb{Q})$. We place $A$ and $I_2$ together in an augmented matrix and apply Gaussian elimination:
-\begin{equation*}
-    \left( \begin{array}{cc|cc} 1 & 2 & 1 & 0 \\ 3 & 4 & 0 & 1 \end{array} \right) \xrightarrow{R_2 - 3R_1 \longrightarrow R_2} \left( \begin{array}{cc|cc} 1 & 2 & 1 & 0 \\ 0 & -2 & -3 & 1 \end{array} \right)
-\end{equation*}
-Next, we scale the second row to create a pivot of $1$:
-\begin{equation*}
-    \xrightarrow{-\frac{1}{2}R_2 \longrightarrow R_2} \left( \begin{array}{cc|cc} 1 & 2 & 1 & 0 \\ 0 & 1 & \frac{3}{2} & -\frac{1}{2} \end{array} \right)
-\end{equation*}
-Finally, we eliminate the entry above the second pivot:
-\begin{equation*}
-    \xrightarrow{R_1 - 2R_2 \longrightarrow R_1} \left( \begin{array}{cc|cc} 1 & 0 & -2 & 1 \\ 0 & 1 & \frac{3}{2} & -\frac{1}{2} \end{array} \right)
-\end{equation*}
-The left side is now the identity matrix $I_2$, which means the right side is our inverse matrix. We conclude that:
-\begin{equation*}
-    A^{-1} = \begin{pmatrix} -2 & 1 \\ \frac{3}{2} & -\frac{1}{2} \end{pmatrix}
-\end{equation*}
-\end{example}
-
-\begin{exercise}[Explicit Inversion of Matrices]
+\begin{exercise}[Computing Inverses]
 \label{exc:explicit_inversion_matrices}
-For each of the following matrices, determine whether it is invertible, and if so, compute its inverse using Gaussian elimination:
-\begin{enumerate}
-    \item The matrix
-    \[
-    A = \begin{pmatrix} 1 & 1 & 1 \\ 1 & 1 & 1 \\ 1 & 1 & 1 \end{pmatrix};
-    \]
-    \item The matrix
-    \[
-    B = \begin{pmatrix} 1 & 0 & 0 \\ 1 & 1 & 0 \\ 1 & 1 & 1 \end{pmatrix};
-    \]
-    \item The matrix
-    \[
-    C = \begin{pmatrix} 2 & 1 & 1 & 1 \\ 1 & 2 & 1 & 1 \\ 1 & 1 & 2 & 1 \\ 1 & 1 & 1 & 2 \end{pmatrix};
-    \]
-    \item The matrix
-    \[
-    D = \begin{pmatrix} 1 & 2 & -3 & 1 \\ -1 & 3 & -3 & -2 \\ 2 & 0 & 1 & 5 \\ 3 & 1 & -2 & 6 \end{pmatrix}.
-    \]
+Decide for each of the following matrices over $\mathbb{Q}$ whether it is invertible. If it is, find the inverse with Gaussian elimination.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \begin{minipage}[t]{0.46\linewidth}
+    \item $A = \begin{pmatrix} 1 & 1 & 1 \\ 1 & 1 & 1 \\ 1 & 1 & 1 \end{pmatrix}$
+    \item $B = \begin{pmatrix} 1 & 0 & 0 \\ 1 & 1 & 0 \\ 1 & 1 & 1 \end{pmatrix}$
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.5\linewidth}
+    \item $C = \begin{pmatrix} 2 & 1 & 1 & 1 \\ 1 & 2 & 1 & 1 \\ 1 & 1 & 2 & 1 \\ 1 & 1 & 1 & 2 \end{pmatrix}$
+    \item $D = \begin{pmatrix} 1 & 2 & -3 & 1 \\ -1 & 3 & -3 & -2 \\ 2 & 0 & 1 & 5 \\ 3 & 1 & -2 & 6 \end{pmatrix}$
+    \end{minipage}
 \end{enumerate}
-\exinfo{Problem Sheet 13 (repeated on Problem Sheet 14), Problem 1.}
+\exinfo{Problem Sheet 13, Problem 1, and Problem Sheet 14, Problem 1.}
 \exsol{sol:explicit_inversion_matrices}
 \end{exercise}
 
-\begin{exercise}[Parametric Gaussian Elimination and Invertibility]
+\begin{exercise}[When Is the Matrix Not Invertible?]
+\label{exc:parametric_3x3_invertibility_mc}
+For which $x \in \mathbb{R}$ is the following matrix \emph{not} invertible?
+\[
+A = \begin{pmatrix} 1 & x & 1 \\ 3 & 3 & x \\ 0 & 3 & 1 \end{pmatrix}
+\]
+\exinfo{Problem Sheet 14, Multiple Choice Question 1.}
+\exsol{sol:parametric_3x3_invertibility_mc}
+\end{exercise}
+
+\begin{exercise}[A Matrix with a Parameter]
 \label{exc:parametric_gaussian_elimination_invertibility}
-Determine, using Gaussian elimination, all values of the parameter $\alpha \in \mathbb{Q}$ for which the following matrix in $\M_{4 \times 4}(\mathbb{Q})$ is invertible:
+Use Gaussian elimination to find all $\alpha \in \mathbb{Q}$ for which the following matrix is invertible:
 \[
 M_\alpha = \begin{pmatrix}
 1 & 3 & -4 & 2 \\
 2 & 1 & -2 & 1 \\
 3 & -1 & -2 & -2\alpha \\
 -6 & 2 & 1 & \alpha^2
-\end{pmatrix}.
+\end{pmatrix}
+\in \M_{4 \times 4}(\mathbb{Q}).
 \]
 \exinfo{Problem Sheet 13, Problem 5.}
 \exsol{sol:parametric_gaussian_elimination_invertibility}
 \end{exercise}
 
-\begin{exercise}[Bruhat Decomposition]
+\begin{exercise}[The Bruhat Decomposition]
 \label{exc:bruhat_decomposition}
-Prove the following theorem:
-\begin{theorem*}[Bruhat Decomposition]
-For every invertible matrix $A \in \GL_n(K)$, there exists a permutation matrix $P$ (a matrix having exactly one entry $1$ in every row and every column, and all other entries $0$) and two invertible upper triangular matrices $B, B'$ such that
+A square matrix is called a \newterm{permutation matrix} if every row and every column contains exactly one entry $1$ and all other entries are $0$. Show that for every invertible matrix $A \in \GL_n(K)$, there are a permutation matrix $P$ and two invertible upper triangular matrices $B$ and $B'$ with
 \[
 A = B P B'.
 \]
-\end{theorem*}
-\exhint[Official Hint]{Choose an invertible upper triangular matrix $U$ such that the sum of the number of leading zeros in all rows of $UA$ is maximal. Then find a permutation matrix $Q$ such that $QUA$ is an invertible upper triangular matrix.}
+This is called the \newterm{Bruhat decomposition} of $A$. For example, we have
+\[
+\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}
+= \begin{pmatrix} 1 & \frac{1}{3} \\[2pt] 0 & 1 \end{pmatrix}
+\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}
+\begin{pmatrix} 3 & 4 \\[2pt] 0 & \frac{2}{3} \end{pmatrix}.
+\]
+\exhint[Official Hint]{Choose an invertible upper triangular matrix $U$ for which the total number of leading zeros in all rows of $UA$ is as large as possible. Then find a permutation matrix $Q$ such that $QUA$ is an invertible upper triangular matrix.}
 \exinfo{Problem Sheet 13, Problem 6.}
 \exsol{sol:bruhat_decomposition}
 \end{exercise}
 
-\begin{exercise}[Parametric $3 \times 3$ Matrix Invertibility]
-\label{exc:parametric_3x3_invertibility_mc}
-For what values of the parameter $x \in \mathbb{R}$ is the matrix
-\[
-A = \begin{pmatrix} 1 & x & 1 \\ 3 & 3 & x \\ 0 & 3 & 1 \end{pmatrix}
-\]
-\emph{not} invertible?
-\exinfo{Problem Sheet 14, Multiple Choice Question 1.}
-\exsol{sol:parametric_3x3_invertibility_mc}
-\end{exercise}
-
-% Creator: Opus 5
-\subsection{Solutions to the Exercises}
-\label{sec:solutions_eros_revisited}
-
-\begin{exercisesolution}[Proof of \cref{exc:permutation_matrix_form}]
-\label{sol:permutation_matrix_form}
-Both sides are $n \times n$ matrices, so it suffices to compare entries. Write $M := I_n - E_{ii} - E_{jj} + E_{ij} + E_{ji}$, and recall that the $(k,\ell)$-entry of $E_{pq}$ is $1$ if $(k,\ell) = (p,q)$ and $0$ otherwise, while the $(k,\ell)$-entry of $I_n$ is $\delta_{k\ell}$. Since $i \neq j$, the four matrix units involved sit in four distinct positions, and the entries of $M$ are:
-\begin{itemize}
-    \item $M_{kk} = 1$ for $k \notin \{i, j\}$, from $I_n$ alone;
-    \item $M_{ii} = 1 - 1 = 0$ and $M_{jj} = 1 - 1 = 0$;
-    \item $M_{ij} = 0 + 1 = 1$ and $M_{ji} = 0 + 1 = 1$;
-    \item $M_{k\ell} = 0$ in every other position.
-\end{itemize}
-That is exactly the matrix obtained from $I_n$ by exchanging rows $i$ and $j$: row $i$ of $M$ has its single $1$ in column $j$, row $j$ has its single $1$ in column $i$, and every other row is unchanged. Hence, $M = P_{ij}$.
-\end{exercisesolution}
-
-\begin{exercisesolution}[Proof of \cref{lemma:row_operations_matrix_multiplication} \textbf{(a)}]
-\label{sol:row_operations_matrix_multiplication_a}
-Let $A = (a_{k\ell}) \in \M_{n \times p}(K)$. Using $Q_{ij}(\alpha) = I_n + \alpha E_{ij}$ and distributivity,
-\[
-Q_{ij}(\alpha) \cdot A = (I_n + \alpha E_{ij}) A = A + \alpha \, E_{ij} A.
-\]
-Now $E_{ij} A$ has $(k, \ell)$-entry $\sum_{q} (E_{ij})_{kq} a_{q\ell}$, and $(E_{ij})_{kq}$ vanishes unless $k = i$ and $q = j$. So, $E_{ij}A$ has the $j$-th row of $A$ sitting in its $i$-th row and zeros everywhere else. Adding $\alpha$ times this to $A$ therefore leaves every row of $A$ untouched except the $i$-th, which becomes
-\[
-(\text{row } i \text{ of } A) + \alpha \cdot (\text{row } j \text{ of } A),
-\]
-which is precisely the operation $R_i + \alpha R_j \longrightarrow R_i$. The calculations for $P_{ij}$ and $S_i(\alpha)$ are of the same kind.
-\end{exercisesolution}
-
-\begin{exercisesolution}[Proof of \cref{lemma:elementary_matrix_inverses}]
-\label{sol:elementary_matrix_inverses}
-For Type II, the hint does it: $P_{ij} \cdot P_{ij}$ is, by \cref{lemma:row_operations_matrix_multiplication} \textbf{(b)}, the matrix obtained from $P_{ij}$ by exchanging its rows $i$ and $j$, and exchanging them a second time restores $I_n$. So, $P_{ij}^{-1} = P_{ij}$.
-
-For Type I, apply \cref{lemma:row_operations_matrix_multiplication} \textbf{(a)} twice, or compute directly using $i \neq j$, which gives $E_{ij} E_{ij} = 0$:
-\[
-Q_{ij}(\alpha) \, Q_{ij}(-\alpha) = (I_n + \alpha E_{ij})(I_n - \alpha E_{ij}) = I_n - \alpha E_{ij} + \alpha E_{ij} - \alpha^2 E_{ij}E_{ij} = I_n,
-\]
-and the same computation with $\alpha$ and $-\alpha$ interchanged gives $Q_{ij}(-\alpha) Q_{ij}(\alpha) = I_n$. Hence, $Q_{ij}(\alpha)^{-1} = Q_{ij}(-\alpha)$.
-
-For Type III, $S_i(\alpha) S_i(\alpha^{-1})$ scales the $i$-th row of $S_i(\alpha^{-1})$ by $\alpha$, turning its $(i,i)$-entry $\alpha^{-1}$ into $1$ and leaving the other rows alone, so the product is $I_n$; symmetrically for the other order. This uses $\alpha \neq 0$, which is part of the definition of $S_i(\alpha)$. In every case the inverse is an elementary matrix of the same type.
-\end{exercisesolution}
-
-\begin{exercisesolution}[Proof of \cref{lemma:block_matrix_multiplication}]
-\label{sol:block_matrix_multiplication}
-Write $(C \mid D) \in \M_{n \times 2n}(K)$ for the matrix whose first $n$ columns are those of $C$ and whose last $n$ columns are those of $D$, and call these columns $u_1, \dots, u_{2n}$. By the column-wise description of a product (\cref{sec:matrix_multiplication}), multiplying on the left by $B$ acts on each column separately:
-\[
-B \cdot \begin{pmatrix} | & & | \\ u_1 & \dots & u_{2n} \\ | & & | \end{pmatrix} = \begin{pmatrix} | & & | \\ B u_1 & \dots & B u_{2n} \\ | & & | \end{pmatrix}.
-\]
-The first $n$ columns of $(C \mid D)$ are the columns $c_1, \dots, c_n$ of $C$, and the last $n$ are the columns $d_1, \dots, d_n$ of $D$. So, the first $n$ columns of $B \cdot (C \mid D)$ are $Bc_1, \dots, Bc_n$, that is, the columns of $B \cdot C$, and the last $n$ are $Bd_1, \dots, Bd_n$, the columns of $B \cdot D$. Hence, $B \cdot (C \mid D) = (B \cdot C \mid B \cdot D)$.
-\end{exercisesolution}
+\begin{lookback}
+This was the longest chapter so far, because matrices are connected with everything that we have learned. The product of matrices describes the composition of linear maps. If we change the bases, then the representation matrix is multiplied by invertible matrices, and a clever choice of the bases makes it very simple. The rank tells us how many solutions a system of linear equations has. Finally, the row operations of \cref{ch:linear_systems} are multiplications by elementary matrices, and this gives us an algorithm for the inverse. In the next chapter, we return to vector spaces and construct new ones out of those that we have.
+\end{lookback}
 
 \input{content/17e-matrices_e_elementary_row_operations_revisited-solutions.tex}
-
-\begin{ainote}
-The three types of elementary matrix are introduced under \qt{Notation} and
-carry no number, here as in the notes, so that 17.e.1--17.e.5 keep Prof. Biran's
-own numbering. Four things he marks for the reader to check, the explicit form
-of $P_{ij}$, the calculation behind
-\cref{lemma:row_operations_matrix_multiplication},
-\cref{lemma:elementary_matrix_inverses} and
-\cref{lemma:block_matrix_multiplication}, are exercises with solutions above.
-
-Two letters are in play at once in this section, and they do not compete in
-Prof. Biran's own hand: he writes $R_i$ for rows and reserves $E_{ij}$ for the
-matrix units, in the chapter on linear systems and here alike. Both usages are
-kept as he has them.
-
-Three points deserve care. The elementary matrices are square of size $n$, which
-is what \cref{lemma:row_operations_matrix_multiplication} needs, since it
-multiplies $A \in \M_{n \times p}(K)$ from the left; but
-\cref{rem:column_operations} multiplies the same $A$ from the \emph{right}, and
-$A \cdot Q_{ij}(\alpha)$ only composes for a $p \times p$ factor, so the
-elementary matrices of that remark are those of $\M_{p \times p}(K)$. Next,
-\cref{thm:elementary_matrix_decomposition} asks for $k \ge 1$ factors, and the
-construction produces none at all when $A = I_n$; the harmless
-$T_1 := S_1(1) = I_n$ covers that case. Last, both
-\cref{thm:elementary_matrix_decomposition} and
-\cref{thm:matrix_inversion_algorithm} lean on the equivalence between
-invertibility of $A$ and $\rank(A) = n$. The notes never state it, assembling it
-on the spot each time, so it appears here as
-\cref{aiprop:invertible_iff_full_rank}: numbered on its own counter, and marked
-as not being Prof. Biran's.
-\end{ainote}
-
-

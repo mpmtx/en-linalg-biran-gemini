@@ -1,198 +1,126 @@
 \subsection{Solutions to the Exercises}\label{sec:solutions_linear_maps_and_bases}
 
-% Official Solution (Problem Sheet 11, Multiple Choice Question 2)
-\begin{exercisesolution*}[Solution to \cref{exc:properties_coordinate_maps_mc}]
+\begin{exercisesolution}[Solution to \cref{exc:properties_coordinate_maps_mc}]
 \label{sol:properties_coordinate_maps_mc}
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item \textbf{Statement (a) is TRUE:}
-    By \cref{prop:coordinate_map_isomorphism}, for any choice of basis $\mathcal{B}$, the coordinate assignment map $\Phi_{\mathcal{B}} \colon V \to \mathbb{R}^n, v \mapsto [v]_{\mathcal{B}}$ is an isomorphism of vector spaces, and hence is linear.
+    \item This is true. The coordinate map $\Phi_{\mathcal{B}}$ is an isomorphism by \cref{prop:coordinate_map_isomorphism}, so in particular, it is linear.
 
-    \item \textbf{Statement (b) is FALSE:}
-    Consider the projection onto the $x$-axis $f \colon \mathbb{R}^2 \to \mathbb{R}^2$ given by $f(x, y) = (x, 0)$.
-    Then $\ker(f) = \{(0, y) \mid y \in \mathbb{R}\} = \Sp(e_2)$ and $\Img(f) = \{(x, 0) \mid x \in \mathbb{R}\} = \Sp(e_1)$.
-    The intersection $\ker(f) \cap \Img(f) = \{(0, 0)\}$ contains no non-zero vectors.
+    \item This is false. Let $f \colon \mathbb{R}^2 \to \mathbb{R}^2$ be the projection with $f(x, y) := (x, 0)$. Its kernel is $\Sp(e_2)$ and its image is $\Sp(e_1)$, and these two lines meet only in $0$.
 
-    \item \textbf{Statement (c) is TRUE:}
-    For a linear endomorphism $f \colon \mathbb{R}^n \to \mathbb{R}^n$ between finite-di\-men\-sional spaces of the same dimension, having $\ker(f) = \{0\}$ is equivalent to injectivity, which by \cref{cor:equal_dim_iso} \textbf{(c)} is equivalent to bijectivity (invertibility).
+    \item This is true. If $\ker(f) = \{0\}$, then $f$ is injective. The domain and the codomain have the same dimension, so $f$ is bijective by \cref{cor:equal_dim_iso} \textbf{(c)}. \qedhere
 \end{enumerate}
-Thus, statements \textbf{(a)} and \textbf{(c)} are true, while statement \textbf{(b)} is false.
-\end{exercisesolution*}
+\end{exercisesolution}
 
-% Official Solution (Problem Sheet 11, Multiple Choice Question 1)
-\begin{exercisesolution*}[Solution to \cref{exc:geometric_interpretation_matrix_mc}]
+\begin{exercisesolution}[Solution to \cref{exc:geometric_interpretation_matrix_mc}]
 \label{sol:geometric_interpretation_matrix_mc}
-We are given $M = [f]_{\mathcal{B}}^{\mathcal{A}} = \left(\begin{smallmatrix} 0 & -1 \\ 1 & 0 \end{smallmatrix}\right)$. By definition, the $j$-th column of $M$ contains the coordinate vector with respect to $\mathcal{B}$ of the image of the $j$-th vector of $\mathcal{A}$.
-
-\begin{enumerate}[label=\textbf{(\alph*)}]
-    \item \textbf{TRUE:} When $\mathcal{A} = \mathcal{B} = (e_1, e_2)$, $f(e_1) = 0 e_1 + 1 e_2 = e_2$ and $f(e_2) = -1 e_1 + 0 e_2 = -e_1$. In matrix coordinates, $f(x, y) = (-y, x)$, which is counterclockwise rotation by $\pi/2$.
-    \item \textbf{TRUE:} Let $\mathcal{A} = (e_1, e_2)$ and $\mathcal{B} = (b_1, b_2) = (e_2, -e_1)$.
-    Then $[f(e_1)]_{\mathcal{B}} = \left(\begin{smallmatrix} 0 \\ 1 \end{smallmatrix}\right) \implies f(e_1) = b_2 = -e_1$, and $[f(e_2)]_{\mathcal{B}} = \left(\begin{smallmatrix} -1 \\ 0 \end{smallmatrix}\right) \implies f(e_2) = -b_1 = -e_2$.
-    Hence $f(v) = -v$ for all $v \in \mathbb{R}^2$, which is point reflection across the origin.
-    \item \textbf{TRUE:} If $\mathcal{A} = (e_1, e_2)$ and $f = \id$, then $[e_1]_{\mathcal{B}} = \left(\begin{smallmatrix} 0 \\ 1 \end{smallmatrix}\right) \implies b_2 = e_1$ and $[e_2]_{\mathcal{B}} = \left(\begin{smallmatrix} -1 \\ 0 \end{smallmatrix}\right) \implies -b_1 = e_2 \implies b_1 = -e_2$.
-    Thus $\mathcal{B} = (b_1, b_2) = (-e_2, e_1)$.
-    \item \textbf{TRUE:} Let $\mathcal{B} = (e_1, e_2)$ and let $f$ be reflection across the $y$-axis ($f(x, y) = (-x, y)$).
-    For $\mathcal{A} = (a_1, a_2)$, $[f(a_1)]_{\mathcal{B}} = \left(\begin{smallmatrix} 0 \\ 1 \end{smallmatrix}\right) = e_2 \implies f(a_1) = e_2 \implies a_1 = f^{-1}(e_2) = e_2$.
-    $[f(a_2)]_{\mathcal{B}} = \left(\begin{smallmatrix} -1 \\ 0 \end{smallmatrix}\right) = -e_1 \implies f(a_2) = -e_1 \implies a_2 = f^{-1}(-e_1) = e_1$.
-    Thus $\mathcal{A} = (e_2, e_1)$.
-\end{enumerate}
+Let $\mathcal{A} = (a_1, a_2)$ and $\mathcal{B} = (b_1, b_2)$. By \cref{prop:columns_of_representation_matrix}, the two columns of the matrix say that
+\[
+f(a_1) = 0 \cdot b_1 + 1 \cdot b_2 = b_2 \qquad \text{and} \qquad f(a_2) = (-1) \cdot b_1 + 0 \cdot b_2 = -b_1.
+\]
 All four statements are true.
-\end{exercisesolution*}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item We have $f(e_1) = e_2$ and $f(e_2) = -e_1$. The counterclockwise rotation by $\frac{\pi}{2}$ has the same values at $e_1$ and $e_2$, so it is equal to $f$.
+    \item We have $f(e_1) = b_2 = -e_1$ and $f(e_2) = -b_1 = -e_2$. Hence, $f(v) = -v$ for all $v \in \mathbb{R}^2$.
+    \item Since $f$ is the identity map, we have $e_1 = f(e_1) = b_2$ and $e_2 = f(e_2) = -b_1$. Hence, $\mathcal{B} = (-e_2, e_1)$.
+    \item We have $f(x, y) = (-x, y)$. The conditions are $f(a_1) = e_2$ and $f(a_2) = -e_1$. The map $f$ is bijective, and we have $f(e_2) = e_2$ and $f(e_1) = -e_1$. Hence, $a_1 = e_2$ and $a_2 = e_1$. \qedhere
+\end{enumerate}
+\end{exercisesolution}
 
-% Official Solution (Problem Sheet 13, Single Choice Question 2)
 \begin{exercisesolution*}[Solution to \cref{exc:complex_multiplication_real_linear_map_sc}]
 \label{sol:complex_multiplication_real_linear_map_sc}
-Consider the linear map $T \colon \mathbb{C} \to \mathbb{C}$ given by $T(z) = iz$.
-Using the ordered basis $\mathcal{B} = (1, i)$:
-\begin{align*}
-T(1) &= i \cdot 1 = 0 \cdot 1 + 1 \cdot i \implies [T(1)]_{\mathcal{B}} = \begin{pmatrix} 0 \\ 1 \end{pmatrix}, \\
-T(i) &= i \cdot i = -1 = -1 \cdot 1 + 0 \cdot i \implies [T(i)]_{\mathcal{B}} = \begin{pmatrix} -1 \\ 0 \end{pmatrix}.
-\end{align*}
-Forming the matrix whose columns are these coordinate vectors:
+The columns of the matrix contain the coordinates of the images of $1$ and $i$ with respect to $(1, i)$. Hence, we are looking for the linear map $f$ with
 \[
-[T]_{\mathcal{B}}^{\mathcal{B}} = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}.
+f(1) = 0 \cdot 1 + 1 \cdot i = i \qquad \text{and} \qquad f(i) = (-1) \cdot 1 + 0 \cdot i = -1.
 \]
-Therefore, the correct choice is \textbf{(d): $z \mapsto iz$}.
+The map $z \mapsto iz$ has these values, because $i \cdot 1 = i$ and $i \cdot i = -1$. The other three maps send $1$ to $1$, $1$ and $0$, respectively. Therefore, \textbf{(d)} is correct. If we draw the complex numbers as points of the plane, then the multiplication by $i$ is the rotation by $\frac{\pi}{2}$ from \cref{exc:geometric_interpretation_matrix_mc} \textbf{(a)}.
 \end{exercisesolution*}
 
-% Official Solution (Problem Sheet 11, Exercise 2)
 \begin{exercisesolution}[Solution to \cref{exc:polynomial_differential_operator_matrix}]
 \label{sol:polynomial_differential_operator_matrix}
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item \textbf{Linearity:}
-    Let $p, q \in \mathbb{R}[X]_n$ and $\alpha, \beta \in \mathbb{R}$. Using the linearity of the standard derivative operators:
-    \begin{align*}
-    F(\alpha p + \beta q) &= (\alpha p + \beta q)'' + (\alpha p + \beta q)' \\
-    &= (\alpha p'' + \beta q'') + (\alpha p' + \beta q') \\
-    &= \alpha (p'' + p') + \beta (q'' + q') = \alpha F(p) + \beta F(q).
-    \end{align*}
-    Thus $F$ is a linear operator.
-
-    \item \textbf{Representation Matrix $[F]_{\mathcal{B}}^{\mathcal{B}}$:}
-    Let $\mathcal{B} = (1, X, X^2, \dots, X^n)$. Evaluate $F$ on each basis element $X^k$ ($0 \le k \le n$):
-    \begin{itemize}
-        \item For $k = 0$: $F(1) = 1'' + 1' = 0 + 0 = 0$.
-        \item For $k = 1$: $F(X) = X'' + X' = 0 + 1 = 1$.
-        \item For $k \ge 2$: $F(X^k) = (X^k)'' + (X^k)' = k(k-1)X^{k-2} + kX^{k-1}$.
-    \end{itemize}
-    The $k$-th column (indexed from $0$ to $n$) of $[F]_{\mathcal{B}}^{\mathcal{B}} \in \M_{(n+1) \times (n+1)}(\mathbb{R})$ is therefore:
+    \item The derivative is linear, and so is the second derivative, as a composition of two linear maps. Hence, for all $p, q \in \mathbb{R}[x]_n$ and $\alpha, \beta \in \mathbb{R}$, we have
     \[
-    [F]_{\mathcal{B}}^{\mathcal{B}} =
-    \begin{pmatrix}
-    0 & 1 & 2 & 0 & 0 & \dots & 0 \\
-    0 & 0 & 2 & 6 & 0 & \dots & 0 \\
-    0 & 0 & 0 & 3 & 12 & \dots & 0 \\
-    0 & 0 & 0 & 0 & 4 & \dots & 0 \\
-    \vdots & \vdots & \vdots & \vdots & \vdots & \ddots & n(n-1) \\
-    0 & 0 & 0 & 0 & 0 & \dots & n \\
-    0 & 0 & 0 & 0 & 0 & \dots & 0
-    \end{pmatrix}.
+    F(\alpha p + \beta q) = (\alpha p'' + \beta q'') + (\alpha p' + \beta q') = \alpha (p'' + p') + \beta (q'' + q') = \alpha F(p) + \beta F(q).
     \]
-    Explicitly, the entry in row $i$ and column $j$ (where $0 \le i, j \le n$) is given by:
+
+    \item We compute the images of the vectors of $\mathcal{B}$. We have $F(1) = 0$ and $F(x) = 1$, and for $2 \le k \le n$,
     \[
-    A_{ij} = \begin{cases}
-    j & \text{if } i = j - 1, \\
-    j(j-1) & \text{if } i = j - 2, \\
-    0 & \text{otherwise.}
-    \end{cases}
+    F(x^k) = k(k-1) x^{k-2} + k x^{k-1}.
+    \]
+    The coefficients of $F(x^k)$ form the column that belongs to $x^k$. Therefore,
+    \[
+    [F]_{\mathcal{B}}^{\mathcal{B}} = \begin{pmatrix}
+    0 & 1 & 2 & & & \\
+     & 0 & 2 & 6 & & \\
+     & & \ddots & \ddots & \ddots & \\
+     & & & 0 & n-1 & n(n-1) \\
+     & & & & 0 & n \\
+     & & & & & 0
+    \end{pmatrix},
+    \]
+    where all entries that are not shown are $0$. For $n = 4$, for example, we obtain
+    \[
+    [F]_{\mathcal{B}}^{\mathcal{B}} = \begin{pmatrix} 0 & 1 & 2 & 0 & 0 \\ 0 & 0 & 2 & 6 & 0 \\ 0 & 0 & 0 & 3 & 12 \\ 0 & 0 & 0 & 0 & 4 \\ 0 & 0 & 0 & 0 & 0 \end{pmatrix}. \qedhere
     \]
 \end{enumerate}
 \end{exercisesolution}
 
-% Official Solution (Problem Sheet 11, Exercise 7)
 \begin{exercisesolution*}[Solution to \cref{exc:differentiation_customized_bases}]
 \label{sol:differentiation_customized_bases}
-Let $\mathcal{C} = (1, x, x^2)$ be the standard monomial basis of $\mathbb{R}[x]_2$.
-We seek a basis $\mathcal{B} = (b_0, b_1, b_2, b_3)$ of $\mathbb{R}[x]_3$ such that $[D(b_j)]_{\mathcal{C}}$ matches column $j$ of the given matrix:
+We choose $\mathcal{C} := (1, x, x^2)$ and look for a basis $\mathcal{B} = (b_1, b_2, b_3, b_4)$. The columns of the matrix say which derivatives the vectors of $\mathcal{B}$ must have:
 \[
-[D]_{\mathcal{C}}^{\mathcal{B}} =
-\begin{pmatrix}
-0 & 1 & -1 & -1 \\
-0 & 0 & 2 & -1 \\
-0 & 0 & 0 & 3
-\end{pmatrix}.
+b_1' = 0, \qquad b_2' = 1, \qquad b_3' = -1 + 2x, \qquad b_4' = -1 - x + 3x^2.
 \]
-Translating each column into a polynomial condition $b'_j(x) = D(b_j)(x)$:
-\begin{itemize}
-    \item \textbf{Column 0:} $b'_0(x) = 0 \implies b_0(x) = 1$.
-    \item \textbf{Column 1:} $b'_1(x) = 1 \cdot 1 + 0 \cdot x + 0 \cdot x^2 = 1 \implies b_1(x) = x$.
-    \item \textbf{Column 2:} $b'_2(x) = -1 \cdot 1 + 2 \cdot x + 0 \cdot x^2 = 2x - 1 \implies b_2(x) = x^2 - x$.
-    \item \textbf{Column 3:} $b'_3(x) = -1 \cdot 1 - 1 \cdot x + 3 \cdot x^2 = 3x^2 - x - 1 \implies b_3(x) = x^3 - \frac{1}{2}x^2 - x$.
-\end{itemize}
-Since $\deg(b_j) = j$ for each $j \in \{0, 1, 2, 3\}$, the polynomials $(b_0, b_1, b_2, b_3)$ have strictly increasing degrees, hence form a basis $\mathcal{B}$ of $\mathbb{R}[x]_3$.
-Thus, an explicit choice of bases is:
+For each condition, we choose one polynomial:
 \[
-\mathcal{B} = \left(1, \; x, \; x^2 - x, \; x^3 - \frac{1}{2}x^2 - x\right), \qquad \mathcal{C} = (1, \; x, \; x^2).
+\mathcal{B} := \left( 1, \; x, \; x^2 - x, \; x^3 - \tfrac{1}{2} x^2 - x \right).
 \]
+It remains to check that $\mathcal{B}$ is a basis of $\mathbb{R}[x]_3$. Let $\alpha_1 b_1 + \alpha_2 b_2 + \alpha_3 b_3 + \alpha_4 b_4 = 0$. The power $x^3$ occurs only in $b_4$, so $\alpha_4 = 0$. Among the remaining polynomials, $x^2$ occurs only in $b_3$, so $\alpha_3 = 0$. In the same way, we obtain $\alpha_2 = 0$ and $\alpha_1 = 0$. Thus, $\mathcal{B}$ consists of four linearly independent vectors in a space of dimension $4$, and it is a basis by \cref{thm:basis_equivalent_characterizations}. Another choice of $b_1, \dots, b_4$ is possible as well, since we may add constants to $b_2$, $b_3$ and $b_4$ and replace $b_1$ by any other constant that is not $0$.
 \end{exercisesolution*}
 
-% Official Solution (Problem Sheet 11, Exercise 5)
 \begin{exercisesolution}[Solution to \cref{exc:change_of_bases_composition}]
 \label{sol:change_of_bases_composition}
+Let $\mathcal{A} = (a_1, a_2, a_3, a_4)$ and $\mathcal{C} = (c_1, c_2, c_3)$.
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item \textbf{Basis Verification:}
-    \inlinemetanote{Uses later theory. Both checks use determinants: their behaviour under row operations, the Laplace expansion, and \qt{a square matrix is invertible, so its columns form a basis, if and only if its determinant is non-zero} are \cref{thm:row_operations,cor:cofactor_expansion,thm:inverse_adjoint} in ch.~20. The official solution reaches the same conclusion by Gaussian elimination.}
-    \begin{itemize}
-        \item For $\mathcal{A} \subseteq \mathbb{R}^4$: Form the matrix with columns $a_1, a_2, a_3, a_4$:
-        \begin{align*}
-        \det \begin{pmatrix} 1 & 1 & 1 & 2 \\ 0 & 4 & 1 & 0 \\ 1 & 2 & 1 & 3 \\ 0 & 2 & 1 & 0 \end{pmatrix}
-        &= \det \begin{pmatrix} 1 & 1 & 1 & 2 \\ 0 & 2 & 0 & 0 \\ 1 & 2 & 1 & 3 \\ 0 & 2 & 1 & 0 \end{pmatrix} \quad (R_2 - R_4 \to R_2) \\
-        &= 2 \cdot (-1)^{2+2} \det \begin{pmatrix} 1 & 1 & 2 \\ 1 & 1 & 3 \\ 0 & 1 & 0 \end{pmatrix} \\
-        &= 2 \cdot (-1) \cdot (3 - 2) = -2 \ne 0.
-        \end{align*}
-        Since $\det \ne 0$, $\mathcal{A}$ is a basis of $\mathbb{R}^4$.
-        \item For $\mathcal{C} \subseteq \mathbb{R}^3$:
-        \[
-        \det \begin{pmatrix} 1 & 2 & 1 \\ 3 & 0 & 1 \\ 4 & 1 & 2 \end{pmatrix}
-        = 1(0 - 1) - 2(6 - 4) + 1(3 - 0) = -1 - 4 + 3 = -2 \ne 0.
-        \]
-        Thus $\mathcal{C}$ is a basis of $\mathbb{R}^3$.
-    \end{itemize}
+    \item By \cref{thm:basis_equivalent_characterizations}, it is enough to show that the vectors are linearly independent, because there are four vectors in $\mathbb{R}^4$ and three vectors in $\mathbb{R}^3$. The equation $x_1 a_1 + x_2 a_2 + x_3 a_3 + x_4 a_4 = 0$ is the system
+    \[
+    \begin{linsys}{4}
+    x_1 &+& x_2 &+& x_3 &+& 2x_4 &=& 0 \\
+     & & 4x_2 &+& x_3 & & &=& 0 \\
+    x_1 &+& 2x_2 &+& x_3 &+& 3x_4 &=& 0 \\
+     & & 2x_2 &+& x_3 & & &=& 0\rlap{.}
+    \end{linsys}
+    \]
+    We subtract the fourth equation from the second one and obtain $2x_2 = 0$. Hence, $x_2 = 0$ and $x_3 = 0$. Now, the first and the third equation are $x_1 + 2x_4 = 0$ and $x_1 + 3x_4 = 0$. Their difference gives $x_4 = 0$, and then $x_1 = 0$. Thus, $\mathcal{A}$ is a basis of $\mathbb{R}^4$.
 
-    \item \textbf{Formula for $g \circ f$:}
-    \begin{align*}
-    (g \circ f)\begin{pmatrix} x_1 \\ x_2 \\ x_3 \\ x_4 \end{pmatrix}
-    &= g\begin{pmatrix} x_1 + 2x_2 + x_3 \\ x_1 - x_4 \end{pmatrix} \\
-    &= \begin{pmatrix} (x_1 + 2x_2 + x_3) + (x_1 - x_4) \\ (x_1 + 2x_2 + x_3) - (x_1 - x_4) \\ 3(x_1 + 2x_2 + x_3) \end{pmatrix}
-    = \begin{pmatrix} 2x_1 + 2x_2 + x_3 - x_4 \\ 2x_2 + x_3 + x_4 \\ 3x_1 + 6x_2 + 3x_3 \end{pmatrix}.
-    \end{align*}
+    For $\mathcal{C}$, we solve $\alpha c_1 + \beta c_2 + \gamma c_3 = y$ at once for an arbitrary vector $y = (y_1, y_2, y_3)$, because we need this in \textbf{(c)}. The equations are
+    \[
+    \alpha + 2\beta + \gamma = y_1, \qquad 3\alpha + \gamma = y_2, \qquad 4\alpha + \beta + 2\gamma = y_3.
+    \]
+    The second one gives $\gamma = y_2 - 3\alpha$. We insert this into the first one and obtain $\beta = \alpha + \frac{1}{2}(y_1 - y_2)$. We insert both into the third one, and it becomes $-\alpha + \frac{1}{2}(y_1 + 3y_2) = y_3$. Hence, there is exactly one solution:
+    \[
+    \alpha = \tfrac{1}{2}(y_1 + 3y_2) - y_3, \qquad \beta = \alpha + \tfrac{1}{2}(y_1 - y_2), \qquad \gamma = y_2 - 3\alpha.
+    \]
+    For $y = 0$, this solution is $\alpha = \beta = \gamma = 0$. Therefore, $c_1, c_2, c_3$ are linearly independent, and $\mathcal{C}$ is a basis of $\mathbb{R}^3$.
 
-    \item \textbf{Representation Matrices:}
-    \begin{enumerate}[label=\textbf{(\roman*)}]
-        \item Since $\mathcal{B} = (e_1, e_2)$ is the standard basis of $\mathbb{R}^2$:
-        \begin{align*}
-        f(a_1) &= \begin{pmatrix} 2 \\ 1 \end{pmatrix}, \quad f(a_2) = \begin{pmatrix} 11 \\ -1 \end{pmatrix}, \quad f(a_3) = \begin{pmatrix} 4 \\ 0 \end{pmatrix}, \quad f(a_4) = \begin{pmatrix} 5 \\ 2 \end{pmatrix} \\
-        &\implies [f]_{\mathcal{B}}^{\mathcal{A}} = \begin{pmatrix} 2 & 11 & 4 & 5 \\ 1 & -1 & 0 & 2 \end{pmatrix}.
-        \end{align*}
+    \item For all $x_1, x_2, x_3, x_4 \in \mathbb{R}$, we have
+    \[
+    (g \circ f) \begin{pmatrix} x_1 \\ x_2 \\ x_3 \\ x_4 \end{pmatrix} = g\begin{pmatrix} x_1 + 2x_2 + x_3 \\ x_1 - x_4 \end{pmatrix} = \begin{pmatrix} 2x_1 + 2x_2 + x_3 - x_4 \\ 2x_2 + x_3 + x_4 \\ 3x_1 + 6x_2 + 3x_3 \end{pmatrix}.
+    \]
 
-        \item For $[g]_{\mathcal{C}}^{\mathcal{B}}$: Compute
-        \[
-        g(e_1) = \begin{pmatrix} 1 \\ 1 \\ 3 \end{pmatrix} \qquad \text{and} \qquad g(e_2) = \begin{pmatrix} 1 \\ -1 \\ 0 \end{pmatrix}.
-        \]
-        Solving
-        \[
-        \begin{pmatrix} 1 & 2 & 1 \\ 3 & 0 & 1 \\ 4 & 1 & 2 \end{pmatrix} [\alpha]_{\mathcal{C}} = g(e_i)
-        \]
-        yields:
-        \[
-        [g(e_1)]_{\mathcal{C}} = \begin{pmatrix} -1 \\ -1 \\ 4 \end{pmatrix}, \qquad [g(e_2)]_{\mathcal{C}} = \begin{pmatrix} -1 \\ 0 \\ 2 \end{pmatrix}
-        \implies [g]_{\mathcal{C}}^{\mathcal{B}} = \begin{pmatrix} -1 & -1 \\ -1 & 0 \\ 4 & 2 \end{pmatrix}.
-        \]
+    \item The images of the vectors of $\mathcal{A}$ under $f$ are $(2, 1)$, $(11, -1)$, $(4, 0)$ and $(5, 2)$. Since $\mathcal{B}$ is the standard basis, these vectors are the columns of the first matrix. For the second matrix, we need the coordinates of $g(e_1) = (1, 1, 3)$ and $g(e_2) = (1, -1, 0)$ with respect to $\mathcal{C}$. The formulas from \textbf{(a)} give $(\alpha, \beta, \gamma) = (-1, -1, 4)$ for $g(e_1)$ and $(\alpha, \beta, \gamma) = (-1, 0, 2)$ for $g(e_2)$. Hence,
+    \[
+    [f]_{\mathcal{B}}^{\mathcal{A}} = \begin{pmatrix} 2 & 11 & 4 & 5 \\ 1 & -1 & 0 & 2 \end{pmatrix} \qquad \text{and} \qquad [g]_{\mathcal{C}}^{\mathcal{B}} = \begin{pmatrix} -1 & -1 \\ -1 & 0 \\ 4 & 2 \end{pmatrix}.
+    \]
 
-        \item Multiplying the matrices:
-        \begin{align*}
-        [g \circ f]_{\mathcal{C}}^{\mathcal{A}} &= [g]_{\mathcal{C}}^{\mathcal{B}} [f]_{\mathcal{B}}^{\mathcal{A}}
-        = \begin{pmatrix} -1 & -1 \\ -1 & 0 \\ 4 & 2 \end{pmatrix} \begin{pmatrix} 2 & 11 & 4 & 5 \\ 1 & -1 & 0 & 2 \end{pmatrix} \\
-        &= \begin{pmatrix}
-        -3 & -10 & -4 & -7 \\
-        -2 & -11 & -4 & -5 \\
-        10 & 42 & 16 & 24
-        \end{pmatrix}.
-        \end{align*}
-        Direct evaluation confirms
-        \[
-        (g \circ f)(a_1) = \begin{pmatrix} 3 \\ 1 \\ 6 \end{pmatrix} = -3 c_1 - 2 c_2 + 10 c_3,
-        \]
-        matching the first column.
-    \end{enumerate}
+    \item We multiply $[g]_{\mathcal{C}}^{\mathcal{B}}$ by the columns of $[f]_{\mathcal{B}}^{\mathcal{A}}$. The first column is
+    \[
+    \begin{pmatrix} -1 & -1 \\ -1 & 0 \\ 4 & 2 \end{pmatrix} \cdot \begin{pmatrix} 2 \\ 1 \end{pmatrix} = \begin{pmatrix} -3 \\ -2 \\ 10 \end{pmatrix},
+    \]
+    and with the other three columns, we obtain
+    \[
+    [g \circ f]_{\mathcal{C}}^{\mathcal{A}} = \begin{pmatrix} -3 & -10 & -4 & -7 \\ -2 & -11 & -4 & -5 \\ 10 & 42 & 16 & 24 \end{pmatrix}.
+    \]
+    To check the first column, we compute $(g \circ f)(a_1) = (3, 1, 6)$ with the formula from \textbf{(b)}. This is equal to $-3 c_1 - 2 c_2 + 10 c_3 = (-3, -9, -12) + (-4, 0, -2) + (10, 10, 20)$. \qedhere
 \end{enumerate}
 \end{exercisesolution}

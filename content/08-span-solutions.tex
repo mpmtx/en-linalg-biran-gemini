@@ -7,7 +7,7 @@ All four statements are true.
     \item The set is the span of $v$, and a span is a linear subspace.
     \item If $\Sp(W) = W$, then $W$ is a linear subspace, because every span is one. Conversely, let $W$ be a linear subspace. We always have $W \subseteq \Sp(W)$. Moreover, $W$ is a linear subspace that contains $W$, so $\Sp(W) \subseteq W$ by \cref{lem:span_is_smallest}.
     \item An element of $\Sp(S_1 \cup S_2)$ is a linear combination of elements of $S_1$ and elements of $S_2$. We collect the summands with vectors from $S_1$ and the remaining summands. This gives a sum of an element of $\Sp(S_1)$ and an element of $\Sp(S_2)$. Conversely, $\Sp(S_1 \cup S_2)$ is a linear subspace that contains $S_1$ and $S_2$. By \cref{lem:span_is_smallest}, it contains $\Sp(S_1)$ and $\Sp(S_2)$, and therefore also all sums of their elements.
-    \item The linear subspace $\Sp(S_1)$ contains $S_1 \cap S_2$, so $\Sp(S_1 \cap S_2) \subseteq \Sp(S_1)$ by \cref{lem:span_is_smallest}. In the same way, $\Sp(S_1 \cap S_2) \subseteq \Sp(S_2)$.
+    \item The linear subspace $\Sp(S_1)$ contains $S_1 \cap S_2$, so $\Sp(S_1 \cap S_2) \subseteq \Sp(S_1)$ by \cref{lem:span_is_smallest}. In the same way, $\Sp(S_1 \cap S_2) \subseteq \Sp(S_2)$. \qedhere
 \end{enumerate}
 \end{exercisesolution}
 
@@ -87,6 +87,6 @@ Conversely, let $w = \alpha \cdot v$ with $\alpha \ne 0$. Then $w \in \Sp(v)$, s
     e_2 = \frac{1}{c} \cdot (0, c) \qquad \text{and} \qquad e_1 = \frac{1}{v_1} \cdot (v - v_2 \cdot e_2).
     \]
 
-    \item Let $U \subseteq \mathbb{R}^2$ be a linear subspace with $U \ne \{(0, 0)\}$. Then $U$ contains a vector $v \ne 0$, and $\Sp(v) \subseteq U$. If $U = \Sp(v)$, then $U$ is a line through the origin. Otherwise, there is a vector $w \in U$ that is not a multiple of $v$. By \textbf{(a)}, we have $\mathbb{R}^2 = \Sp(v, w) \subseteq U$, so $U = \mathbb{R}^2$.
+    \item Let $U \subseteq \mathbb{R}^2$ be a linear subspace with $U \ne \{(0, 0)\}$. Then $U$ contains a vector $v \ne 0$, and $\Sp(v) \subseteq U$. If $U = \Sp(v)$, then $U$ is a line through the origin. Otherwise, there is a vector $w \in U$ that is not a multiple of $v$. By \textbf{(a)}, we have $\mathbb{R}^2 = \Sp(v, w) \subseteq U$, so $U = \mathbb{R}^2$. \qedhere
 \end{enumerate}
 \end{exercisesolution}

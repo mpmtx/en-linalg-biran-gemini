@@ -1,42 +1,53 @@
 \renewcommand{\thetheorem}{14.\arabic{theorem}}
 \setcounter{theorem}{0}
-\setcounter{chapter}{13} % Sets chapter counter so the current chapter is 14
+\setcounter{chapter}{13}
 
-% ---------------------------------------------------------------------------
-% Provenance of the prose in this file.
-%   % Extractor: <model>   the block below was transcribed from Prof. Biran's
-%                          handwritten notes by that model
-%   % Creator:   <model>   the block below was written by that model and has no
-%                          counterpart in the notes
-% A tag holds until the next tag.
-% ---------------------------------------------------------------------------
+\chapter{Sums of Subspaces}\label{ch:sums}
 
-\chapter{Sums of Vector Spaces}\label{ch:sums}
+The union of two linear subspaces is usually not a linear subspace. For example, the sum of a non-zero vector on the $x$-axis and a non-zero vector on the $y$-axis lies on neither of the two axes. In this chapter, we replace the union by the smallest linear subspace that contains both subspaces, their \emph{sum}. The sum of two different lines through the origin is the plane that contains them.
 
-% Extractor: Gemini 3.1 Pro
+How large is the sum? Two different planes through the origin in $\mathbb{R}^3$ intersect in a line, and their sum is the whole space. The dimensions satisfy $3 = 2 + 2 - 1$. We will prove a formula that explains this. After that, we study the most important case, in which the intersection of the two subspaces is $\{0\}$. In this case, every vector of the sum splits into two parts in exactly one way. Many arguments in this book begin by splitting a vector space in this manner.
+
+Throughout this chapter, $V$ is a vector space over a field $K$.
+
+\subsection{The Sum of Two Subspaces}
+
 % def:14.1
 \begin{definition}[Sum of Subspaces]
 \label{def:sum_of_subspaces}
-Let $V$ be a vector space over $K$, and let $U, W \subseteq V$ be linear subspaces. We define the \newterm{sum} of $U$ and $W$, denoted by $U + W$, as the set:
+Let $U, W \subseteq V$ be linear subspaces. The \newterm[sum of subspaces]{sum} of $U$ and $W$ is the set
 \[
-U + W := \{u + w \mid u \in U, w \in W\}.
+U + W := \{u + w \mid u \in U, \, w \in W\}.
 \]
-In a similar way, we can define sums of more than two subspaces. If $U_1, \dots, U_r \subseteq V$ are subspaces, we define their total sum as:
+In the same way, the sum of linear subspaces $U_1, \dots, U_r \subseteq V$ is
 \[
-U_1 + \dots + U_r := \{u_1 + \dots + u_r \mid u_1 \in U_1, \dots, u_r \in U_r\}.
+U_1 + \dots + U_r := \{u_1 + \dots + u_r \mid u_1 \in U_1, \, \dots, \, u_r \in U_r\}.
 \]
 \end{definition}
+
+\begin{example}[Two Coordinate Planes]
+\label{ex:sum_of_two_planes}
+Consider the two planes
+\[
+U := \{(x, y, 0) \mid x, y \in \mathbb{R}\} \qquad \text{and} \qquad W := \{(0, y, z) \mid y, z \in \mathbb{R}\}
+\]
+in $\mathbb{R}^3$. Their sum is $U + W = \mathbb{R}^3$, because every vector $(x, y, z)$ is equal to $(x, y, 0) + (0, 0, z)$. There are other ways to write it as such a sum, for example $(x, 0, 0) + (0, y, z)$. The reason is that the intersection $U \cap W$, the $y$-axis, contains more than the zero vector.
+\end{example}
 
 % prop:14.2
 \begin{proposition}[Properties of Sums]
 \label{prop:properties_of_sums}
-Let $U, W \subseteq V$ be subspaces. Then, the following properties hold:
+Let $U, W \subseteq V$ be linear subspaces.
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item $U + W = \Sp(U \cup W)$. In particular, $U + W \subseteq V$ is a subspace, and $U$ and $W$ are themselves subspaces of $U + W$.
-    \item If $U$ and $W$ are finite-di\-men\-sional, then so is $U + W$. Moreover, one can systematically find a basis for $U + W$ by following these sequential steps: first, choose a basis $(v_1, \dots, v_k)$ for $U \cap W$ (where $k = \dim(U \cap W)$). Second, extend this to a basis $(v_1, \dots, v_k, u_1, \dots, u_{\ell-k})$ for $U$ (where $\ell = \dim U$). Third, extend the initial intersection basis to a basis $(v_1, \dots, v_k, w_1, \dots, w_{m-k})$ for $W$ (where $m = \dim W$). Finally, the combined elements 
-    \[(v_1, \dots, v_k, u_1, \dots, u_{\ell-k}, w_1, \dots, w_{m-k})\] 
-    form a basis for $U + W$.
-    \item \label{item:dimension_formula_sums} If $U$ and $W$ are finite-di\-men\-sional, the dimensions satisfy the \newterm{dimension formula}
+    \item We have $U + W = \Sp(U \cup W)$. In particular, $U + W$ is a linear subspace of $V$ that contains $U$ and $W$.
+
+    \item Suppose that $U$ and $W$ are finite-di\-men\-sional. Let $v_1, \dots, v_k$ be a basis of $U \cap W$. We extend it to a basis $v_1, \dots, v_k, u_1, \dots, u_p$ of $U$ and to a basis $v_1, \dots, v_k, w_1, \dots, w_q$ of $W$. Then
+    \[
+    v_1, \dots, v_k, \; u_1, \dots, u_p, \; w_1, \dots, w_q
+    \]
+    is a basis of $U + W$.
+
+    \item If $U$ and $W$ are finite-di\-men\-sional, then $U + W$ is finite-di\-men\-sional, and we have the \newterm[dimension formula!for sums]{dimension formula}
     \[
     \dim(U + W) = \dim U + \dim W - \dim(U \cap W).
     \]
@@ -44,277 +55,188 @@ Let $U, W \subseteq V$ be subspaces. Then, the following properties hold:
 \end{proposition}
 
 \begin{proof}
-% Extractor: Opus 5
-\textbf{(a)} Clearly $U + W \subseteq \Sp(U \cup W)$, by the characterisation of $\Sp(U \cup W)$ as the set of all linear combinations of elements from $U \cup W$ (\cref{lem:span_is_linear_combinations}, applicable since $U \cup W$ contains $0_V$ and is in particular non-empty). But we also have $\Sp(U \cup W) \subseteq U + W$. Indeed, if $v \in \Sp(U \cup W)$, then
-\[
-v = \underbrace{\sum_{i=1}^{s} a_i u_i}_{\in U} + \underbrace{\sum_{j=1}^{r} b_j w_j}_{\in W},
-\]
-with $a_i, b_j \in K$, $u_i \in U$ and $w_j \in W$, which implies that $v \in U + W$. This proves $\Sp(U \cup W) \subseteq U + W$. Putting all together, we have $U + W = \Sp(U \cup W)$. The rest of the statements in \textbf{(a)} follow immediately.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item By \cref{lem:span_is_linear_combinations}, $\Sp(U \cup W)$ is the set of all linear combinations of elements of $U \cup W$. It contains every sum $u + w$, so $U + W \subseteq \Sp(U \cup W)$. Conversely, in a linear combination of elements of $U \cup W$, we collect the summands from $U$ in one sum $u$ and the remaining ones, which come from $W$, in another sum $w$. Since $U$ and $W$ are linear subspaces, we have $u \in U$ and $w \in W$. Hence, $\Sp(U \cup W) \subseteq U + W$.
 
-% Extractor: Gemini 3.1 Pro
-\textbf{(b)} That the subspace $U + W$ is generated by the combined vectors
-\[
-(v_1, \dots, v_k, u_1, \dots, u_{\ell-k}, w_1, \dots, w_{m-k})
-\]
-is not quite immediate from the definitions, and the notes leave it to the reader, so it is set as \cref{exc:combined_family_spans} below and solved at the end of the chapter. It remains to show that these vectors are linearly independent.
+    \item \textbf{The vectors generate $U + W$.} All of them lie in $U$ or in $W$, so they lie in $U + W$. Let $u + w$ be an element of $U + W$, with $u \in U$ and $w \in W$. Then $u$ is a linear combination of $v_1, \dots, v_k, u_1, \dots, u_p$, and $w$ is a linear combination of $v_1, \dots, v_k, w_1, \dots, w_q$. If we add the two, we obtain $u + w$ as a linear combination of all vectors in the list.
 
-Suppose there exists a linear combination equal to the zero vector:
-\begin{equation}
-\label{eq:linear_comb_sum}
-\alpha_1 v_1 + \dots + \alpha_k v_k + \beta_1 u_1 + \dots + \beta_{\ell-k} u_{\ell-k} + \gamma_1 w_1 + \dots + \gamma_{m-k} w_{m-k} = 0.
-\end{equation}
-We can rearrange this equation to isolate the terms belonging to $U$ and $W$:
-\[
-\underbrace{\beta_1 u_1 + \dots + \beta_{\ell-k} u_{\ell-k}}_{\in U} = \underbrace{-\alpha_1 v_1 - \dots - \alpha_k v_k - \gamma_1 w_1 - \dots - \gamma_{m-k} w_{m-k}}_{\in W}.
-\]
-Let us denote this common vector by $x$. Since the left side is entirely in $U$ and the right side is entirely in $W$, we have $x \in U$ and $x \in W$, which implies $x \in U \cap W$. 
+    \textbf{The vectors are linearly independent.} Suppose that
+    \begin{equation}
+    \label{eq:linear_comb_sum}
+    \sum_{i=1}^{k} \alpha_i v_i + \sum_{i=1}^{p} \beta_i u_i + \sum_{i=1}^{q} \gamma_i w_i = 0.
+    \end{equation}
+    We bring the vectors $u_i$ to one side and consider the vector
+    \[
+    x := \sum_{i=1}^{p} \beta_i u_i = - \sum_{i=1}^{k} \alpha_i v_i - \sum_{i=1}^{q} \gamma_i w_i.
+    \]
+    The first expression shows that $x \in U$, and the second one shows that $x \in W$. Hence, $x \in U \cap W$, and we can write $x = \delta_1 v_1 + \dots + \delta_k v_k$ with $\delta_1, \dots, \delta_k \in K$. Therefore,
+    \[
+    \sum_{i=1}^{p} \beta_i u_i - \sum_{i=1}^{k} \delta_i v_i = x - x = 0.
+    \]
+    The vectors $v_1, \dots, v_k, u_1, \dots, u_p$ form a basis of $U$, so they are linearly independent, and we obtain $\beta_1 = \dots = \beta_p = 0$. Now only the vectors $v_i$ and $w_i$ remain in \eqref{eq:linear_comb_sum}. They form a basis of $W$, so their coefficients $\alpha_i$ and $\gamma_i$ are $0$ as well.
 
-Because $(v_1, \dots, v_k)$ is a basis for $U \cap W$, there must exist scalars $\delta_1, \dots, \delta_k \in K$ such that:
-\[
-x = \delta_1 v_1 + \dots + \delta_k v_k.
-\]
-Equating this with our original expression for $x$ in $U$, we obtain:
-\[
-\beta_1 u_1 + \dots + \beta_{\ell-k} u_{\ell-k} = \delta_1 v_1 + \dots + \delta_k v_k,
-\]
-or, after moving everything to one side,
-\[
-\sum_{i=1}^{\ell-k} \beta_i u_i - \sum_{j=1}^k \delta_j v_j = 0.
-\]
-However, the vectors $(v_1, \dots, v_k, u_1, \dots, u_{\ell-k})$ form a basis for $U$, meaning they are strictly linearly independent. Consequently, all coefficients in this sum must be zero. In particular, $\beta_1 = \dots = \beta_{\ell-k} = 0$.
-
-Substituting these zero values back into our initial equation \eqref{eq:linear_comb_sum}, the terms involving $u_i$ vanish, leaving:
-\[
-\alpha_1 v_1 + \dots + \alpha_k v_k + \gamma_1 w_1 + \dots + \gamma_{m-k} w_{m-k} = 0.
-\]
-Since the vectors $(v_1, \dots, v_k, w_1, \dots, w_{m-k})$ form a basis for $W$, they are linearly independent. This immediately implies that $\alpha_1 = \dots = \alpha_k = 0$ and $\gamma_1 = \dots = \gamma_{m-k} = 0$. 
-
-Because all coefficients $\alpha_i$, $\beta_i$, and $\gamma_j$ have been forced to zero, the combined family of vectors is linearly independent, and therefore constitutes a valid basis for $U + W$.
-
-Statement \textbf{(c)} now follows by simply counting the basis vectors produced in \textbf{(b)}. The basis consists of the $k$ vectors $v_i$, the $\ell - k$ vectors $u_i$, and the $m - k$ vectors $w_j$, and therefore,
-\begin{align*}
-\dim(U + W) &= k + (\ell - k) + (m - k) \\
-&= \ell + m - k \\
-&= \dim U + \dim W - \dim(U \cap W).
-\end{align*}
+    \item We count the vectors in \textbf{(b)}. We have $\dim U = k + p$, $\dim W = k + q$ and $\dim (U \cap W) = k$, so
+    \[
+    \dim(U + W) = k + p + q = (k + p) + (k + q) - k = \dim U + \dim W - \dim (U \cap W). \qedhere
+    \]
+\end{enumerate}
 \end{proof}
 
-% Extractor: Opus 5
-\begin{exercise}[The Combined Family Spans the Sum]
-\label{exc:combined_family_spans}
-The proof above verifies that the family
-\[
-(v_1, \dots, v_k, u_1, \dots, u_{\ell-k}, w_1, \dots, w_{m-k})
-\]
-is linearly independent. Check that it also spans $U + W$, which the notes leave to the reader.
-\exsol{sol:combined_family_spans}
-\end{exercise}
-
-\begin{exercise}[Distributivity of Sum and Intersection of Subspaces]
+\begin{exercise}[Sums and Intersections of Three Subspaces]
 \label{exc:subspaces_distributivity}
-Let $V$ be a vector space over $K$, and let $U, V_1, V_2 \subseteq V$ be linear subspaces.
-\begin{enumerate}
-    \item Does the operation of intersection distribute over sum? That is, does the identity
-    \[
-    U \cap (V_1 + V_2) = (U \cap V_1) + (U \cap V_2)
-    \]
-    hold for all choices of subspaces? If not, does one inclusion always hold?
-    \item Does sum distribute over intersection? That is, does the identity
-    \[
-    U + (V_1 \cap V_2) = (U + V_1) \cap (U + V_2)
-    \]
-    hold for all choices of subspaces? If not, does one inclusion always hold?
+Let $U, V_1, V_2 \subseteq V$ be linear subspaces. For each of the following two equations, decide whether it holds for all choices of the subspaces. If not, does one of the two inclusions always hold?
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item $U \cap (V_1 + V_2) = (U \cap V_1) + (U \cap V_2)$
+    \item $U + (V_1 \cap V_2) = (U + V_1) \cap (U + V_2)$
 \end{enumerate}
 \exinfo{Problem Sheet 6, Problem 3.}
 \exsol{sol:subspaces_distributivity}
 \end{exercise}
 
-\begin{exercise}[Intersection Dimension of Four-Dimensional Subspaces]
+\begin{exercise}[Two Subspaces of $\mathbb{C}^6$]
 \label{exc:intersection_four_dim_subspaces}
-Suppose that $U$ and $V$ are both $4$-dimensional subspaces of $\mathbb{C}^6$, viewed as a vector space over $\mathbb{C}$. Prove that there exist two vectors in $U \cap V$ such that neither is a scalar multiple of the other.
+Let $U$ and $W$ be linear subspaces of $\mathbb{C}^6$ of dimension $4$. Prove that there are two vectors in $U \cap W$ such that neither of them is a multiple of the other one.
 \exinfo{Problem Sheet 9, Problem 3.}
 \exsol{sol:intersection_four_dim_subspaces}
 \end{exercise}
 
-\begin{exercise}[Sum and Intersection of the Zero-Sum Hyperplane and Diagonal Line]
+\begin{exercise}[Entries with Sum Zero and Equal Entries]
 \label{exc:hyperplane_and_diagonal_subspaces}
-Let $K$ be a field and consider the following subspaces of $K^n$:
+Let $K$ be a field. Consider the linear subspaces
 \[
-U := \left\{ (\alpha_1, \dots, \alpha_n) \in K^n \;\middle|\; \sum_{i=1}^n \alpha_i = 0 \right\}, \qquad
-D := \{(\alpha, \dots, \alpha) \in K^n \mid \alpha \in K\}.
+U := \{ (\alpha_1, \dots, \alpha_n) \in K^n \mid \alpha_1 + \dots + \alpha_n = 0 \} \qquad \text{and} \qquad D := \{(\alpha, \dots, \alpha) \in K^n \mid \alpha \in K\}
 \]
-Determine an explicit basis and compute the dimension of $U$, $D$, $U \cap D$, and $U + D$. Be sure to distinguish the case where $n \cdot 1_K = 0$ in the field $K$.
+of $K^n$. Find a basis and the dimension of $U$, $D$, $U \cap D$ and $U + D$. The answer depends on whether the sum $1 + \dots + 1$ with $n$ summands is $0$ in $K$.
 \exinfo{Problem Sheet 9, Problem 7.}
 \exsol{sol:hyperplane_and_diagonal_subspaces}
 \end{exercise}
 
-% Extractor: Gemini 3.1 Pro
+\subsection{Unique Decompositions}
+
+When can every vector in $U + W$ be written in only one way as a sum $u + w$? The answer is given by the following corollary. It also shows that this is the case in which the dimension of the sum is as large as possible.
+
 % cor:14.3
-\begin{corollary}[Equivalent Conditions for Trivial Intersection]
+\begin{corollary}[Subspaces with Intersection $\{0\}$]
 \label{cor:trivial_intersection}
-% Extractor: Opus 5
-Let $V$ be a vector space, and let $U, W \subseteq V$ be two finite-di\-men\-sional linear subspaces. The following statements are equivalent:
+Let $U, W \subseteq V$ be finite-di\-men\-sional linear subspaces. The following statements are equivalent.
 \begin{enumerate}[label=\textbf{(\alph*)}]
     \item $\dim(U + W) = \dim U + \dim W$.
     \item $\dim(U \cap W) = 0$.
-% Extractor: Gemini 3.1 Pro
-    \item $U \cap W = \{0_V\}$.
-    \item For every $v \in U + W$, there exist unique vectors $u \in U$ and $w \in W$ such that $v = u + w$.
-    \item The equality $0 = u + w$ with $u \in U$ and $w \in W$ implies that $u = 0$ and $w = 0$.
+    \item $U \cap W = \{0\}$.
+    \item For every $v \in U + W$, there is exactly one $u \in U$ and exactly one $w \in W$ with $v = u + w$.
+    \item If $u + w = 0$ with $u \in U$ and $w \in W$, then $u = 0$ and $w = 0$.
 \end{enumerate}
 \end{corollary}
 
 \begin{proof}
-% Extractor: Opus 5
-The equivalence \textbf{(a)} $\iff$ \textbf{(b)} follows from the previous \cref{prop:properties_of_sums} \textbf{(c)}, whose dimension formula reads $\dim(U + W) = \dim U + \dim W - \dim(U \cap W)$. And \textbf{(b)} $\iff$ \textbf{(c)} holds because there is only one linear subspace of dimension $0$, namely the space $\{0_V\}$: a subspace of dimension $0$ has the empty set as a basis, and $\Sp(\emptyset) = \{0_V\}$ by \cref{rem:span_of_empty_set}, which is the reading of \cref{rem:dimension_of_zero_space} in the other direction.
+The statements \textbf{(a)} and \textbf{(b)} are equivalent by the dimension formula. The statements \textbf{(b)} and \textbf{(c)} are equivalent, because $\{0\}$ is the only linear subspace of dimension $0$. For the other statements, we show that \textbf{(c)} implies \textbf{(d)}, that \textbf{(d)} implies \textbf{(e)}, and that \textbf{(e)} implies \textbf{(c)}.
 
-The remaining three statements are tied to \textbf{(c)} by the cycle of implications \textbf{(c)} $\implies$ \textbf{(d)} $\implies$ \textbf{(e)} $\implies$ \textbf{(c)}.
+\textbf{(c) implies (d).} Suppose that $v = u + w = u' + w'$ with $u, u' \in U$ and $w, w' \in W$. Then $u - u' = w' - w$. The left-hand side lies in $U$, and the right-hand side lies in $W$, so this vector lies in $U \cap W = \{0\}$. Hence, $u = u'$ and $w = w'$.
 
-% Extractor: Gemini 3.1 Pro
-\textbf{(c) $\implies$ (d):} Suppose that $v \in U + W$ can be written in two ways: $v = u + w = u' + w'$, where $u, u' \in U$ and $w, w' \in W$. Rearranging this equation yields $u - u' = w' - w$. The left side is in $U$ and the right side is in $W$, which means the vector $u - u'$ resides in the intersection $U \cap W$. Since we assume $U \cap W = \{0_V\}$, it follows that $u - u' = 0$ and $w' - w = 0$. Therefore, $u = u'$ and $w = w'$, proving uniqueness.
+\textbf{(d) implies (e).} We can write the zero vector as $0 = 0 + 0$ with $0 \in U$ and $0 \in W$. By \textbf{(d)}, this is the only way.
 
-\textbf{(d) $\implies$ (e):} Consider the zero vector, which can obviously be written as $0 = 0_U + 0_W$. If we also have $0 = u + w$ for some $u \in U$ and $w \in W$, the assumed uniqueness in statement \textbf{(d)} immediately forces $u = 0$ and $w = 0$.
-
-\textbf{(e) $\implies$ (c):} Let $x \in U \cap W$. We can express the zero vector as $0 = x + (-x)$. Since $x \in U \cap W$, we know $x \in U$ and $-x \in W$. If statement \textbf{(e)} holds, this equality strictly implies $x = 0$. Consequently, the only element in the intersection is the zero vector, so $U \cap W = \{0_V\}$.
+\textbf{(e) implies (c).} Let $x \in U \cap W$. Then $x \in U$ and $-x \in W$, and $x + (-x) = 0$. By \textbf{(e)}, we have $x = 0$.
 \end{proof}
 
-\begin{exercise}[Pairwise Trivial Intersections and Direct Sums of Three Subspaces]
+The proof of the equivalence of \textbf{(c)}, \textbf{(d)} and \textbf{(e)} does not use that $U$ and $W$ are finite-di\-men\-sional. Hence, these three statements are equivalent for all linear subspaces $U$ and $W$ of a vector space. There is a special name and a special notation for such sums.
+
+\begin{aidefinition}[Direct Sum of Two Subspaces, beyond the lecture]
+\label{aidef:internal_direct_sum}
+Let $U, W \subseteq V$ be linear subspaces with $U \cap W = \{0\}$. Then the sum $U + W$ is called a \newterm[direct sum!of subspaces]{direct sum}, and we write $U \oplus W$ instead of $U + W$.
+\end{aidefinition}
+
+\begin{figure}[ht!]
+  \centering
+  \begin{tikzpicture}[scale=1.0, font=\small, >=Stealth]
+    \draw[ThemeSecondary!60] (-1,-0.25) -- (4.7,1.175) node[right, ThemeSecondary] {$U$};
+    \draw[ThemeGreen!60] (-0.35,-0.7) -- (1.25,2.5) node[above, ThemeGreen] {$W$};
+    \draw[dashed, gray] (3.2,0.8) -- (4.0,2.4) -- (0.8,1.6);
+    \draw[->, very thick, ThemeSecondary] (0,0) -- (3.2,0.8) node[below, inner sep=5pt] {$u$};
+    \draw[->, very thick, ThemeGreen] (0,0) -- (0.8,1.6) node[left, inner sep=5pt] {$w$};
+    \draw[->, very thick, ThemeAccent] (0,0) -- (4.0,2.4) node[right, inner sep=3pt] {$v = u + w$};
+    \fill (0,0) circle (1.6pt) node[below right, inner sep=3pt] {$0$};
+  \end{tikzpicture}
+  \caption{The plane is the direct sum of two different lines $U$ and $W$ through the origin. To find the two parts of a vector $v$, we draw the lines through $v$ that are parallel to $U$ and $W$.}
+  \label{fig:direct_sum_decomposition}
+\end{figure}
+
+\begin{exercise}[Three Subspaces]
 \label{exc:pairwise_trivial_vs_direct_sum}
-Let $V$ be a vector space over a field $F$, and let $U_1, U_2, U_3 \subseteq V$ be three linear subspaces such that $V = U_1 + U_2 + U_3$ and $U_i \cap U_j = \{0\}$ for all $i \ne j \in \{1, 2, 3\}$.
-Is it necessarily true that for every $v \in V$, there exists a unique triple $(u_1, u_2, u_3) \in U_1 \times U_2 \times U_3$ such that $v = u_1 + u_2 + u_3$? Prove the statement or provide a counterexample.
+Let $U_1, U_2, U_3 \subseteq V$ be linear subspaces with $V = U_1 + U_2 + U_3$ and $U_i \cap U_j = \{0\}$ for all $i \ne j$. Is it true that for every $v \in V$, there is exactly one triple $(u_1, u_2, u_3) \in U_1 \times U_2 \times U_3$ with $v = u_1 + u_2 + u_3$? Give a proof or a counterexample.
 \exinfo{Problem Sheet 9, Problem 5.}
 \exsol{sol:pairwise_trivial_vs_direct_sum}
 \end{exercise}
 
+\subsection{Complements}
+
+Often, a linear subspace $U \subseteq V$ is given, and we look for a second one that completes it to $V$.
+
 % def:14.4
 \begin{definition}[Complement of a Subspace]
 \label{def:complement}
-Let $V$ be a vector space over $K$, and let $U \subseteq V$ be a subspace. A subspace $W \subseteq V$ is called a \newterm{complement} of $U$ if it satisfies the following two conditions:
+Let $U \subseteq V$ be a linear subspace. A linear subspace $W \subseteq V$ is called a \newterm[complement of a subspace]{complement} of $U$ if
 \[
-U + W = V \quad \text{and} \quad U \cap W = \{0_V\}.
+U + W = V \qquad \text{and} \qquad U \cap W = \{0\}.
 \]
 \end{definition}
 
-\begin{remark}
-Note that if $W$ is a complement of $U$, then $U$ and $W$ satisfy all of the five equivalent statements derived from \cref{cor:trivial_intersection}.
-\end{remark}
+In other words, $W$ is a complement of $U$ if $V = U \oplus W$. By \cref{cor:trivial_intersection}, every vector $v \in V$ then has exactly one decomposition $v = u + w$ with $u \in U$ and $w \in W$. If $V$ is finite-di\-men\-sional, then $\dim W = \dim V - \dim U$.
 
 % prop:14.5
 \begin{proposition}[Existence of a Complement]
 \label{prop:existence_complement}
-Let $V$ be a finite-di\-men\-sional vector space, and let $U \subseteq V$ be a subspace. Then, there exists a subspace $W \subseteq V$ which is a complement to $U$.
+Let $V$ be a finite-di\-men\-sional vector space. Then every linear subspace $U \subseteq V$ has a complement.
 \end{proposition}
 
 \begin{proof}
-Note first that $U$ is finite-di\-men\-sional, by \cref{prop:subspace_dimension_constraints}. Choose a basis $\mathcal{B}_U = (u_1, \dots, u_{\ell})$ for $U$, where $\ell = \dim U$. By the basis extension property, item \textbf{(b)} of \cref{sum:finite_dim_properties}, we can extend this to a full basis for $V$:
-\[
-\mathcal{B}_V = (u_1, \dots, u_{\ell}, w_1, \dots, w_m),
-\]
-where $\ell + m = \dim V$. We define $W := \Sp(w_1, \dots, w_m)$. 
+By \cref{prop:subspace_dimension_constraints}, $U$ is finite-di\-men\-sional. Let $u_1, \dots, u_\ell$ be a basis of $U$. By \cref{sum:finite_dim_properties} \textbf{(b)}, we can extend it to a basis $u_1, \dots, u_\ell, w_1, \dots, w_m$ of $V$. We show that the subspace $W := \Sp(w_1, \dots, w_m)$ is a complement of $U$.
 
-We claim that $W$ is a valid complement of $U$. Indeed, since the combined basis spans the entirety of $V$, it is clear that $U + W = V$: by \cref{prop:properties_of_sums} \textbf{(a)}, $U + W = \Sp(U \cup W)$, and this span contains all of $u_1, \dots, u_{\ell}, w_1, \dots, w_m$, hence contains $\Sp(\mathcal{B}_V) = V$. To see that $U \cap W = \{0\}$, let $x \in U \cap W$. Because $x \in U$, we can write $x = \sum_{i=1}^{\ell} a_i u_i$. Because $x \in W$, we can also write $x = \sum_{j=1}^m b_j w_j$. Equating these expressions yields:
+Every vector in $V$ is a linear combination of $u_1, \dots, u_\ell, w_1, \dots, w_m$. The first $\ell$ summands lie in $U$, and the last $m$ summands lie in $W$. Hence, $V = U + W$.
+
+Now let $x \in U \cap W$. Then we can write $x$ in two ways:
 \[
-\sum_{i=1}^{\ell} a_i u_i = \sum_{j=1}^m b_j w_j \implies \sum_{i=1}^{\ell} a_i u_i - \sum_{j=1}^m b_j w_j = 0.
+x = \alpha_1 u_1 + \dots + \alpha_\ell u_\ell = \beta_1 w_1 + \dots + \beta_m w_m.
 \]
-Since $\mathcal{B}_V$ is a basis for $V$, all of its constituent vectors are strictly linearly independent. This forces all scalar coefficients to be zero: $a_i = 0$ for all $i$ and $b_j = 0$ for all $j$. Thus, $x = 0$, proving that $U \cap W = \{0\}$.
+The difference of the two expressions is a linear combination of $u_1, \dots, u_\ell, w_1, \dots, w_m$ that is equal to $0$. Since these vectors are linearly independent, all coefficients are $0$, and $x = 0$.
 \end{proof}
 
-% Extractor: Opus 5
-\begin{importantremark}
+% rem:14.6
+\begin{importantremark}[Complements Are Not Unique]
 \label{rem:complement_not_unique}
-If $\{0_V\} \subsetneq U \subsetneq V$, then there are many different subspaces $W \subseteq V$ which are complements of $U$. In general, there is no canonical choice for a complement $W$. (Both strict inclusions are needed. The subspace $U = \{0_V\}$ has the single complement $W = V$, since $\{0_V\} + W = W$, and $U = V$ has the single complement $W = \{0_V\}$; in either case there is nothing to choose.)
+A linear subspace usually has many complements, and none of them is better than the others. In the plane, every line through the origin different from $U$ is a complement of the line $U$, see \cref{fig:complements_not_unique}. In the proof above, the complement depends on the vectors $w_1, \dots, w_m$ that we have chosen. There is no choice only for the two trivial subspaces: the only complement of $\{0\}$ is $V$, and the only complement of $V$ is $\{0\}$.
 \end{importantremark}
 
-% Creator: Opus 5, TikZ rendering of the sketch in the notes
-\begin{figure}[htbp]
+\begin{figure}[ht!]
   \centering
-  \begin{tikzpicture}[scale=1.0, font=\small]
-    % The ambient plane, drawn only as a faint pair of coordinate axes: the
-    % three subspaces below are the actual content of the picture.
+  \begin{tikzpicture}[scale=0.8, font=\small]
     \draw[gray!30, thin] (-2.9,0) -- (2.9,0);
     \draw[gray!30, thin] (0,-2.3) -- (0,2.3);
-
-    %, U, the subspace to be complemented ---
     \draw[ThemeSecondary, very thick] (-2.8,-1.0) -- (2.8,1.0);
     \node[ThemeSecondary, anchor=west, inner sep=3pt] at (2.8,1.0) {$U$};
-
-    %, two different complements of U ---
     \draw[ThemeGreen, very thick] (-1.35,-2.2) -- (1.35,2.2);
     \node[ThemeGreen, anchor=south, inner sep=3pt] at (1.35,2.2) {$W$};
-
     \draw[ThemePurple, very thick] (-2.4,2.1) -- (2.4,-2.1);
     \node[ThemePurple, anchor=south east, inner sep=3pt] at (-2.4,2.1) {$W'$};
-
     \fill[black] (0,0) circle (1.7pt);
-    \node[anchor=north west, inner sep=4pt] at (0.15,-0.1) {$0$};
-    \node[gray!60!black, anchor=north east] at (2.9,-0.15) {$V = \mathbb{R}^{2}$};
+    \node[anchor=north, inner sep=6pt] at (0.1,-0.05) {$0$};
   \end{tikzpicture}
-  \caption{Two complements of the same subspace. Inside $V = \mathbb{R}^{2}$,
-  take for $U$ any line through the origin. Every other line through the origin
-  meets $U$ only in $0$ and together with $U$ spans the whole plane, so both $W$
-  and $W'$ are complements of $U$, and so is any of the infinitely many
-  further lines through the origin.}
+  \caption{A line $U$ in $\mathbb{R}^2$ and two of its complements $W$ and $W'$. Every line through the origin that is different from $U$ intersects $U$ only in $0$ and spans the plane together with $U$.}
   \label{fig:complements_not_unique}
 \end{figure}
 
-\begin{exercise}[Linear Complements of Matrix Subspaces]
+\begin{exercise}[Complements in Spaces of Matrices]
 \label{exc:linear_complements_matrix_subspaces}
-Let $F$ be a field. Find an explicit linear complement in $\M_{n \times n}(F)$ for each of the following subspaces:
-\begin{enumerate}
-    \item The subspace $U_{\mathrm{UT}} \subseteq \M_{n \times n}(F)$ of upper triangular matrices.
-    \item The subspace $U_{\mathrm{Sym}} \subseteq \M_{n \times n}(F)$ of symmetric matrices (where $\operatorname{char}(F) \ne 2$).
+Let $K$ be a field. Find a complement in $\M_{n \times n}(K)$ of each of the following linear subspaces.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item The space of all upper triangular matrices.
+    \item The space of all symmetric matrices, that is, of all matrices $A$ with $A\transp = A$. Here, suppose that $\chr(K) \ne 2$.
 \end{enumerate}
 \exinfo{Problem Sheet 9, Problem 1.}
 \exsol{sol:linear_complements_matrix_subspaces}
 \end{exercise}
 
-% Creator: Opus 5
-\subsection{Solutions to the Exercises}
-
-\begin{exercisesolution}[Proof that the Combined Family Spans $U + W$ (on \cpageref{exc:combined_family_spans})]
-\label{sol:combined_family_spans}
-Write $\mathcal{S} := (v_1, \dots, v_k, u_1, \dots, u_{\ell-k}, w_1, \dots, w_{m-k})$ for the combined family.
-
-Every member of $\mathcal{S}$ lies in $U + W$: the vectors $v_i$ and $u_i$ lie in $U$, the vectors $w_j$ lie in $W$, and both $U$ and $W$ are contained in $U + W$ by \cref{prop:properties_of_sums} \textbf{(a)}. Since $U + W$ is a subspace, it follows that $\Sp(\mathcal{S}) \subseteq U + W$.
-
-For the reverse inclusion, let $x \in U + W$ and write $x = u + w$ with $u \in U$ and $w \in W$. Because $(v_1, \dots, v_k, u_1, \dots, u_{\ell-k})$ is a basis for $U$, there are scalars with
-\[
-u = \sum_{i=1}^{k} \alpha_i v_i + \sum_{i=1}^{\ell-k} \beta_i u_i,
-\]
-and because $(v_1, \dots, v_k, w_1, \dots, w_{m-k})$ is a basis for $W$, there are scalars with
-\[
-w = \sum_{i=1}^{k} \alpha'_i v_i + \sum_{j=1}^{m-k} \gamma_j w_j.
-\]
-Adding the two expressions writes $x$ as a linear combination of the members of $\mathcal{S}$, the coefficient of $v_i$ being $\alpha_i + \alpha'_i$. Hence, $U + W \subseteq \Sp(\mathcal{S})$, and the two inclusions give $\Sp(\mathcal{S}) = U + W$.
-\end{exercisesolution}
+\begin{lookback}
+The sum of two linear subspaces is the smallest linear subspace that contains both, and its dimension is $\dim U + \dim W - \dim(U \cap W)$. If $U \cap W = \{0\}$, then the sum is direct, and every vector in it has exactly one decomposition $v = u + w$. Every linear subspace of a finite-di\-men\-sional vector space has a complement, but usually it has many. In later chapters, there will often be additional information that singles out one complement. In \cref{ch:euclidean_hermitian}, for example, we can choose the complement that is perpendicular to $U$.
+\end{lookback}
 
 \input{content/14-sums-of-vector-spaces-solutions.tex}
-
-\begin{ainote}
-\Cref{cor:trivial_intersection} deserves a word about its hypotheses, because
-its five conditions do not all cost the same. Statements \textbf{(c)},
-\textbf{(d)} and \textbf{(e)}, that $U \cap W = \{0_V\}$, that every element of
-$U + W$ decomposes uniquely, and that only the trivial decomposition of $0$
-exists, are equivalent in any vector space whatever. The other two are dimension
-counts and mean nothing unless $U$ and $W$ are finite-di\-men\-sional; the
-hypothesis at the head of the corollary is there for their sake alone. Keeping
-the two groups apart matters later: ch. 22b applies the equivalence of
-\textbf{(c)} and \textbf{(d)} to $U$ and $U^\perp$ inside an inner product space
-expressly allowed to be infinite-di\-men\-sional. That citation reaches past the
-hypothesis printed here, and legitimately so, since the half of the proof it
-uses never counts anything.
-
-Statement \textbf{(d)} is the one that travels furthest. Uniqueness of the
-decomposition is precisely what makes a projection onto a direct summand a
-well-defined map, and everything ch. 22b proves about orthogonal projection
-rests on that single observation rather than on anything metric.
-
-The direct sum is also where the book first meets a construction with no
-canonical choice in it. A complement exists (\cref{prop:existence_complement})
-and is almost never unique (\cref{rem:complement_not_unique}), so every
-argument that picks one has to be checked for independence of the pick. That
-pattern recurs with bases, with Jordan bases, and with the isomorphism
-$V \cong V^*$ of ch. 18, which is exactly the point at which \qt{no canonical
-choice} stops being a curiosity.
-\end{ainote}
-

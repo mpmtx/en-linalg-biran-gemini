@@ -1,0 +1,44 @@
+\subsection{Solutions to the Exercises}\label{sec:solutions_row_col_spaces}
+
+\begin{exercisesolution*}[Solution to \cref{exc:row_and_column_space_bases}]
+\label{sol:row_and_column_space_bases}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item We reduce the matrix:
+    \[
+    \begin{pmatrix} 1 & 2 & 1 & 1 \\ 1 & 2 & 2 & 3 \\ 2 & 4 & 1 & 0 \end{pmatrix}
+    \xrightarrow{\begin{subarray}{l} R_2 - R_1 \to R_2 \\ R_3 - 2 \cdot R_1 \to R_3 \end{subarray}}
+    \begin{pmatrix} 1 & 2 & 1 & 1 \\ 0 & 0 & 1 & 2 \\ 0 & 0 & -1 & -2 \end{pmatrix}
+    \xrightarrow{\begin{subarray}{l} R_3 + R_2 \to R_3 \\ R_1 - R_2 \to R_1 \end{subarray}}
+    \begin{pmatrix} 1 & 2 & 0 & -1 \\ 0 & 0 & 1 & 2 \\ 0 & 0 & 0 & 0 \end{pmatrix}.
+    \]
+    By \cref{thm:row_basis}, $(1, 2, 0, -1)$ and $(0, 0, 1, 2)$ form a basis of $\RowS(A)$. The pivots stand in columns $1$ and $3$. By \cref{thm:basis_col_space}, the columns $v_1 = (1, 1, 2)$ and $v_3 = (1, 2, 1)$ of $A$ form a basis of $\ColS(A)$.
+
+    \item In the row-reduced matrix, the second column is twice the first one, and the fourth column is $-1$ times the first one plus $2$ times the third one. By \cref{ailem:column_relations_preserved}, the same holds in $A$: we have $v_2 = 2 v_1$ and $v_4 = -v_1 + 2 v_3$. We can check the second equation: $-(1, 1, 2) + 2 \cdot (1, 2, 1) = (1, 3, 0)$.
+
+    \item The column space has dimension $2$, so we look for one equation $n_1 x_1 + n_2 x_2 + n_3 x_3 = 0$ that holds for $v_1$ and $v_3$. This means that
+    \[
+    n_1 + n_2 + 2 n_3 = 0 \qquad \text{and} \qquad n_1 + 2 n_2 + n_3 = 0.
+    \]
+    The difference of the two equations gives $n_2 = n_3$, and then $n_1 = -3 n_3$. For $n_3 = 1$, we obtain the equation $-3 x_1 + x_2 + x_3 = 0$. Its set of solutions is a linear subspace of dimension $2$, because two of the variables are free. It contains $\ColS(A)$, so it is equal to $\ColS(A)$ by \cref{prop:subspace_dimension_constraints}. \qedhere
+\end{enumerate}
+\end{exercisesolution*}
+
+\begin{exercisesolution*}[Solution to \cref{exc:rank_depends_on_field}]
+\label{sol:rank_depends_on_field}
+The first steps are the same over every field:
+\[
+\begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 1 \\ 1 & 0 & 1 \end{pmatrix}
+\xrightarrow{R_3 - R_1 \to R_3}
+\begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 1 \\ 0 & -1 & 1 \end{pmatrix}
+\xrightarrow{R_3 + R_2 \to R_3}
+\begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 1 \\ 0 & 0 & 2 \end{pmatrix}.
+\]
+Over $\mathbb{R}$, the entry $2$ is not $0$. We divide the last row by it and obtain a third pivot, so the rank is $3$. Over $\mathbb{F}_2$, we have $2 = 0$. The last row is a zero row, there are only two pivots, and the rank is $2$. Indeed, the sum of the three rows of $A$ is $(2, 2, 2)$, and over $\mathbb{F}_2$, this is the zero vector.
+\end{exercisesolution*}
+
+\begin{exercisesolution}[Solution to \cref{exc:rank_one_matrices}]
+\label{sol:rank_one_matrices}
+Suppose that $\rank(A) = 1$. Then the column space has a basis with one element $x = (x_1, \dots, x_m)$, and every column of $A$ is a multiple of it. Let $y_j \in K$ be the factor for the $j$-th column. Then the $j$-th column is $y_j \cdot x$, and its $i$-th entry is $a_{ij} = x_i \cdot y_j$.
+
+Conversely, suppose that $a_{ij} = x_i \cdot y_j$ for all $i$ and $j$. Then the $j$-th column of $A$ is $y_j \cdot x$ with $x := (x_1, \dots, x_m)$. Hence, $\ColS(A) \subseteq \Sp(x)$, and $\rank(A) \le 1$. Since $A \ne 0$, at least one column is not $0$, so $\rank(A) \ge 1$. Therefore, $\rank(A) = 1$.
+\end{exercisesolution}

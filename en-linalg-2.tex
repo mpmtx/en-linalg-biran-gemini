@@ -1,4 +1,4 @@
-\documentclass{report}
+\documentclass[10pt,a4paper]{report}
 
 % GEMINI
 
@@ -98,12 +98,11 @@
 \colorlet{EnvTheorem}{ThemePurple}
 
 % --- Proofs ---
-% The proof color of the Algebra I book (the user, 2026-12-31): the heading "Proof:" with its pen,
-% the boxes Q.E.D. and Solved and, as in that book, the headings of the remarks. The tints of the
+% The proof color of the Algebra I book (the user, 2026-12-31): the heading "Proof" with its pen,
+% the marks Q.E.D. and Solved and, as in that book, the headings of the remarks. The tints of the
 % notes Hint and Solution below are mixed from it with the same formulas as there.
 \colorlet{ProofTint}{OliveGreen}
 \colorlet{ProofQEDText}{ProofTint}
-\colorlet{ProofQEDBg}{white}
 
 % --- Running text ---
 % Repointed 2026-09-14 to match the sibling ta-notes project exactly. The two colours had
@@ -263,26 +262,26 @@
 % ==========================================
 % SPACING UNITS (in line distances, see "Vertical rhythm")
 % ==========================================
-% --- VERTICAL RHYTHM (2026-11-23, as in the Algebra I book) ---
+% --- VERTICAL RHYTHM (the values of the Algebra I book since 2026-12-31) ---
 % Every vertical space is a multiple of \textline, the line distance of the body text
 % (\baselineskip at \normalsize: 12.6pt with 10pt type and \linespread{1.05}). A different line
 % spacing scales every gap with the lines; to try one, define \textlinespread before the
 % preamble is read, e.g.
 %   pdflatex -jobname=spacing-test '\def\textlinespread{1.3}\input{en-linalg-2}'
-% The multiples come from the earlier pt/ex values (1ex = 0.342 L), so the pages look as before.
 %
-%   line break                         0                (between hint, info and solution lines;
-%                                                       the title "Proof:" and its first line)
-%   paragraph                          0.238 L          \parskip (\customparskip, 3pt); also after
-%                                                       the Q.E.D. box, and above the first note
-%                                                       of a statement
-%   block: statement, proof            0.683 L + 0.238 L  \customenvspace (2ex) plus \parskip,
-%                                                       the same above and below a statement
-%   display formula                    0.286 L          (short: 0.119 L above, 0.190 L below)
-%   centred figure or table            0.635 L + 0.238 L  \topsep of center, plus \parskip
-%   subsubsection / subsection /       0.752 / 0.923 / 1.093 L above,
-%     section                          0.308 / 0.376 / 0.444 L below
-%   footnotes                          0.714 L          above the footnote rule
+%   line break                         0                between hint, source and solution lines; the
+%                                                       title "Proof" and its first line
+%   paragraph                          0.21 L           \parskip (\customparskip); also after a
+%                                                       proof, and above the first note of a statement
+%   block: statement, proof            0.30 L + 0.21 L  \customenvspace plus \parskip, the same
+%                                                       above and below a statement
+%   display formula                    0.25 L           (short: 0.10 L above, 0.17 L below)
+%   centred diagram or table           0.63 L + 0.21 L  \topsep of center, plus \parskip
+%   figure with a caption              0.84 L           \intextsep, the same value
+%   subsubsection / subsection /       0.90 / 1.08 / 1.26 L above,
+%     section                          0.36 / 0.43 / 0.65 L below
+%   chapter                            1.26 L           below the rule under its title
+%   footnotes                          1.12 L           above the footnote rule
 %
 % (The part pages, the title page and the contents keep their own spacing, and so do the
 % insides of formulas.)
@@ -291,25 +290,26 @@
 \newlength{\textline}
 \makeatletter
 \newcommand{\rhythm@displayskips}{%
-  \setlength{\abovedisplayskip}{0.286\textline plus 0.171\textline minus 0.068\textline}%
-  \setlength{\belowdisplayskip}{0.286\textline plus 0.171\textline minus 0.068\textline}%
-  \setlength{\abovedisplayshortskip}{0.119\textline plus 0.068\textline}%
-  \setlength{\belowdisplayshortskip}{0.190\textline plus 0.068\textline minus 0.034\textline}}
+  \setlength{\abovedisplayskip}{0.25\textline plus 0.18\textline minus 0.07\textline}%
+  \setlength{\belowdisplayskip}{0.25\textline plus 0.18\textline minus 0.07\textline}%
+  \setlength{\abovedisplayshortskip}{0.10\textline plus 0.07\textline}%
+  \setlength{\belowdisplayshortskip}{0.17\textline plus 0.07\textline minus 0.04\textline}}
 % \normalsize resets the display skips to the class's 10pt; this keeps ours.
 \g@addto@macro\normalsize{\ifdim\textline>\z@\rhythm@displayskips\fi}
 \AtBeginDocument{%
   \normalsize
   \setlength{\textline}{\baselineskip}%
-  \setlength{\customparskip}{0.238\textline plus 0.119\textline minus 0.040\textline}%
+  \setlength{\customparskip}{0.21\textline plus 0.105\textline minus 0.035\textline}%
   \setlength{\parskip}{\customparskip}%
-  \setlength{\customenvspace}{0.683\textline plus 0.171\textline minus 0.068\textline}%
+  \setlength{\customenvspace}{0.30\textline plus 0.066\textline minus 0.033\textline}%
   \rhythm@displayskips
-  \setlength{\topsep}{0.635\textline plus 0.159\textline minus 0.317\textline}%
-  \setlength{\partopsep}{0.159\textline plus 0.079\textline minus 0.079\textline}%
-  \setlength{\floatsep}{0.952\textline plus 0.159\textline minus 0.159\textline}%
-  \setlength{\intextsep}{0.952\textline plus 0.159\textline minus 0.159\textline}%
-  \setlength{\textfloatsep}{1.587\textline plus 0.159\textline minus 0.317\textline}%
-  \setlength{\skip\footins}{0.714\textline plus 0.317\textline minus 0.159\textline}%
+  \setlength{\topsep}{0.63\textline plus 0.21\textline minus 0.35\textline}%
+  \setlength{\partopsep}{0.21\textline plus 0.07\textline minus 0.07\textline}%
+  % The Algebra I book has no floats; the figures here get the gap of its centred diagrams.
+  \setlength{\floatsep}{0.84\textline plus 0.21\textline minus 0.21\textline}%
+  \setlength{\intextsep}{0.84\textline plus 0.21\textline minus 0.21\textline}%
+  \setlength{\textfloatsep}{1.26\textline plus 0.28\textline minus 0.28\textline}%
+  \setlength{\skip\footins}{1.12\textline plus 0.28\textline minus 0.14\textline}%
 }
 \makeatother
 
@@ -318,13 +318,13 @@
 \setlength{\customparskip}{3pt plus 1.5pt minus 0.5pt}
 
 \newlength{\customenvspace}
-\setlength{\customenvspace}{2.0ex plus 0.5ex minus 0.2ex}
+\setlength{\customenvspace}{0.9ex plus 0.2ex minus 0.1ex}
 
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{\customparskip}
 
 % Inline math breathing room
-\setlength{\mathsurround}{0.25ex}
+\setlength{\mathsurround}{1pt}
 
 % ...but NOT inside TikZ. A node's boundary is derived from the width of the box
 % it contains, and \mathsurround pads every math box on both sides. TikZ then
@@ -464,7 +464,7 @@
 \titlespacing*{\part}{0pt}{0.28\textheight}{0pt}
 
 % 2. Space-efficient Chapter Headings
-\titlespacing*{\chapter}{\chapouthang}{-2.392\textline}{0.752\textline}
+\titlespacing*{\chapter}{\chapouthang}{-2.392\textline}{1.26\textline plus 0.28\textline minus 0.14\textline}
 
 % 3. Custom Section Format: Title (section X.Y)
 \titleformat{name=\section}
@@ -501,15 +501,14 @@
 {0ex}
 {#1}
 
-% 4. Space-efficient Heading Spacing (in line distances, see "Vertical rhythm"; before:
-% 3.2ex/1.3ex, 2.7ex/1.1ex, 2.2ex/0.9ex). A heading immediately following another heading
-% adds no extra before-skip so consecutive headings stay grouped together.
+% 4. Space around the headings: the values of the Algebra I book (see "Vertical rhythm"). A heading right
+% after another heading adds no space of its own, so consecutive headings stay together.
 \makeatletter
 \newcommand{\headingbefore}[1]{\if@nobreak 0pt\else #1\fi}
 \makeatother
-\titlespacing*{\section}{\secouthang}{\headingbefore{1.093\textline plus 0.273\textline minus 0.068\textline}}{0.444\textline plus 0.068\textline}
-\titlespacing*{\subsection}{\subsecouthang}{\headingbefore{0.923\textline plus 0.273\textline minus 0.068\textline}}{0.376\textline plus 0.068\textline}
-\titlespacing*{\subsubsection}{\subsubsecouthang}{\headingbefore{0.752\textline plus 0.273\textline minus 0.068\textline}}{0.308\textline plus 0.068\textline}
+\titlespacing*{\section}{\secouthang}{\headingbefore{1.26\textline plus 0.36\textline minus 0.07\textline}}{0.65\textline plus 0.07\textline}
+\titlespacing*{\subsection}{\subsecouthang}{\headingbefore{1.08\textline plus 0.36\textline minus 0.07\textline}}{0.43\textline plus 0.07\textline}
+\titlespacing*{\subsubsection}{\subsubsecouthang}{\headingbefore{0.90\textline plus 0.36\textline minus 0.07\textline}}{0.36\textline plus 0.07\textline}
 
 % ==========================================
 % TABLE OF CONTENTS TYPOGRAPHY & COLORS
@@ -595,11 +594,16 @@
 \setlist[enumerate,2]{topsep=0ex, itemsep=0ex, parsep=0ex}
 
 % --- FIX: LISTS DIRECTLY AFTER A THEOREM HEADING ---
+% A statement that opens with a list has its heading on a line of its own. As in the Algebra I book, there is no
+% page break after that line, nor between a list and the sentence that leads into it (at least two lines of it go
+% with the list), and no item leaves a single line on another page.
 \makeatletter
 \newcommand{\fixlistaftertheorem}{%
-  \if@inlabel
-    \leavevmode \par
-  \fi
+  \if@inlabel\leavevmode\par\nobreak\@nobreaktrue
+  \else\ifhmode{\widowpenalty\@M\par}\fi\fi}
+\setlist*{% the star adds to the settings above; without it, they would be replaced
+  beginpenalty=10000,
+  before={\widowpenalty\@M\clubpenalty\@M\@clubpenalty\@M}
 }
 \BeforeBeginEnvironment{itemize}{\fixlistaftertheorem}
 \BeforeBeginEnvironment{enumerate}{\fixlistaftertheorem}
@@ -807,6 +811,18 @@
 \renewcommand{\theaiexample}{\thechapter.\Alph{aiexample}}
 \renewcommand{\theaiexercise}{\thechapter.\Alph{aiexercise}}
 
+% A \label or \index right after \begin{theorem} (or \item) is written into the vertical list before the
+% paragraph with the head starts. TeX could break the page right after it, and then \pageref and the index gave
+% the previous page. While a head is pending (\if@inlabel), the first such write now gets the same break point in
+% front of it (\penalty0 after the glue above the statement) and none after it (\nobreak, as LaTeX does after
+% headings), so the page breaks stay where they were and the label moves along (from the Algebra I book).
+\makeatletter
+\pretocmd{\protected@write}{\if@inlabel\ifvmode\if@nobreak\else\ifnum\lastnodetype=11 \penalty\z@\fi\fi\fi\fi}{}%
+  {\PackageWarningNoLine{en-linalg-2}{Patching \string\protected@write\space failed (before)}}
+\apptocmd{\protected@write}{\if@inlabel\ifvmode\nobreak\fi\fi}{}%
+  {\PackageWarningNoLine{en-linalg-2}{Patching \string\protected@write\space failed (after)}}
+\makeatother
+
 % ==========================================
 % CLEVEREF NAMES
 % ==========================================
@@ -872,55 +888,43 @@
 \Crefname{item}{Part}{Parts}
 
 % ==========================================
-% PROOF ENVIRONMENT (with pen nib icon & shadowed Q.E.D. / Solved box)
+% PROOF ENVIRONMENT
 % ==========================================
-\newcommand{\qedbox}{%
-  \tikz[baseline=(Q.base)]{\node[draw=ProofTint, fill=ProofQEDBg, line width=1pt, rounded corners=2pt, inner xsep=4pt, inner ysep=2pt, font=\sffamily\bfseries\small, text=ProofQEDText, drop shadow={shadow xshift=0.5ex, shadow yshift=-0.5ex, fill=ProofTint, opacity=0.4}] (Q) {Q.E.D.};%
-    \path ([xshift=0.5ex+0.5pt, yshift=-0.5ex-0.5pt]Q.south east) ([xshift=-0.5pt, yshift=0.5pt]Q.north west);}%
-}
+% The marks at the end of a proof are those of the Algebra I book: plain text in the proof color, with
+% no box (the user, 2026-12-31; before, a frame with a drop shadow). Q.E.D. closes a proof. Solved closes
+% a solution that proves nothing: a computation, the answer to a multiple-choice question, an example on
+% demand (`exercisesolution*' below).
+\newcommand{\bookbadge}[1]{{\normalfont\sffamily\bfseries\small\color{ProofQEDText}#1}}
+\newcommand{\qedbadge}{\bookbadge{Q.E.D.}}
+\newcommand{\solvedbadge}{\bookbadge{\faCheck\hspace{0.35em}Solved}}
+\renewcommand{\qedsymbol}{\qedbadge}
 
-% The closing marker for a solution that proves nothing -- a computation, a multiple-choice
-% verdict, a worked example, a "give an instance of" answer. Q.E.D. means "which was to be
-% demonstrated", and at the foot of an arithmetic answer it claims something that did not
-% happen. Same box, same colour, same shadow as \qedbox, so the two read as one family; the
-% tick and the word are the whole difference. Reached through `exercisesolution*' below.
-\newcommand{\solvedbox}{%
-  \tikz[baseline=(S.base)]{\node[draw=ProofTint, fill=ProofQEDBg, line width=1pt, rounded corners=2pt, inner xsep=4pt, inner ysep=2pt, font=\sffamily\bfseries\small, text=ProofQEDText, drop shadow={shadow xshift=0.5ex, shadow yshift=-0.5ex, fill=ProofTint, opacity=0.4}] (S) {\faCheck\hspace{0.35em}Solved};%
-    \path ([xshift=0.5ex+0.5pt, yshift=-0.5ex-0.5pt]S.south east) ([xshift=-0.5pt, yshift=0.5pt]S.north west);}%
-}
-\renewcommand{\qedsymbol}{\qedbox}
-
-% Which of the two closes the current block. `exercisesolution*' repoints it for the duration
-% of one environment; every other proof-like block keeps the Q.E.D. box. Do not inline
-% \qedbox in the `proof' end code again -- that is what made the marker unswitchable.
-\newcommand{\proofendmark}{\qedbox}
-
-% What the proof environment pushes onto amsthm's QED stack: the marker, flushed right, on
-% the last line if it fits and on a line of its own if not. Going through \pushQED/\popQED
-% (rather than setting the marker by hand in the end code) is what lets \qedhere pop it
-% early, at the end of a final display or list item.
+% What the proof environment pushes onto amsthm's QED stack: the mark at the right margin, on the
+% last line if it fits and on a line of its own if not. \pushQED/\popQED let \qedhere set it early,
+% at the end of a final list item or display. In a display, \mathqed puts it at the right margin,
+% like the number of an equation.
 \newcommand{\proofqed}{%
-  \unskip\nobreak\hfill\penalty50\hskip2em\null\nobreak\hfill
-  \proofendmark
-}
+  \ifmmode\mathqed
+  \else\ifhmode
+    \unskip\nobreak\hfill\penalty50\hskip2em\null\nobreak\hfill\qedsymbol
+  \else
+    \nobreak\vspace{-\parskip}\noindent\hfill\qedsymbol
+  \fi\fi}
 
 % A proof starts after the block gap of a statement (right after a heading, after the heading's
-% own space, as a statement does). The title stands on a line of its own, and the first line
-% follows it after a simple line break, at the line distance of the text, without the paragraph
-% skip (2026-11-29, as in the Algebra I book; from 2026-11-23 to then, an ordinary paragraph
-% break). A list, display or box that opens the proof keeps its own space above: \addvspace
-% takes the negative skip back. The text after the Q.E.D. box goes on after an ordinary
-% paragraph break (before 2026-11-23: 2.2ex above, 0.8ex under the title, 2ex after the box,
-% 1ex less right after a heading).
-% \@endparpenalty=\@M keeps a proof that ends with a list or centred display from stranding its
-% Q.E.D. / Solved box alone at the top of the next page.
+% own space, as a statement does). The title "Proof" stands on a line of its own, without a colon, and
+% the first line follows it after a simple line break, as in the Algebra I book. A list, display or
+% box that opens the proof keeps its own space above: \addvspace takes the negative skip back. The
+% text after the mark goes on after an ordinary paragraph break.
+% \@endparpenalty=\@M keeps a proof that ends with a list or a centred display from stranding its
+% mark alone at the top of the next page.
 \makeatletter
 \renewenvironment{proof}[1][\proofname]{%
   \par\if@nobreak\else\addvspace{\customenvspace}\fi
   \@endparpenalty=\@M
   \pushQED{\proofqed}%
   \noindent\textcolor{ProofTint}{\faPenNib}\hspace{0.5em}%
-  {\normalfont\sffamily\bfseries\color{ProofTint}#1:}%
+  {\normalfont\sffamily\bfseries\color{ProofTint}#1}%
   \par\nobreak\vspace{-\parskip}
   \@afterindentfalse\@afterheading
 }{%
@@ -928,15 +932,18 @@
   {\parfillskip=0pt\par}%
 }
 \makeatother
+% The mark stays on the last line of the proof when there is room for it, also when the line above
+% ends with a hyphen (\finalhyphendemerits would push it to a line of its own).
+\AtEndEnvironment{proof}{\finalhyphendemerits=0 }
 
 % Two spellings, differing ONLY in the closing marker -- same heading, same pen-nib icon,
 % same spacing:
 %
-%   \begin{exercisesolution}[Proof of \cref{exc:foo}]      ... \end{exercisesolution}
-%       an argument. Closes with the Q.E.D. box.
+%   \begin{exercisesolution}[Solution to \cref{exc:foo}]   ... \end{exercisesolution}
+%       an argument. Closes with Q.E.D.
 %   \begin{exercisesolution*}[Solution to \cref{exc:foo}]  ... \end{exercisesolution*}
 %       a computation, a verdict on a multiple-choice list, an example produced on demand.
-%       Closes with the tick box.
+%       Closes with Solved.
 %
 % Rule of thumb: if the exercise says prove / show / verify / check / justify / deduce, it is
 % the unstarred form. If it says compute / determine / find / describe / which of the
@@ -949,8 +956,7 @@
 }
 \newenvironment{exercisesolution*}[1][Solution]{%
   \phantomsection
-  \renewcommand{\proofendmark}{\solvedbox}%
-  \renewcommand{\qedsymbol}{\solvedbox}%  so a \qedhere inside also gets the tick
+  \renewcommand{\qedsymbol}{\solvedbadge}% also for a \qedhere inside
   \begin{proof}[#1]%
 }{%
   \end{proof}%
@@ -987,7 +993,8 @@
   \exnote@nextfalse
   \begingroup
   \raggedright
-  \small\setlength{\baselineskip}{\textline}\color{#1}%
+  \small\setlength{\baselineskip}{\textline}%
+  \leavevmode\color{#1}% in the paragraph: before it, the color would allow a page break here
   #2\hspace{0.4em}{\normalfont\sffamily\bfseries #3:}\ \itshape\ignorespaces
 }
 \newcommand{\exnoteclose}{%
@@ -1022,7 +1029,7 @@
 \let\exercisesolutionlink\exercisesol
 \let\endexercisesolutionlink\endexercisesol
 \newcommand{\exsol}[2][Solution]{%
-  \exnoteopen{SolTint}{\faCheckCircle[regular]}{#1}\hyperref[#2]{See solution on \cpageref{#2}}\exnoteclose
+  \exnoteopen{SolTint}{\faCheckCircle[regular]}{#1}\hyperref[#2]{see page~\pageref*{#2}}\exnoteclose
   \exnote@peek}
 \makeatother
 

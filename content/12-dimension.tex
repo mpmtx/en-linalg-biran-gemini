@@ -1,192 +1,257 @@
 \renewcommand{\thetheorem}{12.\arabic{theorem}}
 \setcounter{theorem}{0}
-\setcounter{chapter}{11} % Sets chapter counter so the current chapter is 12
+\setcounter{chapter}{11}
 
 \chapter{Dimension and Subspaces}\label{ch:dimension}
-In this chapter, we synthesize the fundamental results regarding finite-di\-men\-sional vector spaces and explore the relationship between a space and its subspaces through the lens of dimensionality.
 
-\begin{summary}[Properties of Finite-Dimensional Spaces]
+In the last chapter, we defined the dimension of a vector space as the number of elements of a basis. What does this number tell us about other lists of vectors, and what does it tell us about linear subspaces? For $\mathbb{R}^3$, we can guess the answers from the picture. Two vectors never generate the whole space, four vectors are never linearly independent, and besides $\{0\}$ and $\mathbb{R}^3$ itself, the only linear subspaces are the lines and the planes through the origin.
+
+In this chapter, we prove statements of this kind for every finite-di\-men\-sional vector space. Two of them will accompany us through the whole book: every linearly independent list can be extended to a basis, and a linear subspace that has the same dimension as the whole space is already the whole space.
+
+Throughout this chapter, $V$ is a vector space over a field $K$.
+
+\subsection{From Lists to Bases}
+
+There are two natural ways to find a basis. We can begin with a list that generates $V$ and remove vectors, or we can begin with a linearly independent list and add vectors. Both ways lead to a basis.
+
+\begin{summary}[Two Ways to Find a Basis]
 \label{sum:finite_dim_properties}
-Let $V$ be a finite-di\-men\-sional vector space over a field $K$. The following structural principles hold:
-\begin{enumerate}
-    \item Every finite list of vectors that spans $V$ contains a sublist which constitutes a \newterm{basis} of $V$. Formally, if $(v_1, \dots, v_n)$ spans $V$, then there exists a sublist $(v_{i_1}, \dots, v_{i_d})$ with $1 \le i_1 < i_2 < \dots < i_d \le n$ that is a basis for $V$, where $d = \dim V$.
-    \item Every linearly independent list of vectors in $V$ can be extended to a basis of $V$. If the list $(u_1, \dots, u_m)$ is linearly independent, there exist vectors $w_1, \dots, w_{d-m}$ such that 
-    \[(u_1, \dots, u_m, w_1, \dots, w_{d-m})\] 
-    is a basis of $V$, where $d = \dim V$.
+Let $V$ be a finite-di\-men\-sional vector space, and let $d := \dim V$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Every finite list that generates $V$ contains a basis of $V$: we can remove vectors from the list such that the remaining vectors form a basis.
+    \item Every linearly independent list in $V$ can be extended to a basis of $V$: if $u_1, \dots, u_m \in V$ are linearly independent, then $m \le d$, and there are vectors $w_1, \dots, w_{d-m} \in V$ such that $u_1, \dots, u_m, w_1, \dots, w_{d-m}$ is a basis of $V$.
 \end{enumerate}
 \end{summary}
 
-% Creator: Opus 5
-% Neither item is proved anywhere in the book, and item (b), the basis
-% extension property, is used some ten times from ch. 14 onwards. Both follow
-% in a few lines from the two lemmas of ch. 11. The derivation deliberately
-% avoids \cref{thm:basis_equivalent_characterizations} below, whose own proof
-% appeals to both items, which would make the argument circular.
-The notes record these two principles as a summary of the previous lecture and
-do not prove them. Everything in this chapter rests on them, and item
-\textbf{(b)}, the \newterm{basis extension property}, is used repeatedly in the
-chapters that follow, so we supply the derivation here. It is short, and it uses
-nothing beyond the two lemmas of the previous chapter.
+We call \textbf{(b)} the \newterm{basis extension property}.
 
-\begin{proof}[Proof of \cref{sum:finite_dim_properties}]
-\textbf{(a)} This is \cref{lem:spanning_list_contains_basis}, which extracts a basis from within the list $(v_1, \dots, v_n)$ itself. Reading its elements in increasing order of index gives the sublist $(v_{i_1}, \dots, v_{i_d})$, and $d = \dim V$ by \cref{def:dimension}, since every basis of $V$ has that many elements.
+\begin{proof}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item This is \cref{lem:spanning_list_contains_basis}.
 
-\textbf{(b)} Let $(u_1, \dots, u_m)$ be linearly independent, and let $\mathcal{B} = (b_1, \dots, b_d)$ be a basis of $V$, which exists and has $d = \dim V$ elements by \cref{thm:basis_theorem}. In particular, $\Sp(b_1, \dots, b_d) = V$, so \cref{lem:strong_steinitz} applies to the independent list $(u_1, \dots, u_m)$ and the spanning list $\mathcal{B}$. It yields $m \le d$ together with $d - m$ survivors $w_1, \dots, w_{d-m}$ of $\mathcal{B}$ such that
-\[
-\Sp(u_1, \dots, u_m, w_1, \dots, w_{d-m}) = V.
-\]
-This list spans $V$ and has exactly $d$ entries. By \cref{lem:spanning_list_contains_basis} it contains a sublist which is a basis of $V$, and that sublist has $d$ elements, again because every basis of $V$ does. A sublist of a list of length $d$ that itself has length $d$ is the whole list. Hence, $(u_1, \dots, u_m, w_1, \dots, w_{d-m})$ is a basis of $V$, and it extends the given list.
+    \item By \cref{thm:basis_theorem}, $V$ has a basis $b_1, \dots, b_d$. We apply \cref{lem:strong_steinitz} to this basis, which generates $V$, and to the linearly independent list $u_1, \dots, u_m$. We obtain $m \le d$, and we find $d - m$ vectors $w_1, \dots, w_{d-m}$ among $b_1, \dots, b_d$ with
+    \[
+    \Sp(u_1, \dots, u_m, w_1, \dots, w_{d-m}) = V.
+    \]
+    By \textbf{(a)}, the list $u_1, \dots, u_m, w_1, \dots, w_{d-m}$ contains a basis of $V$. Every basis of $V$ has $d$ elements, and the list has only $d$ elements. Hence, the whole list is a basis. \qedhere
+\end{enumerate}
 \end{proof}
-% Extractor: Gemini 3.1 Pro
 
-% thm:12.1
+The proof of \textbf{(b)} shows a little more: we can take the new vectors from any given basis of $V$.
+
+\begin{example}[Extending a List to a Basis]
+\label{ex:extending_to_a_basis}
+The vectors $u_1 = (1, 2, 0)$ and $u_2 = (2, 3, 0)$ in $\mathbb{R}^3$ are linearly independent, because neither of them is a multiple of the other one. To extend them to a basis of $\mathbb{R}^3$, we append the standard basis. The list $u_1, u_2, e_1, e_2, e_3$ certainly generates $\mathbb{R}^3$. Now we go through it from left to right, as in \cref{ex:extracting_a_basis}, and remove every vector that lies in the span of the vectors before it.
+\begin{itemize}
+    \item We keep $u_1$ and $u_2$, because they are linearly independent.
+    \item We remove $e_1$, because $e_1 = 2 u_2 - 3 u_1$.
+    \item We remove $e_2$, because $e_2 = 2 u_1 - u_2$.
+    \item We keep $e_3$, because the third entry of every linear combination of $u_1$ and $u_2$ is $0$.
+\end{itemize}
+Hence, $u_1, u_2, e_3$ is a basis of $\mathbb{R}^3$.
+\end{example}
+
+\subsection{How Many Vectors a List Must Have}
+
+To show that a list is a basis, we have to check two properties: the vectors are linearly independent, and they generate $V$. If we already know the dimension, half of the work is enough.
+
 \begin{theorem}[Equivalent Characterizations of a Basis]
 \label{thm:basis_equivalent_characterizations}
-Let $V$ be a vector space with $\dim V = n \in \mathbb{Z}_{\ge 0}$. Let $v_1, \dots, v_n \in V$ be a list of $n$ vectors. Then the following statements are equivalent:
+Let $V$ be a finite-di\-men\-sional vector space, let $n := \dim V$, and let $v_1, \dots, v_n$ be a list of $n$ vectors in $V$. The following statements are equivalent.
 \begin{enumerate}[label=\textbf{(\alph*)}]
     \item The vectors $v_1, \dots, v_n$ are linearly independent.
-    \item The vectors $v_1, \dots, v_n$ generate $V$, i.e., $\Sp(v_1, \dots, v_n) = V$.
-    \item The vectors $v_1, \dots, v_n$ constitute a basis for $V$.
+    \item The vectors $v_1, \dots, v_n$ generate $V$.
+    \item The vectors $v_1, \dots, v_n$ form a basis of $V$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-The equivalence is established through the following implications:
+A basis is linearly independent and generates $V$, so \textbf{(c)} implies \textbf{(a)} and \textbf{(b)}.
 
-\textbf{(a) $\implies$ (c):} Suppose that \textbf{(a)} holds, so the list $v_1, \dots, v_n$ is linearly independent. According to the property that every linearly independent list can be extended to a basis, and observing that the list already possesses length $n = \dim V$, the extension requires no additional vectors. Thus, the list is already a basis for $V$, satisfying \textbf{(c)}.
+Suppose that \textbf{(a)} holds. By \cref{sum:finite_dim_properties} \textbf{(b)}, we can extend the list to a basis by adding $n - n = 0$ vectors. In other words, the list is already a basis, and \textbf{(c)} holds.
 
-\textbf{(c) $\implies$ (a) \& (b):} This follows directly from the definition of a basis, which by requirement must satisfy both the condition of linear independence in \textbf{(a)} and the spanning property in \textbf{(b)}.
-
-\textbf{(b) $\implies$ (c):} If the spanning property in \textbf{(b)} holds, the list $v_1, \dots, v_n$ generates $V$. By the properties of finite-di\-men\-sional spaces, this list must contain a sublist that is a basis. Since $\dim V = n$, any basis must have exactly length $n$. Therefore, the sublist must be the entire list itself, making $v_1, \dots, v_n$ a basis as required by \textbf{(c)}.
+Suppose that \textbf{(b)} holds. By \cref{sum:finite_dim_properties} \textbf{(a)}, the list contains a basis. Like every basis of $V$, it has $n$ elements, so it is the whole list, and \textbf{(c)} holds.
 \end{proof}
 
+\begin{example}[Powers of $x - 1$]
+\label{ex:powers_of_x_minus_one}
+The polynomials $1$, $x - 1$ and $(x - 1)^2 = x^2 - 2x + 1$ form a basis of $\mathbb{R}[x]_2$. The dimension of this space is $3$, so we only have to show that the three polynomials are linearly independent. Suppose that
+\[
+\alpha + \beta (x - 1) + \gamma (x - 1)^2 = 0.
+\]
+The coefficient of $x^2$ on the left-hand side is $\gamma$, so $\gamma = 0$. Now the coefficient of $x$ is $\beta$, so $\beta = 0$. Only $\alpha = 0$ remains. By \cref{thm:basis_equivalent_characterizations}, every polynomial of degree at most $2$ is a linear combination of $1$, $x - 1$ and $(x - 1)^2$, for example $x^2 = 1 + 2 (x - 1) + (x - 1)^2$.
+\end{example}
 
-
-The previous theorem settles what happens for a list whose length is exactly $\dim V$. The next one records what happens when the length is wrong in either direction: too short a list cannot reach every vector, and too long a list must contain a redundancy.
+If a list has fewer or more than $\dim V$ elements, then one of the two properties always fails.
 
 \begin{theorem}[Lists of the Wrong Length]
 \label{thm:wrong_length_lists}
-Suppose that $n = \dim V < \infty$, and let $v_1, \dots, v_k$ be a list of vectors in $V$. Then:
-\begin{enumerate}[label=\textbf{(\arabic*)}]
-    \item If $k < n$, the list $v_1, \dots, v_k$ can \textbf{not} span $V$.
-    \item If $k > n$, the list $v_1, \dots, v_k$ can \textbf{not} be linearly independent.
+Let $V$ be a finite-di\-men\-sional vector space, let $n := \dim V$, and let $v_1, \dots, v_k$ be a list of vectors in $V$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item If $k < n$, then the list does not generate $V$.
+    \item If $k > n$, then the list is linearly dependent.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-\textbf{(1)} Assume that $k < n$, and suppose by contradiction that $\Sp(v_1, \dots, v_k) = V$. By item \textbf{(a)} of the summary on \cpageref{sum:finite_dim_properties} we can delete some of the vectors from the list $v_1, \dots, v_k$ and obtain a basis $v_{i_1}, \dots, v_{i_{k'}}$ of $V$. Then
-\[
-\dim V = k' \le k < n = \dim V,
-\]
-a contradiction. (The first equality is \cref{def:dimension}, applied to the basis just produced, and the second step holds because a sublist is no longer than the list it comes from.)
-
-\textbf{(2)} Assume that $k > n$, and suppose by contradiction that $v_1, \dots, v_k$ are linearly independent. By item \textbf{(b)} of the summary on \cpageref{sum:finite_dim_properties} we can extend this list to a basis of $V$. Then
-\[
-\dim V \ge k > n = \dim V,
-\]
-a contradiction. (The first inequality holds because that basis contains all $k$ vectors of the list, and has $\dim V$ elements by \cref{def:dimension}.)
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item If the list generated $V$, then it would contain a basis of $V$ by \cref{sum:finite_dim_properties} \textbf{(a)}. This basis would have at most $k < n$ elements. But every basis of $V$ has $n$ elements.
+    \item If the list were linearly independent, then we could extend it to a basis of $V$ by \cref{sum:finite_dim_properties} \textbf{(b)}. This basis would have at least $k > n$ elements, which is again impossible. \qedhere
+\end{enumerate}
 \end{proof}
 
-% Prop. (unnumbered in the notes, which number only Thm 1 and Thm 2 in this
-% chapter; printed 12.3 because Thm 2, Lists of the Wrong Length, is 12.2)
-\begin{proposition}[Dimensional Constraints on Subspaces]
+The dimension is therefore the largest possible length of a linearly independent list in $V$, and at the same time the smallest possible length of a generating list.
+
+\subsection{The Dimension of a Linear Subspace}
+
+A linear subspace $U \subseteq V$ is a vector space itself, so it has a dimension. The next proposition compares it with the dimension of $V$.
+
+\begin{proposition}[The Dimension of a Linear Subspace]
 \label{prop:subspace_dimension_constraints}
-Let $V$ be a finite-di\-men\-sional vector space over $K$. Then every linear subspace $U \subseteq V$ is also finite-di\-men\-sional. Moreover, $\dim U \le \dim V$, with the equality $\dim U = \dim V$ holding if and only if $U = V$.
+\defterm{dimension of a linear subspace}
+Let $V$ be a finite-di\-men\-sional vector space, and let $U \subseteq V$ be a linear subspace. Then $U$ is finite-di\-men\-sional, and $\dim U \le \dim V$. Moreover, we have $\dim U = \dim V$ if and only if $U = V$.
 \end{proposition}
 
 \begin{proof}
-Let $n := \dim V$. We first establish that $U$ possesses a finite basis. If $U = \{0\}$, the empty set serves as the basis and we are done. Assume $U \neq \{0\}$. We select a non-zero vector $v_1 \in U$. If $\Sp(v_1) = U$, we have found our basis. 
+Let $n := \dim V$. To find a basis of $U$, we choose vectors in $U$ one after the other until they generate $U$. We begin with the empty list. Suppose that we have already chosen $u_1, \dots, u_j \in U$. If these vectors generate $U$, then we stop. Otherwise, we choose a vector $u_{j+1} \in U$ that does not lie in $\Sp(u_1, \dots, u_j)$.
 
-If $\Sp(v_1) \neq U$, we choose a second vector $v_2 \in U \setminus \Sp(v_1)$. It follows from the properties of linear independence (\cref{lem:no_predecessor_span}) that the list $\{v_1, v_2\}$ is linearly independent. We proceed iteratively: after $j$ steps, we obtain a linearly independent list $\{v_1, \dots, v_j\} \subseteq U$. If $\Sp(v_1, \dots, v_j) = U$, the process terminates. Otherwise, we choose $v_{j+1} \in U \setminus \Sp(v_1, \dots, v_j)$. By the principle that adding a vector outside the span of a linearly independent set preserves independence (again \cref{lem:no_predecessor_span}), the expanded list $\{v_1, \dots, v_{j+1}\}$ remains linearly independent.
+In this way, none of the chosen vectors lies in the span of the vectors before it. By \cref{lem:no_predecessor_span}, they are linearly independent. Since they are also vectors in $V$, there are never more than $n$ of them by \cref{thm:wrong_length_lists} \textbf{(b)}. Hence, we have to stop after $k$ steps for some $k \le n$. The vectors $u_1, \dots, u_k$ are linearly independent and generate $U$, so they form a basis of $U$. Therefore, $U$ is finite-di\-men\-sional, and $\dim U = k \le n$.
 
-Crucially, in a space $V$ of dimension $n$, no linearly independent list can exceed length $n$; this is \cref{thm:wrong_length_lists} \textbf{(2)}. Consequently, this algorithmic procedure must terminate in $k$ steps, where $k \le n$. At this stage, we have a list $\{v_1, \dots, v_k\}$ that is linearly independent and spans $U$, thereby constituting a basis for $U$. This implies $U$ is finite-di\-men\-sional and $\dim U = k \le n = \dim V$.
-
-It remains to settle when equality holds. One direction is immediate: if $U = V$, then clearly $\dim U = \dim V$. The converse is the substantial one.
-
-Conversely, if $\dim U = \dim V = n$, then $U$ contains a linearly independent list of length $n$, namely a basis $v_1, \dots, v_n$ of $U$, which stays independent when read as a list in $V$, independence being a condition on linear combinations and not on the ambient space. By \Cref{thm:basis_equivalent_characterizations}, such a list satisfies property \textbf{(a)} and is therefore also a basis for $V$. This implies $\Sp(v_1, \dots, v_n) = V$. Since $U = \Sp(v_1, \dots, v_n)$ by the construction of the basis, we conclude $U = V$.
+If $U = V$, then $\dim U = \dim V$. Conversely, suppose that $\dim U = n$, and let $u_1, \dots, u_n$ be a basis of $U$. These are $n$ linearly independent vectors in $V$, so they generate $V$ by \cref{thm:basis_equivalent_characterizations}. Hence, $V = \Sp(u_1, \dots, u_n) = U$.
 \end{proof}
 
-\begin{exercise}[Dimension and Bases of Matrix Subspaces]
+The last statement is a convenient tool. To show that $U = V$, we do not have to write every vector of $V$ as an element of $U$. It is enough to compare two numbers. This only works if $V$ is finite-di\-men\-sional. For example, the polynomials with constant term $0$ form a linear subspace of $K[x]$ that is not equal to $K[x]$, but both spaces have dimension $\infty$.
+
+\begin{example}[The Linear Subspaces of $\mathbb{R}^2$ and $\mathbb{R}^3$]
+\label{ex:subspaces_of_r3}
+Let $U$ be a linear subspace of $\mathbb{R}^3$. By \cref{prop:subspace_dimension_constraints}, its dimension is $0$, $1$, $2$ or $3$.
+\begin{itemize}
+    \item If $\dim U = 0$, then $U = \{0\}$.
+    \item If $\dim U = 1$, then $U = \Sp(v)$ with $v \ne 0$. This is a line through the origin.
+    \item If $\dim U = 2$, then $U = \Sp(v, w)$ with two linearly independent vectors $v$ and $w$. This is a plane through the origin.
+    \item If $\dim U = 3$, then $U = \mathbb{R}^3$.
+\end{itemize}
+There are no other linear subspaces. In the same way, the linear subspaces of $\mathbb{R}^2$ are $\{0\}$, the lines through the origin and $\mathbb{R}^2$ itself. In \cref{exc:subspaces_two_dimensions}, we have shown this by a calculation. Now it follows from the dimension alone.
+\end{example}
+
+\begin{figure}[ht!]
+  \centering
+  \begin{tikzpicture}[scale=0.95, font=\small, >=Stealth, x={(1.55cm,0.12cm)}, y={(0.75cm,0.62cm)}, z={(0cm,1cm)}]
+    % the box that stands for the whole space
+    \draw[gray!55] (-1.3,-1.3,-1.05) -- (1.3,-1.3,-1.05) -- (1.3,1.3,-1.05) -- (1.3,1.3,1.25) -- (-1.3,1.3,1.25) -- (-1.3,-1.3,1.25) -- cycle;
+    \draw[gray!55] (1.3,-1.3,-1.05) -- (1.3,-1.3,1.25) -- (-1.3,-1.3,1.25) (1.3,-1.3,1.25) -- (1.3,1.3,1.25);
+    \draw[gray!45, dashed] (-1.3,-1.3,-1.05) -- (-1.3,1.3,-1.05) -- (1.3,1.3,-1.05) (-1.3,1.3,-1.05) -- (-1.3,1.3,1.25);
+    % the plane
+    \fill[ThemeSecondary!18] (-1.3,-1.3,-0.35) -- (1.3,-1.3,-0.35) -- (1.3,1.3,0.35) -- (-1.3,1.3,0.35) -- cycle;
+    \draw[ThemeSecondary!60] (-1.3,-1.3,-0.35) -- (1.3,-1.3,-0.35) -- (1.3,1.3,0.35) -- (-1.3,1.3,0.35) -- cycle;
+    % the line, inside the plane
+    \draw[ThemeGreen, very thick] (-1.3,-0.65,-0.175) -- (1.3,0.65,0.175);
+    \fill[ThemeAccent] (0,0,0) circle (2pt);
+    % labels
+    \node[ThemeAccent, below, inner sep=4pt] at (0,0,0) {$\{0\}$};
+    \node[ThemeGreen, right, inner sep=7pt] at (1.3,0.65,0.175) {$\Sp(v)$};
+    \node[ThemeSecondary, anchor=south west, inner sep=3pt] at (-1.12,0.72,0.194) {$\Sp(v, w)$};
+    \node[gray!80!black, anchor=north west, inner sep=4pt] at (-1.3,-1.3,1.25) {$\mathbb{R}^3$};
+  \end{tikzpicture}
+  \caption{Linear subspaces of $\mathbb{R}^3$ of dimension $0$, $1$, $2$ and $3$: the origin, a line, a plane and the whole space. Each of them is contained in the next one.}
+  \label{fig:subspaces_of_space}
+\end{figure}
+
+\subsection{Computing Dimensions}
+
+To compute the dimension of a vector space, we find a basis and count its elements. It often helps to describe all vectors of the space with the help of free parameters. Each parameter then gives us one basis vector.
+
+\begin{example}[The Dimension of a Set of Solutions]
+\label{ex:dimension_of_solution_set}
+Let $L \subseteq \mathbb{R}^4$ be the set of solutions of the homogeneous system
+\[
+\begin{linsys}{4}
+x_1 & & & + & 2 x_3 & - & x_4 & = & 0 \\
+& & x_2 & - & x_3 & + & 3 x_4 & = & 0.
+\end{linsys}
+\]
+The variables $x_3$ and $x_4$ are free, and every solution has the form
+\[
+(-2 x_3 + x_4, \; x_3 - 3 x_4, \; x_3, \; x_4) = x_3 \cdot (-2, 1, 1, 0) + x_4 \cdot (1, -3, 0, 1).
+\]
+Hence, the vectors $(-2, 1, 1, 0)$ and $(1, -3, 0, 1)$ generate $L$. They are linearly independent, because the last two entries of the linear combination are its coefficients $x_3$ and $x_4$. Therefore, they form a basis of $L$, and $\dim L = 2$. In the same way, the dimension of the set of solutions of any homogeneous system is the number of its free variables. We will come back to this in \cref{sec:more_matrices_lineq}.
+\end{example}
+
+\begin{exercise}[Subspaces of Matrices]
 \label{exc:matrix_subspaces_dimension_bases}
-Compute the dimension and find an explicit basis for each of the following vector spaces over the given field:
-\begin{enumerate}
-    \item The space of upper triangular matrices in $\M_{n \times n}(\mathbb{R})$ over $\mathbb{R}$.
-    \item The space of diagonal matrices in $\M_{n \times n}(\mathbb{R})$ over $\mathbb{R}$.
-    \item The space of symmetric matrices
-    \[
-    W := \{A \in \M_{n \times n}(\mathbb{R}) \mid A\transp = A\} \subseteq \M_{n \times n}(\mathbb{R}).
-    \]
-    \item The space of matrices $A \in \M_{n \times n}(\mathbb{F}_2)$ such that the sum of the columns of $A$ is the zero vector in $\mathbb{F}_2^n$.
+Find a basis and the dimension of each of the following vector spaces.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item The space of all upper triangular matrices in $\M_{n \times n}(\mathbb{R})$, that is, of all matrices $A = (a_{ij})$ with $a_{ij} = 0$ for all $i > j$.
+    \item The space of all diagonal matrices in $\M_{n \times n}(\mathbb{R})$, that is, of all matrices with $a_{ij} = 0$ for all $i \ne j$.
+    \item The space of all symmetric matrices in $\M_{n \times n}(\mathbb{R})$, that is, of all matrices with $a_{ij} = a_{ji}$ for all $i$ and $j$.
+    \item The space of all matrices in $\M_{n \times n}(\mathbb{F}_2)$ whose columns add up to the zero vector of $\mathbb{F}_2^n$.
 \end{enumerate}
 \exinfo{Problem Sheet 8, Problem 1.}
 \exsol{sol:matrix_subspaces_dimension_bases}
 \end{exercise}
 
-\begin{exercise}[Subspace Dimension, Defining Equations, and Basis Selection]
+\begin{exercise}[A Subspace of $\mathbb{R}^4$ and Its Equation]
 \label{exc:subspace_dimension_equations_basis_selection}
-Let $W \subseteq \mathbb{R}^4$ be the linear subspace spanned by the four vectors
+Let $W \subseteq \mathbb{R}^4$ be the span of the four vectors
 \[
-v_1 = \begin{pmatrix} 1 \\ 2 \\ 1 \\ 2 \end{pmatrix}, \qquad
-v_2 = \begin{pmatrix} 0 \\ 0 \\ -1 \\ 1 \end{pmatrix}, \qquad
-v_3 = \begin{pmatrix} 1 \\ 4 \\ 2 \\ 3 \end{pmatrix}, \qquad
-v_4 = \begin{pmatrix} 0 \\ 2 \\ 1 \\ 1 \end{pmatrix}.
+v_1 = (1, 2, 1, 2), \qquad v_2 = (0, 0, -1, 1), \qquad v_3 = (1, 4, 2, 3), \qquad v_4 = (0, 2, 1, 1).
 \]
-\begin{enumerate}
-    \item Compute the dimension $\dim W$.
-    \item Determine a homogeneous system of linear equations whose set of solutions is precisely $W$.
-    \item Find all possible subsets of $\{v_1, v_2, v_3, v_4\}$ that form a basis of $W$. How many such bases are there?
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Compute $\dim W$.
+    \item Find a homogeneous system of linear equations whose set of solutions is $W$.
+    \item Which subsets of $\{v_1, v_2, v_3, v_4\}$ are a basis of $W$?
 \end{enumerate}
-\exhint[Official Hint]{For part \textbf{(b)}, if $\dim W = 3$, find a non-zero normal vector $n = (n_1, n_2, n_3, n_4)\transp \in \mathbb{R}^4$ orthogonal to all $w \in W$ (i.e., $\sum_{i=1}^4 n_i w_i = 0$ for all $w \in W$). Then $W$ is described by the single equation $n_1 x_1 + n_2 x_2 + n_3 x_3 + n_4 x_4 = 0$.}
+\exhint[Official Hint]{In part \textbf{(b)}, one equation is enough if $\dim W = 3$. Look for a non-zero vector $(n_1, n_2, n_3, n_4)$ such that the equation $n_1 x_1 + n_2 x_2 + n_3 x_3 + n_4 x_4 = 0$ holds for all vectors $x \in W$.}
 \exinfo{Problem Sheet 8, Problem 2.}
 \exsol{sol:subspace_dimension_equations_basis_selection}
 \end{exercise}
 
-\begin{exercise}[Bases and Dimensions of Various Spaces]
+\begin{exercise}[Four Vector Spaces]
 \label{exc:bases_dimensions_various_spaces}
-Determine an explicit basis and the dimension of each of the following vector spaces:
-\begin{enumerate}
-    \item The solution set $S \subseteq \mathbb{R}^3$ of the homogeneous linear system:
+Find a basis and the dimension of each of the following vector spaces.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item The set of solutions $S \subseteq \mathbb{R}^3$ of the homogeneous system
     \[
-    \begin{aligned}
-    x + y - z &= 0, \\
-    3x + y + 2z &= 0, \\
-    2x + 3z &= 0.
-    \end{aligned}
+    \begin{linsys}{3}
+    x & + & y & - & z & = & 0 \\
+    3x & + & y & + & 2z & = & 0 \\
+    2x & & & + & 3z & = & 0.
+    \end{linsys}
     \]
-    \item The trivial vector space $\{0\}$.
-    \item The space $V := \{(z, w) \in \mathbb{C}^2 \mid z + iw = 0\}$ viewed as a vector space over $\mathbb{C}$.
-    \item The same space $V = \{(z, w) \in \mathbb{C}^2 \mid z + iw = 0\}$ viewed as a vector space over $\mathbb{R}$.
+    \item The zero space $\{0\}$.
+    \item The space $V := \{(z, w) \in \mathbb{C}^2 \mid z + iw = 0\}$ as a vector space over $\mathbb{C}$.
+    \item The same space $V$ as a vector space over $\mathbb{R}$.
 \end{enumerate}
 \exinfo{Problem Sheet 8, Problem 3.}
 \exsol{sol:bases_dimensions_various_spaces}
 \end{exercise}
 
-\begin{exercise}[Dimension of Polynomials with a Linear Factor]
+\begin{exercise}[Multiples of a Polynomial]
 \label{exc:polynomials_linear_factor_dimension}
-Let $K$ be a field, fix the polynomial $g(X) := X + 5 \in K[X]$, and let $d \ge 1$. Compute the dimension of the subspace
+Let $K$ be a field and $d \ge 1$. Compute the dimension of the space
 \[
-W := \{h \in K[X] \mid \deg(h) \le d \text{ and } \exists f \in K[X] \text{ such that } h = g \cdot f\} \subseteq K[X]_d.
+W := \{h \in K[x]_d \mid \text{there is an } f \in K[x] \text{ with } h = (x + 5) \cdot f\}.
 \]
 \exinfo{Problem Sheet 8, Problem 4.}
 \exsol{sol:polynomials_linear_factor_dimension}
 \end{exercise}
 
-\begin{exercise}[Basis and Dimension of Second-Order Harmonic ODE]
+\begin{exercise}[A Differential Equation]
 \label{exc:harmonic_ode_solution_space}
-Determine an explicit basis and compute the dimension of the real vector space
+Find a basis and the dimension of the real vector space
 \[
-V := \left\{ f \colon \mathbb{R} \to \mathbb{R} \;\middle|\; f \text{ is twice differentiable and } f'' + f = 0 \right\}.
+V := \{ f \colon \mathbb{R} \to \mathbb{R} \mid f \text{ is twice differentiable and } f'' + f = 0 \}.
 \]
-\exhint[Official Hint]{Recall from analysis that the only continuous solution to the initial value problem $y'' + y = 0$ with $y(0) = 0$ and $y'(0) = 0$ is the identically zero function $y \equiv 0$. Consider evaluating functions and their first derivatives at $0$.}
+\exhint[Official Hint]{The only function $y \in V$ with $y(0) = 0$ and $y'(0) = 0$ is the zero function. Look at the values $f(0)$ and $f'(0)$.}
 \exinfo{Problem Sheet 8, Problem 5.}
 \exsol{sol:harmonic_ode_solution_space}
 \end{exercise}
 
-\begin{exercise}[Dimension of a Shifted Span]
+\begin{exercise}[Shifting All Vectors]
 \label{exc:shifted_span_dimension}
-Suppose that $\{v_1, \dots, v_m\}$ is a linearly independent subset of a vector space $V$, and let $w \in V$ be an arbitrary vector. Prove that
+Let $v_1, \dots, v_m$ be linearly independent vectors in a vector space $V$, and let $w \in V$ be an arbitrary vector. Prove that
 \[
-\dim \Sp(v_1 + w, v_2 + w, \dots, v_m + w) \ge m - 1.
+\dim \Sp(v_1 + w, \, v_2 + w, \, \dots, \, v_m + w) \ge m - 1.
 \]
 \exinfo{Problem Sheet 9, Problem 4.}
 \exsol{sol:shifted_span_dimension}
@@ -194,41 +259,22 @@ Suppose that $\{v_1, \dots, v_m\}$ is a linearly independent subset of a vector 
 
 \begin{exercise}[Descending Chains of Subspaces]
 \label{exc:descending_chains_subspaces}
-Let $V$ be a vector space over a field $F$, and let
+Let $V$ be a vector space over a field $K$, and let
 \[
-V \supseteq U_0 \supseteq U_1 \supseteq U_2 \supseteq \dots \supseteq U_k \supseteq \dots
+V \supseteq U_0 \supseteq U_1 \supseteq U_2 \supseteq \dots
 \]
-be a sequence of nested linear subspaces.
-\begin{enumerate}
-    \item If $V$ is finite-di\-men\-sional, prove that the sequence stabilises: there exists $N \in \mathbb{N}$ such that $U_n = U_N$ for all $n \ge N$.
-    \item Is this necessarily true if $V$ is infinite-di\-men\-sional?
-    \item Assume that $V$ is infinite-di\-men\-sional and that $\dim U_n \ge 1$ for all $n \in \mathbb{N}$. What can you say about $\bigcap_{n=0}^\infty U_n$? Can this intersection be $\{0\}$?
+be a sequence of linear subspaces, each of which contains the next one.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Suppose that $V$ is finite-di\-men\-sional. Prove that the sequence becomes constant: there is an $N \ge 0$ with $U_n = U_N$ for all $n \ge N$.
+    \item Is this also true if $V$ is infinite-di\-men\-sional?
+    \item Suppose that $V$ is infinite-di\-men\-sional and that $\dim U_n \ge 1$ for all $n \ge 0$. Can the intersection $\bigcap_{n \ge 0} U_n$ be equal to $\{0\}$?
 \end{enumerate}
 \exinfo{Problem Sheet 9, Problem 6.}
 \exsol{sol:descending_chains_subspaces}
 \end{exercise}
 
-\begin{ainote}
-The two principles collected in \cref{sum:finite_dim_properties} are recalled in
-the notes rather than proved, and nothing else in the book proves them, although
-the second of them, the basis extension property, is used some ten times from
-ch. 14 onwards and is occasionally credited in passing to \qt{the Steinitz
-Exchange Lemma}. Both are proved above, in a few lines each, from
-\cref{lem:spanning_list_contains_basis} and \cref{lem:strong_steinitz}.
-
-The route those two proofs take is longer than it needs to look, and
-deliberately so. The natural argument would run through
-\cref{thm:basis_equivalent_characterizations}, which stands just below and
-delivers both principles at once; but that theorem's own proof appeals to both
-of them in turn, so the short route is circular. Anyone tempted to compress the
-argument should check that dependency first.
-
-\Cref{thm:wrong_length_lists} is the statement to read alongside them: a list
-shorter than $\dim V$ cannot span, and a list longer than $\dim V$ cannot be
-independent. That is what turns the dimension from a number attached to a space
-into a constraint on every list inside it, and most of the counting arguments of
-the later chapters are it in disguise.
-\end{ainote}
+\begin{lookback}
+The dimension is one number, but it restricts every list of vectors and every linear subspace. In an $n$-di\-men\-sional vector space, fewer than $n$ vectors never generate the space, and more than $n$ vectors are never linearly independent. For exactly $n$ vectors, each of the two properties implies the other one (\cref{thm:basis_equivalent_characterizations}). A linear subspace has at most the dimension of the whole space, and it is the whole space if the dimensions are equal (\cref{prop:subspace_dimension_constraints}). Many proofs in the following chapters begin with a basis of a linear subspace and extend it to a basis of the whole space. Before that, we see how to compute the dimension of a span with Gaussian elimination.
+\end{lookback}
 
 \input{content/12-dimension-solutions.tex}
-

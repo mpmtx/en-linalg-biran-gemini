@@ -1,0 +1,42 @@
+\subsection{Solutions to the Exercises}
+\label{sec:solutions_more_matrices_lineq}
+
+\begin{exercisesolution*}[Solution to \cref{exc:system_with_parameter_solutions}]
+\label{sol:system_with_parameter_solutions}
+We reduce the augmented matrix $(A \mid b)$ and solve both parts at once:
+\begin{align*}
+\begin{augmatrix}{4}{1} 1 & 1 & -1 & 2 & 1 \\ 2 & 3 & 0 & 5 & 4 \\ 1 & 0 & -3 & 1 & t \end{augmatrix}
+&\xrightarrow{\begin{subarray}{l} R_2 - 2 \cdot R_1 \to R_2 \\ R_3 - R_1 \to R_3 \end{subarray}}
+\begin{augmatrix}{4}{1} 1 & 1 & -1 & 2 & 1 \\ 0 & 1 & 2 & 1 & 2 \\ 0 & -1 & -2 & -1 & t - 1 \end{augmatrix} \\
+&\xrightarrow{\begin{subarray}{l} R_1 - R_2 \to R_1 \\ R_3 + R_2 \to R_3 \end{subarray}}
+\begin{augmatrix}{4}{1} 1 & 0 & -3 & 1 & -1 \\ 0 & 1 & 2 & 1 & 2 \\ 0 & 0 & 0 & 0 & t + 1 \end{augmatrix}.
+\end{align*}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item There are two pivots, so $\rank(A) = 2$. The free variables are $x_3$ and $x_4$, and the solutions of $Ax = 0$ satisfy $x_1 = 3x_3 - x_4$ and $x_2 = -2x_3 - x_4$. If we set one of the free variables to $1$ and the other one to $0$, then we obtain the basis
+    \[
+    (3, -2, 1, 0), \qquad (-1, -1, 0, 1).
+    \]
+    \item The last row shows that there is a solution if and only if $t = -1$. In this case, we set $x_3 = x_4 = 0$ and obtain the particular solution $(-1, 2, 0, 0)$. All solutions are the vectors
+    \[
+    (-1, 2, 0, 0) + \lambda_1 (3, -2, 1, 0) + \lambda_2 (-1, -1, 0, 1) \qquad \text{with } \lambda_1, \lambda_2 \in \mathbb{Q}. \qedhere
+    \]
+\end{enumerate}
+\end{exercisesolution*}
+
+\begin{exercisesolution}[Solution to \cref{exc:shape_of_a_system}]
+\label{sol:shape_of_a_system}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item No. The matrix $A$ has three rows, so $\rank(A) \le 3 < 5$. By \cref{prop:unique_solution_rank_criterion}, there would be exactly one solution only for $\rank(A) = 5$.
+    \item Yes. For example, the five equations $x_1 = 0$, $x_2 = 0$, $x_3 = 0$, $x_1 + x_2 = 0$ and $x_2 + x_3 = 0$ have only the solution $(0, 0, 0)$. Here, $\rank(A) = 3 = n$.
+    \item No. If $Ax = b$ has exactly one solution, then $\rank(A) = n$ and $\Sol(A, 0) = \{0\}$. By \cref{cor:non_homogeneous_solutions} \textbf{(b)}, the system $Ax = b'$ has at most one solution for every $b'$. \qedhere
+\end{enumerate}
+\end{exercisesolution}
+
+\begin{exercisesolution}[Solution to \cref{exc:combining_solutions}]
+\label{sol:combining_solutions}
+Since the multiplication by $A$ is linear, we have
+\[
+A(\lambda_1 y_1 + \dots + \lambda_k y_k) = \lambda_1 A y_1 + \dots + \lambda_k A y_k = (\lambda_1 + \dots + \lambda_k) \cdot b = b.
+\]
+If the sum of the coefficients is $0$, then the same computation gives $0 \cdot b = 0$. In this case, the linear combination is a solution of the homogeneous system $Ax = 0$. For $k = 2$, this is the difference $y_1 - y_2$ that we used in the proof of \cref{cor:non_homogeneous_solutions}.
+\end{exercisesolution}
