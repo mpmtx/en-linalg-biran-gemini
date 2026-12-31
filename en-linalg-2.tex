@@ -1016,6 +1016,7 @@
   \exnote@nextfalse
   \begingroup
   \raggedright
+  \interlinepenalty=10000 % a note is short and is never split between two pages
   \small\setlength{\baselineskip}{\textline}%
   \leavevmode\color{#1}% in the paragraph: before it, the color would allow a page break here
   #2\hspace{0.4em}{\normalfont\sffamily\bfseries #3:}\ \itshape\ignorespaces
@@ -1043,8 +1044,10 @@
 \newcommand{\sheet}[1]{\ifnum#1<15 Linear Algebra~I, Fall 2025\else Linear Algebra~II, Spring 2026\fi, \sheetnumber{#1}}
 
 % No page break between an exercise and its first note: TeX may break the page after a display and after a list, and the
-% \nobreak of the note comes too late for that. Hence, both penalties are switched off inside an exercise.
+% \nobreak of the note comes too late for that. Hence, both penalties are switched off inside an exercise. At its end,
+% LaTeX's own value comes back, because the place after an exercise is a good one for a page break.
 \AtBeginEnvironment{exercise}{\postdisplaypenalty=10000 \@endparpenalty=10000 }
+\AtEndEnvironment{exercise}{\@endparpenalty=-\@lowpenalty}
 
 % The environments stay for hand use. The commands call \exnoteopen directly rather than through
 % \begin, so that \exnote@peek runs after the note's group and sets its flag at the level of the

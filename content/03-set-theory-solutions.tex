@@ -23,10 +23,7 @@ We show that both sides have the same elements.
 
 \begin{exercisesolution*}[Solution to \cref{exc:archimedean_intersection}]
 \label{sol:archimedean_intersection}
-The intervals $I_n := \left\{ x \in \mathbb{R} \;\middle|\; -\frac{1}{n} \le x \le \frac{1}{n} \right\}$ become smaller and smaller, and only the number $0$ lies in all of them. We show that
-\[
-\bigcap_{n \in \mathbb{N}} I_n = \{0\}.
-\]
+The intervals $I_n := \left\{ x \in \mathbb{R} \;\middle|\; -\frac{1}{n} \le x \le \frac{1}{n} \right\}$ become smaller and smaller, and only the number $0$ lies in all of them. We claim that their intersection is $\{0\}$.
 
 \textbf{The inclusion $\supseteq$.} For every $n \in \mathbb{N}$, we have $-\frac{1}{n} \le 0 \le \frac{1}{n}$, so $0 \in I_n$. Hence, $0$ lies in the intersection.
 
@@ -47,9 +44,9 @@ The intervals $I_n := \left\{ x \in \mathbb{R} \;\middle|\; -\frac{1}{n} \le x \
 
     \item We choose the intervals $A := B := [0,1]$ and $A' := B' := [2,3]$ in $X := Y := \mathbb{R}$. Then $(A \times B) \cup (A' \times B')$ consists of two squares, while $(A \cup A') \times (B \cup B')$ consists of four:
     \begin{center}
-    \begin{tikzpicture}[scale=0.9, >=Stealth]
-      \draw[->, gray!70] (-0.5,0) -- (3.9,0);
-      \draw[->, gray!70] (0,-0.5) -- (0,3.9);
+    \begin{tikzpicture}[scale=0.8, >=Stealth]
+      \draw[->, gray!70] (-0.3,0) -- (3.9,0);
+      \draw[->, gray!70] (0,-0.3) -- (0,3.8);
       \fill[ThemePurple!35] (0,0) rectangle (1,1) (2,2) rectangle (3,3);
       \draw[ThemePurple, thick] (0,0) rectangle (1,1) (2,2) rectangle (3,3);
       \fill[ThemeAccent!12] (0,2) rectangle (1,3) (2,0) rectangle (3,1);
@@ -74,7 +71,7 @@ We use induction on $n := |A|$.
 
 \textbf{Base case.} For $n = 0$, we have $A = \emptyset$, and $\mathcal{P}(\emptyset) = \{\emptyset\}$ has $1 = 2^0$ element.
 
-\textbf{Induction step.} Suppose that the formula holds for all sets with $n$ elements, and let $A$ be a set with $n + 1$ elements. We choose an element $a \in A$ and let $A' := A \setminus \{a\}$, which is a set with $n$ elements. There are two kinds of subsets of $A$: those that do not contain $a$ and those that do.
+\textbf{Induction step.} Suppose that the formula holds for all sets with $n$ elements, and let $A$ be a set with $n + 1$ elements. We choose an element $a \in A$ and let $A' := A \setminus \{a\}$, which is a set with $n$ elements. There are two kinds of subsets of $A$.
 \begin{itemize}
     \item The subsets of $A$ that do not contain $a$ are the subsets of $A'$. By the induction hypothesis, there are $2^n$ of them.
     \item Every subset of $A$ that contains $a$ has the form $Q \cup \{a\}$ with exactly one subset $Q$ of $A'$. Therefore, there are also $2^n$ subsets of this kind.
