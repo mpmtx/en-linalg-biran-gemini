@@ -81,6 +81,7 @@ Using both properties one after the other, we can combine two Fibonacci sequence
 
 \begin{corollary}[Linear Combinations of Fibonacci Sequences]
 \label{cor:fib_linear_combination}
+\index{linear combination}
 Linear combinations of Fibonacci sequences are Fibonacci sequences. More precisely, for all scalars $\alpha, \beta \in \mathbb{R}$, we have
 \[
 \alpha \mathcal{F}_{a_0, a_1} + \beta \mathcal{F}_{b_0, b_1} = \mathcal{F}_{\alpha a_0 + \beta b_0, \alpha a_1 + \beta b_1}.
@@ -136,7 +137,7 @@ We can therefore think of $\Fib$ as a plane, in which the sequence $\mathcal{F}_
 Let $\mathcal{A} = (\alpha_0, \alpha_1, \alpha_2, \dots)$ and $\mathcal{B} = (\beta_0, \beta_1, \beta_2, \dots)$ be two sequences in $\Fib$. We do not know the sequences, but we may choose indices $i$ and ask for each of them whether $\alpha_i = \beta_i$.
 
 Show that two questions are enough: if $\alpha_i = \beta_i$ and $\alpha_j = \beta_j$ for two distinct indices $i \ne j$, then $\mathcal{A} = \mathcal{B}$.
-\exinfo{Problem Sheet 1, Problem 6.}
+\exinfo{\sheet{1}, Problem 6.}
 \exsol{sol:fib_dimension_two_samples}
 \end{exercise}
 
@@ -249,7 +250,7 @@ All Fibonacci numbers are integers, but the formula is full of square roots. The
     \item Find an explicit formula for the $n$-th term of $\mathcal{F}_{1,0}$.
     \item Find an explicit formula for the $n$-th term of $\mathcal{F}_{a,b}$ in terms of $a$, $b$ and $n$.
 \end{enumerate}
-\exinfo{Problem Sheet 1, Problem 1.}
+\exinfo{\sheet{1}, Problem 1.}
 \exsol{sol:golden_ratio_part1}
 \end{exercise}
 
@@ -442,6 +443,7 @@ as \cref{fig:fib_ratio_to_phi} suggests. \Cref{exc:golden_ratio_part2} proves th
 
 \begin{exercise}[The Quotients of Consecutive Fibonacci Numbers]
 \label{exc:golden_ratio_part2}
+\index{golden ratio}
 Let $(a_0, a_1, a_2, \dots)$ be the classical Fibonacci sequence.
 \begin{enumerate}[label=\textbf{(\alph*)}]
     \item Suppose we already know that the limit
@@ -451,12 +453,14 @@ Let $(a_0, a_1, a_2, \dots)$ be the classical Fibonacci sequence.
     exists and is not zero. Compute $L$ from the Fibonacci rule.
     \item Use \cref{thm:binet_formula} to show that the limit does exist.
 \end{enumerate}
-\exinfo{Problem Sheet 1, Problem 3, after Dr.~Menny Akka Ginosar's notes on Fibonacci sequences.}
+\exinfo{\sheet{1}, Problem 3, after Dr.~Menny Akka Ginosar's notes on Fibonacci sequences.}
 \exsol{sol:golden_ratio_part2}
 \end{exercise}
 
 \begin{exercise}[The Golden Ratio as a Continued Fraction]
 \label{exc:ch1_continued_fraction}
+\index{continued fraction}
+\index{golden ratio}
 What is the meaning of the following equation, and why does it hold?
 \[
 \varphi = 1+\cfrac{1}{\,1+\cfrac{1}{\,1+\cfrac{1}{\,1+\cfrac{1}{\,1+\cdots}}}}
@@ -472,6 +476,7 @@ so after $n$ steps, we have $v_n = M^n v_0$. This is the shift map of \eqref{eq:
 
 \begin{exercise}[Cassini's Identity]
 \label{exc:ch1_cassini}
+\index{Cassini's identity}
 Let $(a_0, a_1, a_2, \dots)$ be the classical Fibonacci sequence. Show that
 \[
 a_{n+1} a_{n-1} - a_n^2 = (-1)^n \qquad \text{for all } n \ge 1.

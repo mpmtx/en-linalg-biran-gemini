@@ -150,6 +150,7 @@ The difference of the two equations is $q(v + w) - q(v - w) = 4 B(v, w)$. Since 
 The condition $2 \ne 0$ is necessary. Over the field $\mathbb{F}_2$, a symmetric matrix $\left( \begin{smallmatrix} a & b \\ b & d \end{smallmatrix} \right)$ yields the quadratic form $a x^2 + 2b xy + d y^2 = a x^2 + d y^2$. Hence, the quadratic form $xy$ does not come from a symmetric matrix.
 
 \subsection{Sylvester's Law of Inertia}
+\index{normal form!of a symmetric bilinear form}
 
 In this subsection, we consider the field $K = \mathbb{R}$. By \cref{ailem:symmetric_form_matrix}, every matrix of a symmetric bilinear form is symmetric, and so we can use the Spectral Theorem for matrices. If $W \subseteq V$ is a linear subspace, we say that $B$ is \emph{positive definite on $W$} if $B(w, w) > 0$ for all $w \in W$ with $w \ne 0$.
 
@@ -262,6 +263,7 @@ The lines $\Sp(u_1), \dots, \Sp(u_n)$ are called \newterm[principal axis]{princi
 
 \begin{example}[The Curve $5x^2 + 6xy + 5y^2 = 8$]
 \label{ex:principal_axes_ellipse}
+\index{ellipse}
 Now, we can answer the question from the beginning of this chapter. The matrix $\left( \begin{smallmatrix} 5 & 3 \\ 3 & 5 \end{smallmatrix} \right)$ has the eigenvalues $8$ and $2$. Two orthonormal eigenvectors are $u_1 := \frac{1}{\sqrt{2}} (1, 1)$ and $u_2 := \frac{1}{\sqrt{2}} (-1, 1)$. In the coordinates $y_1, y_2$ with respect to this basis, the equation becomes
 \[
 8 y_1^2 + 2 y_2^2 = 8, \qquad \text{that is,} \qquad y_1^2 + \frac{y_2^2}{4} = 1.
@@ -361,6 +363,7 @@ A bilinear form $B$ on $V$ is called \newterm[degenerate bilinear form]{degenera
 
 \begin{exercise}[The Trace Form]
 \label{exc:trace_form_matrices}
+\index{trace form}
 Let $n \ge 1$ and $V := \M_{n \times n}(\mathbb{C})$. For $A, B \in V$, let $f(A, B) := n \cdot \Tr(AB) - \Tr(A) \cdot \Tr(B)$.
 \begin{enumerate}[label=\textbf{(\alph*)}]
     \item Show that $f$ is a bilinear form on $V$. Is it symmetric?
@@ -368,7 +371,7 @@ Let $n \ge 1$ and $V := \M_{n \times n}(\mathbb{C})$. For $A, B \in V$, let $f(A
     \item Let $V_2$ be the set of all $A \in V$ with $\Tr(A) = 0$ and $A^* = -A$. Show that $f(A, A) < 0$ for all $A \in V_2$ with $A \ne 0$.
 \end{enumerate}
 \exhint[Hint (Y. St\"aubli)]{For \textbf{(b)}, find a matrix $A \ne 0$ with $f(A, B) = 0$ for all $B$.}
-\exinfo{Problem Sheet 27, Problem 3.}
+\exinfo{\sheet{27}, Problem 3.}
 \exsol{sol:trace_form_matrices}
 \end{exercise}
 
@@ -431,12 +434,13 @@ B := \begin{pmatrix} 6 & 3 & 4 \\ 3 & 7 & 3 \\ 4 & 3 & 8 \end{pmatrix}, \qquad
 C := \begin{pmatrix} 3 & 0 & -1 & 0 \\ 0 & 6 & 1 & 1 \\ -1 & 1 & 8 & 2 \\ 0 & 1 & 2 & 5 \end{pmatrix}
 \]
 \exhint[Official Hint]{Use Sylvester's criterion.}
-\exinfo{Problem Sheet 26, Problem 3.}
+\exinfo{\sheet{26}, Problem 3.}
 \exsol{sol:sylvester_criterion_matrix_tests}
 \end{exercise}
 
 \begin{exercise}[Positive Definite Matrices and Square Roots]
 \label{exc:positive_definite_equivalent_characterizations}
+\index{square root of a matrix}
 Let $A \in \M_{n \times n}(\mathbb{R})$ be a symmetric matrix. Show that the following statements are equivalent.
 \begin{enumerate}[label=\textbf{(\alph*)}]
     \item The matrix $A$ is positive definite.
@@ -444,7 +448,7 @@ Let $A \in \M_{n \times n}(\mathbb{R})$ be a symmetric matrix. Show that the fol
     \item There is an invertible symmetric matrix $S \in \M_{n \times n}(\mathbb{R})$ with $S^2 = A$.
 \end{enumerate}
 \exhint[Hint (Y. St\"aubli)]{Prove that \textbf{(a)} implies \textbf{(b)}, that \textbf{(b)} implies \textbf{(c)}, and that \textbf{(c)} implies \textbf{(a)}. For the second step, use the Spectral Theorem.}
-\exinfo{Problem Sheet 26, Problem 4.}
+\exinfo{\sheet{26}, Problem 4.}
 \exsol{sol:positive_definite_equivalent_characterizations}
 \end{exercise}
 
@@ -485,6 +489,7 @@ A linear map $F \colon \mathbb{R}^4 \to \mathbb{R}^4$ is called a \newterm{Loren
 
 \begin{exercise}[Lorentz Transformations and the Light Cone]
 \label{exc:minkowski_space}
+\index{football theorem!relativistic}
 \begin{enumerate}[label=\textbf{(\alph*)}]
     \item Show that every Lorentz transformation is bijective.
     \item Show that the following matrices yield Lorentz transformations: the block matrices $\left( \begin{smallmatrix} T & 0 \\ 0 & \pm 1 \end{smallmatrix} \right)$ with $T \in \Orth(3)$, and for every speed $\beta \in \mathbb{R}$ with $|\beta| < 1$ the \newterm{Lorentz boost}
@@ -494,7 +499,7 @@ A linear map $F \colon \mathbb{R}^4 \to \mathbb{R}^4$ is called a \newterm{Loren
     \item Prove the \qt{relativistic football theorem}: every Lorentz transformation $F$ with $\det(F) = 1$ has an eigenvector in the light cone.
 \end{enumerate}
 \exhint[Hint (Y. St\"aubli)]{Part \textbf{(c)} is very hard. For \textbf{(a)}, show that the kernel of $F$ is $\{0\}$.}
-\exinfo{Problem Sheet 27, Problem 2.}
+\exinfo{\sheet{27}, Problem 2.}
 \exsol{sol:minkowski_space}
 \end{exercise}
 

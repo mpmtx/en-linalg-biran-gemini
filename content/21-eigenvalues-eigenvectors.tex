@@ -146,6 +146,7 @@ The powers of a diagonal matrix are easy to compute, because we only have to tak
 
 \begin{example}[Powers of a Matrix]
 \label{ex:powers_by_diagonalization}
+\index{powers of a matrix}
 For the matrix $A$ of \cref{ex:eigenvalue_R2_stretch}, we write the eigenvectors $v_1$ and $v_2$ as columns and obtain
 \[
 P = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}, \qquad P^{-1} = \frac{1}{2} \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix} \qquad \text{and} \qquad P^{-1} A P = \begin{pmatrix} 3 & 0 \\ 0 & 1 \end{pmatrix}.
@@ -205,12 +206,13 @@ The converse of \textbf{(b)} is false. For example, the identity map of $V$ is d
 
 \begin{exercise}[Eigenvectors of the Derivative]
 \label{exc:eigenfunctions_derivative_operator}
+\index{derivative!eigenvectors}
 Let $C^\infty(\mathbb{R})$ be the real vector space of all functions $f \colon \mathbb{R} \to \mathbb{R}$ that have derivatives of every order. Find all eigenvalues and eigenvectors of the endomorphism
 \[
 D \colon C^\infty(\mathbb{R}) \to C^\infty(\mathbb{R}), \qquad f \mapsto f'.
 \]
 \exhint[Hint (Y. St\"aubli)]{An eigenvector for $\lambda$ satisfies $f' = \lambda f$. What is the derivative of the function $x \mapsto e^{-\lambda x} f(x)$?}
-\exinfo{Problem Sheet 19, Problem 3.}
+\exinfo{\sheet{19}, Problem 3.}
 \exsol{sol:eigenfunctions_derivative_operator}
 \end{exercise}
 
@@ -222,7 +224,7 @@ Let $V$ be the real vector space of all continuous functions $f \colon \mathbb{R
 \]
 Show that $T$ has no eigenvalues.
 \exhint[Hint (Y. St\"aubli)]{Suppose that $Tf = \lambda f$, and take the derivative of both sides. What is $(Tf)(0)$?}
-\exinfo{Problem Sheet 20, Problem 9.}
+\exinfo{\sheet{20}, Problem 9.}
 \exsol{sol:volterra_integration_no_eigenvalues}
 \end{exercise}
 
@@ -239,19 +241,21 @@ Let $K^\infty$ be the space of all sequences $(x_0, x_1, x_2, \dots)$ in $K$, an
     \item Find an endomorphism of $K_0^\infty$ that has no eigenvalues.
 \end{enumerate}
 \exhint[Hint (Y. St\"aubli)]{For \textbf{(c)}, choose the images of the vectors $e_0 = (1, 0, 0, \dots)$, $e_1 = (0, 1, 0, \dots)$ and so on. For \textbf{(d)}, shift the sequences in the other direction.}
-\exinfo{Problem Sheet 18, Problem 4.}
+\exinfo{\sheet{18}, Problem 4.}
 \exsol{sol:eigenvalues_infinite_dimensional_sequences}
 \end{exercise}
 
 \begin{exercise}[The Shift Map on the Fibonacci Sequences]
 \label{exc:fibonacci_sequence_space_shift_eigenvalues}
+\index{shift map}
+\index{Fibonacci sequence!and eigenvalues}
 Let $S \colon \Fib \to \Fib$ be the shift map from \cref{sec:fibonacci_eigenvalues}.
 \begin{enumerate}[label=\textbf{(\alph*)}]
     \item Find all eigenvalues and eigenvectors of $S$. Use \cref{exc:eigenvalues_infinite_dimensional_sequences}, but not the results of \cref{sec:fibonacci_eigenvalues}.
     \item Show that $\Fib$ has a basis that consists of eigenvectors of $S$.
 \end{enumerate}
 \exhint[Hint (Y. St\"aubli)]{For which $\lambda$ is $(1, \lambda, \lambda^2, \dots)$ a Fibonacci sequence?}
-\exinfo{Problem Sheet 18, Problem 7. Its first part is contained in \cref{sec:fibonacci_eigenvalues}.}
+\exinfo{\sheet{18}, Problem 7. Its first part is contained in \cref{sec:fibonacci_eigenvalues}.}
 \exsol{sol:fibonacci_sequence_space_shift_eigenvalues}
 \end{exercise}
 
@@ -259,7 +263,7 @@ Let $S \colon \Fib \to \Fib$ be the shift map from \cref{sec:fibonacci_eigenvalu
 \label{exc:uncountable_dimension_sequence_space}
 Show that the real vector space $\mathbb{R}^\infty$ has no countable basis. In other words, there is no sequence $b_1, b_2, b_3, \dots$ of vectors in $\mathbb{R}^\infty$ that form a basis.
 \exhint[Official Hint]{By \cref{exc:eigenvalues_infinite_dimensional_sequences}, the shift map has an eigenvector $v_\lambda$ for every $\lambda \in \mathbb{R}$. How many of these vectors can lie in the subspace $\Sp(b_1, \dots, b_m)$?}
-\exinfo{Problem Sheet 19, Problem 4.}
+\exinfo{\sheet{19}, Problem 4.}
 \exsol{sol:uncountable_dimension_sequence_space}
 \end{exercise}
 
@@ -360,7 +364,7 @@ Let $F, G \in \End(V)$.
     \item Show that \textbf{(b)} can be false if $V$ is infinite-di\-men\-sional.
 \end{enumerate}
 \exhint[Hint (Y. St\"aubli)]{In \textbf{(b)}, distinguish the cases $\lambda \ne 0$ and $\lambda = 0$. In the second case, compare the determinants. For \textbf{(c)}, use two shift maps on $K^\infty$.}
-\exinfo{Problem Sheet 18, Problem 6.}
+\exinfo{\sheet{18}, Problem 6.}
 \exsol{sol:eigenvalues_of_composed_endomorphisms}
 \end{exercise}
 
@@ -375,7 +379,7 @@ Let $A, B \in \M_{n \times n}(K)$.
     \item Use \textbf{(a)} to show that $AB$ and $BA$ have the same eigenvalues.
 \end{enumerate}
 \exhint[Hint (Y. St\"aubli)]{In \textbf{(a)}, multiply out and use $BAB = B(AB)$. In \textbf{(b)}, write $\lambda I_n - AB = \lambda (I_n - \lambda^{-1} AB)$ for $\lambda \ne 0$.}
-\exinfo{Problem Sheet 20, Problem 8.}
+\exinfo{\sheet{20}, Problem 8.}
 \exsol{sol:resolvent_identity_matrix_products}
 \end{exercise}
 
@@ -419,7 +423,7 @@ It is easy to check this without the inverse matrix: we only have to compare $AP
 \label{exc:eigenspaces_inverse_endomorphism}
 Let $T \in \End(V)$ be an isomorphism, and let $\lambda \in K$ with $\lambda \ne 0$. Show that $\Eig_T(\lambda) = \Eig_{T^{-1}}(\lambda^{-1})$.
 \exhint[Hint (Y. St\"aubli)]{Apply $T^{-1}$ to the equation $Tv = \lambda v$.}
-\exinfo{Problem Sheet 19, Problem 2.}
+\exinfo{\sheet{19}, Problem 2.}
 \exsol{sol:eigenspaces_inverse_endomorphism}
 \end{exercise}
 
@@ -466,7 +470,7 @@ The characteristic polynomial of an endomorphism $T$ is the characteristic polyn
 \label{exc:char_poly_inverse_matrix}
 Let $A \in \GL_n(K)$ and $P_A(x) = c_n x^n + c_{n-1} x^{n-1} + \dots + c_1 x + c_0$. Express the characteristic polynomial of $A^{-1}$ by the coefficients of $P_A(x)$.
 \exhint[Hint (Y. St\"aubli)]{Write $A^{-1} - x I_n = -x A^{-1} \cdot (A - x^{-1} I_n)$, and use the product rule. Here, we calculate with fractions of polynomials.}
-\exinfo{Problem Sheet 18, Problem 3.}
+\exinfo{\sheet{18}, Problem 3.}
 \exsol{sol:char_poly_inverse_matrix}
 \end{exercise}
 
@@ -546,7 +550,7 @@ Let $A \in \M_{n \times n}(K)$ be a nilpotent matrix, that is, $A^m = 0$ for som
     \item Is $0$ always an eigenvalue of $A$?
 \end{enumerate}
 \exhint[Hint (Y. St\"aubli)]{For \textbf{(a)}, compute $A^m v$ for an eigenvector $v$. For \textbf{(b)}, compute $\det(A^m)$.}
-\exinfo{Problem Sheet 18, Problem 5.}
+\exinfo{\sheet{18}, Problem 5.}
 \exsol{sol:nilpotent_matrix_eigenvalues}
 \end{exercise}
 
@@ -727,7 +731,7 @@ A_2 = \begin{pmatrix} 2 & 3 \\ -1 & 1 \end{pmatrix} \qquad \text{and} \qquad
 A_3 = \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}.
 \]
 For each of them, find the characteristic polynomial, all eigenvalues and a basis of every eigenspace, first over $\mathbb{R}$ and then over $\mathbb{C}$.
-\exinfo{Problem Sheet 19, Problem 1.}
+\exinfo{\sheet{19}, Problem 1.}
 \exsol{sol:eigenvalues_eigenspaces_R_vs_C}
 \end{exercise}
 
@@ -737,6 +741,7 @@ To count zeros correctly, we need some facts about polynomials. Recall that $\de
 
 \begin{aiproposition}[Degree and Division with Remainder]
 \label{aiprop:polynomial_division}
+\index{division with remainder}
 Let $f, g \in K[x]$ with $g \ne 0$.
 \begin{enumerate}[label=\textbf{(\alph*)}]
     \item If $f \ne 0$, then $f \cdot g \ne 0$ and $\deg(f \cdot g) = \deg(f) + \deg(g)$.
@@ -916,7 +921,7 @@ A = \begin{pmatrix} 3 & 0 & -2 \\ 2 & 0 & -2 \\ 0 & 1 & 1 \end{pmatrix} \in \M_{
     \item Find the algebraic and the geometric multiplicity of every eigenvalue.
 \end{enumerate}
 \exhint[Hint (Y. St\"aubli)]{The geometric multiplicity is $m_g(A; \lambda) = 3 - \rank(A - \lambda \cdot I_3)$.}
-\exinfo{Problem Sheet 18, Problem 1.}
+\exinfo{\sheet{18}, Problem 1.}
 \exsol{sol:multiplicities_3x3_matrix}
 \end{exercise}
 
@@ -1008,12 +1013,14 @@ A := \begin{pmatrix} 1 & -1 \\ 2 & 4 \end{pmatrix}, \qquad
 B := \begin{pmatrix} 2 & 2 & 3 \\ 1 & 2 & 1 \\ 2 & -2 & 1 \end{pmatrix}, \qquad
 C := \begin{pmatrix} -4 & -3 & -1 & -7 \\ -3 & -1 & -1 & -4 \\ 6 & 4 & 3 & 8 \\ 3 & 3 & 1 & 6 \end{pmatrix}.
 \]
-\exinfo{Problem Sheet 18, Problem 2.}
+\exinfo{\sheet{18}, Problem 2.}
 \exsol{sol:diagonalizability_over_Q}
 \end{exercise}
 
 \begin{exercise}[Trace, Determinant and Eigenvalues]
 \label{exc:trace_determinant_char_poly_diagonalizable}
+\index{trace!and eigenvalues}
+\index{determinant!and eigenvalues}
 \begin{enumerate}[label=\textbf{(\alph*)}]
     \item Let $V$ be finite-di\-men\-sional, let $T \in \End(V)$ be diagonalizable, and let
     \[
@@ -1023,12 +1030,13 @@ C := \begin{pmatrix} -4 & -3 & -1 & -7 \\ -3 & -1 & -1 & -4 \\ 6 & 4 & 3 & 8 \\ 
     \item Let $B \in \M_{2 \times 2}(\mathbb{R})$ be a diagonalizable matrix with $\Tr(B) = 0$. Show that $\det(B) \le 0$.
 \end{enumerate}
 \exhint[Hint (Y. St\"aubli)]{Choose a basis of eigenvectors. To find $c_k$, multiply out the product: from how many factors do we have to choose $-x$?}
-\exinfo{Problem Sheet 19, Problem 5.}
+\exinfo{\sheet{19}, Problem 5.}
 \exsol{sol:trace_determinant_char_poly_diagonalizable}
 \end{exercise}
 
 \begin{exercise}[Simultaneous Diagonalization]
 \label{exc:direct_sum_multiplicities_and_simultaneous_diagonalizability}
+\index{simultaneous diagonalization}
 Let $V$ be finite-di\-men\-sional.
 \begin{enumerate}[label=\textbf{(\alph*)}]
     \item Let $T \in \End(V)$, and let $V = V_1 \oplus \dots \oplus V_r$ with $T$-invariant subspaces $V_i \ne \{0\}$. Let $T_i := T|_{V_i} \in \End(V_i)$. Show that for all $\lambda \in K$, we have
@@ -1039,7 +1047,7 @@ Let $V$ be finite-di\-men\-sional.
     \item Let $S, T \in \End(V)$. Show that the following statements are equivalent. (1) There is a basis $\mathcal{B}$ of $V$ such that all vectors in $\mathcal{B}$ are eigenvectors of $S$ and of $T$. (2) $S$ and $T$ are diagonalizable, and $S \circ T = T \circ S$.
 \end{enumerate}
 \exhint[Hint (Y. St\"aubli)]{For the difficult direction in \textbf{(c)}, show that the eigenspaces of $S$ are $T$-invariant, and use \textbf{(b)}.}
-\exinfo{Problem Sheet 20, Problem 7.}
+\exinfo{\sheet{20}, Problem 7.}
 \exsol{sol:direct_sum_multiplicities_and_simultaneous_diagonalizability}
 \end{exercise}
 
@@ -1175,7 +1183,7 @@ Let $A \in \M_{2 \times 2}(\mathbb{R})$. Show that exactly one of the following 
     \item There are $a, b \in \mathbb{R}$ with $b \ne 0$ such that $A$ is similar to the matrix $\left( \begin{smallmatrix} a & b \\ -b & a \end{smallmatrix} \right)$ over $\mathbb{R}$.
 \end{enumerate}
 \exhint[Hint (Y. St\"aubli)]{How many real zeros does $P_A(x) = x^2 - \Tr(A) x + \det(A)$ have? If there are none, take an eigenvector $u + iw \in \mathbb{C}^2$ of $A$ with $u, w \in \mathbb{R}^2$, and consider the basis $(u, w)$.}
-\exinfo{Problem Sheet 20, Problem 3.}
+\exinfo{\sheet{20}, Problem 3.}
 \exsol{sol:real_2x2_similarity_classification}
 \end{exercise}
 
@@ -1237,7 +1245,7 @@ Let $p \in K[x]$, $A \in \M_{n \times n}(K)$ and $Q \in \GL_n(K)$. Show that
 p(Q^{-1} A Q) = Q^{-1} \cdot p(A) \cdot Q.
 \]
 \exhint[Hint (Y. St\"aubli)]{Start with the powers $(Q^{-1} A Q)^i$.}
-\exinfo{Problem Sheet 21, Problem 1.}
+\exinfo{\sheet{21}, Problem 1.}
 \exsol{sol:similarity_of_matrix_polynomials}
 \end{exercise}
 
@@ -1317,7 +1325,7 @@ Let $V$ be finite-di\-men\-sional, and let $T \in \End(V)$.
 \label{exc:eigenvalues_are_roots_of_annihilating_polynomials}
 Let $A \in \M_{n \times n}(K)$, and let $p \in K[x]$ be a polynomial with $p(A) = 0$. Show that every eigenvalue of $A$ is a zero of $p$.
 \exhint[Official Hint]{Compute $p(A)v$ for an eigenvector $v$ of $A$.}
-\exinfo{Problem Sheet 20, Problem 4.}
+\exinfo{\sheet{20}, Problem 4.}
 \exsol{sol:eigenvalues_are_roots_of_annihilating_polynomials}
 \end{exercise}
 
@@ -1325,7 +1333,7 @@ Let $A \in \M_{n \times n}(K)$, and let $p \in K[x]$ be a polynomial with $p(A) 
 \label{exc:annihilating_quadratic_even_dimension}
 For which $n \ge 1$ is there a matrix $A \in \M_{n \times n}(\mathbb{R})$ with $A^2 + 2A + 5 \cdot I_n = 0$?
 \exhint[Official Hint]{Every real polynomial of odd degree has a zero in $\mathbb{R}$.}
-\exinfo{Problem Sheet 20, Problem 6.}
+\exinfo{\sheet{20}, Problem 6.}
 \exsol{sol:annihilating_quadratic_even_dimension}
 \end{exercise}
 
@@ -1379,6 +1387,7 @@ This corollary is a good tool to find the minimal polynomial: its zeros are the 
 
 \begin{exercise}[The Inverse as a Polynomial]
 \label{ex:cayley_inverse}
+\index{inverse matrix!as a polynomial}
 Let $A \in \GL_n(K)$. Show that there is a polynomial $p \in K[x]$ of degree at most $n - 1$ with $A^{-1} = p(A)$.
 \exsol{sol:cayley_inverse}
 \end{exercise}
@@ -1394,7 +1403,7 @@ Let $A \in \GL_n(K)$. Show that there is a polynomial $p \in K[x]$ of degree at 
     Find a polynomial $p \in \mathbb{R}[x]$ with $p(A) = A^{-1}$.
 \end{enumerate}
 \exhint[Hint (Y. St\"aubli)]{By the Cayley-Hamilton theorem, $A^n$ is a linear combination of $I_n, A, \dots, A^{n-1}$.}
-\exinfo{Problem Sheet 20, Problem 5.}
+\exinfo{\sheet{20}, Problem 5.}
 \exsol{sol:subspace_matrix_powers_and_inverse}
 \end{exercise}
 
@@ -1402,7 +1411,7 @@ Let $A \in \GL_n(K)$. Show that there is a polynomial $p \in K[x]$ of degree at 
 \label{exc:degree_minimal_poly_bounded_by_rank}
 Let $A \in \M_{n \times n}(K)$ be a matrix of rank $r$. Show that $\deg(m_A) \le r + 1$.
 \exhint[Hint (Y. St\"aubli)]{Restrict $T_A$ to its image $W := \Img(T_A)$, and apply the Cayley-Hamilton theorem to this restriction. What happens if we multiply the polynomial by $x$?}
-\exinfo{Problem Sheet 20, Problem 2.}
+\exinfo{\sheet{20}, Problem 2.}
 \exsol{sol:degree_minimal_poly_bounded_by_rank}
 \end{exercise}
 
@@ -1437,6 +1446,7 @@ A_k + B_k \to A + B \qquad \text{and} \qquad A_k \cdot B_k \to A \cdot B.
 % lem:21.d.4
 \begin{lemma}[Approximation by Diagonalizable Matrices]
 \label{lemma:sequence_diagonalizable}
+\index{approximation!by diagonalizable matrices}
 For every $A \in \M_{n \times n}(\mathbb{C})$, there is a sequence $(A_k)_{k \ge 1}$ of diagonalizable matrices in $\M_{n \times n}(\mathbb{C})$ with $A_k \to A$.
 \end{lemma}
 
@@ -1457,7 +1467,7 @@ The matrix $R_k$ is an upper triangular matrix with the diagonal entries $\lambd
     \item Show that there is no sequence of diagonalizable matrices in $\M_{2 \times 2}(\mathbb{R})$ that converges to $\left( \begin{smallmatrix} 0 & -1 \\ 1 & 0 \end{smallmatrix} \right)$.
 \end{enumerate}
 \exhint[Hint]{For \textbf{(b)}, look at the number $\Tr(B)^2 - 4 \det(B)$ for a diagonalizable matrix $B \in \M_{2 \times 2}(\mathbb{R})$.}
-\exinfo{Problem Sheet 21, Problem 3, with an additional part \textbf{(b)}.}
+\exinfo{\sheet{21}, Problem 3, with an additional part \textbf{(b)}.}
 \exsol{sol:density_of_diagonalizable_matrices}
 \end{exercise}
 
@@ -1467,7 +1477,7 @@ Let $d \ge 0$. For $k \ge 1$, let $p_k(x) = \sum_{i=0}^d c_{i,k} x^i \in \mathbb
 \[
 p_k(A_k) \to p(A).
 \]
-\exinfo{Problem Sheet 21, Problem 2.}
+\exinfo{\sheet{21}, Problem 2.}
 \exsol{sol:convergence_of_matrix_polynomials}
 \end{exercise}
 
@@ -1619,7 +1629,7 @@ Let $n \ge 1$, and let $p(x) = x^n + c_{n-1} x^{n-1} + \dots + c_1 x + c_0 \in K
     \item Show that $p$ is also the minimal polynomial of this matrix.
 \end{enumerate}
 \exhint[Hint]{For \textbf{(b)}, compute $q(A) e_1$ for a polynomial $q$ of degree less than $n$.}
-\exinfo{Problem Sheet 20, Problem 1, with an additional part \textbf{(b)}.}
+\exinfo{\sheet{20}, Problem 1, with an additional part \textbf{(b)}.}
 \exsol{sol:char_poly_companion_matrix}
 \end{exercise}
 

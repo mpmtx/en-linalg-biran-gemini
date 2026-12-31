@@ -119,6 +119,7 @@ By \cref{cor:iso_iff_equal_dimension}, every $n$-di\-men\-sional vector space is
 % cor:16.3
 \begin{corollary}[Classification of Finite-Dimensional Vector Spaces]
 \label{cor:vs_isomorphic_to_kn}
+\index{classification!of finite-di\-men\-sional vector spaces}
 Let $V$ be a vector space over $K$ with $\dim V = n < \infty$. Then $V \cong K^n$.
 \end{corollary}
 
@@ -142,7 +143,7 @@ Which of the following statements are true?
     \item Let $f \colon \mathbb{R}^2 \to \mathbb{R}^2$ be a linear map with $\ker(f) \neq \{0\}$ and $\Img(f) \neq \{0\}$. Then there is always a non-zero vector $v \in \ker(f) \cap \Img(f)$.
     \item If the kernel of a linear map $f \colon \mathbb{R}^n \to \mathbb{R}^n$ is $\{0\}$, then $f$ is invertible.
 \end{enumerate}
-\exinfo{Problem Sheet 11, Multiple Choice Question 2.}
+\exinfo{\sheet{11}, Multiple Choice Question 2.}
 \exsol{sol:properties_coordinate_maps_mc}
 \end{exercise}
 
@@ -249,6 +250,7 @@ We can also see this from the columns. If $\mathcal{B} = (v_1, \dots, v_n)$ and 
 
 \begin{example}[A Derivative with a Matrix]
 \label{ex:derivative_with_matrix}
+\index{derivative!representation matrix}
 Let $D \colon \mathbb{R}[x]_3 \to \mathbb{R}[x]_2$ be the derivative, with the bases $\mathcal{B}$ and $\mathcal{C}$ of \cref{ex:representation_matrices} \textbf{(b)}. The polynomial $f = 5 - x + 4x^3$ has the coordinate vector $[f]_{\mathcal{B}} = (5, -1, 0, 4)$, and
 \[
 \begin{pmatrix} 0 & 1 & 0 & 0 \\ 0 & 0 & 2 & 0 \\ 0 & 0 & 0 & 3 \end{pmatrix} \cdot \begin{pmatrix} 5 \\ -1 \\ 0 \\ 4 \end{pmatrix} = \begin{pmatrix} -1 \\ 0 \\ 12 \end{pmatrix}.
@@ -269,7 +271,7 @@ Which of the following statements are true?
     \item If $\mathcal{A} = (e_1, e_2)$ and $f$ is the identity map, then $\mathcal{B} = (-e_2, e_1)$.
     \item If $\mathcal{B} = (e_1, e_2)$ and $f$ is the reflection across the $y$-axis, then $\mathcal{A} = (e_2, e_1)$.
 \end{enumerate}
-\exinfo{Problem Sheet 11, Multiple Choice Question 1.}
+\exinfo{\sheet{11}, Multiple Choice Question 1.}
 \exsol{sol:geometric_interpretation_matrix_mc}
 \end{exercise}
 
@@ -286,7 +288,7 @@ with respect to $\mathcal{B}$ and $\mathcal{B}$?
     \item $z \mapsto \Ima(z)$
     \item $z \mapsto iz$
 \end{enumerate}
-\exinfo{Problem Sheet 13, Single Choice Question 2.}
+\exinfo{\sheet{13}, Single Choice Question 2.}
 \exsol{sol:complex_multiplication_real_linear_map_sc}
 \end{exercise}
 
@@ -297,7 +299,7 @@ Let $n \in \mathbb{N}$, and let $F \colon \mathbb{R}[x]_n \to \mathbb{R}[x]_n$ b
     \item Show that $F$ is linear.
     \item Find the representation matrix $[F]_{\mathcal{B}}^{\mathcal{B}}$ with respect to the basis $\mathcal{B} = (1, x, x^2, \dots, x^n)$.
 \end{enumerate}
-\exinfo{Problem Sheet 11, Problem 2.}
+\exinfo{\sheet{11}, Problem 2.}
 \exsol{sol:polynomial_differential_operator_matrix}
 \end{exercise}
 
@@ -307,7 +309,7 @@ Let $D \colon \mathbb{R}[x]_3 \to \mathbb{R}[x]_2$ be the derivative. Find a bas
 \[
 [D]_{\mathcal{C}}^{\mathcal{B}} = \begin{pmatrix} 0 & 1 & -1 & -1 \\ 0 & 0 & 2 & -1 \\ 0 & 0 & 0 & 3 \end{pmatrix}.
 \]
-\exinfo{Problem Sheet 11, Problem 7.}
+\exinfo{\sheet{11}, Problem 7.}
 \exsol{sol:differentiation_customized_bases}
 \end{exercise}
 
@@ -338,6 +340,7 @@ c_{ij} = \begin{pmatrix} b_{i1} & \dots & b_{im} \end{pmatrix} \cdot \begin{pmat
 
 \begin{example}[The Second Derivative]
 \label{ex:second_derivative_matrix}
+\index{derivative!representation matrix}
 We apply the derivative twice, first $D_1 \colon \mathbb{R}[x]_3 \to \mathbb{R}[x]_2$ and then $D_2 \colon \mathbb{R}[x]_2 \to \mathbb{R}[x]_1$. With respect to the bases $(1, x, x^2, x^3)$, $(1, x, x^2)$ and $(1, x)$, the representation matrices of $D_2$ and $D_1$ are
 \[
 \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 2 \end{pmatrix} \qquad \text{and} \qquad \begin{pmatrix} 0 & 1 & 0 & 0 \\ 0 & 0 & 2 & 0 \\ 0 & 0 & 0 & 3 \end{pmatrix}.
@@ -380,7 +383,7 @@ Let $\mathcal{B}$ be the standard basis of $\mathbb{R}^2$, and let
     \item Compute the representation matrices $[f]_{\mathcal{B}}^{\mathcal{A}}$ and $[g]_{\mathcal{C}}^{\mathcal{B}}$.
     \item Compute $[g \circ f]_{\mathcal{C}}^{\mathcal{A}}$ with \cref{prop:representation_matrix_of_composition}, and check the first column with the formula from \textbf{(b)}.
 \end{enumerate}
-\exinfo{Problem Sheet 11, Problem 5.}
+\exinfo{\sheet{11}, Problem 5.}
 \exsol{sol:change_of_bases_composition}
 \end{exercise}
 

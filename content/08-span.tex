@@ -25,6 +25,7 @@ The set of all vectors that we can build from a set $S$ of vectors is called the
 Throughout this chapter, $V$ is a vector space over a field $K$.
 
 \subsection{Intersections of Subspaces}
+\index{intersection!of subspaces}
 
 We want to find the smallest linear subspace that contains a given set of vectors. For this, we first show that the intersection of linear subspaces is again a linear subspace.
 
@@ -164,7 +165,7 @@ Which of the following statements are true for every vector space $V$ over a fie
     \item For all subsets $S_1, S_2 \subseteq V$, we have $\Sp(S_1 \cup S_2) = \Sp(S_1) + \Sp(S_2)$.
     \item For all subsets $S_1, S_2 \subseteq V$, we have $\Sp(S_1 \cap S_2) \subseteq \Sp(S_1) \cap \Sp(S_2)$.
 \end{enumerate}
-\exinfo{Problem Sheet 7, Multiple Choice Question 1.}
+\exinfo{\sheet{7}, Multiple Choice Question 1.}
 \exsol{sol:span_subspaces_mc}
 \end{exercise}
 
@@ -226,7 +227,7 @@ and $K[x]_d$ is finite-di\-men\-sional. The space $K[x]$ of all polynomials is g
 \begin{exercise}[The Space of All Polynomials]
 \label{exc:polynomial_space_infinite_dim}
 Let $K$ be a field. Prove that $K[x]$ is infinite-di\-men\-sional.
-\exinfo{Problem Sheet 6, Problem 5.}
+\exinfo{\sheet{6}, Problem 5.}
 \exsol{sol:polynomial_space_infinite_dim}
 \end{exercise}
 
@@ -241,7 +242,7 @@ p_3(x) &:= 3x + 4, & p_4(x) &:= 2x + 3.
     \item Write $q(x) := 2x^3 + 3x^2 - 1$ as a linear combination of $p_1$, $p_2$, $p_3$ and $p_4$.
     \item Determine the span $\Sp(p_1, p_2, p_3, p_4) \subseteq \mathbb{R}[x]$.
 \end{enumerate}
-\exinfo{Problem Sheet 6, Problem 1.}
+\exinfo{\sheet{6}, Problem 1.}
 \exsol{sol:polynomial_linear_combination_span}
 \end{exercise}
 
@@ -252,7 +253,7 @@ Let $K$ be a field. We call a generating set \emph{minimal} if none of its prope
     \item Let $K_0^\infty \subseteq K^\infty$ be the space of all sequences $(a_0, a_1, a_2, \dots)$ with only finitely many non-zero entries. Find a minimal generating set of $K_0^\infty$.
     \item Let $K_{\mathrm{cst}}^\infty \subseteq K^\infty$ be the space of all sequences $(a_0, a_1, a_2, \dots)$ that are constant from some point on, that is, there are $c \in K$ and $N \ge 0$ with $a_n = c$ for all $n \ge N$. Find a minimal generating set of $K_{\mathrm{cst}}^\infty$.
 \end{enumerate}
-\exinfo{Problem Sheet 6, Problem 6.}
+\exinfo{\sheet{6}, Problem 6.}
 \exsol{sol:generating_sets_sequences}
 \end{exercise}
 
@@ -263,7 +264,7 @@ Let $x \in K^n$ and $b \in K^m$ be fixed vectors, and let
 U := \{A \in \M_{m \times n}(K) \mid A \cdot x = b\} \subseteq \M_{m \times n}(K).
 \]
 For which $x$ and $b$ is $U$ a linear subspace of $\M_{m \times n}(K)$?
-\exinfo{Problem Sheet 6, Problem 4.}
+\exinfo{\sheet{6}, Problem 4.}
 \exsol{sol:matrix_subspace_vector_constraint}
 \end{exercise}
 
@@ -330,7 +331,7 @@ Let $v, w \in \mathbb{R}^2$ be non-zero vectors. Show that $\Sp(v) = \Sp(w)$ if 
     \item Let $v \in \mathbb{R}^2$ be a non-zero vector, and let $w \in \mathbb{R}^2$ be a vector that is not a multiple of $v$. Show that $\Sp(v, w) = \mathbb{R}^2$.
     \item Show that the only linear subspaces of $\mathbb{R}^2$ are $\{(0, 0)\}$, the lines $\Sp(u)$ with $u \ne 0$, and $\mathbb{R}^2$ itself.
 \end{enumerate}
-\exinfo{Problem Sheet 6, Problem 2.}
+\exinfo{\sheet{6}, Problem 2.}
 \exsol{sol:subspaces_two_dimensions}
 \end{exercise}
 

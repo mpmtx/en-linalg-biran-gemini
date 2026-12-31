@@ -115,7 +115,7 @@ t + (-\infty) &= (-\infty) + t := -\infty, & (-\infty) + (-\infty) &:= -\infty, 
 \infty + (-\infty) &= (-\infty) + \infty := 0.
 \end{align*}
 Is $V$ with these operations a vector space over $\mathbb{R}$?
-\exinfo{Problem Sheet 5, Problem 4.}
+\exinfo{\sheet{5}, Problem 4.}
 \exsol{sol:extended_reals_not_vector_space}
 \end{exercise}
 
@@ -131,7 +131,7 @@ For which of the following scalar multiplications is $\mathbb{R}_{>0}^2$ a vecto
     \item $\lambda \odot (x_1, x_2) := (e^{\lambda} x_1, \, e^{\lambda} x_2)$
     \item $\lambda \odot (x_1, x_2) := (x_1^{\lambda}, \, x_2^{\lambda})$
 \end{enumerate}
-\exinfo{Problem Sheet 5, Multiple Choice Question 2.}
+\exinfo{\sheet{5}, Multiple Choice Question 2.}
 \exsol{sol:positive_reals_vector_space_mc}
 \end{exercise}
 
@@ -302,7 +302,7 @@ Which of the following subsets are linear subspaces?
     \item $S_3 := \{(\mu + \lambda, \, \lambda^2) \mid \mu, \lambda \in \mathbb{R}\} \subseteq \mathbb{R}^2$
 \end{enumerate}
 What changes in \textbf{(b)} and \textbf{(c)} if we replace $\mathbb{R}$ by the field $\mathbb{F}_2$?
-\exinfo{Problem Sheet 5, Problem 2.}
+\exinfo{\sheet{5}, Problem 2.}
 \exsol{sol:verifying_subspaces_r_f2}
 \end{exercise}
 
@@ -316,7 +316,7 @@ Which of the following subsets are linear subspaces?
     \item $\{(0, x, 2x, 3x) \mid x \in \mathbb{R}\} \subseteq \mathbb{R}^4$
     \item $\{(x^4, x^3, x^2, x) \mid x \in \mathbb{R}\} \subseteq \mathbb{R}^4$
 \end{enumerate}
-\exinfo{Problem Sheet 5, Multiple Choice Question 1.}
+\exinfo{\sheet{5}, Multiple Choice Question 1.}
 \exsol{sol:subspace_identification_mc}
 \end{exercise}
 
@@ -324,7 +324,7 @@ Which of the following subsets are linear subspaces?
 \label{exc:union_three_subspaces}
 Let $V$ be a vector space over a field $K$, and let $V_1, V_2, V_3 \subseteq V$ be linear subspaces, none of which is contained in one of the others. Is the union $V_1 \cup V_2 \cup V_3$ always, sometimes or never a linear subspace of $V$?
 \exhint[Official Hint]{Try different fields $K$, for example $K = \mathbb{F}_2$.}
-\exinfo{Problem Sheet 5, Problem 6.}
+\exinfo{\sheet{5}, Problem 6.}
 \exsol{sol:union_three_subspaces}
 \end{exercise}
 
@@ -412,7 +412,7 @@ mx & + & 4y & = & 6
     \item For which values of $m$ is $S$ a linear subspace of $\mathbb{R}^2$?
     \item Describe the two equations and the set $S$ geometrically.
 \end{enumerate}
-\exinfo{Problem Sheet 5, Problem 1.}
+\exinfo{\sheet{5}, Problem 1.}
 \exsol{sol:parametric_linear_system_subspace}
 \end{exercise}
 
@@ -424,6 +424,7 @@ The next examples show how many different things can be vectors. In most of them
 
 \begin{example}[Function Spaces]
 \label{ex:function_space}
+\index{function space}
 Let $K$ be a field, and let $S$ be a non-empty set. The set
 \[
 K^S := \{f \mid f \colon S \to K \text{ is a map}\}
@@ -441,6 +442,8 @@ and this is \textbf{(K1)}. The zero vector is the map with the value $0$ everywh
 
 \begin{exercise}[Even and Odd Functions]
 \label{exc:even_odd_function_subspaces}
+\index{even function}
+\index{odd function}
 Let $K$ be a field with $\chr(K) \ne 2$, and let $V := K^K$ be the vector space of all maps $K \to K$. We consider the subsets
 \begin{align*}
 V_{\mathrm{even}} &:= \{f \in V \mid f(-x) = f(x) \text{ for all } x \in K\}, \\
@@ -451,7 +454,7 @@ V_{\mathrm{odd}} &:= \{f \in V \mid f(-x) = -f(x) \text{ for all } x \in K\}.
     \item Show that every $f \in V$ is the sum of an even function and an odd function. In other words, show that $V_{\mathrm{even}} + V_{\mathrm{odd}} = V$, where $V_{\mathrm{even}} + V_{\mathrm{odd}} := \{g + h \mid g \in V_{\mathrm{even}}, \, h \in V_{\mathrm{odd}}\}$.
     \item Show that $V_{\mathrm{even}} \cap V_{\mathrm{odd}} = \{0\}$.
 \end{enumerate}
-\exinfo{Problem Sheet 5, Problem 3.}
+\exinfo{\sheet{5}, Problem 3.}
 \exsol{sol:even_odd_function_subspaces}
 \end{exercise}
 
@@ -464,12 +467,13 @@ A \bigtriangleup B &:= (A \cup B) \setminus (A \cap B), \\
 \end{align*}
 Show that $\mathcal{P}(X)$ with the addition $\bigtriangleup$ and this scalar multiplication is a vector space over $\mathbb{F}_2$, and that $\emptyset$ is its zero vector.
 \exhint{Compare a subset $A \subseteq X$ with the map $X \to \mathbb{F}_2$ that is $1$ on $A$ and $0$ everywhere else.}
-\exinfo{Problem Sheet 5, Problem 5.}
+\exinfo{\sheet{5}, Problem 5.}
 \exsol{sol:power_set_f2_vector_space}
 \end{exercise}
 
 \begin{example}[Continuous Functions]
 \label{ex:continuous_subspace}
+\index{continuous functions}
 Let $K = \mathbb{R}$, and let $S$ be the interval $[0, 1] = \{x \in \mathbb{R} \mid 0 \le x \le 1\}$. The subset
 \[
 C([0,1]) := \{f \colon [0,1] \to \mathbb{R} \mid f \text{ is continuous}\}
@@ -487,6 +491,7 @@ Prove the last statement: show that $C([0,1])$ is a linear subspace of $\mathbb{
 
 \begin{example}[Spaces of Sequences]
 \label{ex:sequence_space}
+\index{sequence space}
 Let $\mathbb{Z}_{\ge 0} := \{0, 1, 2, \dots\}$. A map $S \to K$ on the set $S = \mathbb{Z}_{\ge 0}$ is the same as an infinite sequence $(a_0, a_1, a_2, \dots)$ of elements of $K$: the element $a_k$ is the value of the map at $k$. We denote the vector space of all these sequences by
 \[
 K^\infty := \{(a_0, a_1, a_2, \dots) \mid a_k \in K \text{ for all } k \ge 0\}.
@@ -500,6 +505,7 @@ The operations of \cref{ex:function_space} are now performed entry by entry:
 
 \begin{example}[Fibonacci Sequences]
 \label{ex:fib_subspace}
+\index{Fibonacci sequence!vector space of}
 In \cref{ch:fibonacci}, we studied the set
 \[
 \Fib = \{(a_0, a_1, a_2, \dots) \in \mathbb{R}^\infty \mid a_k = a_{k-1} + a_{k-2} \text{ for all } k \ge 2\}.

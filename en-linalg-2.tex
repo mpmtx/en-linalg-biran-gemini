@@ -247,9 +247,25 @@
 % imakeidx calls makeindex itself (restricted \write18 is enabled), so the
 % index also comes out of a bare pdflatex run, not only from latexmk.
 \usepackage{imakeidx}
-\makeindex[title=Index, intoc, columns=2]
-% The header says "Index" and not "INDEX", and the footer has no titles from the last chapter.
-\indexsetup{headers={\indexname}{}, othercode={\extramarks{}{}}}
+% tools/book-index.ist puts a letter above each group of entries (\indexletter); .latexmkrc gives latexmk the same style.
+\makeindex[title=Index, intoc, columns=2, columnsep=2.2em, options={-s tools/book-index.ist}]
+% The header says "Index" and not "INDEX", and the footer has no titles from the last chapter. The layout is that of the
+% Algebra I book: small type, a hanging indent, and no column break between an entry and its first subentry.
+\makeatletter
+\newif\if@idxfirstsub
+\newcommand{\indexlayout}{%
+  \small\setlength{\parskip}{0pt plus 0.3pt}%
+  \def\@idxitem{\par\hangindent 2.4em}%
+  \def\item{\@idxfirstsubtrue\@idxitem}%
+  \def\subitem{\par\if@idxfirstsub\nobreak\@idxfirstsubfalse\fi\hangindent 2.4em\hspace*{1.2em}}%
+  \def\subsubitem{\@idxitem\hspace*{2.4em}}}
+\makeatother
+\indexsetup{headers={\indexname}{}, othercode={\extramarks{}{}\indexlayout}}
+\newcommand{\indexletter}[1]{%
+  \par\addvspace{0.7\textline plus 0.3\textline minus 0.1\textline}%
+  {\normalsize\sffamily\bfseries\color{SecTitleColor}#1}\par\nobreak\vspace{0.1\textline}}
+\renewcommand{\see}[2]{\textit{\seename} #1}
+\renewcommand{\seealso}[2]{\textit{\alsoname} #1}
 
 % \defterm{entry} marks the place where a term is *defined*. It sets that page
 % number in bold, so a reader scanning a run of pages can pick the definition
@@ -260,7 +276,32 @@
 %   \defterm{matrix!triangular}   files "triangular" under "matrix"
 %   \defterm{Fp@$\mathbb{F}_p$}   prints the maths but sorts under "Fp"
 % A literal !, @, | or " inside an entry has to be quoted as "!, "@, "| or "".
-\newcommand{\defterm}[1]{\index{#1|textbf}}
+%
+% A term that ends in one of the nouns below is also filed under the noun: "diagonal matrix" gives "matrix, diagonal" as
+% well, so that all kinds of matrices stand together. Terms such as "entry of a matrix" are left alone.
+% A plain \index{entry} marks a place where a topic comes back (page number in normal type). The references from one
+% name to another ("JNF, see Jordan normal form") are in content/backmatter.tex.
+\newcommand{\defterm}[1]{\index{#1|textbf}\indexundernoun{#1}}
+\ExplSyntaxOn
+\seq_new:N \l__linalg_noun_seq
+\NewDocumentCommand \indexundernoun { m }
+  {
+    \tl_if_in:nnF {#1} { ~of~a }
+      {
+        \regex_extract_once:nnNT
+          { \A ([^\@\!]+)\ (matrix|matrices|map|endomorphism|group|basis|polynomial|subspace|decomposition|bilinear\ form|norm|permutation) \Z }
+          {#1} \l__linalg_noun_seq
+          {
+            \exp_args:Ne \index
+              {
+                \str_if_eq:eeTF { \seq_item:Nn \l__linalg_noun_seq { 3 } } { matrices }
+                  { matrix } { \seq_item:Nn \l__linalg_noun_seq { 3 } }
+                ! \seq_item:Nn \l__linalg_noun_seq { 2 } |textbf
+              }
+          }
+      }
+  }
+\ExplSyntaxOff
 
 % ==========================================
 % SPACING UNITS (in line distances, see "Vertical rhythm")
@@ -944,7 +985,7 @@
 % ==========================================
 % TRAILING NOTES ON AN EXERCISE / EXAMPLE  (\faLightbulb Hint, \faTag Source, \faCheckCircle Solution)
 % ==========================================
-% \exinfo names the problem sheet an exercise comes from ("Problem Sheet 6, Problem 2."). An exercise
+% \exinfo names the problem sheet an exercise comes from (\exinfo{\sheet{6}, Problem 2.}). An exercise
 % without it comes from the lectures, unless its title says "beyond the lecture". The optional argument
 % of \exhint ([Hint (Y. St\"aubli)], [Official Hint], [Hint (Prof. Biran)]) records in the source who
 % wrote the hint; the book prints "Hint", and "About This Book" names the authors (2026-12-31).
@@ -984,6 +1025,19 @@
   \@ifnextchar\exinfo{\exnote@nexttrue}{%
     \@ifnextchar\exhint{\exnote@nexttrue}{%
       \@ifnextchar\exsol{\exnote@nexttrue}{\exnote@nextfalse}}}}
+
+% The problem sheets of the two courses. \sheet{17} prints "Linear Algebra II, Spring 2026, Problem Sheet 17
+% (March 4)"; \sheetnumber{17} is the last part alone, for a second sheet in the same note. The sheets carry only the
+% semester (HS 2025 on Sheets 1 to 14, FS 2026 on 15 to 28) and no date. The dates here are those of the PDF files of
+% the sheets (CreationDate; the earlier one of the English and the German version). Sheet 9 exists only as its second
+% version, which is younger than Sheet 10.
+\newcommand{\sheetdate}[1]{\ifcase#1\or
+  September~19\or September~26\or September~30\or October~12\or October~17\or October~21\or October~29\or
+  November~7\or November~21\or November~17\or November~26\or December~3\or December~10\or December~15\or
+  February~16\or February~25\or March~4\or March~12\or March~23\or March~26\or April~2\or
+  April~13\or April~21\or April~28\or May~4\or May~11\or May~22\or May~28\else\sheetunknown\fi}
+\newcommand{\sheetnumber}[1]{Problem Sheet~#1 (\sheetdate{#1})}
+\newcommand{\sheet}[1]{\ifnum#1<15 Linear Algebra~I, Fall 2025\else Linear Algebra~II, Spring 2026\fi, \sheetnumber{#1}}
 
 % The environments stay for hand use. The commands call \exnoteopen directly rather than through
 % \begin, so that \exnote@peek runs after the note's group and sets its flag at the level of the
@@ -1219,6 +1273,33 @@
 % Never split a footnote mid-sentence across pages.
 \interfootnotelinepenalty=10000
 
+% ==========================================
+% BACK MATTER (content/backmatter.tex), as in the Algebra I book
+% ==========================================
+% The glossary (content/glossary.tex, written by tools/glossary.py): German words in italics and in the color of \newterm,
+% on the right in the first list and on the left in the second.
+\newenvironment{glossarylist}{%
+  \setlength{\columnsep}{2.2em}%
+  \begin{multicols}{2}%
+  \small\raggedright\setlength{\parindent}{0pt}\setlength{\parskip}{0pt plus 0.3pt}%
+}{\end{multicols}}
+\newcommand{\germanword}[1]{\textit{\textcolor{TextBoldColor}{#1}}}
+\newcommand{\glossaryitem}[2]{\par\hangindent 1.6em\relax #1 \textendash\ \germanword{#2}\par}
+\newcommand{\glossaryback}[2]{\par\hangindent 1.6em\relax \germanword{#1} \textendash\ #2\par}
+% A chapter without a number: About This Book and the glossary.
+\newcommand{\unnumberedchapter}[1]{%
+  \chapter*{#1}%
+  \addcontentsline{toc}{chapter}{#1}%
+  \markboth{#1}{}%
+  \extramarks{}{}}
+% After the last part: a gap in the contents, and the PDF bookmarks of the back matter next to the parts, not inside
+% the last one.
+\makeatletter
+\newcommand{\backmatterstart}{%
+  \addtocontents{toc}{\protect\addvspace{4.5ex}}%
+  \def\toclevel@chapter{-1}}
+\makeatother
+
 \begin{document}
 
 % The title page and the first TOC page are both page 1; disable pageanchor on the title page
@@ -1318,7 +1399,7 @@
 \input{content/28-jordan-a.tex}
 \input{content/28b-jordan-b.tex}
 
-\cleardoublepage
-\printindex
+% The glossary and the index.
+\input{content/backmatter.tex}
 
 \end{document}

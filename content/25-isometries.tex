@@ -214,7 +214,7 @@ Since the multiplication of matrices is associative, $G$ together with this mult
 \label{exc:trace_orthogonal_endomorphism}
 Let $V$ be a Euclidean space with $n := \dim V \ge 1$, and let $f \in \End(V)$ be orthogonal. Prove that $|\Tr(f)| \le n$. For which orthogonal endomorphisms $f$ do we have $|\Tr(f)| = n$?
 \exhint[Hint]{How large can the entries of an orthogonal matrix be?}
-\exinfo{Problem Sheet 26, Problem 5.}
+\exinfo{\sheet{26}, Problem 5.}
 \exsol{sol:trace_orthogonal_endomorphism}
 \end{exercise}
 
@@ -284,6 +284,7 @@ The following proposition says that there are no other linear isometries of the 
 % Prop. 25.a.7
 \begin{proposition}[Classification of $\Orth(2)$]
 \label{prop:classification_o2}
+\index{classification!of the isometries of the plane}
 Let $A \in \Orth(2)$.
 \begin{enumerate}[label=\textbf{(\alph*)}]
     \item If $\det(A) = 1$, then there is a $\theta \in [0, 2\pi)$ with $A = R_\theta$. In this case, $T_A$ is the counterclockwise rotation by the angle $\theta$.
@@ -371,6 +372,7 @@ Now, we turn to three-di\-men\-sional space. The next result is the statement ab
 % Prop. 25.a.9
 \begin{proposition}[Classification of $\SOrth(3)$]
 \label{prop:classification_so3}
+\index{classification!of the rotations of space}
 Let $A \in \SOrth(3)$. Then $1$ is an eigenvalue of $A$. Moreover, there are an orthonormal basis $\mathcal{B} = (v_1, v_2, v_3)$ of $\mathbb{R}^3$ and a $\theta \in [0, 2\pi)$ such that
 \[
 [T_A]_{\mathcal{B}}^{\mathcal{B}} = \begin{pmatrix} 1 & 0 & 0 \\ 0 & \cos\theta & -\sin\theta \\ 0 & \sin\theta & \cos\theta \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & R_\theta \end{pmatrix}.
@@ -450,6 +452,7 @@ The trace yields the cosine of $\theta$, but it does not distinguish the angles 
 
 \begin{example}[A Rotation of the Cube]
 \label{ex:rotation_of_cube}
+\index{cube}
 The matrix
 \[
 A := \begin{pmatrix} 0 & 0 & 1 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix}
@@ -468,7 +471,7 @@ A := \frac{1}{3} \begin{pmatrix} 2 & -2 & 1 \\ -1 & -2 & -2 \\ 2 & 1 & -2 \end{p
     \item Determine the axis and the angle $\theta \in [0, \pi]$ of the rotation $T_A$.
 \end{enumerate}
 \exhint[Hint (Y. St\"aubli)]{For \textbf{(b)}, the axis is the eigenspace for the eigenvalue $1$. The trace yields the angle.}
-\exinfo{Problem Sheet 26, Problem 2.}
+\exinfo{\sheet{26}, Problem 2.}
 \exsol{sol:rotation_matrix_axis_angle}
 \end{exercise}
 
@@ -476,7 +479,7 @@ A := \frac{1}{3} \begin{pmatrix} 2 & -2 & 1 \\ -1 & -2 & -2 \\ 2 & 1 & -2 \end{p
 \label{exc:so3_axis_angle_general}
 Let $A = (a_{ij}) \in \SOrth(3)$ with $A \ne I_3$. Find a formula that expresses a generating vector of the axis of rotation by the entries of $A$.
 \exhint[Hint]{Which matrix does the endomorphism $T_A + (T_A)^*$ have with respect to the basis $\mathcal{B}$ from \cref{prop:classification_so3}?}
-\exinfo{Problem Sheet 27, Problem 4. Its other parts are contained in \cref{prop:classification_so3} and \cref{aicor:angle_of_rotation}.}
+\exinfo{\sheet{27}, Problem 4. Its other parts are contained in \cref{prop:classification_so3} and \cref{aicor:angle_of_rotation}.}
 \exsol{sol:so3_axis_angle_general}
 \end{exercise}
 
@@ -488,7 +491,7 @@ Let $A \in \SOrth(3)$.
     \item Show that $\Tr(A) = 3$ if and only if $A = I_3$.
     \item Show that $\Tr(A) = -1$ if and only if $A$ is a rotation by the angle $\pi$.
 \end{enumerate}
-\exinfo{Problem Sheet 27, Problem 5.}
+\exinfo{\sheet{27}, Problem 5.}
 \exsol{sol:so3_trace_bounds}
 \end{exercise}
 
@@ -496,7 +499,7 @@ Let $A \in \SOrth(3)$.
 \label{exc:so3_rotations_subspaces}
 Let $E_1, E_2 \subseteq \mathbb{R}^3$ be two-di\-men\-sional linear subspaces. Describe all matrices $T \in \SOrth(3)$ that map $E_1$ to $E_2$, by means of orthonormal bases of $E_1$ and $E_2$.
 \exhint[Official Hint]{Begin with the case $E_1 = E_2 = \Sp(e_1, e_2)$.}
-\exinfo{Problem Sheet 26, Problem 6.}
+\exinfo{\sheet{26}, Problem 6.}
 \exsol{sol:so3_rotations_subspaces}
 \end{exercise}
 
@@ -547,7 +550,7 @@ Let $P_1, P_2 \subseteq \mathbb{R}^3$ be two different planes through the origin
     \item Show that $T$ is a rotation about the axis $L$, and determine its angle.
 \end{enumerate}
 \exhint[Hint (Y. St\"aubli)]{For \textbf{(c)}, choose an orthonormal basis $e_1, e_2, e_3$ of $\mathbb{R}^3$ with $L = \Sp(e_3)$ and $e_1 \in P_1$. Describe the two reflections in the plane $L^\perp = \Sp(e_1, e_2)$.}
-\exinfo{Problem Sheet 27, Problem 6.}
+\exinfo{\sheet{27}, Problem 6.}
 \exsol{sol:composition_two_reflections}
 \end{exercise}
 
@@ -557,6 +560,7 @@ What do the linear isometries look like in dimension $4$ or $100$? Nothing new h
 
 \begin{aitheorem}[Normal Form of Orthogonal Endomorphisms, beyond the lecture]
 \label{aithm:normal_form_orthogonal}
+\index{normal form!of an orthogonal endomorphism}
 Let $V$ be a finite-di\-men\-sional Euclidean space with $V \ne \{0\}$, and let $T \in \End(V)$ be orthogonal. Then $V$ has an orthonormal basis $\mathcal{B}$ such that
 \[
 [T]_{\mathcal{B}}^{\mathcal{B}} = \begin{pmatrix} D_1 & & \\ & \ddots & \\ & & D_r \end{pmatrix}

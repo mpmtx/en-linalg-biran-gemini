@@ -103,7 +103,7 @@ Which of the following maps are linear?
     \item $f \colon \mathbb{R}^2 \to \mathbb{R}^3$, $f(x, y) := (x + y, \, 2xy, \, 0)$
     \item $f \colon K^3 \to K^2$, $f(x, y, z) := (\alpha x + \beta y + \gamma z, \; \delta x + \varepsilon y + \eta z)$ with fixed $\alpha, \beta, \gamma, \delta, \varepsilon, \eta \in K$
 \end{enumerate}
-\exinfo{Problem Sheet 9, Multiple Choice Question 1.}
+\exinfo{\sheet{9}, Multiple Choice Question 1.}
 \exsol{sol:identifying_linear_maps_mc}
 \end{exercise}
 
@@ -118,7 +118,7 @@ Which of the following maps is the map $T_A$?
     \item $f \colon \mathbb{R}^2 \to \mathbb{R}^3$, $f(x, y) := (2x + y, \, x, \, 2y)$
     \item $f \colon \mathbb{R}^3 \to \mathbb{R}^2$, $f(x, y, z) := (2x + y, \, x + 2z)$
 \end{enumerate}
-\exinfo{Problem Sheet 9, Multiple Choice Question 2.}
+\exinfo{\sheet{9}, Multiple Choice Question 2.}
 \exsol{sol:matrix_map_mc}
 \end{exercise}
 
@@ -129,7 +129,7 @@ Let $b, c \in \mathbb{R}$. Consider the map $T \colon \mathbb{R}[x] \to \mathbb{
 T(p) := \left( 3 p(4) + 5 p'(6) + b \cdot p(1) p(2), \; \int_{-1}^{2} x^3 p(x) \, dx + c \cdot p(0)^2 \right).
 \]
 Show that $T$ is linear if and only if $b = c = 0$.
-\exinfo{Problem Sheet 9, Problem 2.}
+\exinfo{\sheet{9}, Problem 2.}
 \exsol{sol:polynomial_integral_eval_linear_map}
 \end{exercise}
 
@@ -140,14 +140,14 @@ Let $U \subsetneq V$ be a linear subspace, and let $S \colon U \to W$ be a linea
 T(v) := \begin{cases} S(v) & \text{if } v \in U, \\ 0_W & \text{if } v \notin U. \end{cases}
 \]
 Is $T$ linear?
-\exinfo{Problem Sheet 10, Problem 2.}
+\exinfo{\sheet{10}, Problem 2.}
 \exsol{sol:extending_linear_map_by_zero}
 \end{exercise}
 
 \begin{exercise}[Additive Maps over $\mathbb{Q}$]
 \label{exc:additive_maps_over_rationals}
 Let $V$ and $W$ be vector spaces over $\mathbb{Q}$. A map $f \colon V \to W$ is called \newterm[additive map]{additive} if $f(x + y) = f(x) + f(y)$ for all $x, y \in V$. Show that every additive map is linear over $\mathbb{Q}$.
-\exinfo{Problem Sheet 10, Problem 7.}
+\exinfo{\sheet{10}, Problem 7.}
 \exsol{sol:additive_maps_over_rationals}
 \end{exercise}
 
@@ -452,6 +452,7 @@ for some $a_1, \dots, a_k \in K$. If we bring everything to one side, we obtain 
 
 \begin{example}[The Derivative]
 \label{ex:rank_nullity_derivative}
+\index{derivative!kernel and image}
 We consider the derivative as a linear map $D \colon \mathbb{R}[x]_3 \to \mathbb{R}[x]_3$. The kernel consists of the constant polynomials, so its dimension is $1$. The image is $\mathbb{R}[x]_2$, because every polynomial $a_0 + a_1 x + a_2 x^2$ is the derivative of $a_0 x + \frac{a_1}{2} x^2 + \frac{a_2}{3} x^3$. Its dimension is $3$, and indeed $\dim \mathbb{R}[x]_3 = 4 = 1 + 3$.
 \end{example}
 
@@ -511,14 +512,14 @@ Let $f \colon V \to W$ be a linear map, and let $W' \subseteq W$ be a linear sub
     \dim f^{-1}(W') = \dim \ker(f) + \dim \bigl(\Img(f) \cap W'\bigr).
     \]
 \end{enumerate}
-\exinfo{Problem Sheet 10, Problem 5.}
+\exinfo{\sheet{10}, Problem 5.}
 \exsol{sol:preimage_subspace_dimension_formula}
 \end{exercise}
 
 \begin{exercise}[A Composition of Three Maps]
 \label{exc:invertibility_three_map_composition}
 Let $V$ be a finite-di\-men\-sional vector space, and let $R, S, T \in \End(V)$ be endomorphisms with $S \circ T \circ R = \id_V$. Show that $T$ is bijective and that $T^{-1} = R \circ S$.
-\exinfo{Problem Sheet 12, Problem 2.}
+\exinfo{\sheet{12}, Problem 2.}
 \exsol{sol:invertibility_three_map_composition}
 \end{exercise}
 
@@ -578,7 +579,7 @@ Let $T \colon V \to W$ be a linear map.
     \item Suppose that $T$ is surjective. Show that $T$ sends every generating set of $V$ to a generating set of $W$.
     \item Conclude that an isomorphism sends every basis of $V$ to a basis of $W$.
 \end{enumerate}
-\exinfo{Problem Sheet 10, Problem 6, in a slightly more general form.}
+\exinfo{\sheet{10}, Problem 6, in a slightly more general form.}
 \exsol{sol:isomorphisms_preserve_structures}
 \end{exercise}
 
@@ -589,7 +590,7 @@ Let $V$ be a one-di\-men\-sional vector space over $K$.
     \item Let $T \in \End(V)$. Show that there is exactly one $\lambda \in K$ with $T(v) = \lambda v$ for all $v \in V$.
     \item Explain why there is a canonical isomorphism $\End(V) \to K$, but no canonical isomorphism $V \to K$. Here, $\End(V)$ is a vector space with the operations $(S + T)(v) := S(v) + T(v)$ and $(\alpha T)(v) := \alpha T(v)$.
 \end{enumerate}
-\exinfo{Problem Sheet 10, Problem 1.}
+\exinfo{\sheet{10}, Problem 1.}
 \exsol{sol:one_dim_endomorphism_canonical_iso}
 \end{exercise}
 
@@ -597,7 +598,7 @@ Let $V$ be a one-di\-men\-sional vector space over $K$.
 \label{exc:functionals_same_kernel_proportional}
 Let $T_1, T_2 \colon V \to K$ be linear maps with $\ker(T_1) = \ker(T_2)$. Show that there is a $c \in K$ with $T_1 = c \cdot T_2$.
 \exhint[Official Hint]{If the kernel is $V$, then both maps are zero. Otherwise, consider a one-di\-men\-sional complement of the kernel.}
-\exinfo{Problem Sheet 11, Problem 6.}
+\exinfo{\sheet{11}, Problem 6.}
 \exsol{sol:functionals_same_kernel_proportional}
 \end{exercise}
 
@@ -608,7 +609,7 @@ An endomorphism $P \colon V \to V$ is called a \newterm{projection} if $P \circ 
     \item Show that $V = \ker(P) \oplus \Img(P)$ for every projection $P$.
     \item Conversely, let $W_1, W_2 \subseteq V$ be linear subspaces with $V = W_1 \oplus W_2$. Show that there is exactly one projection $P \colon V \to V$ with $\ker(P) = W_1$ and $\Img(P) = W_2$.
 \end{enumerate}
-\exinfo{Problem Sheet 10, Problem 4.}
+\exinfo{\sheet{10}, Problem 4.}
 \exsol{sol:projections_and_complements}
 \end{exercise}
 
@@ -633,7 +634,7 @@ Let $U$, $V$ and $W$ be finite-di\-men\-sional, and let $T \colon V \to W$ and $
     \item If $S$ is injective, then $\rank(S \circ T) = \rank(T)$.
     \item If $T$ is surjective, then $\rank(S \circ T) = \rank(S)$.
 \end{enumerate}
-\exinfo{Problem Sheet 10, Problem 3.}
+\exinfo{\sheet{10}, Problem 3.}
 \exsol{sol:rank_of_composition}
 \end{exercise}
 
@@ -645,7 +646,7 @@ Let $V$ be a finite-di\-men\-sional vector space. Prove or disprove each of the 
     \item For every endomorphism $f \colon V \to V$, the image $\Img(f)$ is a complement of the kernel $\ker(f)$.
     \item There is no linear map $T \colon \mathbb{R}^5 \to \mathbb{R}^5$ with $\rank(T) = \dim \ker(T)$.
 \end{enumerate}
-\exinfo{Problem Sheet 12, Problem 4.}
+\exinfo{\sheet{12}, Problem 4.}
 \exsol{sol:endomorphism_properties_true_false}
 \end{exercise}
 

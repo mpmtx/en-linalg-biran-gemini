@@ -70,6 +70,7 @@ Let $a_1, \dots, a_n$ be the rows of $A$. By \cref{prop:columns_rows_of_product}
 
 \begin{importantremark}[Column Operations]
 \label{rem:column_operations}
+\index{column operations}
 If we multiply from the \emph{right}, then we perform an operation on the columns. Let $A \in \M_{n \times p}(K)$ be a matrix with the columns $C_1, \dots, C_p$. For the elementary matrices of size $p \times p$, we have:
 \begin{enumerate}[label=\textbf{(\alph*')}]
     \item The matrix $A \cdot Q_{ij}(\alpha)$ arises from $A$ by the column operation $C_j + \alpha \cdot C_i \to C_j$.
@@ -239,7 +240,7 @@ Decide for each of the following matrices over $\mathbb{Q}$ whether it is invert
     \item $D = \begin{pmatrix} 1 & 2 & -3 & 1 \\ -1 & 3 & -3 & -2 \\ 2 & 0 & 1 & 5 \\ 3 & 1 & -2 & 6 \end{pmatrix}$
     \end{minipage}
 \end{enumerate}
-\exinfo{Problem Sheet 13, Problem 1, and Problem Sheet 14, Problem 1.}
+\exinfo{\sheet{13}, Problem 1, and \sheetnumber{14}, Problem 1.}
 \exsol{sol:explicit_inversion_matrices}
 \end{exercise}
 
@@ -249,7 +250,7 @@ For which $x \in \mathbb{R}$ is the following matrix \emph{not} invertible?
 \[
 A = \begin{pmatrix} 1 & x & 1 \\ 3 & 3 & x \\ 0 & 3 & 1 \end{pmatrix}
 \]
-\exinfo{Problem Sheet 14, Multiple Choice Question 1.}
+\exinfo{\sheet{14}, Multiple Choice Question 1.}
 \exsol{sol:parametric_3x3_invertibility_mc}
 \end{exercise}
 
@@ -265,7 +266,7 @@ M_\alpha = \begin{pmatrix}
 \end{pmatrix}
 \in \M_{4 \times 4}(\mathbb{Q}).
 \]
-\exinfo{Problem Sheet 13, Problem 5.}
+\exinfo{\sheet{13}, Problem 5.}
 \exsol{sol:parametric_gaussian_elimination_invertibility}
 \end{exercise}
 
@@ -283,7 +284,7 @@ This is called the \newterm{Bruhat decomposition} of $A$. For example, we have
 \begin{pmatrix} 3 & 4 \\[2pt] 0 & \frac{2}{3} \end{pmatrix}.
 \]
 \exhint[Official Hint]{Choose an invertible upper triangular matrix $U$ for which the total number of leading zeros in all rows of $UA$ is as large as possible. Then find a permutation matrix $Q$ such that $QUA$ is an invertible upper triangular matrix.}
-\exinfo{Problem Sheet 13, Problem 6.}
+\exinfo{\sheet{13}, Problem 6.}
 \exsol{sol:bruhat_decomposition}
 \end{exercise}
 

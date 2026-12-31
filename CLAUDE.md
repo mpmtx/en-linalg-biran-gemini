@@ -10,6 +10,8 @@ yardstick any more and need not be checked (user, 2026-12-31).
 | `en-linalg-2.tex` | The main file: preamble, title page, list of the chapters |
 | `content/00-about-this-book.tex` | What the book is, where it comes from, its conventions |
 | `content/NN-*.tex` | The chapters; `NN-*-solutions.tex` holds the solutions to the problem sheets |
+| `content/backmatter.tex` | The end of the book: notes on the German words, glossary, *see* entries of the index, index |
+| `content/glossary.tex` | English--German and German--English glossary, **written by `tools/glossary.py`**: add or correct a pair there and run it |
 | `tools/check.sh` | Checks references, products of representation matrices and the index |
 | `en-linalg-2.pdf` | The book, rebuilt with every change |
 | `source/`, `exercises/` | Scans of the lecture notes and the problem sheets; only on this machine (gitignored) |

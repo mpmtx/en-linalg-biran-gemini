@@ -89,6 +89,7 @@ In Analysis, the derivative of a differentiable function $f \colon \mathbb{R}^n 
 \end{remark}
 
 The theorem is more surprising for spaces of functions.
+\index{gradient}
 
 \begin{example}[The Value at a Point Is an Integral]
 \label{ex:point_evaluation}
@@ -116,7 +117,7 @@ Let $V := C[-1, 1]$ with the scalar product $\langle f, g \rangle := \int_{-1}^1
     \item Why does this not contradict Riesz' theorem?
 \end{enumerate}
 \exhint[Hint (Y. St\"aubli)]{Suppose that there is such a function $g$. Insert the functions $f_n(x) := \max \left\{ 0, 1 - n|x| \right\}$, and let $n$ tend to infinity.}
-\exinfo{Problem Sheet 24, Problem 5.}
+\exinfo{\sheet{24}, Problem 5.}
 \exsol{sol:riesz_failure_infinite_dimensions}
 \end{exercise}
 
@@ -128,7 +129,7 @@ Let $V$ be a finite-di\-men\-sional Euclidean space, and let $\Phi \colon V \to 
     \item Let $\mathcal{B} = (v_1, \dots, v_n)$ be a basis of $V$ with the Gram matrix $G$, and let $\mathcal{B}^* = (v_1^*, \dots, v_n^*)$ be the dual basis of $V^*$. Express the Gram matrix of $\mathcal{B}^*$ with respect to $\langle \cdot, \cdot \rangle_*$ by the matrix $G$.
 \end{enumerate}
 \exhint[Hint]{For \textbf{(b)}, write $\Phi(v_j)$ as a linear combination of $v_1^*, \dots, v_n^*$.}
-\exinfo{Problem Sheet 23, Problem 6.}
+\exinfo{\sheet{23}, Problem 6.}
 \exsol{sol:dual_space_inner_product_isometry}
 \end{exercise}
 
@@ -186,6 +187,7 @@ These are the two most important types of endomorphisms in the next chapters. We
 
 \begin{remark}[The Adjoint Map and the Dual Map]
 \label{rem:adjoint_and_dual_map}
+\index{dual map}
 In \cref{sec:dual_space}, we used the symbol $T^*$ for the dual map $W^* \to V^*$, $\ell \mapsto \ell \circ T$. This is not a coincidence. Let $\Phi_V \colon V \to V^*$ and $\Phi_W \colon W \to W^*$ be the maps that send a vector $u$ to the linear functional $\langle \cdot, u \rangle$. For $w \in W$, the dual map sends $\Phi_W(w) = \langle \cdot, w \rangle$ to the linear functional
 \[
 v \mapsto \langle T(v), w \rangle = \langle v, T^*(w) \rangle,
@@ -206,7 +208,7 @@ For the existence of the adjoint map, the domain $V$ has to be finite-di\-men\-s
 \label{exc:adjoint_existence_finite_dim}
 Let $T \colon V \to W$ be a linear map between Euclidean spaces. Is there always a map $T^* \colon W \to V$ with the property \eqref{eq:adjoint_property} if we assume that $W$ is finite-di\-men\-sional, but $V$ is not?
 \exhint[Hint (Y. St\"aubli)]{Let $V$ be the space of all real sequences with only finitely many non-zero terms, and consider the map $V \to \mathbb{R}$ that sends a sequence to the sum of its terms.}
-\exinfo{Problem Sheet 25, Problem 5. Its first part is \cref{aiprop:adjoint_map}.}
+\exinfo{\sheet{25}, Problem 5. Its first part is \cref{aiprop:adjoint_map}.}
 \exsol{sol:adjoint_existence_finite_dim}
 \end{exercise}
 
@@ -249,7 +251,7 @@ f^* \circ f \circ g_1 = f^* \circ f \circ g_2.
 \]
 Show that $f \circ g_1 = f \circ g_2$.
 \exhint[Hint (Y. St\"aubli)]{Let $h := g_1 - g_2$. What is the norm of $f(h(v))$?}
-\exinfo{Problem Sheet 25, Problem 2.}
+\exinfo{\sheet{25}, Problem 2.}
 \exsol{sol:cancellation_adjoint_composite}
 \end{exercise}
 
@@ -257,7 +259,7 @@ Show that $f \circ g_1 = f \circ g_2$.
 \label{exc:invariant_subspaces_adjoint}
 Let $V$ be a finite-di\-men\-sional inner product space, let $T \in \End(V)$, and let $U \subseteq V$ be a linear subspace. Show that $U$ is $T$-invariant if and only if $U^\perp$ is $T^*$-invariant.
 \exhint[Hint (Y. St\"aubli)]{For the second direction, apply the first direction to $T^*$ and $U^\perp$.}
-\exinfo{Problem Sheet 25, Problem 1.}
+\exinfo{\sheet{25}, Problem 1.}
 \exsol{sol:invariant_subspaces_adjoint}
 \end{exercise}
 
@@ -322,7 +324,7 @@ Let $T \colon \mathbb{R}^X \to \mathbb{R}^E$ be the linear map with $(Tf)(x, y) 
     \item Suppose that the graph is undirected, that is, that $(x, y) \in E$ implies $(y, x) \in E$, and that every vertex has exactly $d$ neighbors. Show that $0$ is an eigenvalue of $\Delta$. What does its geometric multiplicity tell us about the graph?
 \end{enumerate}
 \exhint[Hint]{For \textbf{(b)}, calculate $\langle \Delta f, f \rangle$.}
-\exinfo{Problem Sheet 24, Problem 6.}
+\exinfo{\sheet{24}, Problem 6.}
 \exsol{sol:graph_laplacian_adjoint}
 \end{exercise}
 

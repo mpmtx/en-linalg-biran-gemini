@@ -1,0 +1,6 @@
+% Style of the index for makeindex (used by imakeidx in the preamble and by latexmk through .latexmkrc): the letter above
+% each group is set by \indexletter.
+headings_flag 1
+heading_prefix "\n  \\indexletter{"
+heading_suffix "}\n"
+group_skip "\n"

@@ -15,5 +15,10 @@ $pdflatex = 'pdflatex -interaction=nonstopmode -halt-on-error -file-line-error %
 
 @default_files = ('en-linalg-2.tex');
 
+# The index: the same style as in the preamble (letters above the groups). The path is absolute, because latexmk runs
+# makeindex inside the output folder if there is one (-outdir).
+use Cwd;
+$makeindex = 'makeindex -s "' . getcwd() . '/tools/book-index.ist" %O -o %D %S';
+
 # Files latexmk should treat as its own droppings when cleaning.
 $clean_ext = 'fdb_latexmk fls synctex.gz run.xml';

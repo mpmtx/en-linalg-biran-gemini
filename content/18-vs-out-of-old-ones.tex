@@ -26,6 +26,7 @@ Two linear maps $V \to W$ can be added, and we can multiply a linear map by a sc
 % prop:18.a.1
 \begin{proposition}[The Vector Space $\Hom(V, W)$]
 \label{prop:hom_vector_space}
+\index{Hom@$\Hom(V, W)$}
 Let $V$ and $W$ be vector spaces over $K$. For $T, T_1, T_2 \in \Hom(V, W)$ and $\alpha \in K$, we define maps $T_1 + T_2$ and $\alpha T$ from $V$ to $W$ by
 \[
 (T_1 + T_2)(v) := T_1(v) + T_2(v) \qquad \text{and} \qquad (\alpha T)(v) := \alpha \cdot T(v) \qquad \text{for all } v \in V.
@@ -96,7 +97,7 @@ Let $V$ and $W$ be finite-di\-men\-sional vector spaces.
 
     \item Suppose that $\dim V \ge \dim W \ge 2$. Show that the set of all linear maps $T \colon V \to W$ that are not surjective is not a linear subspace of $\Hom(V, W)$.
 \end{enumerate}
-\exinfo{Problem Sheet 11, Problem 4.}
+\exinfo{\sheet{11}, Problem 4.}
 \exsol{sol:hom_non_injective_non_surjective_not_subspaces}
 \end{exercise}
 
@@ -216,7 +217,7 @@ By \cref{cor:dim_hom}, we have $\dim V^* = \dim V \cdot \dim K = \dim V \cdot 1$
 \begin{exercise}[The Kernel of a Functional]
 \label{exc:dim_kernel_linear_functional_sc}
 Let $V$ be a vector space of dimension $4$. Is there a linear functional $\varphi \in V^*$ with $\dim \ker(\varphi) = 2$?
-\exinfo{Problem Sheet 14, Single Choice Question 1.}
+\exinfo{\sheet{14}, Single Choice Question 1.}
 \exsol{sol:dim_kernel_linear_functional_sc}
 \end{exercise}
 
@@ -412,7 +413,7 @@ Let $f \colon V \to W$ be a linear map between finite-di\-men\-sional vector spa
     \item There is a linear map $g \colon W \to V$ with $f \circ g = \id_W$.
     \item For every $v \in V$ with $v \ne 0$, there is an $\ell \in W^*$ with $\ell(f(v)) \ne 0$.
 \end{enumerate}
-\exinfo{Problem Sheet 14, Single Choice Question 4.}
+\exinfo{\sheet{14}, Single Choice Question 4.}
 \exsol{sol:dual_map_equivalences_sc}
 \end{exercise}
 
@@ -428,7 +429,7 @@ Let $V$ and $W$ be finite-di\-men\-sional vector spaces.
     \]
     is an isomorphism.
 \end{enumerate}
-\exinfo{Problem Sheet 14, Problem 3.}
+\exinfo{\sheet{14}, Problem 3.}
 \exsol{sol:hom_dual_isomorphism_trace_pairing}
 \end{exercise}
 
@@ -467,6 +468,7 @@ The map $\tau$ is also compatible with linear maps. We write $\tau_V$ and $\tau_
 
 \begin{aiproposition}[Naturality of the Map $\tau$]
 \label{prop:naturality_of_tau}
+\index{naturality}
 Let $T \colon V \to W$ be a linear map. Then $T^{**} \circ \tau_V = \tau_W \circ T$, that is, the following diagram is commutative.
 \begin{center}
 \begin{tikzcd}[row sep=large, column sep=huge]
@@ -486,14 +488,14 @@ T^{**}(\tau_V(v))(\ell) = \bigl(\tau_V(v) \circ T^*\bigr)(\ell) = \tau_V(v)(\ell
 \begin{exercise}[The Dual Basis of the Dual Basis]
 \label{exc:tau_on_dual_bases}
 Let $\mathcal{B} = (v_1, \dots, v_n)$ be a basis of a finite-di\-men\-sional vector space $V$. The dual basis $\mathcal{B}^* = (v_1^*, \dots, v_n^*)$ is a basis of $V^*$, so it has a dual basis $((v_1^*)^*, \dots, (v_n^*)^*)$ in $V^{**}$. Show that $\tau(v_i) = (v_i^*)^*$ for all $1 \le i \le n$.
-\exinfo{Problem Sheet 14, Problem 2.}
+\exinfo{\sheet{14}, Problem 2.}
 \exsol{sol:tau_on_dual_bases}
 \end{exercise}
 
 \begin{exercise}[Is Every Vector Space a Dual Space?]
 \label{exc:every_finite_dim_is_dual_sc}
 Is every finite-di\-men\-sional vector space isomorphic to the dual space of some finite-di\-men\-sional vector space?
-\exinfo{Problem Sheet 14, Single Choice Question 2.}
+\exinfo{\sheet{14}, Single Choice Question 2.}
 \exsol{sol:every_finite_dim_is_dual_sc}
 \end{exercise}
 
@@ -570,7 +572,7 @@ Let $T \colon V \to W$ be a map between two vector spaces. Its graph
 \Graph(T) = \{(v, T(v)) \mid v \in V\}
 \]
 is a subset of $V \oplus W$. Show that $T$ is linear if and only if $\Graph(T)$ is a linear subspace of $V \oplus W$.
-\exinfo{Problem Sheet 15, Problem 3.}
+\exinfo{\sheet{15}, Problem 3.}
 \exsol{sol:graph_of_linear_map}
 \end{exercise}
 
@@ -582,7 +584,7 @@ Let $U$, $V$, $W_1$ and $W_2$ be vector spaces. Find an isomorphism for each of 
     \item $\Hom(U \oplus V, W_1) \cong \Hom(U, W_1) \oplus \Hom(V, W_1)$
 \end{enumerate}
 \exhint[Hint (Y. St\"aubli)]{Use the canonical projections in \textbf{(a)} and the canonical embeddings in \textbf{(b)}.}
-\exinfo{Problem Sheet 15, Problem 6, first two parts.}
+\exinfo{\sheet{15}, Problem 6, first two parts.}
 \exsol{sol:hom_direct_sum_decompositions}
 \end{exercise}
 
@@ -636,7 +638,7 @@ Let $V$ be a finite-di\-men\-sional vector space, let $U \subseteq V$ be a linea
     \item Let $\alpha \in U^*$. Use $W$ to construct a functional $\tilde{\alpha} \in V^*$ with $\tilde{\alpha}|_U = \alpha$. Does $\tilde{\alpha}$ depend on the choice of $W$?
     \item Show that the map $V^* \to U^* \oplus W^*$, $\ell \mapsto (\ell|_U, \ell|_W)$, is an isomorphism.
 \end{enumerate}
-\exinfo{Problem Sheet 15, Problem 4. Its first part is \cref{prop:direct_sum_complement}.}
+\exinfo{\sheet{15}, Problem 4. Its first part is \cref{prop:direct_sum_complement}.}
 \exsol{sol:subspace_complement_dual_decomposition}
 \end{exercise}
 
@@ -935,7 +937,7 @@ Let $T \colon V \to W$ be a linear map with $U \subseteq \ker(T)$, and let $T' \
     \item The map $T'$ is surjective if and only if $T$ is surjective.
     \item If $T$ is surjective, then there is a canonical isomorphism $V/\ker(T) \cong W$.
 \end{enumerate}
-\exinfo{Problem Sheet 15, Problem 2. Its first part is contained in \cref{thm:universal_property_quotient}.}
+\exinfo{\sheet{15}, Problem 2. Its first part is contained in \cref{thm:universal_property_quotient}.}
 \exsol{sol:properties_induced_quotient_maps}
 \end{exercise}
 
@@ -983,7 +985,7 @@ Let $V := \mathbb{R}^5$, and let
 U := \Sp\bigl((2, 2, 2, 2, 2), \; (1, 2, 2, 2, 2), \; (1, 1, 2, 2, 2)\bigr) \subseteq V.
 \]
 Find some of the standard vectors $e_1, \dots, e_5$ whose cosets form a basis of $V/U$.
-\exinfo{Problem Sheet 15, Problem 1.}
+\exinfo{\sheet{15}, Problem 1.}
 \exsol{sol:basis_of_quotient_space_r5}
 \end{exercise}
 

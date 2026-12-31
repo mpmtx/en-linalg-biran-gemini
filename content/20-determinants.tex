@@ -57,11 +57,13 @@ Let $A = \left( \begin{smallmatrix} a & b \\ c & d \end{smallmatrix} \right) \in
 \]
 Show that $A^2 = 0$ if and only if this polynomial is equal to $t^2$.
 \exhint[Hint]{Show first that $A^2 = (a + d) \cdot A - (ad - bc) \cdot I_2$.}
-\exinfo{Problem Sheet 16, Problem 2. Its first part is \cref{prop:inv_2x2}.}
+\exinfo{\sheet{16}, Problem 2. Its first part is \cref{prop:inv_2x2}.}
 \exsol{sol:invertibility_nilpotency_2x2}
 \end{exercise}
 
 \subsection{The Area of a Parallelogram, beyond the lecture}
+\index{area of a parallelogram}
+\index{determinant!and area}
 
 For $K = \mathbb{R}$, the number $ad - bc$ has a geometric meaning. The rows $u = (a, b)$ and $v = (c, d)$ of the matrix are the sides of a parallelogram, see \cref{fig:signed_area}. Let $F(u, v)$ be its \textbf{signed area}. This is the area with a sign: the sign is positive if we have to turn $u$ counterclockwise by less than $180^\circ$ to reach the direction of $v$, and it is negative if we have to turn $u$ clockwise. If $u$ and $v$ are linearly dependent, then the parallelogram is flat, and we put $F(u, v) := 0$.
 
@@ -152,7 +154,7 @@ D(A) := A(j_1, k_1) \cdot A(j_2, k_2) \cdots A(j_n, k_n) \qquad \text{for } A \i
 \]
 Show that $D$ is $n$-linear if and only if the numbers $j_1, \dots, j_n$ are pairwise different.
 \exhint[Hint]{If a row occurs twice, multiply this row by $2$.}
-\exinfo{Problem Sheet 16, Problem 4.}
+\exinfo{\sheet{16}, Problem 4.}
 \exsol{sol:monomial_matrix_multilinear}
 \end{exercise}
 
@@ -181,7 +183,7 @@ Which of the following functions $D \colon \M_{3 \times 3}(\mathbb{R}) \to \math
     \item $D(A) = 0$
     \item $D(A) = 1$
 \end{enumerate}
-\exinfo{Problem Sheet 16, Problem 3.}
+\exinfo{\sheet{16}, Problem 3.}
 \exsol{sol:multilinear_candidates_3x3}
 \end{exercise}
 
@@ -231,7 +233,7 @@ Show that the function
 \det \begin{pmatrix} a & b \\ c & d \end{pmatrix} = ad - bc
 \]
 is $2$-linear and alternating as a function of the two rows. Show the same for the two columns.
-\exinfo{Problem Sheet 16, Problem 1.}
+\exinfo{\sheet{16}, Problem 1.}
 \exsol{sol:det_2x2_alternating_bilinear}
 \end{exercise}
 
@@ -334,7 +336,7 @@ We define a function $D \colon \M_{3 \times 3}(K) \to K$ by
 D(A) := A_{11} \cdot \det \begin{pmatrix} A_{22} & A_{23} \\ A_{32} & A_{33} \end{pmatrix} - A_{12} \cdot \det \begin{pmatrix} A_{21} & A_{23} \\ A_{31} & A_{33} \end{pmatrix} + A_{13} \cdot \det \begin{pmatrix} A_{21} & A_{22} \\ A_{31} & A_{32} \end{pmatrix}.
 \]
 Show directly that $D$ is $3$-linear and alternating as a function of the \emph{columns} of $A$.
-\exinfo{Problem Sheet 16, Problem 5.}
+\exinfo{\sheet{16}, Problem 5.}
 \exsol{sol:laplace_expansion_3x3_alternating_trilinear}
 \end{exercise}
 
@@ -505,7 +507,7 @@ Let $A \in \M_{n \times n}(K)$ be an upper or lower triangular matrix. Use the L
 \det(A) = A_{11} \cdot A_{22} \cdots A_{nn}.
 \]
 \exhint[Hint]{For an upper triangular matrix, a summand can only be different from zero if $\sigma(i) \ge i$ for all $i$. Start with $i = n$.}
-\exinfo{Problem Sheet 17, Problem 7.}
+\exinfo{\sheet{17}, Problem 7.}
 \exsol{sol:triangular_matrix_determinant}
 \end{exercise}
 
@@ -534,7 +536,7 @@ For $\tau = \sigma^{-1}$, we obtain $\sgn(\sigma) \cdot \sgn(\sigma^{-1}) = \sgn
     \item How many even permutations are there in $S_n$?
 \end{enumerate}
 \exhint[Hint]{For \textbf{(b)}, fix a transposition $\theta$ and consider the map $\sigma \mapsto \theta \circ \sigma$.}
-\exinfo{Problem Sheet 17, Problem 6.}
+\exinfo{\sheet{17}, Problem 6.}
 \exsol{sol:symmetric_group_s4_and_alternating}
 \end{exercise}
 
@@ -577,7 +579,7 @@ The converse is also true: if $\det(A) \ne 0$, then $A$ is invertible. We will p
 \label{exc:multiplicativity_via_leibniz}
 Let $A, B \in \M_{n \times n}(K)$, and let $\beta_1, \dots, \beta_n$ be the rows of $B$. Write the rows of $A \cdot B$ as linear combinations of $\beta_1, \dots, \beta_n$, and show with the Leibniz formula that $\det(A \cdot B) = \det(A) \cdot \det(B)$.
 \exhint[Official Hint]{Show first that $\det(\beta_{\sigma(1)}, \dots, \beta_{\sigma(n)}) = \sgn(\sigma) \cdot \det(B)$ for all $\sigma \in S_n$.}
-\exinfo{Problem Sheet 17, Problem 10.}
+\exinfo{\sheet{17}, Problem 10.}
 \exsol{sol:multiplicativity_via_leibniz}
 \end{exercise}
 
@@ -661,7 +663,7 @@ Suppose that $\det \left( \begin{smallmatrix} a & b \\ c & d \end{smallmatrix} \
     \item $\begin{pmatrix} a & b \\ c + 2a & d + 2b \end{pmatrix}$
     \item $\begin{pmatrix} a & b \\ 3c & 3d \end{pmatrix}$
 \end{enumerate}
-\exinfo{Problem Sheet 17, Multiple Choice Question 2.}
+\exinfo{\sheet{17}, Multiple Choice Question 2.}
 \exsol{sol:row_transformations_2x2_mc}
 \end{exercise}
 
@@ -673,7 +675,7 @@ The numbers $2014$, $1484$, $3710$ and $6996$ are divisible by $106$. Show witho
 \]
 is divisible by $106$ as well.
 \exhint[Hint]{Read the columns from top to bottom.}
-\exinfo{Problem Sheet 17, Problem 2. Its first part is \cref{thm:row_operations}.}
+\exinfo{\sheet{17}, Problem 2. Its first part is \cref{thm:row_operations}.}
 \exsol{sol:row_operations_and_determinant_divisibility}
 \end{exercise}
 
@@ -756,7 +758,7 @@ A = \begin{pmatrix} 0 & 1 & 0 & 0 \\ -1 & 0 & 1 & 0 \\ 1 & 2 & -3 & 1 \\ 0 & -4 
 B = \begin{pmatrix} 0 & 0 & 0 & 0 & 1 \\ -1 & 2 & 0 & 0 & 1 \\ 0 & 1 & 0 & -1 & 0 \\ 0 & 0 & -1 & 0 & 1 \\ 0 & 0 & 0 & 1 & 0 \end{pmatrix}, \\[1ex]
 C = \begin{pmatrix} 2 & -3 & 5 & 1 & 4 \\ 2 & -3 & 1 & -6 & 18 \\ 4 & -3 & 9 & 6 & 10 \\ -2 & 4 & -6 & -1 & -1 \\ -6 & 11 & -23 & -14 & 9 \end{pmatrix}
 \end{gather*}
-\exinfo{Problem Sheet 17, Problem 3.}
+\exinfo{\sheet{17}, Problem 3.}
 \exsol{sol:determinants_via_gaussian_elimination}
 \end{exercise}
 
@@ -767,7 +769,7 @@ Let $A, B, C, D \in \M_{n \times n}(K)$ with $AC = CA$ and $\det(A) \ne 0$. Show
 \det \begin{pmatrix} A & B \\ C & D \end{pmatrix} = \det(AD - CB).
 \]
 \exhint[Official Hint]{Multiply the matrix from the left by $\left( \begin{smallmatrix} I_n & 0 \\ -C & A \end{smallmatrix} \right)$.}
-\exinfo{Problem Sheet 17, Problem 9.}
+\exinfo{\sheet{17}, Problem 9.}
 \exsol{sol:block_matrix_commuting_blocks}
 \end{exercise}
 
@@ -802,7 +804,7 @@ Compute the determinant of the matrix
 B = \begin{pmatrix} 1 & 1 & 1 & 1 & 1 \\ 0 & 0 & 0 & 2 & 3 \\ 0 & 0 & 2 & 3 & 0 \\ 0 & 2 & 3 & 0 & 0 \\ 2 & 3 & 0 & 0 & 0 \end{pmatrix}
 \]
 over the field $\mathbb{R}$ and over the field $\mathbb{F}_5$. Is $B$ invertible over these fields?
-\exinfo{Problem Sheet 17, Problem 1.}
+\exinfo{\sheet{17}, Problem 1.}
 \exsol{sol:determinant_5x5_laplace}
 \end{exercise}
 
@@ -812,7 +814,7 @@ Find all $x \in \mathbb{R}$ with
 \[
 \det \begin{pmatrix} 1 & 1 & 1 \\ 1 & x & 1 \\ 1 & 1 & x \end{pmatrix} = 1.
 \]
-\exinfo{Problem Sheet 17, Single Choice Question 1.}
+\exinfo{\sheet{17}, Single Choice Question 1.}
 \exsol{sol:parameter_for_3x3_determinant_sc}
 \end{exercise}
 
@@ -824,7 +826,7 @@ A_n = \begin{pmatrix} 2 & 1 & 0 & \dots & 0 \\ 1 & 2 & 1 & \ddots & \vdots \\ 0 
 \]
 Show that $\det(A_n) = n + 1$ for all $n \ge 1$.
 \exhint[Hint]{Find an equation between $\det(A_n)$, $\det(A_{n-1})$ and $\det(A_{n-2})$.}
-\exinfo{Problem Sheet 17, Problem 4.}
+\exinfo{\sheet{17}, Problem 4.}
 \exsol{sol:tridiagonal_toeplitz_determinant}
 \end{exercise}
 
@@ -840,7 +842,7 @@ is called a \newterm{Vandermonde matrix}. Show that
 \]
 Conclude that $M$ is invertible if and only if the numbers $x_1, \dots, x_n$ are pairwise different.
 \exhint[Hint]{Use induction on $n$. Subtract $x_1$ times the column $j - 1$ from the column $j$, starting with the last column.}
-\exinfo{Problem Sheet 17, Problem 8.}
+\exinfo{\sheet{17}, Problem 8.}
 \exsol{sol:vandermonde_determinant}
 \end{exercise}
 
@@ -947,7 +949,7 @@ For $A \in \M_{2 \times 2}(K)$, let $\adj A = \left( \begin{smallmatrix} A_{22} 
     \item $\det(\adj A) = \det(A)$
     \item $\adj(A\transp) = (\adj A)\transp$
 \end{enumerate}
-\exinfo{Problem Sheet 17, Problem 5.}
+\exinfo{\sheet{17}, Problem 5.}
 \exsol{sol:properties_2x2_adjugate}
 \end{exercise}
 
@@ -966,7 +968,7 @@ Let $n \ge 2$. Which of the following statements are true?
     \item For all $A \in \M_{n \times n}(\mathbb{R})$ and $\lambda \in \mathbb{R}$, we have $\det(\lambda A) = \lambda \det(A)$.
     \item The map $\det \colon \M_{n \times n}(K) \to K$ is surjective.
 \end{enumerate}
-\exinfo{Problem Sheet 17, Multiple Choice Question 1 and Single Choice Question 2.}
+\exinfo{\sheet{17}, Multiple Choice Question 1 and Single Choice Question 2.}
 \exsol{sol:general_determinant_properties_mc}
 \end{exercise}
 
@@ -1067,7 +1069,7 @@ Which of the following operations can change the determinant of a square matrix?
     \item We replace the matrix by its transpose.
     \item We replace the matrix by a similar matrix.
 \end{enumerate}
-\exinfo{Problem Sheet 17, Single Choice Question 3.}
+\exinfo{\sheet{17}, Single Choice Question 3.}
 \exsol{sol:invariance_under_matrix_operations_sc}
 \end{exercise}
 

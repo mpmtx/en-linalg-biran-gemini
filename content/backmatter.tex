@@ -1,0 +1,64 @@
+% Back matter: the glossary and the index. The word pairs of the glossary are in tools/glossary.py.
+\backmatterstart
+
+\unnumberedchapter{English--German Glossary}\label{bm:glossary}
+
+This book is in English, but many textbooks, exercise classes and conversations about linear algebra are in German. The two lists contain the same pairs, sorted by the English and by the German word. Most pairs are what one expects. These are not:
+
+\begin{itemize}
+    \item A field is a \textit{Körper}, literally a body. This is why fields are called $K$.
+    \item The words eigenvalue, eigenvector and eigenspace are half German: \textit{eigen} means \qt{own}.
+    \item The \textit{Adjungierte} and the \textit{Adjunkte} are two different matrices. The first one is the adjoint matrix $A^*$ (\cref{def:adjoint_hermitian_matrices}). The second one is the adjugate matrix $\adj A$ (\cref{def:classical_adjoint}).
+    \item A generalized eigenspace (\cref{aidef:generalized_eigenspace}) is a \textit{Hauptraum}, literally a main space.
+    \item The word \textit{Dimensionsformel} can mean two results: the rank-nullity theorem (\cref{thm:rank_nullity}) or the formula for the dimension of a sum of two subspaces (\cref{prop:properties_of_sums}).
+    \item The First Isomorphism Theorem (\cref{thm:first_isomorphism}) is the \textit{Homomorphiesatz}.
+    \item Thales' theorem in this book (\cref{thm:thales_affine}) is the \textit{Strahlensatz}. The \textit{Satz des Thales} is a different theorem. It is about the right angle in a semicircle.
+    \item A zero of a polynomial is a \textit{Nullstelle}. A \textit{Wurzel} is a square root, a cube root and so on.
+    \item A matrix that is not invertible is called \textit{singulär}, and an invertible matrix is often called \textit{regulär}.
+\end{itemize}
+
+Some symbols differ too. In German texts, the identity matrix is often $E_n$, from \textit{Einheitsmatrix}, and $\Sp(A)$ is often the trace of $A$, from \textit{Spur}. In this book, $\Sp(S)$ is the span of $S$. The letter $\mathbb{Z}$ stands for \textit{Zahlen} (numbers).
+
+\input{content/glossary.tex}
+
+% =====================================================================
+% The index. The entries are in the chapters (\newterm, \defterm, \index); here are the references from one name to
+% another.
+\index{change of coordinates|see{change of basis matrix}}
+\index{dimension formula!for linear maps|see{rank-nullity theorem}}
+\index{dot product|see{standard scalar product}}
+\index{expansion along a row or a column|see{Laplace expansion}}
+\index{Gauss-Jordan elimination|see{Gaussian elimination}}
+\index{homomorphism theorem|see{first isomorphism theorem}}
+\index{intercept theorem|see{Thales' theorem}}
+\index{inverse|see{additive inverse, inverse map, inverse matrix, multiplicative inverse}}
+\index{JNF|see{Jordan normal form}}
+\index{Jordan canonical form|see{Jordan normal form}}
+\index{law of inertia|see{Sylvester's law of inertia}}
+\index{length of a vector|see{norm}}
+\index{linear form|see{linear functional}}
+\index{linear hull|see{span}}
+\index{linear operator|see{endomorphism}}
+\index{linear transformation|see{linear map}}
+\index{multiplicity|see{algebraic multiplicity, geometric multiplicity, multiplicity of a zero}}
+\index{non-singular matrix|see{invertible matrix}}
+\index{normal form!Jordan|see{Jordan normal form}}
+\index{null space|see{kernel}}
+\index{one-to-one|see{injective}}
+\index{onto|see{surjective}}
+\index{perpendicular|see{orthogonal vectors}}
+\index{range|see{image of a map}}
+\index{reduced row echelon form|see{row-reduced echelon}}
+\index{regular matrix|see{invertible matrix}}
+\index{rotation!axis of|see{axis of rotation}}
+\index{row echelon form|see{row-reduced echelon}}
+\index{row operations|see{elementary row operations}}
+\index{singular matrix|see{invertible matrix}}
+\index{spanning set|see{generating set}}
+\index{special relativity|see{Minkowski space}}
+\index{SVD|see{singular value decomposition}}
+\index{triangular matrix|see{lower, upper triangular matrix}}
+\index{triangularizable|see{trigonalizable endomorphism}}
+\index{unit matrix|see{identity matrix}}
+\indexprologue[\vspace{0.4\textline}]{\noindent A page number in bold type is the page of the definition or of the theorem itself.}
+\printindex

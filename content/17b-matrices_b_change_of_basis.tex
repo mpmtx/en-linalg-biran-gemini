@@ -108,7 +108,7 @@ Conversely, let $A$ be invertible. The map $S := \Phi_{\mathcal{B}}^{-1} \circ T
 \begin{exercise}[A Change of Basis for Polynomials]
 \label{exc:change_of_basis_polynomials_mc}
 Consider the bases $\mathcal{B} = (1, x, x^2)$ and $\mathcal{C} = \left( x^2, (x+1)^2, (x+2)^2 \right)$ of $\mathbb{R}[x]_2$. Find the change of basis matrix $Q := [\id]_{\mathcal{B}}^{\mathcal{C}}$ from $\mathcal{C}$ to $\mathcal{B}$.
-\exinfo{Problem Sheet 13, Multiple Choice Question 1.}
+\exinfo{\sheet{13}, Multiple Choice Question 1.}
 \exsol{sol:change_of_basis_polynomials_mc}
 \end{exercise}
 
@@ -121,7 +121,7 @@ Which of the following statements is \emph{false} in general?
     \item The rank of every linear map $f \colon K^n \to K^m$ is at least $\min\{n, m\}$.
     \item The representation matrix of an isomorphism is invertible for every choice of the bases.
 \end{enumerate}
-\exinfo{Problem Sheet 13, Single Choice Question 1.}
+\exinfo{\sheet{13}, Single Choice Question 1.}
 \exsol{sol:linear_maps_and_base_changes_sc}
 \end{exercise}
 
@@ -204,7 +204,7 @@ Let $A, B \in \M_{n \times n}(K)$.
     \item Show that $AB$ and $BA$ are similar if at least one of the matrices $A$ and $B$ is invertible.
     \item Does this also hold in general if neither $A$ nor $B$ is invertible? Give a proof or a counterexample.
 \end{enumerate}
-\exinfo{Problem Sheet 13, Problem 4.}
+\exinfo{\sheet{13}, Problem 4.}
 \exsol{sol:similarity_of_matrix_products}
 \end{exercise}
 
@@ -215,6 +215,7 @@ How simple can the matrix of a linear map $T \colon V \to W$ become if we choose
 % prop:17.b.6
 \begin{proposition}[Normal Form of a Linear Map]
 \label{prop:linear_map_normal_form}
+\index{normal form!of a linear map}
 Let $T \colon V \to W$ be a linear map with $\rank(T) = r$, let $n := \dim V$ and $m := \dim W$. There are a basis $\mathcal{B}$ of $V$ and a basis $\mathcal{C}$ of $W$ with
 \[
 [T]_{\mathcal{C}}^{\mathcal{B}} = \begin{pmatrix} I_r & 0 \\ 0 & 0 \end{pmatrix} \in \M_{m \times n}(K),
@@ -239,6 +240,7 @@ For matrices, the proposition says the following. We formulate it with the colum
 % cor:17.b.7
 \begin{corollary}[Normal Form of a Matrix]
 \label{cor:matrix_equivalence_normal_form}
+\index{normal form!of a matrix}
 Let $A \in \M_{m \times n}(K)$, and let $r := \rankcol(A)$. There are matrices $P \in \GL_m(K)$ and $Q \in \GL_n(K)$ with
 \[
 PAQ = \begin{pmatrix} I_r & 0 \\ 0 & 0 \end{pmatrix}.
@@ -259,6 +261,7 @@ Hence, every matrix is equivalent to a matrix that contains only the information
 % cor:17.b.8
 \begin{corollary}[Classification of Matrices by the Rank]
 \label{cor:matrix_rank_equivalence_classification}
+\index{classification!of matrices by the rank}
 Two matrices $A, B \in \M_{m \times n}(K)$ are equivalent if and only if $\rankcol(A) = \rankcol(B)$. For every $r$ with $0 \le r \le \min\{m, n\}$, there is exactly one equivalence class whose matrices have the column rank $r$.
 \end{corollary}
 
@@ -293,7 +296,7 @@ Which of the following statements are true?
     \item $r < s$.
     \item If $r < n$, then there is a vector $v \in K^n$ with $v \ne 0$ and $Av = v$.
 \end{enumerate}
-\exinfo{Problem Sheet 13, Multiple Choice Question 2.}
+\exinfo{\sheet{13}, Multiple Choice Question 2.}
 \exsol{sol:rank_invariance_similarity_mc}
 \end{exercise}
 

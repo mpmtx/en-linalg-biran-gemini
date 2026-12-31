@@ -114,8 +114,9 @@ sentence has to help the reader. The sister book, `algebra-1-book-fall-2026`, fo
 ## 6. Exercises and solutions
 
 - An exercise stands where its material is. It ends with up to three notes, in this order: `\exhint{...}`,
-  `\exinfo{Problem Sheet 27, Problem 4.}` (its source, if it comes from a problem sheet; sheets 1 to 14
-  belong to Linear Algebra I, 15 to 28 to Linear Algebra II), `\exsol{sol:...}`. An exercise without a source
+  `\exinfo{\sheet{27}, Problem 4.}` (its source, if it comes from a problem sheet), `\exsol{sol:...}`. The macro
+  `\sheet{27}` prints the course, the semester, the sheet and its date (*Linear Algebra II, Spring 2026, Problem Sheet
+  27 (May 22)*); a second sheet in the same note is `\sheetnumber{28}`. The table of the dates is in the preamble. An exercise without a source
   line comes from the lectures. The optional argument of `\exhint` records who wrote the hint and is not
   printed.
 - Every exercise has a worked solution under the last heading of the chapter or section,
@@ -126,14 +127,19 @@ sentence has to help the reader. The sister book, `algebra-1-book-fall-2026`, fo
 - A solution is written for a student who is stuck: say what the idea is, then carry it out. Two different
   approaches may both stay if each teaches something.
 
-## 7. Headings and index
+## 7. Headings, index and glossary
 
 - `\section` for the lettered sections, `\subsection` (unnumbered) for a group of statements that belong
   together. Title case (*A Digression on Polynomials*), "and" instead of "&", no German, no question marks.
 - `\newterm{term}` prints a new term and files it in the index; `\newterm[basis]{bases}` files it under
   another entry; `\defterm{...}` files a term that no single phrase names. Entries that start with a formula
   need a sort key (`T-cyclic subspace@$T$-cyclic subspace`). Every definition puts a term into the index
-  (`tools/check-index.pl`).
+  (`tools/check-index.pl`). A term that ends in *matrix*, *map*, *group* or a similar noun is also filed under the
+  noun, without further work.
+- A plain `\index{...}` marks a place where a topic comes back (normal type; definitions are bold). The references
+  from one name to another (*JNF, see Jordan normal form*) are in `content/backmatter.tex`.
+- A new term with a German name also goes into the list in `tools/glossary.py`; `py -I tools/glossary.py` writes
+  `content/glossary.tex`. Unexpected pairs are explained in front of the glossary (`content/backmatter.tex`).
 
 ## 8. Before a commit
 
