@@ -344,6 +344,9 @@
 % \cos\left(\frac{\pi}{2}\right).
 \usepackage{mleftright}
 \mleftright
+% In front of a matrix, however, a function name needs a small gap: \det \begin{pmatrix} ... \end{pmatrix}.
+% The empty atom gives this gap after \det, \rank, ... and changes nothing after other symbols.
+\AtBeginEnvironment{pmatrix}{{}}
 % The brackets come in a few sizes only. \delimiterfactor says how much of the content (in thousandths) a
 % bracket has to cover before the next size is taken; with TeX's default 901, a root or a tall exponent
 % already got very large brackets.

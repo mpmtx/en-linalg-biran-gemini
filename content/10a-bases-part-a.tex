@@ -68,14 +68,14 @@ v = \alpha_1 v_1 + \dots + \alpha_n v_n
 \]
 with exactly one choice of $\alpha_1, \dots, \alpha_n \in K$. This follows from \cref{aiprop:unique_coefficients}. We want to say the same for infinite bases. Every linear combination contains only finitely many elements of $S$, and two linear combinations may contain different elements. To compare them, we give the coefficient $0$ to all elements of $S$ that do not occur.
 
-\begin{definition*}[Linear Combinations of the Elements of a Set]
+\begin{aidefinition}[Linear Combinations of the Elements of a Set]
 \label{def:finitely_supported}
 Let $S \subseteq V$ be a subset. A map $c \colon S \to K$ is called \newterm{finitely supported} if $c(u) \ne 0$ for only finitely many $u \in S$. For such a map, we write
 \[
 \sum_{u \in S} c(u) \cdot u \in V
 \]
 for the sum of the finitely many summands with $c(u) \ne 0$.
-\end{definition*}
+\end{aidefinition}
 
 Every linear combination of elements of $S$ can be written in this form. We say that a vector $v \in V$ can be written in \emph{exactly one way} as a linear combination of elements of $S$ if there is exactly one finitely supported map $c \colon S \to K$ with $v = \sum_{u \in S} c(u) \cdot u$.
 

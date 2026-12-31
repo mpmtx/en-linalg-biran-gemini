@@ -1,615 +1,311 @@
-% Official Solution (Problem Sheet 16, Exercise 2)
+\subsection{Solutions to the Exercises}
+\label{sec:solutions_determinants}
+
+\begin{exercisesolution}[Solution to \cref{exc:lin_dep_2x2}]
+\label{sol:lin_dep_2x2}
+Suppose first that the columns are linearly dependent. Then one of them is a multiple of the other. If $(a, c) = \lambda \cdot (b, d)$ with $\lambda \in K$, then $ad - bc = \lambda b d - b \lambda d = 0$. If $(b, d) = \lambda \cdot (a, c)$, then $ad - bc = a \lambda c - \lambda a c = 0$.
+
+Conversely, suppose that $ad - bc = 0$. Then
+\[
+d \cdot \begin{pmatrix} a \\ c \end{pmatrix} - c \cdot \begin{pmatrix} b \\ d \end{pmatrix} = \begin{pmatrix} ad - bc \\ 0 \end{pmatrix} = 0 \qquad \text{and} \qquad -b \cdot \begin{pmatrix} a \\ c \end{pmatrix} + a \cdot \begin{pmatrix} b \\ d \end{pmatrix} = \begin{pmatrix} 0 \\ ad - bc \end{pmatrix} = 0.
+\]
+If one of the numbers $a, b, c, d$ is not zero, then at least one of these two equations is a non-trivial linear relation between the columns. If all four numbers are zero, then both columns are zero. In every case, the columns are linearly dependent.
+\end{exercisesolution}
+
 \begin{exercisesolution}[Solution to \cref{exc:invertibility_nilpotency_2x2}]
 \label{sol:invertibility_nilpotency_2x2}
-\begin{enumerate}[label=\textbf{(\alph*)}]
-    \item \textbf{Invertibility condition:}
-    Let $A = \left(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\right)$. (This is \cref{prop:inv_2x2}, which opens the chapter; the argument is repeated here so that the solution stands on its own.)
-    \begin{itemize}
-        \item If $ad - bc \ne 0$, the matrix $B = \frac{1}{ad-bc} \left(\begin{smallmatrix} d & -b \\ -c & a \end{smallmatrix}\right)$ satisfies $AB = BA = I_2$, so $A$ is invertible.
-        \item Conversely, if $A$ is invertible, there exists $A^{-1} \in \M_{2 \times 2}(K)$ such that $A A^{-1} = I_2$. Taking determinants gives $\det(A) \det(A^{-1}) = \det(I_2) = 1$, which forces $\det(A) = ad - bc \ne 0$.
-    \end{itemize}
+We first check the equation from the hint:
+\[
+A^2 = \begin{pmatrix} a^2 + bc & (a + d) b \\ (a + d) c & d^2 + bc \end{pmatrix} = (a + d) \cdot \begin{pmatrix} a & b \\ c & d \end{pmatrix} - (ad - bc) \cdot \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}.
+\]
+The polynomial is $(t - a)(t - d) - bc = t^2 - (a + d) t + (ad - bc)$. Hence, it is equal to $t^2$ if and only if $a + d = 0$ and $ad - bc = 0$.
 
-    \item \textbf{Nilpotency condition:}
-    We compute the characteristic polynomial of $A$ in $K[t]$:
-    \inlinemetanote{Uses later theory. Only the name is later: the characteristic polynomial is \cref{def:char_poly} in ch.~21, where it is $P_A(x) := \det(A - x I_n)$, which differs from $\det(t I_2 - A)$ below by the factor $(-1)^2 = 1$. The computation itself is a $2 \times 2$ determinant.}
-    \begin{align*}
-    \det(tI_2 - A) &= \det \begin{pmatrix} t - a & -b \\ -c & t - d \end{pmatrix} = (t - a)(t - d) - bc \\
-    &= t^2 - (a + d)t + (ad - bc) = t^2 - (\Tr A)t + \det A.
-    \end{align*}
-    Thus $\det(tI_2 - A) = t^2 \iff \Tr A = 0$ and $\det A = 0$.
-    \begin{itemize}
-        \item If $\Tr A = 0$ and $\det A = 0$, direct computation yields:
-        \[
-        A^2 = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \begin{pmatrix} a & b \\ c & -a \end{pmatrix} = \begin{pmatrix} a^2 + bc & b(a+d) \\ c(a+d) & bc + d^2 \end{pmatrix} = \begin{pmatrix} a^2 + bc & 0 \\ 0 & bc + a^2 \end{pmatrix} = \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix},
-        \]
-        since $a^2 + bc = -ad + bc = -(ad - bc) = -\det A = 0$.
-        \item Conversely, if $A^2 = 0$, then $(\det A)^2 = \det(A^2) = \det(0) = 0 \implies \det A = 0$.
-        By the Cayley-Hamilton relation for $2 \times 2$ matrices, $A^2 - (\Tr A)A + (\det A)I_2 = 0$, which reduces to $(\Tr A)A = 0$.
-        If $A \ne 0$, this implies $\Tr A = 0$. If $A = 0$, then $\Tr A = 0$ and $\det A = 0$ trivially.
-    \end{itemize}
-    Therefore, $A^2 = 0 \iff \det(tI_2 - A) = t^2$. \qedhere
-\end{enumerate}
+If both numbers are zero, then the equation above gives $A^2 = 0$. Conversely, suppose that $A^2 = 0$. Then $A$ is not invertible, because otherwise $A^2$ would be invertible as well. By \cref{prop:inv_2x2}, we have $ad - bc = 0$, and the equation above becomes $(a + d) \cdot A = 0$. If $A \ne 0$, this implies $a + d = 0$. If $A = 0$, then $a = d = 0$, so $a + d = 0$ holds as well.
 \end{exercisesolution}
 
-% Official Solution (Problem Sheet 16, Exercise 4)
 \begin{exercisesolution}[Solution to \cref{exc:monomial_matrix_multilinear}]
 \label{sol:monomial_matrix_multilinear}
-Let $D(A) = A(j_1, k_1) A(j_2, k_2) \cdots A(j_n, k_n)$ where $j_i, k_i \in \{1, \dots, n\}$.
+If $j_1, \dots, j_n$ are pairwise different, then every number from $1$ to $n$ occurs exactly once among them. Hence, the product contains exactly one entry from every row, and $D$ is one of the $n$-linear functions of \cref{ex:n_linear_product}.
 
-\begin{itemize}
-    \item \textbf{($\Leftarrow$) If $j_1, \dots, j_n$ are pairwise distinct:}
-    Then $\{j_1, \dots, j_n\} = \{1, \dots, n\}$. For each row index $r \in \{1, \dots, n\}$, exactly one factor $A(r, k_{\ell})$ with $j_{\ell} = r$ appears in the product.
-    Holding all rows fixed except row $r$, $D(A) = C \cdot A(r, k_{\ell})$ where $C = \prod_{m \ne \ell} A(j_m, k_m)$ is a constant independent of row $r$.
-    The map $A \mapsto C \cdot A(r, k_{\ell})$ is linear in row $r$, so $D$ is $n$-linear.
-
-    \item \textbf{($\Rightarrow$) If $D$ is $n$-linear:}
-    Suppose the indices $j_1, \dots, j_n$ are not pairwise distinct.
-    Then by the Pigeonhole Principle, there exists at least one row index $r \in \{1, \dots, n\}$ that appears $m \ge 2$ times in the list $(j_1, \dots, j_n)$.
-    Scaling row $r$ by a scalar $c \in K$ replaces each entry $A(r, \cdot)$ by $c A(r, \cdot)$, so:
-    \[
-    D(c R_r) = c^m D(A).
-    \]
-    On the other hand, $n$-linearity requires $D(c R_r) = c D(A)$ for all $c \in K$.
-    Choosing $A$ to be the all-ones matrix $J_n$, we have $D(J_n) = 1 \ne 0$, which would require:
-    \[
-    c^m = c \qquad \text{for all } c \in K.
-    \]
-    Since $K \subseteq \mathbb{C}$ is a subfield of $\mathbb{C}$, it is an infinite field containing $\mathbb{Q}$.
-    The polynomial $t^m - t = 0$ has at most $m$ roots in $K$, so $c^m = c$ cannot hold for all $c \in K$ (for example, taking $c = 2$ gives $2^m \ne 2$ since $m \ge 2$).
-    This contradiction shows that the row indices $j_1, \dots, j_n$ must be pairwise distinct. \qedhere
-\end{itemize}
+Now, suppose that $j_1, \dots, j_n$ are not pairwise different. Then there is a row $r$ that occurs $m \ge 2$ times among these numbers. Let $A$ be the matrix whose entries are all equal to $1$, and let $A'$ be the matrix that we obtain from $A$ if we multiply the row $r$ by $2$. Then $D(A) = 1$ and $D(A') = 2^m$. If $D$ were $n$-linear, we would have $D(A') = 2 \cdot D(A) = 2$. But $2^m \ne 2$ in $K \subseteq \mathbb{C}$, because $m \ge 2$. Hence, $D$ is not $n$-linear.
 \end{exercisesolution}
 
-% Official Solution (Problem Sheet 16, Exercise 3)
-\begin{exercisesolution*}[Solution to \cref{exc:multilinear_candidates_3x3}]
+\begin{exercisesolution}[Solution to \cref{exc:multilinear_candidates_3x3}]
 \label{sol:multilinear_candidates_3x3}
+If $D$ is $3$-linear and we multiply one row by $2$, then the value of $D$ is multiplied by $2$. We use this test for \textbf{(a)}, \textbf{(b)}, \textbf{(c)} and \textbf{(f)}. Let $J$ be the matrix whose entries are all equal to $1$, and let $J'$ be the matrix that we obtain from $J$ if we multiply the first row by $2$.
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item $D(A) = A_{11} + A_{22} + A_{33}$ (\textbf{Not $3$-linear}):
-    For $A = I_3$, $D(I_3) = 3$. Scaling the first row by $c = 2$ gives $D(2R_1, R_2, R_3) = 2(1) + 1 + 1 = 4 \ne 2 \cdot D(I_3) = 6$.
-
-    \item $D(A) = A_{11}^2 + 3A_{11} A_{22}$ (\textbf{Not $3$-linear}):
-    The term $A_{11}^2$ is quadratic in row $1$, so scaling row $1$ by $c$ scales $A_{11}^2$ by $c^2 \ne c$. Moreover, row $3$ does not appear.
-
-    \item $D(A) = A_{11} A_{12} A_{33}$ (\textbf{Not $3$-linear}):
-    Row $1$ appears twice (degree $2$ in row $1$), while row $2$ is completely missing.
-
-    \item $D(A) = A_{13} A_{22} A_{32} + 5A_{12} A_{22} A_{32} = (A_{13} + 5A_{12}) A_{22} A_{32}$ (\textbf{Is $3$-linear}):
-    It is the product of three linear forms in row $1$, row $2$, and row $3$, respectively.
-
-    \item $D(A) = 0$ (\textbf{Is $3$-linear}):
-    The zero map trivially satisfies all $3$-linearity conditions.
-
-    \item $D(A) = 1$ (\textbf{Not $3$-linear}):
-    Scaling row $1$ by $c = 0$ gives $D(0, R_2, R_3) = 1 \ne 0 \cdot D(A) = 0$. \qedhere
+    \item Not $3$-linear, because $D(J) = 3$ and $D(J') = 4 \ne 6$.
+    \item Not $3$-linear, because $D(J) = 4$ and $D(J') = 4 + 6 = 10 \ne 8$.
+    \item Not $3$-linear, because $D(J) = 1$ and $D(J') = 4 \ne 2$.
+    \item This function is $3$-linear. Both products contain exactly one entry from every row, so $D$ is a linear combination of two functions as in \cref{ex:n_linear_product}.
+    \item This function is $3$-linear. Both sides of the equation in \cref{def:n_linear} are zero.
+    \item Not $3$-linear, because $D(J) = 1$ and $D(J') = 1 \ne 2$. \qedhere
 \end{enumerate}
-\end{exercisesolution*}
+\end{exercisesolution}
 
-% Official Solution (Problem Sheet 16, Exercise 1)
 \begin{exercisesolution}[Solution to \cref{exc:det_2x2_alternating_bilinear}]
 \label{sol:det_2x2_alternating_bilinear}
-Let $A = \left(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\right) \in \M_{2 \times 2}(K)$, so $\det A = ad - bc$.
+For a fixed second row $(c, d)$, the map $(a, b) \mapsto d \cdot a - c \cdot b$ is linear. For a fixed first row $(a, b)$, the map $(c, d) \mapsto -b \cdot c + a \cdot d$ is linear. Hence, the function is $2$-linear in the rows. If the two rows are equal, then $c = a$ and $d = b$, and the value is $ab - ba = 0$. Therefore, the function is alternating.
 
-\begin{itemize}
-    \item \textbf{Linearity in rows:}
-    Fixing $(c, d)$, the map $(a, b) \mapsto ad - bc = d \cdot a - c \cdot b$ is linear in the first row.
-    Fixing $(a, b)$, the map $(c, d) \mapsto ad - bc = -b \cdot c + a \cdot d$ is linear in the second row.
-    If the two rows are equal, then $(a, b) = (c, d)$, that is, $c = a$ and $d = b$, so $\det A = ad - bc = ab - ba = 0$, and $\det$ is alternating in rows.
-
-    \item \textbf{Linearity in columns:}
-    Fixing column $2$, $(a, c) \mapsto ad - bc = d \cdot a - b \cdot c$ is linear in column $1$.
-    Fixing column $1$, $(b, d) \mapsto ad - bc = -c \cdot b + a \cdot d$ is linear in column $2$.
-    If the two columns are equal, then $(a, c) = (b, d)$, that is, $b = a$ and $d = c$, so $\det A = ad - bc = ac - ac = 0$, and $\det$ is alternating in columns. \qedhere
-\end{itemize}
+If we interchange $b$ and $c$, the number $ad - bc$ does not change. This means that a matrix and its transpose have the same value. The columns of a matrix are the rows of its transpose, so the function is also $2$-linear and alternating in the columns.
 \end{exercisesolution}
 
-% Official Solution (Problem Sheet 16, Exercise 5)
 \begin{exercisesolution}[Solution to \cref{exc:laplace_expansion_3x3_alternating_trilinear}]
 \label{sol:laplace_expansion_3x3_alternating_trilinear}
-Let $A = (C_1, C_2, C_3) \in \M_{3 \times 3}(K)$. Expanding the $2 \times 2$ determinants in the formula:
-\[
-D(A) = A_{11}(A_{22}A_{33} - A_{23}A_{32}) - A_{12}(A_{21}A_{33} - A_{23}A_{31}) + A_{13}(A_{21}A_{32} - A_{22}A_{31}).
-\]
-\begin{itemize}
-    \item \textbf{$3$-linearity in columns:}
-    In every term of the expansion, each column index $1, 2, 3$ appears exactly once as the second index of an entry.
-    Hence $D(A)$ is linear in $C_1$ (holding $C_2, C_3$ fixed), linear in $C_2$, and linear in $C_3$.
-    \item \textbf{Alternating property:}
-    \begin{itemize}
-        \item If $C_1 = C_2$, then $A_{i1} = A_{i2}$ for all $i \in \{1, 2, 3\}$.
-        The third term vanishes because $A_{21}A_{32} - A_{22}A_{31} = A_{21}A_{31} - A_{21}A_{31} = 0$.
-        The first two terms become identical with opposite signs:
-        $A_{11}(A_{21}A_{33} - A_{23}A_{31}) - A_{11}(A_{21}A_{33} - A_{23}A_{31}) = 0$.
-        \item If $C_1 = C_3$ or $C_2 = C_3$, a completely symmetric cancellation occurs.
-    \end{itemize}
-\end{itemize}
-Thus, $D$ is an alternating $3$-linear function of the columns.
+\textbf{The function is $3$-linear.} The first summand is $A_{11}$ times a determinant that depends only on the second and the third column, and by \cref{exc:det_2x2_alternating_bilinear}, this determinant is linear in both of these columns. Hence, the first summand is linear in every column. The same argument works for the other two summands.
+
+\textbf{The function is alternating.} By \cref{prop:alternating_swap} \textbf{(a)}, applied to columns, we only have to consider equal adjacent columns.
+
+If the first two columns are equal, then $A_{11} = A_{12}$, and the matrices in the first two summands are equal as well. These two summands have opposite signs, so their sum is zero. The matrix in the third summand has two equal columns, so this summand is zero.
+
+If the last two columns are equal, then the matrix in the first summand has two equal columns, so this summand is zero. In the last two summands, we have $A_{12} = A_{13}$, and the matrices are equal. Again, the signs are opposite, and the sum is zero.
 \end{exercisesolution}
 
-% Solution: Gemini / Official Hybrid (Problem Sheet 17, Exercise 7)
+\begin{exercisesolution}[Solution to \cref{exc:size_of_Sn}]
+\label{sol:size_of_Sn}
+A permutation is determined by the list $(\sigma(1), \dots, \sigma(n))$, and every list that contains each number from $1$ to $n$ exactly once belongs to a permutation. There are $n$ possibilities for the first entry. After that, there are $n - 1$ possibilities for the second entry, then $n - 2$ possibilities for the third entry, and so on. For the last entry, only one possibility is left. In total, there are $n \cdot (n - 1) \cdots 2 \cdot 1 = n!$ lists.
+\end{exercisesolution}
+
 \begin{exercisesolution}[Solution to \cref{exc:triangular_matrix_determinant}]
 \label{sol:triangular_matrix_determinant}
-Let $A \in \M_{n \times n}(K)$ be an upper triangular matrix ($A_{ij} = 0$ for all $i > j$).
-By the Leibniz formula (\cref{thm:unique_det}):
-\[
-\det(A) = \sum_{\sigma \in S_n} \sgn(\sigma) \prod_{i=1}^n A_{i, \sigma(i)}.
-\]
-Suppose $\sigma \in S_n$ is a permutation with $\sigma \ne \id$.
-Let $k \in \{1, \dots, n\}$ be the smallest index such that $\sigma(k) \ne k$.
-Since $\sigma(1) = 1, \dots, \sigma(k-1) = k-1$, we must have $\sigma(k) > k$.
-Because $\sigma \colon \{1, \dots, n\} \to \{1, \dots, n\}$ is a bijection, the remaining elements $\{\sigma(k+1), \dots, \sigma(n)\}$ must be mapped into $\{1, \dots, n\} \setminus \{1, \dots, k-1, \sigma(k)\}$.
-Since there are $n - k$ remaining positions and only $n - k - 1$ values greater than $k$, by the Pigeonhole Principle there must exist some index $j > k$ such that $\sigma(j) \le k < j$.
-For this index $j$, we have $j > \sigma(j)$, which implies $A_{j, \sigma(j)} = 0$.
-Consequently, the product $\prod_{i=1}^n A_{i, \sigma(i)} = 0$ for every $\sigma \ne \id$.
-The only non-zero term is $\sigma = \id$, which yields:
-\[
-\det(A) = \sgn(\id) \prod_{i=1}^n A_{ii} = A_{11} A_{22} \cdots A_{nn}.
-\]
-For a lower triangular matrix, transposing gives an upper triangular matrix with the same diagonal, so $\det(A) = \det(A\transp) = A_{11} \cdots A_{nn}$.
+Let $A$ be an upper triangular matrix, that is, $A(i, j) = 0$ for all $i > j$. The product $A(1, \sigma(1)) \cdots A(n, \sigma(n))$ can only be different from zero if $\sigma(i) \ge i$ for all $i$. Suppose that $\sigma$ has this property. Then $\sigma(n) \ge n$, so $\sigma(n) = n$. Next, we have $\sigma(n - 1) \ge n - 1$, and the value $n$ has already been used, so $\sigma(n - 1) = n - 1$. We continue in this way and find that $\sigma = \id$. Hence, the only summand that can be different from zero is the one for $\sigma = \id$, and it is equal to $A_{11} \cdot A_{22} \cdots A_{nn}$.
+
+For a lower triangular matrix, we need $\sigma(i) \le i$ for all $i$. Here, we start with $\sigma(1) = 1$, then we obtain $\sigma(2) = 2$, and so on. Again, only $\sigma = \id$ remains.
 \end{exercisesolution}
 
-% Solution: Gemini / Official Hybrid (Problem Sheet 17, Exercise 6)
-\begin{exercisesolution*}[Solution to \cref{exc:symmetric_group_s4_and_alternating}]
+\begin{exercisesolution}[Solution to \cref{exc:symmetric_group_s4_and_alternating}]
 \label{sol:symmetric_group_s4_and_alternating}
-% Added by Opus 5: the chapter writes transpositions as $\theta$ and never introduces
-% cycle notation or $A_n$, both of which the solution below uses throughout.
-Two pieces of notation are needed, neither of which the chapter has introduced. For distinct indices $i_1, \dots, i_k$, the \newterm[cycle]{$k$-cycle} $(i_1\,i_2\,\dots\,i_k)$ is the permutation sending $i_1 \mapsto i_2 \mapsto \dots \mapsto i_k \mapsto i_1$ and fixing every other index; for $k = 2$ this is exactly a transposition. Since $(i_1\,i_2\,\dots\,i_k) = (i_1\,i_2) \circ (i_2\,i_3) \circ \dots \circ (i_{k-1}\,i_k)$ is a composition of $k - 1$ transpositions, \cref{lem:sgn_multiplicative} gives $\sgn\bigl((i_1\,i_2\,\dots\,i_k)\bigr) = (-1)^{k-1}$. The even permutations form the subset
-\[
-    A_n := \{ \sigma \in S_n \mid \sgn(\sigma) = +1 \} \subseteq S_n,
-\]
-called the \newterm{alternating group}.
-
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item The group $S_4$ contains $4! = 24$ permutations, classified by cycle structure:
-    \begin{itemize}
-        \item \textbf{Identity ($1$ element, $\sgn = +1$):} $\id$.
-        \item \textbf{$2$-cycles / Transpositions ($6$ elements, $\sgn = -1$):}
-        $(1\,2)$, $(1\,3)$, $(1\,4)$, $(2\,3)$, $(2\,4)$, $(3\,4)$.
-        \item \textbf{$3$-cycles ($8$ elements, $\sgn = +1$):}
-        $(1\,2\,3)$, $(1\,3\,2)$, $(1\,2\,4)$, $(1\,4\,2)$, $(1\,3\,4)$, $(1\,4\,3)$, $(2\,3\,4)$, $(2\,4\,3)$.
-        \item \textbf{$4$-cycles ($6$ elements, $\sgn = -1$):}
-        $(1\,2\,3\,4)$, $(1\,2\,4\,3)$, $(1\,3\,2\,4)$, $(1\,3\,4\,2)$, $(1\,4\,2\,3)$, $(1\,4\,3\,2)$.
-        \item \textbf{Double transpositions ($3$ elements, $\sgn = +1$):}
-        $(1\,2)(3\,4)$, $(1\,3)(2\,4)$, $(1\,4)(2\,3)$.
-    \end{itemize}
-    There are $1 + 8 + 3 = 12$ even permutations and $6 + 6 = 12$ odd permutations.
-    The complete Leibniz formula for $A \in \M_{4 \times 4}(K)$ is:
+    \item We need a short notation. Let $i_1, \dots, i_k$ be different numbers. The permutation that sends $i_1$ to $i_2$, $i_2$ to $i_3$, and so on, and finally $i_k$ to $i_1$, and that does not change the other numbers, is called a \newterm{cycle} of length $k$. We denote it by $(i_1 \; i_2 \; \dots \; i_k)$. A cycle of length $2$ is a transposition. Since
+    \[
+    (i_1 \; i_2 \; \dots \; i_k) = (i_1 \; i_2) \circ (i_2 \; i_3) \circ \dots \circ (i_{k-1} \; i_k),
+    \]
+    a cycle of length $k$ has the sign $(-1)^{k-1}$. The $24$ elements of $S_4$ are the following permutations.
+    \begin{center}
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabular}{lcl}
+    \hline
+    Type & Sign & Permutations \\
+    \hline
+    identity & $+1$ & $\id$ \\
+    transpositions & $-1$ & $(1 \; 2)$, $(1 \; 3)$, $(1 \; 4)$, $(2 \; 3)$, $(2 \; 4)$, $(3 \; 4)$ \\
+    two transpositions & $+1$ & $(1 \; 2) \circ (3 \; 4)$, $(1 \; 3) \circ (2 \; 4)$, $(1 \; 4) \circ (2 \; 3)$ \\
+    cycles of length $3$ & $+1$ & $(1 \; 2 \; 3)$, $(1 \; 3 \; 2)$, $(1 \; 2 \; 4)$, $(1 \; 4 \; 2)$, \\
+    & & $(1 \; 3 \; 4)$, $(1 \; 4 \; 3)$, $(2 \; 3 \; 4)$, $(2 \; 4 \; 3)$ \\
+    cycles of length $4$ & $-1$ & $(1 \; 2 \; 3 \; 4)$, $(1 \; 2 \; 4 \; 3)$, $(1 \; 3 \; 2 \; 4)$, \\
+    & & $(1 \; 3 \; 4 \; 2)$, $(1 \; 4 \; 2 \; 3)$, $(1 \; 4 \; 3 \; 2)$ \\
+    \hline
+    \end{tabular}
+    \end{center}
+    Hence, there are $1 + 3 + 8 = 12$ even permutations and $6 + 6 = 12$ odd permutations. In the same order, the Leibniz formula is
     \begin{align*}
-    \det(A) &= A_{11}A_{22}A_{33}A_{44} + A_{12}A_{23}A_{31}A_{44} + A_{13}A_{21}A_{32}A_{44} + A_{12}A_{24}A_{33}A_{41} \\
-    &\quad + A_{14}A_{21}A_{33}A_{42} + A_{13}A_{24}A_{31}A_{42} + A_{14}A_{22}A_{31}A_{43} + A_{11}A_{23}A_{34}A_{42} \\
-    &\quad + A_{11}A_{24}A_{32}A_{43} + A_{12}A_{21}A_{34}A_{43} + A_{13}A_{22}A_{34}A_{41} + A_{14}A_{23}A_{32}A_{41} \\
-    &\quad - A_{12}A_{21}A_{33}A_{44} - A_{13}A_{22}A_{31}A_{44} - A_{14}A_{22}A_{33}A_{41} - A_{11}A_{23}A_{32}A_{44} \\
-    &\quad - A_{11}A_{24}A_{33}A_{42} - A_{11}A_{22}A_{34}A_{43} - A_{12}A_{23}A_{34}A_{41} - A_{12}A_{24}A_{31}A_{43} \\
-    &\quad - A_{13}A_{21}A_{34}A_{42} - A_{13}A_{24}A_{32}A_{41} - A_{14}A_{21}A_{32}A_{43} - A_{14}A_{23}A_{31}A_{42}.
+    \det(A) &= A_{11} A_{22} A_{33} A_{44} \\
+    &\quad - A_{12} A_{21} A_{33} A_{44} - A_{13} A_{22} A_{31} A_{44} - A_{14} A_{22} A_{33} A_{41} \\
+    &\quad - A_{11} A_{23} A_{32} A_{44} - A_{11} A_{24} A_{33} A_{42} - A_{11} A_{22} A_{34} A_{43} \\
+    &\quad + A_{12} A_{21} A_{34} A_{43} + A_{13} A_{24} A_{31} A_{42} + A_{14} A_{23} A_{32} A_{41} \\
+    &\quad + A_{12} A_{23} A_{31} A_{44} + A_{13} A_{21} A_{32} A_{44} + A_{12} A_{24} A_{33} A_{41} + A_{14} A_{21} A_{33} A_{42} \\
+    &\quad + A_{13} A_{22} A_{34} A_{41} + A_{14} A_{22} A_{31} A_{43} + A_{11} A_{23} A_{34} A_{42} + A_{11} A_{24} A_{32} A_{43} \\
+    &\quad - A_{12} A_{23} A_{34} A_{41} - A_{12} A_{24} A_{31} A_{43} - A_{13} A_{24} A_{32} A_{41} \\
+    &\quad - A_{13} A_{21} A_{34} A_{42} - A_{14} A_{23} A_{31} A_{42} - A_{14} A_{21} A_{32} A_{43}.
     \end{align*}
 
-    \item For $n = 1$: $|S_1| = 1$, so there is $1$ even permutation ($\id$).
-    For $n \ge 2$: Fix the transposition $\tau := (1\,2) \in S_n$.
-    The map $\Phi \colon A_n \to S_n \setminus A_n$ given by $\Phi(\sigma) := \tau \circ \sigma$ is a bijection, since $\sgn(\tau \circ \sigma) = \sgn(\tau) \sgn(\sigma) = -\sgn(\sigma)$, and $\Phi$ is its own inverse.
-    Thus the number of even permutations in $S_n$ is exactly:
-    \[
-    |A_n| = \frac{|S_n|}{2} = \frac{n!}{2}. \qedhere
-    \]
+    \item For $n = 1$, there is one even permutation, the identity. Let $n \ge 2$, and let $\theta \in S_n$ be a transposition. By \cref{lem:sgn_multiplicative}, we have $\sgn(\theta \circ \sigma) = -\sgn(\sigma)$. Hence, the map $\sigma \mapsto \theta \circ \sigma$ sends even permutations to odd ones and odd permutations to even ones. If we apply it twice, we obtain $\theta \circ \theta \circ \sigma = \sigma$. Therefore, it is a bijection between the even and the odd permutations. There are equally many of both kinds, namely $\frac{n!}{2}$. The even permutations form a group, the \newterm{alternating group} $A_n$. \qedhere
 \end{enumerate}
-\end{exercisesolution*}
+\end{exercisesolution}
 
-% Solution: Gemini / Official Hybrid (Problem Sheet 17, Exercise 10)
 \begin{exercisesolution}[Solution to \cref{exc:multiplicativity_via_leibniz}]
 \label{sol:multiplicativity_via_leibniz}
-Let $A, B \in \M_{n \times n}(K)$. Write $B$ in terms of its columns $B = (b_1, \dots, b_n)$ where $b_j = \sum_{s_j=1}^n B(s_j, j) e_{s_j}$.
-Then the columns of $AB$ are $A b_j = \sum_{s_j=1}^n B(s_j, j) A e_{s_j}$.
-Using the multilinearity of $\det$ with respect to columns:
+We first prove the equation from the hint. Let $\sigma = \theta_1 \circ \dots \circ \theta_m$ be a composition of $m$ transpositions. Then we obtain the matrix with the rows $\beta_{\sigma(1)}, \dots, \beta_{\sigma(n)}$ from $B$ by interchanging two rows $m$ times. The determinant changes its sign each time, so it becomes $(-1)^m \cdot \det(B) = \sgn(\sigma) \cdot \det(B)$.
+
+The $i$-th row of $A \cdot B$ is $A(i, 1) \cdot \beta_1 + \dots + A(i, n) \cdot \beta_n$. We use that $\det$ is linear in every row and obtain
 \[
-\det(AB) = \det(A b_1, \dots, A b_n) = \sum_{s_1=1}^n \cdots \sum_{s_n=1}^n \left(\prod_{j=1}^n B(s_j, j)\right) \det(A e_{s_1}, \dots, A e_{s_n}).
+\det(A \cdot B) = \sum_{k_1 = 1}^n \cdots \sum_{k_n = 1}^n A(1, k_1) \cdots A(n, k_n) \cdot \det(\beta_{k_1}, \dots, \beta_{k_n}).
 \]
-Because $\det$ is alternating in columns, $\det(A e_{s_1}, \dots, A e_{s_n}) = 0$ whenever two of the indices $s_1, \dots, s_n$ coincide.
-Thus, non-zero summands correspond precisely to permutations $\sigma \in S_n$ with $(s_1, \dots, s_n) = (\sigma(1), \dots, \sigma(n))$.
-For any $\sigma \in S_n$, reordering the columns $(A e_{\sigma(1)}, \dots, A e_{\sigma(n)})$ back to $(A e_1, \dots, A e_n)$ requires transpositions that produce a factor of $\sgn(\sigma)$:
+If two of the numbers $k_1, \dots, k_n$ are equal, then the determinant on the right-hand side has two equal rows, so it is zero. Only the summands with $(k_1, \dots, k_n) = (\sigma(1), \dots, \sigma(n))$ for a permutation $\sigma \in S_n$ remain. Hence,
 \[
-\det(A e_{\sigma(1)}, \dots, A e_{\sigma(n)}) = \sgn(\sigma) \det(A e_1, \dots, A e_n) = \sgn(\sigma) \det(A).
-\]
-Substituting this back gives:
-\[
-\det(AB) = \det(A) \sum_{\sigma \in S_n} \sgn(\sigma) \prod_{j=1}^n B(\sigma(j), j) = \det(A) \det(B\transp) = \det(A) \det(B). \qedhere
+\det(A \cdot B) = \sum_{\sigma \in S_n} A(1, \sigma(1)) \cdots A(n, \sigma(n)) \cdot \sgn(\sigma) \cdot \det(B) = \det(A) \cdot \det(B). \qedhere
 \]
 \end{exercisesolution}
 
-% Official Solution (Problem Sheet 17, Multiple Choice Question 1)
-\begin{exercisesolution*}[Solution to \cref{exc:general_determinant_properties_mc}]
-\label{sol:general_determinant_properties_mc}
-\begin{itemize}
-    \item \textbf{(a) True:} Multiplicativity of the determinant (\cref{thm:det_multiplicative}).
-    \item \textbf{(b) True:} $\det A \ne 0 \iff A$ is invertible $\iff$ columns are linearly independent.
-    \item \textbf{(c) True:} $\det(AB) = \det(A)\det(B) = \det(B)\det(A) = \det(BA)$ in the commutative field $\mathbb{R}$.
-    \item \textbf{(d) False:} For $n \ge 2$, $n$-linearity implies $\det(\lambda A) = \lambda^n \det(A) \ne \lambda \det(A)$ in general.
-    \item \textbf{(e) False:} The determinant is multilinear, not linear; for example $\det(I_2 + I_2) = \det(2I_2) = 4 \ne 1 + 1 = 2$.
-\end{itemize}
-The correct statements are \textbf{(a), (b), and (c)}.
-\end{exercisesolution*}
-
-% Official Solution (Problem Sheet 17, Single Choice Question 2)
-\begin{exercisesolution*}[Solution to \cref{exc:determinant_properties_linearity_sc}]
-\label{sol:determinant_properties_linearity_sc}
-Statement \textbf{(c)} is false: the determinant function $\det \colon \M_{n \times n}(K) \to K$ is \emph{not} a linear map for $n \ge 2$, since $\det(A + B) \ne \det(A) + \det(B)$ in general (e.g. $\det(I_n + I_n) = 2^n \ne 1 + 1 = 2$).
-The remaining statements are all true:
-\begin{itemize}
-    \item \textbf{(a)} is the fundamental invertibility theorem (\cref{thm:inverse_adjoint}).
-    \item \textbf{(b)} is the triangular matrix formula (\cref{exc:triangular_matrix_determinant}).
-    \item \textbf{(d)} is true since $\det(\diag(\lambda, 1, \dots, 1)) = \lambda$ for any $\lambda \in K$.
-\end{itemize}
-Therefore, the false statement is \textbf{(c)}.
-\end{exercisesolution*}
-
-% Official Solution (Problem Sheet 17, Exercise 2)
-\begin{exercisesolution}[Solution to \cref{exc:row_operations_and_determinant_divisibility}]
-\label{sol:row_operations_and_determinant_divisibility}
-\begin{enumerate}[label=\textbf{(\alph*)}]
-    \item \leavevmode
-    \begin{enumerate}[label=\textbf{(\roman*)}]
-        \item By $n$-linearity on the $i$-th row, $\det(R_1, \dots, \lambda R_i, \dots, R_n) = \lambda \det(R_1, \dots, R_i, \dots, R_n) = \lambda \det A$.
-        \item By the alternating property (\cref{prop:alternating_swap} \textbf{(b)}), swapping any two rows flips the sign of the determinant: $\det B = -\det A$.
-        \item Expanding by linearity on row $j$: $\det(\dots, R_j + \lambda R_i, \dots) = \det(\dots, R_j, \dots) + \lambda \det(\dots, R_i, \dots) = \det A + 0 = \det A$, since the second matrix has two identical rows $R_i$.
-    \end{enumerate}
-
-    \item Let
-    \[
-    M = \begin{pmatrix} 2 & 1 & 3 & 6 \\ 0 & 4 & 7 & 9 \\ 1 & 8 & 1 & 9 \\ 4 & 4 & 0 & 6 \end{pmatrix}.
-    \]
-    Perform the three Type I row operations $1000 R_1 + R_4 \to R_4$, then $100 R_2 + R_4 \to R_4$, then $10 R_3 + R_4 \to R_4$. By part \textbf{(a)(iii)}, each preserves the determinant:
-    \[
-    \det(M) = \det \begin{pmatrix}
-      2 & 1 & 3 & 6 \\
-      0 & 4 & 7 & 9 \\
-      1 & 8 & 1 & 9 \\
-      2014 & 1484 & 3710 & 6996
-    \end{pmatrix}.
-    \]
-    Since $2014 = 106 \times 19$, $1484 = 106 \times 14$, $3710 = 106 \times 35$, and $6996 = 106 \times 66$, we factor out $106$ from the fourth row using part \textbf{(a)(i)}:
-    \[
-    \det(M) = 106 \cdot \det \begin{pmatrix}
-      2 & 1 & 3 & 6 \\
-      0 & 4 & 7 & 9 \\
-      1 & 8 & 1 & 9 \\
-      19 & 14 & 35 & 66
-    \end{pmatrix} \in 106 \mathbb{Z}.
-    \]
-    Thus $\det(M)$ is divisible by $106$. \qedhere
-\end{enumerate}
-\end{exercisesolution}
-
-% Official Solution (Problem Sheet 17, Single Choice Question 3)
-\begin{exercisesolution*}[Solution to \cref{exc:invariance_under_matrix_operations_sc}]
-\label{sol:invariance_under_matrix_operations_sc}
-Interchanging two rows flips the sign of the determinant ($\det \to -\det$), so the determinant in general changes.
-The other operations strictly preserve the determinant:
-\begin{itemize}
-    \item \textbf{(b)} Adding a scalar multiple of one row to another preserves $\det$ (\cref{thm:row_operations} \textbf{(a)}).
-    \item \textbf{(c)} $\det(A\transp) = \det(A)$ (\cref{thm:det_transpose}).
-    \item \textbf{(d)} $\det(P^{-1}AP) = \det(A)$ (\cref{cor:det_endomorphism}).
-\end{itemize}
-Therefore, the correct answer is \textbf{(a)}.
-\end{exercisesolution*}
-
-% Official Solution (Problem Sheet 17, Multiple Choice Question 2)
 \begin{exercisesolution*}[Solution to \cref{exc:row_transformations_2x2_mc}]
 \label{sol:row_transformations_2x2_mc}
-Given $\det \left(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\right) = 4$:
-\begin{itemize}
-    \item \textbf{(a) Incorrect:} $\det \left(\begin{smallmatrix} 2a & 2b \\ 2c & 2d \end{smallmatrix}\right) = 2^2 \det \left(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\right) = 4 \times 4 = 16 \ne 8$.
-    \item \textbf{(b) Correct:} Applying $R_2 - R_1 \to R_2$ preserves the determinant, so the value remains $4$.
-    \item \textbf{(c) Correct:} Applying $R_2 + 2R_1 \to R_2$ preserves the determinant, so the value remains $4$.
-    \item \textbf{(d) Correct:} Scaling the second row by $3$ scales the determinant by $3$, giving $3 \times 4 = 12$.
-\end{itemize}
-The correct statements are \textbf{(b), (c), and (d)}.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Both rows have been multiplied by $2$, so the determinant is $2 \cdot 2 \cdot 4 = 16$.
+    \item We have subtracted the first row from the second row. The determinant is still $4$.
+    \item We have added twice the first row to the second row. The determinant is still $4$.
+    \item The second row has been multiplied by $3$, so the determinant is $3 \cdot 4 = 12$. \qedhere
+\end{enumerate}
 \end{exercisesolution*}
 
-% Official Solution (Problem Sheet 17, Exercise 9)
-\begin{exercisesolution}[Solution to \cref{exc:block_matrix_commuting_blocks}]
-\label{sol:block_matrix_commuting_blocks}
-Let $M = \left(\begin{smallmatrix} A & B \\ C & D \end{smallmatrix}\right)$ with $AC = CA$ and $\det A \ne 0$.
-Consider the block matrix $N = \left(\begin{smallmatrix} I_n & 0 \\ -C & A \end{smallmatrix}\right)$.
-Multiplying $N$ and $M$ blockwise:
+\begin{exercisesolution}[Solution to \cref{exc:row_operations_and_determinant_divisibility}]
+\label{sol:row_operations_and_determinant_divisibility}
+We add $1000$ times the first row, $100$ times the second row and $10$ times the third row to the fourth row. This does not change the determinant, and the fourth row becomes
 \[
-NM = \begin{pmatrix} I_n & 0 \\ -C & A \end{pmatrix} \begin{pmatrix} A & B \\ C & D \end{pmatrix} = \begin{pmatrix} A & B \\ -CA + AC & -CB + AD \end{pmatrix} = \begin{pmatrix} A & B \\ 0 & AD - CB \end{pmatrix},
+(2014, 1484, 3710, 6996) = 106 \cdot (19, 14, 35, 66).
 \]
-where the lower left block vanishes because $AC = CA$.
-Taking determinants on both sides and using multiplicativity (\cref{thm:det_multiplicative}) and the block determinant formula (\cref{prop:block_matrix} and \cref{exc:block_lower}):
+We take out the factor $106$ from this row:
 \[
-\det(NM) = \det(N) \det(M) = \det(I_n) \det(A) \det(M) = \det(A) \det(M).
+\det \begin{pmatrix} 2 & 1 & 3 & 6 \\ 0 & 4 & 7 & 9 \\ 1 & 8 & 1 & 9 \\ 4 & 4 & 0 & 6 \end{pmatrix} = 106 \cdot \det \begin{pmatrix} 2 & 1 & 3 & 6 \\ 0 & 4 & 7 & 9 \\ 1 & 8 & 1 & 9 \\ 19 & 14 & 35 & 66 \end{pmatrix}.
 \]
-On the other hand:
+All entries of the last matrix are integers. By the Leibniz formula, its determinant is an integer as well. Hence, the determinant on the left-hand side is divisible by $106$.
+\end{exercisesolution}
+
+\begin{exercisesolution}[Solution to \cref{exc:block_lower}]
+\label{sol:block_lower}
+We take the transpose, which does not change the determinant, and use \cref{prop:block_matrix}:
 \[
-\det(NM) = \det \begin{pmatrix} A & B \\ 0 & AD - CB \end{pmatrix} = \det(A) \det(AD - CB).
-\]
-Since $\det A \ne 0$, dividing both sides by $\det(A)$ yields:
-\[
-\det \begin{pmatrix} A & B \\ C & D \end{pmatrix} = \det(AD - CB). \qedhere
+\det \begin{pmatrix} A & 0 \\ B & C \end{pmatrix} = \det \begin{pmatrix} A\transp & B\transp \\ 0 & C\transp \end{pmatrix} = \det(A\transp) \cdot \det(C\transp) = \det(A) \cdot \det(C). \qedhere
 \]
 \end{exercisesolution}
 
-% Official Solution (Problem Sheet 17, Exercise 3)
 \begin{exercisesolution*}[Solution to \cref{exc:determinants_via_gaussian_elimination}]
 \label{sol:determinants_via_gaussian_elimination}
-\begin{enumerate}[label=\textbf{(\alph*)}]
-    \item \textbf{Matrix $A$:}
-    Interchange $R_1 \leftrightarrow R_3$ (one swap, sign $-1$):
-    \[
-    \begin{pmatrix}
-      1 & 2 & -3 & 1 \\
-      -1 & 0 & 1 & 0 \\
-      0 & 1 & 0 & 0 \\
-      0 & -4 & 2 & -1
-    \end{pmatrix}
-    \xrightarrow{R_2 + R_1 \to R_2}
-    \begin{pmatrix}
-      1 & 2 & -3 & 1 \\
-      0 & 2 & -2 & 1 \\
-      0 & 1 & 0 & 0 \\
-      0 & -4 & 2 & -1
-    \end{pmatrix}
-    \xrightarrow{R_4 + 2R_2 \to R_4}
-    \begin{pmatrix}
-      1 & 2 & -3 & 1 \\
-      0 & 2 & -2 & 1 \\
-      0 & 1 & 0 & 0 \\
-      0 & 0 & -2 & 1
-    \end{pmatrix}.
-    \]
-    Applying $R_2 - 2R_3 \to R_2$ turns row $2$ into $(0, 0, -2, 1)$, which is exactly row $4$. Two equal rows force $\rank(A) < 4$, and therefore:
-    \[
-    \det(A) = 0.
-    \]
+\textbf{The matrix $A$.} We interchange the first and the third row. This changes the sign, so
+\[
+\det(A) = -\det \begin{pmatrix} 1 & 2 & -3 & 1 \\ -1 & 0 & 1 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & -4 & 2 & -1 \end{pmatrix}.
+\]
+The following operations do not change the determinant:
+\[
+\begin{pmatrix} 1 & 2 & -3 & 1 \\ -1 & 0 & 1 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & -4 & 2 & -1 \end{pmatrix}
+\;\xrightarrow{\begin{subarray}{l} R_2 + R_1 \to R_2 \\ R_4 + 4 R_3 \to R_4 \end{subarray}}\;
+\begin{pmatrix} 1 & 2 & -3 & 1 \\ 0 & 2 & -2 & 1 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 2 & -1 \end{pmatrix}
+\;\xrightarrow{R_2 - 2 R_3 \to R_2}\;
+\begin{pmatrix} 1 & 2 & -3 & 1 \\ 0 & 0 & -2 & 1 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 2 & -1 \end{pmatrix}.
+\]
+Now, the fourth row is $-1$ times the second row. Hence, the rows are linearly dependent, and $\det(A) = 0$.
 
-    \item \textbf{Matrix $B$:}
-    Expanding along the first row (where only $B_{15} = 1$ is non-zero):
-    \[
-    \det(B) = 1 \cdot (-1)^{1+5} \det \begin{pmatrix}
-      -1 & 2 & 0 & 0 \\
-      0 & 1 & 0 & -1 \\
-      0 & 0 & -1 & 0 \\
-      0 & 0 & 0 & 1
-    \end{pmatrix}.
-    \]
-    This $4 \times 4$ submatrix is upper triangular, so its determinant is the product of diagonal entries $(-1)(1)(-1)(1) = 1$.
-    Thus:
-    \[
-    \det(B) = 1.
-    \]
+\textbf{The matrix $B$.} We move the first row down to the last position with four interchanges of adjacent rows. The sign changes four times, so the determinant stays the same. The result is an upper triangular matrix:
+\[
+\det(B) = \det \begin{pmatrix} -1 & 2 & 0 & 0 & 1 \\ 0 & 1 & 0 & -1 & 0 \\ 0 & 0 & -1 & 0 & 1 \\ 0 & 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 0 & 1 \end{pmatrix} = (-1) \cdot 1 \cdot (-1) \cdot 1 \cdot 1 = 1.
+\]
 
-    \item \textbf{Matrix $C$:}
-    Perform Gaussian elimination to bring $C$ to upper triangular form:
-    \[
-    \begin{pmatrix}
-      2 & -3 & 5 & 1 & 4 \\
-      2 & -3 & 1 & -6 & 18 \\
-      4 & -3 & 9 & 6 & 10 \\
-      -2 & 4 & -6 & -1 & -1 \\
-      -6 & 11 & -23 & -14 & 9
-    \end{pmatrix}
-    \xrightarrow{\substack{R_2 - R_1 \to R_2 \\ R_3 - 2R_1 \to R_3 \\ R_4 + R_1 \to R_4 \\ R_5 + 3R_1 \to R_5}}
-    \begin{pmatrix}
-      2 & -3 & 5 & 1 & 4 \\
-      0 & 0 & -4 & -7 & 14 \\
-      0 & 3 & -1 & 4 & 2 \\
-      0 & 1 & -1 & 0 & 3 \\
-      0 & 2 & -8 & -11 & 21
-    \end{pmatrix}.
-    \]
-    Swap $R_2 \leftrightarrow R_4$ (one swap, sign $-1$):
-    \[
-    \xrightarrow{R_2 \leftrightarrow R_4}
-    \begin{pmatrix}
-      2 & -3 & 5 & 1 & 4 \\
-      0 & 1 & -1 & 0 & 3 \\
-      0 & 3 & -1 & 4 & 2 \\
-      0 & 0 & -4 & -7 & 14 \\
-      0 & 2 & -8 & -11 & 21
-    \end{pmatrix}
-    \xrightarrow{\substack{R_3 - 3R_2 \to R_3 \\ R_5 - 2R_2 \to R_5}}
-    \begin{pmatrix}
-      2 & -3 & 5 & 1 & 4 \\
-      0 & 1 & -1 & 0 & 3 \\
-      0 & 0 & 2 & 4 & -7 \\
-      0 & 0 & -4 & -7 & 14 \\
-      0 & 0 & -6 & -11 & 15
-    \end{pmatrix}.
-    \]
-    Eliminate the third column below the diagonal using $R_3$:
-    \[
-    \xrightarrow{\substack{R_4 + 2R_3 \to R_4 \\ R_5 + 3R_3 \to R_5}}
-    \begin{pmatrix}
-      2 & -3 & 5 & 1 & 4 \\
-      0 & 1 & -1 & 0 & 3 \\
-      0 & 0 & 2 & 4 & -7 \\
-      0 & 0 & 0 & 1 & 0 \\
-      0 & 0 & 0 & 1 & -6
-    \end{pmatrix}
-    \xrightarrow{R_5 - R_4 \to R_5}
-    \begin{pmatrix}
-      2 & -3 & 5 & 1 & 4 \\
-      0 & 1 & -1 & 0 & 3 \\
-      0 & 0 & 2 & 4 & -7 \\
-      0 & 0 & 0 & 1 & 0 \\
-      0 & 0 & 0 & 0 & -6
-    \end{pmatrix}.
-    \]
-    The matrix is now upper triangular with diagonal $(2, 1, 2, 1, -6)$.
-    Accounting for the single row interchange:
-    \[
-    \det(C) = (-1) \cdot \big(2 \cdot 1 \cdot 2 \cdot 1 \cdot (-6)\big) = (-1) \cdot (-24) = 24. \qedhere
-    \]
-\end{enumerate}
+\textbf{The matrix $C$.} We begin with the first column. Then we interchange the second and the fourth row:
+\[
+C \;\xrightarrow{\begin{subarray}{l} R_2 - R_1 \to R_2 \\ R_3 - 2 R_1 \to R_3 \\ R_4 + R_1 \to R_4 \\ R_5 + 3 R_1 \to R_5 \end{subarray}}\;
+\begin{pmatrix} 2 & -3 & 5 & 1 & 4 \\ 0 & 0 & -4 & -7 & 14 \\ 0 & 3 & -1 & 4 & 2 \\ 0 & 1 & -1 & 0 & 3 \\ 0 & 2 & -8 & -11 & 21 \end{pmatrix}
+\;\xrightarrow{R_2 \leftrightarrow R_4}\;
+\begin{pmatrix} 2 & -3 & 5 & 1 & 4 \\ 0 & 1 & -1 & 0 & 3 \\ 0 & 3 & -1 & 4 & 2 \\ 0 & 0 & -4 & -7 & 14 \\ 0 & 2 & -8 & -11 & 21 \end{pmatrix}.
+\]
+We continue with the second, the third and the fourth column:
+\begin{align*}
+&\xrightarrow{\begin{subarray}{l} R_3 - 3 R_2 \to R_3 \\ R_5 - 2 R_2 \to R_5 \end{subarray}}\;
+\begin{pmatrix} 2 & -3 & 5 & 1 & 4 \\ 0 & 1 & -1 & 0 & 3 \\ 0 & 0 & 2 & 4 & -7 \\ 0 & 0 & -4 & -7 & 14 \\ 0 & 0 & -6 & -11 & 15 \end{pmatrix}
+\;\xrightarrow{\begin{subarray}{l} R_4 + 2 R_3 \to R_4 \\ R_5 + 3 R_3 \to R_5 \end{subarray}}\;
+\begin{pmatrix} 2 & -3 & 5 & 1 & 4 \\ 0 & 1 & -1 & 0 & 3 \\ 0 & 0 & 2 & 4 & -7 \\ 0 & 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 & -6 \end{pmatrix} \\[1ex]
+&\xrightarrow{R_5 - R_4 \to R_5}\;
+\begin{pmatrix} 2 & -3 & 5 & 1 & 4 \\ 0 & 1 & -1 & 0 & 3 \\ 0 & 0 & 2 & 4 & -7 \\ 0 & 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 0 & -6 \end{pmatrix}.
+\end{align*}
+We have interchanged two rows once. Therefore, $\det(C) = -\left( 2 \cdot 1 \cdot 2 \cdot 1 \cdot (-6) \right) = 24$.
 \end{exercisesolution*}
 
-% Official Solution (Problem Sheet 17, Exercise 8)
-\begin{exercisesolution}[Solution to \cref{exc:vandermonde_determinant}]
-\label{sol:vandermonde_determinant}
-Let $V_n(x_1, \dots, x_n) = \det(x_i^{j-1})_{1 \le i, j \le n}$. We proceed by induction on $n \ge 2$.
-\begin{itemize}
-    \item \textbf{Base case $n = 2$:}
-    $\det \left(\begin{smallmatrix} 1 & x_1 \\ 1 & x_2 \end{smallmatrix}\right) = x_2 - x_1$, which matches $\prod_{1 \le i < j \le 2} (x_j - x_i)$.
-    \item \textbf{Induction step:}
-    Assume the formula holds for $n-1$. For the $n \times n$ matrix, perform column operations from right to left:
-    \[
-    C_j - x_1 C_{j-1} \longrightarrow C_j \qquad \text{for } j = n, n-1, \dots, 2.
-    \]
-    This clears all entries of the first row except the top-left $1$:
-    \[
-    \begin{pmatrix}
-      1 & 0 & 0 & \cdots & 0 \\
-      1 & x_2 - x_1 & x_2(x_2 - x_1) & \cdots & x_2^{n-2}(x_2 - x_1) \\
-      \vdots & \vdots & \vdots & \ddots & \vdots \\
-      1 & x_n - x_1 & x_n(x_n - x_1) & \cdots & x_n^{n-2}(x_n - x_1)
-    \end{pmatrix}.
-    \]
-    Expanding along the first row:
-    \[
-    V_n(x_1, \dots, x_n) = \det \begin{pmatrix}
-      x_2 - x_1 & x_2(x_2 - x_1) & \cdots & x_2^{n-2}(x_2 - x_1) \\
-      \vdots & \vdots & \ddots & \vdots \\
-      x_n - x_1 & x_n(x_n - x_1) & \cdots & x_n^{n-2}(x_n - x_1)
-    \end{pmatrix}.
-    \]
-    Factor out $(x_i - x_1)$ from row $i$ for each $i \in \{2, \dots, n\}$:
-    \[
-    V_n(x_1, \dots, x_n) = \left(\prod_{i=2}^n (x_i - x_1)\right) \cdot V_{n-1}(x_2, \dots, x_n).
-    \]
-    By the induction hypothesis, $V_{n-1}(x_2, \dots, x_n) = \prod_{2 \le i < j \le n} (x_j - x_i)$.
-    Combining these gives:
-    \[
-    V_n(x_1, \dots, x_n) = \left(\prod_{j=2}^n (x_j - x_1)\right) \left(\prod_{2 \le i < j \le n} (x_j - x_i)\right) = \prod_{1 \le i < j \le n} (x_j - x_i). \qedhere
-    \]
-\end{itemize}
+\begin{exercisesolution}[Solution to \cref{exc:block_matrix_commuting_blocks}]
+\label{sol:block_matrix_commuting_blocks}
+We multiply the block matrices (\cref{lemma:block_matrix_multiplication}) and use that $AC = CA$:
+\[
+\begin{pmatrix} I_n & 0 \\ -C & A \end{pmatrix} \cdot \begin{pmatrix} A & B \\ C & D \end{pmatrix} = \begin{pmatrix} A & B \\ -CA + AC & -CB + AD \end{pmatrix} = \begin{pmatrix} A & B \\ 0 & AD - CB \end{pmatrix}.
+\]
+We take the determinants on both sides. The first factor has the determinant $\det(I_n) \cdot \det(A) = \det(A)$ by \cref{exc:block_lower}. With \cref{prop:block_matrix} and the product rule, we obtain
+\[
+\det(A) \cdot \det \begin{pmatrix} A & B \\ C & D \end{pmatrix} = \det(A) \cdot \det(AD - CB).
+\]
+Since $\det(A) \ne 0$, we can divide by $\det(A)$.
 \end{exercisesolution}
 
-% Official Solution (Problem Sheet 17, Exercise 1)
 \begin{exercisesolution*}[Solution to \cref{exc:determinant_5x5_laplace}]
 \label{sol:determinant_5x5_laplace}
-Let
+We expand along the first column. It contains the entry $1$ in the first row and the entry $2$ in the fifth row, and both have a plus sign:
 \[
-B = \begin{pmatrix}
-  1 & 1 & 1 & 1 & 1 \\
-  0 & 0 & 0 & 2 & 3 \\
-  0 & 0 & 2 & 3 & 0 \\
-  0 & 2 & 3 & 0 & 0 \\
-  2 & 3 & 0 & 0 & 0
-\end{pmatrix}.
+\det(B) = \det \begin{pmatrix} 0 & 0 & 2 & 3 \\ 0 & 2 & 3 & 0 \\ 2 & 3 & 0 & 0 \\ 3 & 0 & 0 & 0 \end{pmatrix} + 2 \cdot \det \begin{pmatrix} 1 & 1 & 1 & 1 \\ 0 & 0 & 2 & 3 \\ 0 & 2 & 3 & 0 \\ 2 & 3 & 0 & 0 \end{pmatrix}.
 \]
-We expand $\det(B)$ along the first column:
+In the first matrix, we interchange the first and the fourth row and also the second and the third row. We obtain a lower triangular matrix with the diagonal entries $3, 3, 3, 3$, so the first determinant is $81$. We expand the second determinant along its first column:
 \[
-\det(B) = 1 \cdot (-1)^{1+1} \det \begin{pmatrix}
-  0 & 0 & 2 & 3 \\
-  0 & 2 & 3 & 0 \\
-  2 & 3 & 0 & 0 \\
-  3 & 0 & 0 & 0
-\end{pmatrix} + 2 \cdot (-1)^{5+1} \det \begin{pmatrix}
-  1 & 1 & 1 & 1 \\
-  0 & 0 & 2 & 3 \\
-  0 & 2 & 3 & 0 \\
-  2 & 3 & 0 & 0
-\end{pmatrix}.
+\det \begin{pmatrix} 0 & 2 & 3 \\ 2 & 3 & 0 \\ 3 & 0 & 0 \end{pmatrix} - 2 \cdot \det \begin{pmatrix} 1 & 1 & 1 \\ 0 & 2 & 3 \\ 2 & 3 & 0 \end{pmatrix} = -27 - 2 \cdot (0 + 6 + 0 - 4 - 9 - 0) = -27 + 14 = -13.
 \]
-\begin{itemize}
-    \item For the first $4 \times 4$ minor (anti-triangular), expanding along the bottom row gives:
-    \[
-    3 \cdot (-1)^{4+1} \det \begin{pmatrix} 0 & 2 & 3 \\ 2 & 3 & 0 \\ 3 & 0 & 0 \end{pmatrix} = -3 \cdot \left( 3 \cdot (-1)^{3+1} \det \begin{pmatrix} 2 & 3 \\ 3 & 0 \end{pmatrix} \right) = -9 \cdot (0 - 9) = 81.
-    \]
-    \item For the second $4 \times 4$ minor, performing $R_4 - 2R_1 \to R_4$ gives:
-    \[
-    \det \begin{pmatrix}
-      1 & 1 & 1 & 1 \\
-      0 & 0 & 2 & 3 \\
-      0 & 2 & 3 & 0 \\
-      0 & 1 & -2 & -2
-    \end{pmatrix}
-    = 1 \cdot \det \begin{pmatrix}
-      0 & 2 & 3 \\
-      2 & 3 & 0 \\
-      1 & -2 & -2
-    \end{pmatrix}
-    = -2(-4 - 0) + 3(-4 - 3) = 8 - 21 = -13.
-    \]
-\end{itemize}
-Thus:
+Here, we have used the rule of Sarrus. In total, we obtain
 \[
-\det(B) = 1 \cdot 81 + 2 \cdot (-13) = 81 - 26 = 55.
+\det(B) = 81 + 2 \cdot (-13) = 55.
 \]
-\begin{itemize}
-    \item Over $\mathbb{R}$: $\det(B) = 55 \ne 0$, so $B$ is \textbf{invertible} over $\mathbb{R}$.
-    \item Over $\mathbb{F}_5$: $\det(B) = 55 \equiv 0 \pmod 5$, so $B$ is \textbf{not invertible} over $\mathbb{F}_5$. \qedhere
-\end{itemize}
+Over $\mathbb{R}$, this number is not zero, so $B$ is invertible. Over $\mathbb{F}_5$, we do the same calculation modulo $5$. Since $55$ is divisible by $5$, we have $\det(B) = 0$, and $B$ is not invertible.
 \end{exercisesolution*}
 
-% Official Solution (Problem Sheet 17, Exercise 4)
+\begin{exercisesolution*}[Solution to \cref{exc:parameter_for_3x3_determinant_sc}]
+\label{sol:parameter_for_3x3_determinant_sc}
+We subtract the first row from the other two rows. The result is an upper triangular matrix:
+\[
+\det \begin{pmatrix} 1 & 1 & 1 \\ 1 & x & 1 \\ 1 & 1 & x \end{pmatrix} = \det \begin{pmatrix} 1 & 1 & 1 \\ 0 & x - 1 & 0 \\ 0 & 0 & x - 1 \end{pmatrix} = (x - 1)^2.
+\]
+The equation $(x - 1)^2 = 1$ has the solutions $x = 0$ and $x = 2$.
+\end{exercisesolution*}
+
 \begin{exercisesolution}[Solution to \cref{exc:tridiagonal_toeplitz_determinant}]
 \label{sol:tridiagonal_toeplitz_determinant}
-Let $D_n := \det(A_n)$. We verify the base cases:
-\begin{itemize}
-    \item For $n = 1$: $D_1 = \det(2) = 2 = 1 + 1$.
-    \item For $n = 2$: $D_2 = \det \left(\begin{smallmatrix} 2 & 1 \\ 1 & 2 \end{smallmatrix}\right) = 4 - 1 = 3 = 2 + 1$.
-\end{itemize}
-For $n \ge 3$, expand $\det(A_n)$ along the first row:
+We use induction on $n$. For $n = 1$ and $n = 2$, we have $\det(A_1) = 2$ and $\det(A_2) = 4 - 1 = 3$.
+
+Let $n \ge 3$, and suppose that the claim holds for all smaller numbers. We expand along the first row of $A_n$. It contains only two entries that are not zero, namely $2$ and $1$:
 \[
-D_n = 2 \det(A_{n-1}) - 1 \cdot \det \begin{pmatrix}
-  1 & 1 & 0 & \cdots & 0 \\
-  0 & 2 & 1 & \cdots & 0 \\
-  \vdots & 1 & 2 & \ddots & \vdots \\
-  0 & 0 & \cdots & 1 & 2
-\end{pmatrix}_{(n-1) \times (n-1)}.
+\det(A_n) = 2 \cdot \det A_n(1|1) - 1 \cdot \det A_n(1|2).
 \]
-Expanding this second minor along its first column yields $1 \cdot \det(A_{n-2}) = D_{n-2}$.
-Thus, we obtain the linear recurrence relation:
+The first submatrix is $A_{n-1}$. The second submatrix has the first column $(1, 0, \dots, 0)$, and if we delete its first row and its first column, we obtain $A_{n-2}$. We expand its determinant along the first column and find that it is $\det(A_{n-2})$. With the induction hypothesis, we obtain
 \[
-D_n = 2 D_{n-1} - D_{n-2} \iff D_n - D_{n-1} = D_{n-1} - D_{n-2}.
-\]
-The consecutive differences are constant: $D_n - D_{n-1} = D_2 - D_1 = 3 - 2 = 1$.
-Therefore, $(D_n)_{n \ge 1}$ is an arithmetic progression:
-\[
-D_n = D_1 + (n-1) \cdot 1 = 2 + n - 1 = n + 1 \qquad \text{for all } n \ge 1. \qedhere
+\det(A_n) = 2 \det(A_{n-1}) - \det(A_{n-2}) = 2n - (n - 1) = n + 1. \qedhere
 \]
 \end{exercisesolution}
 
-% Official Solution (Problem Sheet 17, Single Choice Question 1)
-\begin{exercisesolution*}[Solution to \cref{exc:parameter_for_3x3_determinant_sc}]
-\label{sol:parameter_for_3x3_determinant_sc}
-Let
-\[
-A = \begin{pmatrix} 1 & 1 & 1 \\ 1 & x & 1 \\ 1 & 1 & x \end{pmatrix}.
-\]
-Applying row operations $R_2 - R_1 \to R_2$ and $R_3 - R_1 \to R_3$ gives the upper triangular form:
-\[
-\det(A) = \det \begin{pmatrix} 1 & 1 & 1 \\ 0 & x-1 & 0 \\ 0 & 0 & x-1 \end{pmatrix} = 1 \cdot (x-1) \cdot (x-1) = (x-1)^2.
-\]
-We solve the equation $(x-1)^2 = 1$:
-\[
-x - 1 = \pm 1 \implies x = 2 \quad \text{or} \quad x = 0.
-\]
-Among the given options, $x = 2$ is \textbf{(b)}.
-\end{exercisesolution*}
+\begin{exercisesolution}[Solution to \cref{exc:vandermonde_determinant}]
+\label{sol:vandermonde_determinant}
+We use induction on $n$. For $n = 2$, the determinant is $x_2 - x_1$.
 
-% Official Solution (Problem Sheet 17, Exercise 5)
+Let $n \ge 3$. For $j = n, n - 1, \dots, 2$, in this order, we subtract $x_1$ times the column $j - 1$ from the column $j$. The determinant does not change. The new first row is $(1, 0, \dots, 0)$, and the new entries in the row $i \ge 2$ are $1$ and $x_i^{j-1} - x_1 x_i^{j-2} = x_i^{j-2} (x_i - x_1)$ for $j = 2, \dots, n$. We expand along the first row:
+\[
+\det(M) = \det \begin{pmatrix} x_2 - x_1 & x_2 (x_2 - x_1) & \dots & x_2^{n-2} (x_2 - x_1) \\ \vdots & \vdots & & \vdots \\ x_n - x_1 & x_n (x_n - x_1) & \dots & x_n^{n-2} (x_n - x_1) \end{pmatrix}.
+\]
+Now, we take out the factor $x_i - x_1$ from the row that belongs to $x_i$. The remaining matrix is the Vandermonde matrix for the $n - 1$ numbers $x_2, \dots, x_n$. With the induction hypothesis, we obtain
+\[
+\det(M) = \prod_{i=2}^n (x_i - x_1) \cdot \prod_{2 \le i < j \le n} (x_j - x_i) = \prod_{1 \le i < j \le n} (x_j - x_i).
+\]
+This product is zero if and only if one of its factors is zero, that is, if and only if two of the numbers $x_1, \dots, x_n$ are equal. By \cref{thm:inverse_adjoint}, $M$ is invertible if and only if the numbers are pairwise different.
+
+This has a nice consequence. Let $x_1, \dots, x_n$ be pairwise different, and let $y_1, \dots, y_n \in K$. Then there is exactly one polynomial $p(x) = a_0 + a_1 x + \dots + a_{n-1} x^{n-1}$ with $p(x_i) = y_i$ for all $i$, because its coefficients are the unique solution of a system with the matrix $M$.
+\end{exercisesolution}
+
 \begin{exercisesolution}[Solution to \cref{exc:properties_2x2_adjugate}]
 \label{sol:properties_2x2_adjugate}
-Let $A = \left(\begin{smallmatrix} A_{11} & A_{12} \\ A_{21} & A_{22} \end{smallmatrix}\right)$, so $\adj A = \left(\begin{smallmatrix} A_{22} & -A_{12} \\ -A_{21} & A_{11} \end{smallmatrix}\right)$ and $\det A = A_{11} A_{22} - A_{12} A_{21}$.
-
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item \textbf{Adjugate identity:}
-    \begin{align*}
-    (\adj A) A &= \begin{pmatrix} A_{22} & -A_{12} \\ -A_{21} & A_{11} \end{pmatrix} \begin{pmatrix} A_{11} & A_{12} \\ A_{21} & A_{22} \end{pmatrix} \\
-    &= \begin{pmatrix} A_{11}A_{22} - A_{12}A_{21} & A_{12}A_{22} - A_{12}A_{22} \\ -A_{11}A_{21} + A_{11}A_{21} & -A_{12}A_{21} + A_{11}A_{22} \end{pmatrix} \\
-    &= \begin{pmatrix} \det A & 0 \\ 0 & \det A \end{pmatrix} = (\det A) I_2.
-    \end{align*}
-    Similarly, $A (\adj A) = (\det A) I_2$.
-
-    \item \textbf{Determinant of the adjugate:}
+    \item We have
     \[
-    \det(\adj A) = A_{22} A_{11} - (-A_{12})(-A_{21}) = A_{11} A_{22} - A_{12} A_{21} = \det(A).
+    \begin{pmatrix} A_{22} & -A_{12} \\ -A_{21} & A_{11} \end{pmatrix} \begin{pmatrix} A_{11} & A_{12} \\ A_{21} & A_{22} \end{pmatrix} = \begin{pmatrix} A_{11} A_{22} - A_{12} A_{21} & 0 \\ 0 & A_{11} A_{22} - A_{12} A_{21} \end{pmatrix} = \det(A) \cdot I_2,
     \]
+    and the calculation for $A \cdot (\adj A)$ gives the same result.
 
-    \item \textbf{Transpose compatibility:}
-    We have $A\transp = \left(\begin{smallmatrix} A_{11} & A_{21} \\ A_{12} & A_{22} \end{smallmatrix}\right)$.
-    Applying the adjugate definition to $A\transp$:
+    \item We have $\det(\adj A) = A_{22} A_{11} - (-A_{12}) (-A_{21}) = A_{11} A_{22} - A_{12} A_{21} = \det(A)$.
+
+    \item The transpose $A\transp$ has the entries $A_{12}$ and $A_{21}$ in interchanged positions. Hence,
     \[
-    \adj(A\transp) = \begin{pmatrix} A_{22} & -A_{21} \\ -A_{12} & A_{11} \end{pmatrix} = \begin{pmatrix} A_{22} & -A_{12} \\ -A_{21} & A_{11} \end{pmatrix}\transp = (\adj A)\transp. \qedhere
+    \adj(A\transp) = \begin{pmatrix} A_{22} & -A_{21} \\ -A_{12} & A_{11} \end{pmatrix} = (\adj A)\transp. \qedhere
     \]
 \end{enumerate}
+\end{exercisesolution}
+
+\begin{exercisesolution}[Solution to \cref{exc:integer_inverse}]
+\label{sol:integer_inverse}
+By the Leibniz formula, the determinant of a matrix with integer entries is an integer.
+
+Suppose first that $A$ is invertible and that all entries of $A^{-1}$ are integers. Then $\det(A)$ and $\det(A^{-1})$ are integers, and their product is $1$. Hence, $\det(A) = 1$ or $\det(A) = -1$.
+
+Conversely, suppose that $\det(A) = 1$ or $\det(A) = -1$. By \cref{thm:inverse_adjoint}, $A$ is invertible. For $n = 1$, we have $A^{-1} = A$. For $n \ge 2$, we have $A^{-1} = \adj A$ or $A^{-1} = -\adj A$. The entries of $\adj A$ are determinants of submatrices of $A$ up to the sign, so they are integers.
+\end{exercisesolution}
+
+\begin{exercisesolution}[Solution to \cref{exc:general_determinant_properties_mc}]
+\label{sol:general_determinant_properties_mc}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item True. By the product rule, both sides are equal to $\det(A) \cdot \det(B)$.
+    \item False. For $A = \diag(1, 0, \dots, 0)$ and $B = \diag(0, 1, \dots, 1)$, we have $\det(A) = \det(B) = 0$, but $\det(A + B) = \det(I_n) = 1$.
+    \item False. By \eqref{eq:n_linear_scaling}, we have $\det(\lambda A) = \lambda^n \det(A)$. For $A = I_n$ and $\lambda = 2$, this is $2^n$, and $2^n \ne 2$.
+    \item True. For every $c \in K$, the matrix $\diag(c, 1, \dots, 1)$ has the determinant $c$. \qedhere
+\end{enumerate}
+\end{exercisesolution}
+
+\begin{exercisesolution}[Solution to \cref{exc:invariance_under_matrix_operations_sc}]
+\label{sol:invariance_under_matrix_operations_sc}
+Only the operation \textbf{(a)}. If we interchange two rows, the sign of the determinant changes. The operations \textbf{(b)}, \textbf{(c)} and \textbf{(d)} do not change the determinant, by \cref{thm:row_operations}, by \cref{thm:det_transpose} and by the calculation before \cref{cor:det_endomorphism}.
 \end{exercisesolution}

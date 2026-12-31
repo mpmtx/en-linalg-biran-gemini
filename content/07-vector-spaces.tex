@@ -551,14 +551,14 @@ A polynomial $f(x) = a_0 + a_1 x + \dots + a_n x^n$ also defines a map $K \to K$
 Two \emph{different} polynomials can define the same function. For example, let $K = \mathbb{F}_2$, and consider the polynomials $x$ and $x^2$. Both define the map $\mathbb{F}_2 \to \mathbb{F}_2$ with $0 \mapsto 0$ and $1 \mapsto 1$. As polynomials, they are different, because they have different coefficients. This can only happen over finite fields, as we will see in \cref{ch:eigenvalues}.
 \end{importantremark}
 
-\begin{definition*}[Degree of a Polynomial]
+\begin{aidefinition}[Degree of a Polynomial]
 \label{def:degree}
 Let $f(x) = a_0 + a_1 x + \dots + a_n x^n$ be a polynomial over $K$. If $f \ne 0$, then the \newterm[degree of a polynomial]{degree} of $f$ is the largest index of a non-zero coefficient:
 \[
 \deg(f) := \max \{k \in \mathbb{Z}_{\ge 0} \mid a_k \ne 0\}.
 \]
 For the zero polynomial, we set $\deg(0) := -\infty$, and we agree that $-\infty \le d$ for all $d \in \mathbb{Z}$.
-\end{definition*}
+\end{aidefinition}
 
 For example, $\deg(3 + x^2) = 2$, and the polynomials of degree $0$ are the constants $a_0 \ne 0$.
 

@@ -1,246 +1,162 @@
-% Solutions to Chapter 18 Exercises
+\subsection{Solutions to the Exercises}
+\label{sec:solutions_new_vector_spaces}
 
-% --- Section 18.a: Hom, Duals and Biduals ---
-
-% Official Solution (Problem Sheet 11, Exercise 4)
 \begin{exercisesolution}[Solution to \cref{exc:hom_non_injective_non_surjective_not_subspaces}]
 \label{sol:hom_non_injective_non_surjective_not_subspaces}
+We show that neither of the two sets is closed under addition. Let $n := \dim V$ and $m := \dim W$, and let $v_1, \dots, v_n$ be a basis of $V$. By \cref{thm:existence_uniqueness_linear_map}, we may define linear maps by their values at $v_1, \dots, v_n$.
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item Let $n := \dim V$ and $m := \dim W$ with $2 \le n \le m$.
-    Choose an ordered basis $(v_1, \dots, v_n)$ of $V$ and linearly independent vectors $(w_1, \dots, w_n)$ in $W$ (which exist since $m \ge n$).
-    Define two linear maps $T_1, T_2 \in \Hom(V, W)$ by specifying their values on the basis:
-    \[
-    T_1(v_1) := 0_W, \quad T_1(v_k) := w_k \quad (2 \le k \le n),
-    \]
-    \[
-    T_2(v_1) := w_1, \quad T_2(v_k) := 0_W \quad (2 \le k \le n).
-    \]
-    Since $v_1 \in \ker(T_1) \setminus \{0\}$ and $v_2 \in \ker(T_2) \setminus \{0\}$, neither $T_1$ nor $T_2$ is injective, so $T_1, T_2 \in \mathcal{S}$.
-    However, their sum satisfies:
-    \[
-    (T_1 + T_2)(v_k) = w_k \qquad \text{for all } 1 \le k \le n.
-    \]
-    Since $(w_1, \dots, w_n)$ is linearly independent in $W$, if $\sum_{k=1}^n c_k v_k \in \ker(T_1 + T_2)$, then $\sum_{k=1}^n c_k w_k = 0_W$, which forces $c_1 = \dots = c_n = 0$. Hence, $\ker(T_1 + T_2) = \{0_V\}$, so $T_1 + T_2$ is injective by \cref{prop:injectivity_kernel} \textbf{(a)}.
-    Thus $T_1 + T_2 \notin \mathcal{S}$, which proves that $\mathcal{S}$ is not closed under addition, hence not a subspace.
+    \item Since $n \le m$, there are linearly independent vectors $w_1, \dots, w_n \in W$. Let $T_1, T_2 \in \Hom(V, W)$ be the maps with
+    \begin{align*}
+    T_1(v_1) &= w_1, & T_1(v_k) &= 0 \quad \text{for } 2 \le k \le n, \\
+    T_2(v_1) &= 0, & T_2(v_k) &= w_k \quad \text{for } 2 \le k \le n.
+    \end{align*}
+    Neither of them is injective, because $T_1(v_2) = 0$ and $T_2(v_1) = 0$. Their sum sends $v_k$ to $w_k$ for all $k$. If $\alpha_1 v_1 + \dots + \alpha_n v_n$ lies in its kernel, then $\alpha_1 w_1 + \dots + \alpha_n w_n = 0$, so all $\alpha_k$ are $0$. Hence, $T_1 + T_2$ is injective.
 
-    \item Let $n := \dim V$ and $m := \dim W$ with $n \ge m \ge 2$.
-    Choose an ordered basis $(v_1, \dots, v_n)$ of $V$ and an ordered basis $(w_1, \dots, w_m)$ of $W$.
-    Define $S_1, S_2 \in \Hom(V, W)$ by:
-    \[
-    S_1(v_1) := 0_W, \quad S_1(v_k) := w_k \quad (2 \le k \le m), \quad S_1(v_k) := 0_W \quad (m < k \le n),
-    \]
-    \[
-    S_2(v_1) := w_1, \quad S_2(v_k) := 0_W \quad (2 \le k \le n).
-    \]
-    Then $\Img(S_1) = \Sp(w_2, \dots, w_m)$ has dimension $m-1 < m$, and $\Img(S_2) = \Sp(w_1)$ has dimension $1 < m$ (since $m \ge 2$).
-    Thus $S_1, S_2 \in \mathcal{T}$.
-    However, $(S_1 + S_2)(v_k) = w_k$ for all $1 \le k \le m$, so $\Img(S_1 + S_2) \supseteq \Sp(w_1, \dots, w_m) = W$.
-    Thus $S_1 + S_2$ is surjective, so $S_1 + S_2 \notin \mathcal{T}$.
-    Hence $\mathcal{T}$ is not closed under addition, so it is not a linear subspace. \qedhere
+    \item Let $w_1, \dots, w_m$ be a basis of $W$. Since $n \ge m$, we can define $S_1, S_2 \in \Hom(V, W)$ by
+    \begin{align*}
+    S_1(v_1) &= w_1, & S_1(v_k) &= 0 \quad \text{for } 2 \le k \le n, \\
+    S_2(v_1) &= 0, & S_2(v_k) &= \begin{cases} w_k & \text{for } 2 \le k \le m, \\ 0 & \text{for } m < k \le n. \end{cases}
+    \end{align*}
+    The images $\Sp(w_1)$ and $\Sp(w_2, \dots, w_m)$ have the dimensions $1$ and $m - 1$. Since $m \ge 2$, both numbers are smaller than $m$, and the two maps are not surjective. But the image of $S_1 + S_2$ contains $w_1, \dots, w_m$, so $S_1 + S_2$ is surjective. \qedhere
 \end{enumerate}
 \end{exercisesolution}
 
-% Official Solution (Problem Sheet 14, Single Choice Question 1)
-\begin{exercisesolution*}[Solution to \cref{exc:dim_kernel_linear_functional_sc}]
+\begin{exercisesolution}[Solution to \cref{exc:dim_kernel_linear_functional_sc}]
 \label{sol:dim_kernel_linear_functional_sc}
-Let $\varphi \in V^* = \Hom(V, K)$ with $\dim V = 4$.
-By the Rank-Nullity Theorem (\cref{thm:rank_nullity}):
-\[
-\dim V = \dim \ker(\varphi) + \dim \Img(\varphi).
-\]
-Since $\Img(\varphi)$ is a linear subspace of the 1-dimensional space $K$, its dimension is either $0$ (if $\varphi = 0$) or $1$ (if $\varphi \ne 0$).
-Consequently, $\dim \ker(\varphi) = 4 - 0 = 4$ or $\dim \ker(\varphi) = 4 - 1 = 3$.
-It is impossible for $\dim \ker(\varphi)$ to equal $2$.
-Therefore, the statement is \textbf{False}, option \textbf{(b)}.
-\end{exercisesolution*}
+No. The image of $\varphi$ is a linear subspace of the one-di\-men\-sional space $K$, so its dimension is $0$ or $1$. By \cref{thm:rank_nullity}, the kernel has dimension $4 - 0 = 4$ (for $\varphi = 0$) or $4 - 1 = 3$ (for $\varphi \ne 0$).
+\end{exercisesolution}
 
-% Official Solution (Problem Sheet 14, Single Choice Question 4)
-\begin{exercisesolution*}[Solution to \cref{exc:dual_map_equivalences_sc}]
+\begin{exercisesolution}[Solution to \cref{exc:dual_map_equivalences_sc}]
 \label{sol:dual_map_equivalences_sc}
-Assertions \textbf{(a)}, \textbf{(b)}, \textbf{(c)}, and \textbf{(e)} are all equivalent characterizations of the \emph{injectivity} of the linear map $f \colon V \to W$:
-\begin{itemize}
-    \item \textbf{(a)} $\iff$ \textbf{(c)} is the fundamental definition of injectivity ($\ker f = \{0\}$).
-    \item \textbf{(a)} $\iff$ \textbf{(b)} is the duality equivalence between injectivity of $f$ and surjectivity of $f^*$.
-    \item \textbf{(a)} $\iff$ \textbf{(e)} states that $f(v) \ne 0_W$ for all $v \ne 0_V$, and non-zero vectors in $W$ are detected by linear functionals in $W^*$.
-\end{itemize}
-In contrast, Assertion \textbf{(d)} ($\exists g \colon W \to V$ such that $f \circ g = \id_W$) states that $f$ has a right inverse, which is equivalent to $f$ being \emph{surjective}, not injective.
-Therefore, Assertion \textbf{(d)} is not equivalent to the others.
-\end{exercisesolution*}
+Statement \textbf{(d)} is not equivalent to the others.
 
-% Official Solution (Problem Sheet 14, Exercise 3)
+\textbf{The other four statements.} By \cref{prop:injectivity_kernel} \textbf{(a)}, \textbf{(a)} is equivalent to \textbf{(c)}, and by \cref{aiprop:rank_of_dual_map} \textbf{(b)}, it is equivalent to \textbf{(b)}. If \textbf{(e)} holds, then $f(v) \ne 0$ for all $v \ne 0$, and this is \textbf{(c)}. Conversely, suppose that \textbf{(c)} holds, and let $v \ne 0$. Then $f(v) \ne 0$. We extend $f(v)$ to a basis of $W$. The first coordinate functional $\ell$ of this basis satisfies $\ell(f(v)) = 1$, so \textbf{(e)} holds.
+
+\textbf{Statement (d).} If $f \circ g = \id_W$, then every $w \in W$ is the image of $g(w)$, so $f$ is surjective. The map $f \colon K \to K^2$ with $f(x) := (x, 0)$ is injective but not surjective. It satisfies \textbf{(a)}, but not \textbf{(d)}.
+\end{exercisesolution}
+
 \begin{exercisesolution}[Solution to \cref{exc:hom_dual_isomorphism_trace_pairing}]
 \label{sol:hom_dual_isomorphism_trace_pairing}
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item Consider the map $\Phi \colon \Hom(V, W) \to \Hom(W^*, V^*)$ defined by $\Phi(T) := T^*$.
-    By \cref{lem:dual_map}, $(\alpha T_1 + T_2)^* = \alpha T_1^* + T_2^*$, so $\Phi$ is linear.
-    To show injectivity: suppose $T^* = 0$. Then for every $\ell \in W^*$ and every $v \in V$:
-    \[
-    T^*(\ell)(v) = \ell(T(v)) = 0.
-    \]
-    If $T(v) \ne 0_W$ for some $v \in V$, we could extend $T(v)$ to a basis of $W$ and construct a functional $\ell \in W^*$ with $\ell(T(v)) = 1 \ne 0$, a contradiction.
-    Hence $T(v) = 0$ for all $v \in V$, so $T = 0$. Thus, $\ker(\Phi) = \{0\}$.
-    Since $\dim \Hom(V, W) = (\dim V)(\dim W) = (\dim W^*)(\dim V^*) = \dim \Hom(W^*, V^*) < \infty$, the injective map $\Phi$ is an isomorphism.
+    \item Let $\mathcal{B}$ be a basis of $V$ and $\mathcal{C}$ a basis of $W$, and let $n := \dim V$ and $m := \dim W$. By \cref{lem:dual_map_transpose}, the map $T \mapsto T^*$ is the composition of the following three maps:
+    \begin{center}
+    \begin{tikzcd}[column sep=large]
+    \Hom(V, W) \arrow[r, "\Psi_{\mathcal{C}}^{\mathcal{B}}"] & \M_{m \times n}(K) \arrow[r, "A \, \mapsto \, A\transp"] & \M_{n \times m}(K) \arrow[r, "\bigl(\Psi_{\mathcal{B}^*}^{\mathcal{C}^*}\bigr)^{-1}"] & \Hom(W^*, V^*)
+    \end{tikzcd}
+    \end{center}
+    The first and the third map are isomorphisms by \cref{thm:homomorphism_isomorphism}. The transposition in the middle is linear by \cref{prop:transpose_properties}, and it is bijective, because $(A\transp)\transp = A$. Hence, the composition is an isomorphism.
 
-    \item Consider $\Theta \colon \Hom(V, V) \to \Hom(V, V)^*$ given by $\Theta(T)(S) := \Tr(S \circ T)$.
-    By linearity of composition and of the trace, $\Theta$ is a linear map.
-    To show injectivity: suppose $T \in \ker(\Theta)$, so $\Tr(S \circ T) = 0$ for all $S \in \Hom(V, V)$.
-    Fix an ordered basis $\mathcal{B}$ of $V$, and let $A := [T]_{\mathcal{B}}^{\mathcal{B}} = (a_{ij}) \in \M_{n \times n}(K)$.
-    For any pair $(p, q)$ with $1 \le p, q \le n$, let $S_{pq} \in \Hom(V, V)$ be the operator whose representation matrix is the matrix unit $E_{pq}$ (\cref{not:matrix_units}).
-    Then $[S_{pq} \circ T]_{\mathcal{B}}^{\mathcal{B}} = E_{pq} A$.
-    The trace is:
+    \item Let $A = (a_{ij}) := [T]_{\mathcal{B}}^{\mathcal{B}}$. By \cref{prop:composition_is_product} \textbf{(a)}, $\Tr(S \circ T)$ is the sum of the diagonal entries of the matrix $[S]_{\mathcal{B}}^{\mathcal{B}} \cdot A$. For a fixed $T$, this number depends linearly on $S$, so $\Theta(T)$ is an element of $\End(V)^*$. For a fixed $S$, it depends linearly on $T$, so $\Theta$ is linear.
+
+    We show that $\Theta$ is injective. Suppose that $\Theta(T) = 0$. For $1 \le p, q \le n$, let $S_{pq}$ be the endomorphism whose representation matrix is the matrix unit $E_{pq}$. By \cref{prop:columns_rows_of_product}, the $p$-th row of $E_{pq} \cdot A$ is the $q$-th row of $A$, and all other rows are zero. Hence, only one diagonal entry can be different from $0$, and we obtain
     \[
-    \Tr(S_{pq} \circ T) = \Tr(E_{pq} A) = \sum_{i=1}^n (E_{pq} A)_{ii} = \sum_{i=1}^n \delta_{ip} a_{qi} = a_{qp}.
+    0 = \Theta(T)(S_{pq}) = \Tr(S_{pq} \circ T) = a_{qp}.
     \]
-    Since $\Theta(T)(S_{pq}) = 0$, we have $a_{qp} = 0$ for all $1 \le p, q \le n$.
-    Thus $A = 0$, which implies $T = 0$.
-    Hence $\ker(\Theta) = \{0\}$. Since $\dim \Hom(V, V)^* = \dim \Hom(V, V) = n^2$, $\Theta$ is an isomorphism. \qedhere
+    This holds for all $p$ and $q$, so $A = 0$ and $T = 0$. Since $\End(V)$ and $\End(V)^*$ have the same dimension by \cref{cor:dim_dual}, $\Theta$ is an isomorphism by \cref{cor:equal_dim_iso} \textbf{(c)}. \qedhere
 \end{enumerate}
 \end{exercisesolution}
 
-% Official Solution (Problem Sheet 14, Single Choice Question 2)
-\begin{exercisesolution*}[Solution to \cref{exc:every_finite_dim_is_dual_sc}]
+\begin{exercisesolution}[Solution to \cref{exc:tau_on_dual_bases}]
+\label{sol:tau_on_dual_bases}
+Both $\tau(v_i)$ and $(v_i^*)^*$ are linear maps $V^* \to K$. By \cref{thm:existence_uniqueness_linear_map}, it is enough to compare their values at the vectors $v_1^*, \dots, v_n^*$ of the basis $\mathcal{B}^*$. We have
+\[
+\tau(v_i)(v_j^*) = v_j^*(v_i) = \delta_{ji} = \delta_{ij} \qquad \text{and} \qquad (v_i^*)^*(v_j^*) = \delta_{ij}. \qedhere
+\]
+\end{exercisesolution}
+
+\begin{exercisesolution}[Solution to \cref{exc:every_finite_dim_is_dual_sc}]
 \label{sol:every_finite_dim_is_dual_sc}
-Let $V$ be any finite-di\-men\-sional vector space over $K$.
-Setting $W := V^*$, we obtain a finite-di\-men\-sional space $W$ whose dual is $W^* = (V^*)^*$.
-By the canonical evaluation isomorphism of \cref{thm:natural_map_injective}, $V \cong (V^*)^* = W^*$.
-Therefore, every finite-di\-men\-sional space is isomorphic to the dual of a finite-di\-men\-sional space.
-The statement is \textbf{True}, option \textbf{(a)}.
-\end{exercisesolution*}
+Yes. By \cref{thm:natural_map_injective}, $V$ is isomorphic to $V^{**} = (V^*)^*$. This is the dual space of $V^*$, and $V^*$ is finite-di\-men\-sional.
+\end{exercisesolution}
 
-% --- Section 18.b: Direct Sums ---
-
-% Official Solution (Problem Sheet 15, Exercise 3)
 \begin{exercisesolution}[Solution to \cref{exc:graph_of_linear_map}]
 \label{sol:graph_of_linear_map}
-Let $T \colon V \to W$ and $\Gamma(T) := \{(v, T(v)) \in V \oplus W \mid v \in V\}$.
+Suppose first that $T$ is linear. The graph contains $(0, T(0)) = (0, 0)$. For $v_1, v_2 \in V$ and $\alpha_1, \alpha_2 \in K$, it also contains the linear combination
+\[
+\alpha_1 (v_1, T(v_1)) + \alpha_2 (v_2, T(v_2)) = \bigl(\alpha_1 v_1 + \alpha_2 v_2, \; T(\alpha_1 v_1 + \alpha_2 v_2)\bigr).
+\]
+By \cref{lem:subspace_criterion}, it is a linear subspace.
 
-\begin{itemize}
-    \item \textbf{($\Rightarrow$) If $T$ is linear:}
-    \begin{enumerate}
-        \item Since $T(0_V) = 0_W$, $(0_V, 0_W) \in \Gamma(T)$, so $\Gamma(T) \ne \emptyset$.
-        \item Let $(u, T(u)), (v, T(v)) \in \Gamma(T)$. Then $(u, T(u)) + (v, T(v)) = (u+v, T(u)+T(v)) = (u+v, T(u+v)) \in \Gamma(T)$ by additivity of $T$.
-        \item For $\alpha \in K$, $\alpha(v, T(v)) = (\alpha v, \alpha T(v)) = (\alpha v, T(\alpha v)) \in \Gamma(T)$ by homogeneity of $T$.
-    \end{enumerate}
-    Thus $\Gamma(T)$ is a linear subspace of $V \oplus W$.
-
-    \item \textbf{($\Leftarrow$) If $\Gamma(T)$ is a linear subspace of $V \oplus W$:}
-    For any $u, v \in V$, the elements $(u, T(u))$ and $(v, T(v))$ belong to $\Gamma(T)$.
-    Because $\Gamma(T)$ is closed under addition, their sum $(u+v, T(u)+T(v))$ must belong to $\Gamma(T)$.
-    By definition of $\Gamma(T)$, an element whose first component is $u+v$ has second component $T(u+v)$.
-    Since $T$ is a well-defined function, $T(u+v) = T(u) + T(v)$.
-    Similarly, closure under scalar multiplication gives $\alpha(v, T(v)) = (\alpha v, \alpha T(v)) \in \Gamma(T)$, which implies $T(\alpha v) = \alpha T(v)$.
-    Hence $T$ is a linear map.
-\end{itemize}
+Conversely, suppose that $\Graph(T)$ is a linear subspace, and let $v_1, v_2 \in V$ and $\alpha_1, \alpha_2 \in K$. The vector
+\[
+\alpha_1 (v_1, T(v_1)) + \alpha_2 (v_2, T(v_2)) = \bigl(\alpha_1 v_1 + \alpha_2 v_2, \; \alpha_1 T(v_1) + \alpha_2 T(v_2)\bigr)
+\]
+lies in $\Graph(T)$. The only element of the graph with the first entry $x$ is $(x, T(x))$. Therefore, the second entry is equal to $T(\alpha_1 v_1 + \alpha_2 v_2)$, and $T$ is linear.
 \end{exercisesolution}
 
-% Official Solution (Problem Sheet 15, Exercise 4)
-\begin{exercisesolution}[Solution to \cref{exc:subspace_complement_dual_decomposition}]
-\label{sol:subspace_complement_dual_decomposition}
-\begin{enumerate}[label=\textbf{(\alph*)}]
-    \item Define $\theta \colon U \oplus W \to V$ by $\theta(u, w) := u + w$.
-    Linearity is immediate from the vector space operations.
-    Since $V = U + W$, $\theta$ is surjective.
-    If $\theta(u, w) = 0$, then $u = -w \in U \cap W = \{0\}$, so $u = 0$ and $w = 0$, which proves $\ker(\theta) = \{0\}$.
-    Thus $\theta$ is an isomorphism.
-
-    \item Let $\alpha \in U^*$. Since $V = U \oplus W$, every $v \in V$ can be uniquely written as $v = u + w$ with $u \in U, w \in W$.
-    Define $\tilde{\alpha} \colon V \to K$ by $\tilde{\alpha}(u + w) := \alpha(u)$.
-    Then $\tilde{\alpha}$ is linear and $\tilde{\alpha}|_U(u) = \tilde{\alpha}(u + 0) = \alpha(u)$, so $\tilde{\alpha}$ extends $\alpha$.
-    The extension $\tilde{\alpha}$ \emph{does} depend on the choice of the complement $W$, as soon as there is anything for it to depend on. Assume $\alpha \ne 0$ and $W \ne \{0\}$, and pick $u_0 \in U$ with $\alpha(u_0) \ne 0$ (such a $u_0$ exists precisely because $\alpha \ne 0$; note that $u_0 \ne 0$ alone would not do, since $\alpha$ may well vanish on a non-zero vector) together with some $w_0 \in W \setminus \{0\}$. Put $w' := u_0 + w_0$ and let $W'$ be a complement of $U$ containing $w'$, which exists because $w' \notin U$. Then
-    \[
-    \tilde{\alpha}_{W'}(w') = 0 \ne \alpha(u_0) = \tilde{\alpha}_W(w'),
-    \]
-    the left equality because $w' \in W'$ and the right because $w' = u_0 + w_0$ is the decomposition of $w'$ along $U \oplus W$. So, the two extensions differ. (If $\alpha = 0$, every extension is the zero functional and the choice of $W$ genuinely does not matter.)
-
-    \item Define $\psi \colon V^* \to U^* \oplus W^*$ by $\psi(\ell) := (\ell|_U, \ell|_W)$.
-    Linearity of $\psi$ follows from the pointwise definition of operations on functionals.
-    If $\psi(\ell) = (0, 0)$, then $\ell$ vanishes on both $U$ and $W$.
-    Since $V = U + W$, for any $v = u + w$ we have $\ell(v) = \ell(u) + \ell(w) = 0 + 0 = 0$, so $\ell = 0$.
-    Thus $\ker(\psi) = \{0\}$.
-    Since $\dim(U^* \oplus W^*) = \dim U + \dim W = \dim V = \dim V^*$, $\psi$ is an isomorphism. \qedhere
-\end{enumerate}
-\end{exercisesolution}
-
-% Official Solution (Problem Sheet 15, Exercise 6 (parts a and b))
 \begin{exercisesolution}[Solution to \cref{exc:hom_direct_sum_decompositions}]
 \label{sol:hom_direct_sum_decompositions}
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item Let $\pi_1 \colon W_1 \oplus W_2 \to W_1$ and $\pi_2 \colon W_1 \oplus W_2 \to W_2$ be the canonical projections.
-    Define $\Phi \colon \Hom(V, W_1 \oplus W_2) \to \Hom(V, W_1) \oplus \Hom(V, W_2)$ by:
+    \item Let $p_1$ and $p_2$ be the canonical projections of $W_1 \oplus W_2$. We consider the map
     \[
-    \Phi(f) := (\pi_1 \circ f, \, \pi_2 \circ f).
+    \Hom(V, W_1 \oplus W_2) \to \Hom(V, W_1) \oplus \Hom(V, W_2), \qquad f \mapsto (p_1 \circ f, \, p_2 \circ f).
     \]
-    The map $\Phi$ is linear. We define its inverse $\Psi \colon \Hom(V, W_1) \oplus \Hom(V, W_2) \to \Hom(V, W_1 \oplus W_2)$ by:
-    \[
-    \Psi(g_1, g_2)(v) := (g_1(v), g_2(v)).
-    \]
-    Then $\Phi(\Psi(g_1, g_2)) = (\pi_1(g_1, g_2), \pi_2(g_1, g_2)) = (g_1, g_2)$ and $\Psi(\Phi(f))(v) = ((\pi_1 \circ f)(v), (\pi_2 \circ f)(v)) = f(v)$.
-    Thus $\Phi$ is an isomorphism.
+    It is linear, because $p_1$ and $p_2$ are linear. A map $f$ with values in $W_1 \oplus W_2$ is the same as a pair of maps: we have $f(v) = (f_1(v), f_2(v))$ with $f_1 = p_1 \circ f$ and $f_2 = p_2 \circ f$. Conversely, if $f_1 \colon V \to W_1$ and $f_2 \colon V \to W_2$ are linear, then $v \mapsto (f_1(v), f_2(v))$ is linear as well. Hence, the map is bijective.
 
-    \item Let $\iota_V \colon V \to V \oplus U$ and $\iota_U \colon U \to V \oplus U$ be the canonical inclusions.
-    Define $\Theta \colon \Hom(V \oplus U, W_1) \to \Hom(V, W_1) \oplus \Hom(U, W_1)$ by:
+    \item Let $i_U$ and $i_V$ be the canonical embeddings into $U \oplus V$. We consider the map
     \[
-    \Theta(f) := (f \circ \iota_V, \, f \circ \iota_U).
+    \Hom(U \oplus V, W_1) \to \Hom(U, W_1) \oplus \Hom(V, W_1), \qquad f \mapsto (f \circ i_U, \, f \circ i_V).
     \]
-    Its inverse $\Omega \colon \Hom(V, W_1) \oplus \Hom(U, W_1) \to \Hom(V \oplus U, W_1)$ is given by:
+    It is linear by the definition of the operations on linear maps. Its inverse map sends a pair $(g, h)$ to the linear map $(u, v) \mapsto g(u) + h(v)$. Indeed, for $f \in \Hom(U \oplus V, W_1)$, we have
     \[
-    \Omega(h_1, h_2)(v, u) := h_1(v) + h_2(u).
+    f(u, v) = f(u, 0) + f(0, v) = (f \circ i_U)(u) + (f \circ i_V)(v),
     \]
-    For any $(v, u) \in V \oplus U$, $\Omega(\Theta(f))(v, u) = f(v, 0) + f(0, u) = f(v, u)$ by linearity of $f$.
-    Thus $\Theta$ is an isomorphism. \qedhere
+    and if we start with a pair $(g, h)$, then we obtain the maps $u \mapsto g(u) + h(0) = g(u)$ and $v \mapsto g(0) + h(v) = h(v)$. \qedhere
 \end{enumerate}
 \end{exercisesolution}
 
-% --- Section 18.c: Quotients ---
+\begin{exercisesolution}[Solution to \cref{exc:subspace_complement_dual_decomposition}]
+\label{sol:subspace_complement_dual_decomposition}
+Every $v \in V$ has exactly one decomposition $v = u + w$ with $u \in U$ and $w \in W$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item We define $\tilde{\alpha}(u + w) := \alpha(u)$. In other words, $\tilde{\alpha}$ is the composition
+    \begin{center}
+    \begin{tikzcd}[column sep=large]
+    V \arrow[r, "\varphi^{-1}"] & U \oplus W \arrow[r, "p_U"] & U \arrow[r, "\alpha"] & K,
+    \end{tikzcd}
+    \end{center}
+    where $\varphi$ is the isomorphism of \cref{prop:direct_sum_complement}. Hence, $\tilde{\alpha}$ is linear. For $u \in U$, we have $\tilde{\alpha}(u) = \tilde{\alpha}(u + 0) = \alpha(u)$.
 
-% Official Solution (Problem Sheet 15, Exercise 2)
+    \textbf{Dependence on $W$.} If $\alpha = 0$, then $\tilde{\alpha} = 0$ for every choice of $W$. If $U = V$, then $W = \{0\}$ is the only complement. In all other cases, $\tilde{\alpha}$ depends on $W$. To see this, we choose $u_0 \in U$ with $\alpha(u_0) \ne 0$ and $w_0 \in W$ with $w_0 \ne 0$, and we set $w' := u_0 + w_0$. The vector $w'$ does not lie in $U$, because otherwise $w_0 = w' - u_0$ would lie in $U \cap W = \{0\}$. Hence, a basis of $U$ together with $w'$ is linearly independent, and we can extend it to a basis of $V$. The new vectors, including $w'$, generate a complement $W'$ of $U$. The functional that we construct with $W'$ is zero at $w'$, but the functional $\tilde{\alpha}$ that belongs to $W$ has the value $\tilde{\alpha}(w') = \alpha(u_0) \ne 0$.
+
+    \item The map is linear, because the values of $\alpha_1 \ell_1 + \alpha_2 \ell_2$ on $U$ and on $W$ are the corresponding linear combinations of the values of $\ell_1$ and $\ell_2$. The equation
+    \[
+    \ell(u + w) = \ell|_U(u) + \ell|_W(w)
+    \]
+    shows that $\ell$ is determined by the two restrictions, so the map is injective. Conversely, let $\alpha \in U^*$ and $\beta \in W^*$. As in \textbf{(a)}, we obtain a linear functional $\ell \in V^*$ by $\ell(u + w) := \alpha(u) + \beta(w)$. Its restrictions are $\alpha$ and $\beta$, so the map is surjective. \qedhere
+\end{enumerate}
+\end{exercisesolution}
+
 \begin{exercisesolution}[Solution to \cref{exc:properties_induced_quotient_maps}]
 \label{sol:properties_induced_quotient_maps}
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item By definition, $[v] \in \ker(\bar{f}) \iff \bar{f}([v]) = 0 \iff f(v) = 0 \iff v \in \ker(f)$.
-    The set of such classes is precisely the quotient subspace $\ker(f)/U \subseteq V/U$.
-
-    \item $\bar{f}$ is injective $\iff \ker(\bar{f}) = \{0_{V/U}\} \iff \ker(f)/U = \{[0]\} \iff \ker(f) = U$.
-
-    \item $\Img(\bar{f}) = \{\bar{f}([v]) \mid [v] \in V/U\} = \{f(v) \mid v \in V\} = \Img(f)$.
-    Thus $\bar{f}$ is surjective if and only if $\Img(f) = W$, which means $f$ is surjective.
-
-    \item If $f$ is surjective, setting $U := \ker(f)$ gives $\ker(\bar{f}) = \{0\}$ and $\Img(\bar{f}) = W$.
-    Thus the induced map $\bar{f} \colon V/\ker(f) \to W$ is both injective and surjective, hence a canonical isomorphism. \qedhere
+    \item The map $T'$ is injective if and only if $\ker(T') = \ker(T)/U$ contains only the zero vector $[0] = U$. This means that every $v \in \ker(T)$ lies in $U$. Since $U \subseteq \ker(T)$, this is equivalent to $U = \ker(T)$.
+    \item We have $\Img(T') = \{T'([v]) \mid v \in V\} = \{T(v) \mid v \in V\} = \Img(T)$. Hence, $\Img(T') = W$ if and only if $\Img(T) = W$.
+    \item We choose $U := \ker(T)$. By \textbf{(a)} and \textbf{(b)}, the induced map $T' \colon V/\ker(T) \to W$ is an isomorphism. It is canonical, because we have not chosen anything: it sends $[v]$ to $T(v)$. \qedhere
 \end{enumerate}
 \end{exercisesolution}
 
-% Official Solution (Problem Sheet 15, Exercise 1)
 \begin{exercisesolution*}[Solution to \cref{exc:basis_of_quotient_space_r5}]
 \label{sol:basis_of_quotient_space_r5}
-Let $u_1 = (2, 2, 2, 2, 2)\transp, u_2 = (1, 2, 2, 2, 2)\transp, u_3 = (1, 1, 2, 2, 2)\transp \in \mathbb{R}^5$.
-Subtracting generators yields:
+Let $u_1, u_2, u_3$ be the three given vectors. We look for simpler vectors in $U$:
 \[
-u_1 - u_2 = (1, 0, 0, 0, 0)\transp = e_1 \in U,
+u_1 - u_2 = e_1, \qquad u_2 - u_3 = e_2, \qquad \tfrac{1}{2} (u_3 - e_1 - e_2) = (0, 0, 1, 1, 1) =: u.
 \]
-\[
-u_2 - u_3 = (0, 1, 0, 0, 0)\transp = e_2 \in U,
-\]
-\[
-u_3 - e_1 - e_2 = (0, 0, 2, 2, 2)\transp \implies (0, 0, 1, 1, 1)\transp \in U.
-\]
-Thus, $U = \Sp(e_1, e_2, (0, 0, 1, 1, 1)\transp)$, which has $\dim U = 3$.
-Consequently, $\dim(\mathbb{R}^5/U) = 5 - 3 = 2$.
-To find a basis of the quotient space of the form $([e_i], [e_j])$, we need $e_i, e_j$ to span a complement of $U$ in $\mathbb{R}^5$.
-Selecting $e_4, e_5 \in \mathbb{R}^5$, the matrix with columns $(e_1, e_2, (0,0,1,1,1)\transp, e_4, e_5)$ is:
-\[
-\begin{pmatrix}
-1 & 0 & 0 & 0 & 0 \\
-0 & 1 & 0 & 0 & 0 \\
-0 & 0 & 1 & 0 & 0 \\
-0 & 0 & 1 & 1 & 0 \\
-0 & 0 & 1 & 0 & 1
-\end{pmatrix},
-\]
-which is lower triangular with determinant $1 \ne 0$, hence invertible (no determinant is needed here: the two operations $R_4 - R_3 \to R_4$ and $R_5 - R_3 \to R_5$ already turn the matrix into $I_5$, so it is invertible by \cref{thm:matrix_inversion_algorithm}).
-Therefore, $\Sp(e_4, e_5)$ is a complement to $U$, and the subset of the standard basis is:
-\[
-(e_4, e_5), \qquad \text{with quotient basis } \big(\pi(e_4), \pi(e_5)\big) = \big([e_4], [e_5]\big).
-\]
-(Equally valid choices are $(e_3, e_4)$ or $(e_3, e_5)$).
+Conversely, we have $u_3 = e_1 + e_2 + 2u$, $u_2 = u_3 + e_2$ and $u_1 = u_2 + e_1$. Hence, $U = \Sp(e_1, e_2, u)$. These three vectors are linearly independent, so they form a basis of $U$.
+
+We extend this basis with $e_4$ and $e_5$. The five vectors $e_1, e_2, u, e_4, e_5$ generate $\mathbb{R}^5$, because $e_3 = u - e_4 - e_5$. Therefore, they form a basis of $\mathbb{R}^5$. By \cref{aicor:basis_of_quotient}, the cosets $[e_4]$ and $[e_5]$ form a basis of $V/U$.
+
+In the same way, we could choose $e_3$ and $e_4$ or $e_3$ and $e_5$. The vectors $e_1$ and $e_2$ cannot be used, because they lie in $U$ and their cosets are zero.
 \end{exercisesolution*}
+
+\begin{exercisesolution}[Solution to \cref{exc:annihilator_image_kernel_dual}]
+\label{sol:annihilator_image_kernel_dual}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Let $\ell \in W^*$. The functional $\ell$ lies in $(\Img T)^\perp$ if and only if $\ell(T(v)) = 0$ for all $v \in V$. This means that $\ell \circ T = 0$. Since $T^*(\ell) = \ell \circ T$, this is equivalent to $\ell \in \ker(T^*)$.
+    \item The map $T^*$ is injective if and only if $\ker(T^*) = (\Img T)^\perp = \{0\}$. By \cref{prop:annihilator_dual_quotient} \textbf{(c)}, we have
+    \[
+    \dim (\Img T)^\perp = \dim W - \dim \Img(T).
+    \]
+    This number is $0$ if and only if $\dim \Img(T) = \dim W$, that is, if and only if $T$ is surjective (\cref{prop:subspace_dimension_constraints}). \qedhere
+\end{enumerate}
+\end{exercisesolution}

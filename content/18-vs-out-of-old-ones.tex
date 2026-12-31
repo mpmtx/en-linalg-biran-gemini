@@ -1,1277 +1,1047 @@
-% Source: 18.new vector spaces out of old ones.a/.b/.c, which number from
-% 18.a.1, 18.b.1 and 18.c.1 respectively. The prefix is re-declared at each
-% \section below.
 \renewcommand{\thetheorem}{18.a.\arabic{theorem}}
 \setcounter{theorem}{0}
-\setcounter{chapter}{17} % Chapter 18
-% ---------------------------------------------------------------------------
-% Provenance of the prose in this file.
-%   % Extractor: <model>   the block below was transcribed from Prof. Biran's
-%                          handwritten notes by that model
-%   % Creator:   <model>   the block below was written by that model and has no
-%                          counterpart in the notes
-% A tag holds until the next tag.
-% ---------------------------------------------------------------------------
+\setcounter{chapter}{17}
 
 \chapter{Constructing New Vector Spaces Out of Old Ones}\label{ch:new_vector_spaces}
 
-% Extractor: Gemini 3.1 Pro
+Every linear subspace of a vector space is a vector space itself. This is one way to obtain a new vector space from a given one, but not the only one. In this chapter, we study three other constructions.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item The linear maps from $V$ to $W$ form a vector space, $\Hom(V, W)$. The most important case is $W = K$. It leads to the dual space $V^*$ of $V$.
 
-\setcounter{section}{0}
-\section{The Homomorphism Space, The Dual Space And The Dual Map}
+    \item Two vector spaces $V$ and $W$ can be joined to form a larger one, their direct sum $V \oplus W$.
 
-\subsection{The Homomorphism Space}
+    \item If $U \subseteq V$ is a linear subspace, we can treat two vectors of $V$ as equal if their difference lies in $U$. This leads to the quotient space $V/U$.
+\end{enumerate}
+Each time, we follow the same steps. We define a set and the two operations, we check that we have found a vector space, and we compute its dimension.
+
+Throughout this chapter, $K$ is a field, and all vector spaces are vector spaces over $K$. They may be infinite-di\-men\-sional, unless we say otherwise.
+
+\section{Spaces of Linear Maps and the Dual Space}
+\label{sec:dual_space}
+
+\subsection{The Vector Space of Linear Maps}
+
+Two linear maps $V \to W$ can be added, and we can multiply a linear map by a scalar. As for functions with values in $K$ (\cref{ex:function_space}), we do this separately for every $v \in V$.
 
 % prop:18.a.1
-\begin{proposition}[The Vector Space Structure of the Homomorphism Space]
-  \label{prop:hom_vector_space}
-  Let $V$ and $W$ be two vector spaces over $K$. Then, $\Hom(V,W)$ has the structure of a vector space over $K$, if we endow it with the following operations:
-  \begin{itemize}
-    \item For all $T_1, T_2 \in \Hom(V,W)$, $(T_1 + T_2)(v) := T_1(v) + T_2(v)$ for all $v \in V$.
-    \item For all $T \in \Hom(V,W)$ and $\alpha \in K$, $(\alpha \cdot T)(v) := \alpha \cdot T(v)$ for all $v \in V$.
-  \end{itemize}
-\end{proposition} 
+\begin{proposition}[The Vector Space $\Hom(V, W)$]
+\label{prop:hom_vector_space}
+Let $V$ and $W$ be vector spaces over $K$. For $T, T_1, T_2 \in \Hom(V, W)$ and $\alpha \in K$, we define maps $T_1 + T_2$ and $\alpha T$ from $V$ to $W$ by
+\[
+(T_1 + T_2)(v) := T_1(v) + T_2(v) \qquad \text{and} \qquad (\alpha T)(v) := \alpha \cdot T(v) \qquad \text{for all } v \in V.
+\]
+With these operations, $\Hom(V, W)$ is a vector space over $K$. Its zero vector is the zero map.
+\end{proposition}
 
 \begin{proof}
-  We claim that $T_1 + T_2 \in \Hom(V,W)$, meaning $T_1 + T_2$ is a linear map. Indeed, for a scalar $a$ and a vector $v$, we have
-  \begin{align*}
-    (T_1 + T_2)(a \cdot v) &= T_1(a \cdot v) + T_2(a \cdot v) = a \cdot T_1(v) + a \cdot T_2(v) \\
-    &= a \cdot (T_1(v) + T_2(v)) = a \cdot (T_1 + T_2)(v),
-  \end{align*}
-  and for vectors $v_1, v_2$, we have
-  \begin{align*}
-    (T_1 + T_2)(v_1 + v_2) &= T_1(v_1 + v_2) + T_2(v_1 + v_2) = T_1(v_1) + T_1(v_2) + T_2(v_1) + T_2(v_2) \\
-    &= (T_1 + T_2)(v_1) + (T_1 + T_2)(v_2).
-  \end{align*}
-  Consequently, $T_1 + T_2$ is a linear map. The proof that $\alpha \cdot T$ is linear is analogous.
+\textbf{The new maps are linear.} Let $v, v' \in V$ and $\beta, \beta' \in K$. Since $T_1$ and $T_2$ are linear, we have
+\begin{align*}
+(T_1 + T_2)(\beta v + \beta' v') &= \beta T_1(v) + \beta' T_1(v') + \beta T_2(v) + \beta' T_2(v') \\
+&= \beta \cdot (T_1 + T_2)(v) + \beta' \cdot (T_1 + T_2)(v').
+\end{align*}
+By \cref{exer:linearity_criterion}, $T_1 + T_2$ is linear. In the same way, $\alpha T$ is linear, because
+\[
+(\alpha T)(\beta v + \beta' v') = \alpha \beta \, T(v) + \alpha \beta' \, T(v') = \beta \cdot (\alpha T)(v) + \beta' \cdot (\alpha T)(v').
+\]
 
-  So far, we have defined $+ \colon \Hom(V,W) \times \Hom(V,W) \to \Hom(V,W)$ and $\cdot \colon K \times \Hom(V,W) \to \Hom(V,W)$.
-
-  Regarding the neutral element, the map $0 \colon V \to W$ defined by $v \mapsto 0$ for all $v \in V$ is linear. We claim that $0 + T = T$. Indeed,
-  \[ (0 + T)(v) = 0(v) + T(v) = 0 + T(v) = T(v) \]
-  for all $v \in V$. Similarly, one shows that $T + 0 = T$.
+\textbf{The axioms hold.} Two maps are equal if they have the same value at every $v \in V$, and these values are elements of the vector space $W$. Therefore, every axiom for $\Hom(V, W)$ follows from the same axiom for $W$. For example, \textbf{(V7)} holds, because for all $v \in V$, we have
+\[
+\bigl(\alpha (T_1 + T_2)\bigr)(v) = \alpha \cdot \bigl(T_1(v) + T_2(v)\bigr) = \alpha \cdot T_1(v) + \alpha \cdot T_2(v) = (\alpha T_1 + \alpha T_2)(v).
+\]
+The zero map is the zero vector, because $0_W + T(v) = T(v)$ for all $v \in V$, and the inverse element of $T$ is the map $(-1) \cdot T$.
 \end{proof}
 
-\begin{exercise}[The Axioms for $\Hom(V,W)$]
-  \label{exc:hom_axioms}
-  Complete the proof that $\Hom(V,W)$ is a vector space by checking that it satisfies all the axioms of a vector space, using the zero map $0 \colon V \to W$ as the additive identity. Show also that $\alpha \cdot T$ is linear for all $\alpha \in K$ and $T \in \Hom(V,W)$, and that $\Psi_{\mathcal{C}}^{\mathcal{B}}(T_1 + T_2) = \Psi_{\mathcal{C}}^{\mathcal{B}}(T_1) + \Psi_{\mathcal{C}}^{\mathcal{B}}(T_2)$ in \cref{thm:homomorphism_isomorphism}.
-\exsol{sol:hom_axioms}
-\end{exercise}
+If $V$ and $W$ are finite-di\-men\-sional, then every linear map is described by a matrix. The following theorem says that the operations on linear maps correspond to the operations on matrices.
 
-\begin{exercise}[Subsets of Non-Injective and Non-Surjective Linear Maps]
+% thm:18.a.2
+\begin{theorem}[Linear Maps Correspond to Matrices]
+\label{thm:homomorphism_isomorphism}
+Let $V$ and $W$ be finite-di\-men\-sional vector spaces, let $\mathcal{B} = (v_1, \dots, v_n)$ be a basis of $V$, and let $\mathcal{C} = (w_1, \dots, w_m)$ be a basis of $W$. The map
+\[
+\Psi_{\mathcal{C}}^{\mathcal{B}} \colon \Hom(V, W) \to \M_{m \times n}(K), \qquad \Psi_{\mathcal{C}}^{\mathcal{B}}(T) := [T]_{\mathcal{C}}^{\mathcal{B}},
+\]
+which sends every linear map to its representation matrix, is an isomorphism.
+\end{theorem}
+
+\begin{proof}
+\textbf{The map is linear.} Let $T_1, T_2 \in \Hom(V, W)$ and $\alpha_1, \alpha_2 \in K$. By \cref{prop:columns_of_representation_matrix}, the $j$-th column of the representation matrix of $\alpha_1 T_1 + \alpha_2 T_2$ is
+\[
+[\alpha_1 T_1(v_j) + \alpha_2 T_2(v_j)]_{\mathcal{C}} = \alpha_1 \cdot [T_1(v_j)]_{\mathcal{C}} + \alpha_2 \cdot [T_2(v_j)]_{\mathcal{C}},
+\]
+because the coordinate map of $\mathcal{C}$ is linear (\cref{prop:coordinate_map_isomorphism}). The right-hand side is the $j$-th column of $\alpha_1 [T_1]_{\mathcal{C}}^{\mathcal{B}} + \alpha_2 [T_2]_{\mathcal{C}}^{\mathcal{B}}$. Since this holds for all $j$, the two matrices are equal.
+
+\textbf{The map is bijective.} By \cref{def:representation_matrix}, the matrix $A := [T]_{\mathcal{C}}^{\mathcal{B}}$ is the only matrix with $T_A = \Phi_{\mathcal{C}} \circ T \circ \Phi_{\mathcal{B}}^{-1}$. We can solve this equation for $T$ and obtain $T = \Phi_{\mathcal{C}}^{-1} \circ T_A \circ \Phi_{\mathcal{B}}$. Hence, for every matrix $A \in \M_{m \times n}(K)$, there is exactly one linear map $T \colon V \to W$ with $\Psi_{\mathcal{C}}^{\mathcal{B}}(T) = A$.
+\end{proof}
+
+% cor:18.a.3
+\begin{corollary}[The Dimension of $\Hom(V, W)$]
+\label{cor:dim_hom}
+If $V$ and $W$ are finite-di\-men\-sional, then $\Hom(V, W)$ is finite-di\-men\-sional as well, and
+\[
+\dim \Hom(V, W) = \dim V \cdot \dim W.
+\]
+\end{corollary}
+
+\begin{proof}
+Let $n := \dim V$ and $m := \dim W$. By \cref{thm:homomorphism_isomorphism}, $\Hom(V, W)$ is isomorphic to $\M_{m \times n}(K)$. This space has dimension $m \cdot n$, because the matrix units $E_{ij}$ form a basis. Isomorphic vector spaces have the same dimension (\cref{cor:iso_iff_equal_dimension}).
+\end{proof}
+
+We can also describe a basis of $\Hom(V, W)$. The linear map that belongs to the matrix unit $E_{ij}$ sends $v_j$ to $w_i$ and all other vectors of the basis $\mathcal{B}$ to $0$. By \cref{thm:iso_preserves_bases}, these $m \cdot n$ maps form a basis of $\Hom(V, W)$.
+
+\begin{exercise}[Two Sets That Are Not Linear Subspaces]
 \label{exc:hom_non_injective_non_surjective_not_subspaces}
-Let $V$ and $W$ be finite-di\-men\-sional vector spaces over a field $K$.
-\begin{enumerate}
-    \item Suppose that $2 \le \dim V \le \dim W$. Show that the set
-    \[
-    \mathcal{S} := \{T \in \Hom(V, W) \mid T \text{ is not injective}\}
-    \]
-    is not a linear subspace of $\Hom(V, W)$.
-    \item Suppose that $\dim V \ge \dim W \ge 2$. Show that the set
-    \[
-    \mathcal{T} := \{T \in \Hom(V, W) \mid T \text{ is not surjective}\}
-    \]
-    is not a linear subspace of $\Hom(V, W)$.
+Let $V$ and $W$ be finite-di\-men\-sional vector spaces.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Suppose that $2 \le \dim V \le \dim W$. Show that the set of all linear maps $T \colon V \to W$ that are not injective is not a linear subspace of $\Hom(V, W)$.
+
+    \item Suppose that $\dim V \ge \dim W \ge 2$. Show that the set of all linear maps $T \colon V \to W$ that are not surjective is not a linear subspace of $\Hom(V, W)$.
 \end{enumerate}
 \exinfo{Problem Sheet 11, Problem 4.}
 \exsol{sol:hom_non_injective_non_surjective_not_subspaces}
 \end{exercise}
 
-For example, consider the distributivity axiom. For all $\alpha \in K$ and $T_1, T_2 \in \Hom(V,W)$, we have $\alpha \cdot (T_1 + T_2) = \alpha \cdot T_1 + \alpha \cdot T_2$. Indeed, for $v \in V$,
-\begin{align*}
-  (\alpha \cdot (T_1 + T_2))(v) &= \alpha \cdot (T_1 + T_2)(v) = \alpha(T_1(v) + T_2(v)) \\
-  &= \alpha \cdot T_1(v) + \alpha \cdot T_2(v) = (\alpha \cdot T_1)(v) + (\alpha \cdot T_2)(v) \\
-  &= (\alpha \cdot T_1 + \alpha \cdot T_2)(v).
-\end{align*}
-Therefore, $\alpha \cdot (T_1 + T_2) = \alpha \cdot T_1 + \alpha \cdot T_2$.
-
-\begin{theorem}[The Canonical Isomorphism from the Homomorphism Space $\Hom(V,W)$ 
-   to the Matrix Space $\M_{m \times n}(K)$]
-  \label{thm:homomorphism_isomorphism}
-  Let $V$ and $W$ be finite-di\-men\-sional vector spaces over $K$, let $\mathcal{B} = (v_1, \dots, v_n)$ be a basis for $V$, and let $\mathcal{C} = (w_1, \dots, w_m)$ be a basis for $W$. Then, $\Psi_{\mathcal{C}}^{\mathcal{B}} \colon \Hom(V,W) \to \M_{m \times n}(K)$, defined by
-  \[ \Psi_{\mathcal{C}}^{\mathcal{B}}(T) := [T]_{\mathcal{C}}^{\mathcal{B}} = \begin{pmatrix} | & & | \\ [T(v_1)]_{\mathcal{C}} & \dots & [T(v_n)]_{\mathcal{C}} \\ | & & | \end{pmatrix}, \]
-  is a linear map, and moreover, an isomorphism.
-\end{theorem}
-
-\begin{proof}
-  Recall that $T_{[T]_{\mathcal{C}}^{\mathcal{B}}} = \Phi_{\mathcal{C}} \circ T \circ \Phi_{\mathcal{B}}^{-1}$. Recall also that $\Phi_{\mathcal{B}}(v) = [v]_{\mathcal{B}} \in K^n$ for all $v \in V$. Furthermore, $\Phi_{\mathcal{C}}(w) = [w]_{\mathcal{C}} \in K^m$ for all $w \in W$. We have
-  \[ \Phi_{\mathcal{B}}^{-1} \begin{pmatrix} a_1 \\ \vdots \\ a_n \end{pmatrix} = a_1 v_1 + \dots + a_n v_n, \quad \Phi_{\mathcal{C}}^{-1} \begin{pmatrix} b_1 \\ \vdots \\ b_m \end{pmatrix} = b_1 w_1 + \dots + b_m w_m. \]
-
-  We claim that the map $\Psi_{\mathcal{C}}^{\mathcal{B}}$ is bijective. Indeed, define $\Theta \colon \M_{m \times n}(K) \to \Hom(V,W)$ by $\Theta(A) := \Phi_{\mathcal{C}}^{-1} \circ T_A \circ \Phi_{\mathcal{B}} \in \Hom(V,W)$ for $A \in \M_{m \times n}(K)$. We have:
-  \begin{align*}
-    \Psi_{\mathcal{C}}^{\mathcal{B}} \circ \Theta(A) &= \Psi_{\mathcal{C}}^{\mathcal{B}}(\Phi_{\mathcal{C}}^{-1} \circ T_A \circ \Phi_{\mathcal{B}}) \\
-    &= \left( [\Phi_{\mathcal{C}}^{-1} \circ T_A \circ \Phi_{\mathcal{B}}(v_1)]_{\mathcal{C}} \dots [\Phi_{\mathcal{C}}^{-1} \circ T_A \circ \Phi_{\mathcal{B}}(v_n)]_{\mathcal{C}} \right) \\
-    &= \begin{pmatrix} | & & | \\ T_A \Phi_{\mathcal{B}}(v_1) & \dots & T_A \Phi_{\mathcal{B}}(v_n) \\ | & & | \end{pmatrix} \\
-    &= \begin{pmatrix} | & & | \\ T_A(e_1) & \dots & T_A(e_n) \\ | & & | \end{pmatrix} = A.
-  \end{align*}
-  This uses the facts that $[\Phi_{\mathcal{C}}^{-1}(b)]_{\mathcal{C}} = b$ for all $b \in K^m$, and $\Phi_{\mathcal{B}}(v_k) = e_k$. This proves that $\Psi_{\mathcal{C}}^{\mathcal{B}} \circ \Theta = \id_{\M_{m \times n}(K)}$.
-
-  Now, by definition, $\Theta \circ \Psi_{\mathcal{C}}^{\mathcal{B}}(T) = \Phi_{\mathcal{C}}^{-1} \circ T_{\Psi_{\mathcal{C}}^{\mathcal{B}}(T)} \circ \Phi_{\mathcal{B}} = \Phi_{\mathcal{C}}^{-1} \circ T_{[T]_{\mathcal{C}}^{\mathcal{B}}} \circ \Phi_{\mathcal{B}} = T$. This shows that $\Theta \circ \Psi_{\mathcal{C}}^{\mathcal{B}} = \id_{\Hom(V,W)}$. Therefore, $\Psi_{\mathcal{C}}^{\mathcal{B}}$ is bijective.
-
-  It remains to prove that $\Psi_{\mathcal{C}}^{\mathcal{B}}$ is linear. Indeed, let $\alpha \in K$, and let $T \in \Hom(V,W)$. Then,
-  \begin{align*}
-    \Psi_{\mathcal{C}}^{\mathcal{B}}(\alpha \cdot T) &= \left( [(\alpha T)(v_1)]_{\mathcal{C}} \dots [(\alpha T)(v_n)]_{\mathcal{C}} \right) \\
-    &= \left( [\alpha T(v_1)]_{\mathcal{C}} \dots [\alpha T(v_n)]_{\mathcal{C}} \right) \\
-    &= \left( \alpha [T(v_1)]_{\mathcal{C}} \dots \alpha [T(v_n)]_{\mathcal{C}} \right) \\
-    &= \alpha \cdot \begin{pmatrix} | & & | \\ [T(v_1)]_{\mathcal{C}} & \dots & [T(v_n)]_{\mathcal{C}} \\ | & & | \end{pmatrix} \\
-    &= \alpha \cdot \Psi_{\mathcal{C}}^{\mathcal{B}}(T).
-  \end{align*}
-  Similarly, one shows that $\Psi_{\mathcal{C}}^{\mathcal{B}}(T_1 + T_2) = \Psi_{\mathcal{C}}^{\mathcal{B}}(T_1) + \Psi_{\mathcal{C}}^{\mathcal{B}}(T_2)$.
-\end{proof}
-
-\begin{corollary}[Dimensionality of the Homomorphism Space]
-% cor:18.a.3
-  \label{cor:dim_hom}
-  If $V$ and $W$ are finite-di\-men\-sional vector spaces, then the homomorphism space $\Hom(V,W)$ is also finite-di\-men\-sional, and $\dim \Hom(V,W) = \dim V \cdot \dim W$.
-\end{corollary}
-
-\begin{proof}
-  Let $n := \dim V$ and $m := \dim W$. By \cref{thm:homomorphism_isomorphism}, we have an isomorphism
-  \[
-  \Hom(V,W) \cong \M_{m \times n}(K).
-  \]
-  This means $\Hom(V,W)$ is a finite-di\-men\-sional space. Furthermore, isomorphic spaces have the same dimension by \cref{cor:iso_iff_equal_dimension}, so
-  \[
-  \dim \Hom(V,W) = \dim \M_{m \times n}(K) = m \cdot n,
-  \]
-  the last equality because the $m \cdot n$ matrix units $E_{ij}$ form a basis of $\M_{m \times n}(K)$.
-\end{proof}
-
 \subsection{Rings of Endomorphisms}
 
-% Creator: Opus 5
-The notes say at this point only \qt{explain briefly the structure of a ring}
-and \qt{explain what is a homomorphism of rings}, since both were given orally.
-The book uses both notions from here on, and already used the word
-\qt{ring} on \cpageref{rem:matrix_ring}, so we record them.
+For $V = W$, there is a third operation. Two endomorphisms $T_1, T_2 \colon V \to V$ can be composed, and the result is an endomorphism again. The composition has many properties of a multiplication. The following notion describes sets with an addition and a multiplication in which we may not be able to divide.
 
 \begin{aidefinition}[Ring]
 \label{aidef:ring}
-A \newterm{ring} is a set $R$ together with two operations, an addition $+ \colon R \times R \to R$ and a multiplication $\cdot \colon R \times R \to R$, such that:
+A \newterm{ring} is a set $R$ with two operations, an addition $+ \colon R \times R \to R$ and a multiplication $\cdot \colon R \times R \to R$, such that the following conditions hold.
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item $(R, +)$ is a commutative group, whose neutral element is denoted by $0$;
-    \item the multiplication is associative: $(a \cdot b) \cdot c = a \cdot (b \cdot c)$ for all $a, b, c \in R$;
-    \item the two operations are connected by the distributive laws
-    \[
-    a \cdot (b + c) = a \cdot b + a \cdot c \quad \text{and} \quad (b + c) \cdot a = b \cdot a + c \cdot a \qquad \text{for all } a,b,c \in R.
-    \]
+    \item The set $R$ with the addition is a commutative group (\cref{def:group}). Its neutral element is denoted by $0$.
+    \item For all $a, b, c \in R$, we have $(a \cdot b) \cdot c = a \cdot (b \cdot c)$. \hfill\textit{(associativity)}
+    \item For all $a, b, c \in R$, we have $a \cdot (b + c) = a \cdot b + a \cdot c$ and $(b + c) \cdot a = b \cdot a + c \cdot a$. \hfill\textit{(distributivity)}
 \end{enumerate}
-If there is an element $1 \in R$ with $1 \cdot a = a \cdot 1 = a$ for all $a \in R$, we call $R$ a \newterm{ring with a unity}, and $1$ its \newterm{unity}. If moreover $a \cdot b = b \cdot a$ for all $a, b \in R$, the ring is called \newterm{commutative}.
+If there is an element $1 \in R$ with $1 \cdot a = a = a \cdot 1$ for all $a \in R$, then $R$ is called a \newterm{ring with unity}, and $1$ is its \newterm{unity}. If $a \cdot b = b \cdot a$ for all $a, b \in R$, then the ring is called \newterm[commutative ring]{commutative}.
 \end{aidefinition}
+
+\begin{example}[Examples of Rings]
+\label{ex:rings}
+All of the following rings have a unity.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Every field is a commutative ring.
+    \item The integers $\mathbb{Z}$ form a commutative ring. It is not a field.
+    \item The polynomials $K[x]$ with their usual addition and multiplication form a commutative ring.
+    \item The matrices $\M_{n \times n}(K)$ form a ring by \cref{prop:matrix_multiplication_properties}. Its unity is $I_n$. For $n \ge 2$, this ring is not commutative (\cref{rem:not_commutative}).
+\end{enumerate}
+\end{example}
+
+Between rings, we consider the maps that respect both operations.
 
 \begin{aidefinition}[Homomorphism of Rings]
 \label{aidef:ring_homomorphism}
-Let $R$ and $S$ be rings with unity. A map $\varphi \colon R \to S$ is a \newterm{homomorphism of rings} if for all $a, b \in R$,
+Let $R$ and $S$ be rings with unity. A map $\varphi \colon R \to S$ is called a \newterm{homomorphism of rings} if $\varphi(1_R) = 1_S$ and if for all $a, b \in R$, we have
 \[
-\varphi(a + b) = \varphi(a) + \varphi(b), \qquad \varphi(a \cdot b) = \varphi(a) \cdot \varphi(b), \qquad \varphi(1_R) = 1_S.
+\varphi(a + b) = \varphi(a) + \varphi(b) \qquad \text{and} \qquad \varphi(a \cdot b) = \varphi(a) \cdot \varphi(b).
 \]
-A bijective homomorphism of rings is called an \newterm{isomorphism of rings}; its inverse is then automatically a homomorphism of rings as well.
+A bijective homomorphism of rings is called an \newterm{isomorphism of rings}.
 \end{aidefinition}
 
-% Extractor: Gemini 3.1 Pro
-\begin{example}[Examples of Rings]
-  \begin{enumerate}
-    \item Every field $K$ is also a commutative ring.
-    \item $\mathbb{Z}$ is a commutative ring.
-    \item $\M_{n \times n}(K)$ is a ring, where $A \cdot B$ is matrix multiplication, and the unity is $I_n$. Clearly, it is not commutative.
-  \end{enumerate}
-\end{example}
+As for linear maps (\cref{lem:bijective_is_iso}), the inverse map of an isomorphism of rings is again an isomorphism of rings.
 
 % cor:18.a.4
 \begin{corollary}[The Ring of Endomorphisms]
-  \label{cor:endomorphism_ring}
-  Let $V$ be a vector space over $K$. Then, $\End(V) := \Hom(V,V)$ is a ring with a unity. This ring is, in general, not commutative. The multiplication in $\End(V)$ is given by composition $T_1 \cdot T_2 := T_1 \circ T_2$ for all $T_1, T_2 \in \Hom(V,V)$, and the unity is $\id_V$. Moreover, if $V$ is finite-di\-men\-sional with $\dim V = n$, and $\mathcal{B} = (w_1, \dots, w_n)$ is a basis for $V$, then $\Psi_{\mathcal{B}}^{\mathcal{B}} \colon \Hom(V,V) \to \M_{n \times n}(K)$ is an isomorphism of rings.
+\label{cor:endomorphism_ring}
+Let $V$ be a vector space over $K$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item The set $\End(V) = \Hom(V, V)$ is a ring with unity. Its multiplication is the composition $T_1 \cdot T_2 := T_1 \circ T_2$, and its unity is $\id_V$. In general, this ring is not commutative.
+
+    \item Suppose that $V$ is finite-di\-men\-sional. Let $n := \dim V$, and let $\mathcal{B}$ be a basis of $V$. Then the map
+    \[
+    \Psi_{\mathcal{B}}^{\mathcal{B}} \colon \End(V) \to \M_{n \times n}(K), \qquad T \mapsto [T]_{\mathcal{B}}^{\mathcal{B}},
+    \]
+    is an isomorphism of rings.
+\end{enumerate}
 \end{corollary}
 
-% The notes give a proof sketch here; the verification below is Gemini's
-% expansion of it and contains everything the sketch does.
-% Creator: Gemini 3.1 Pro
 \begin{proof}
-  First, we verify that $(\End(V), +, \circ)$ satisfies the ring axioms. We already know that $(\End(V), +)$ is an abelian group from the proposition regarding the vector space structure of $\Hom(V,W)$, \cref{prop:hom_vector_space} with $W = V$. We now verify the properties related to multiplication (composition):
-  \begin{enumerate}
-    \item \textbf{Associativity of Multiplication}: For any $T_1, T_2, T_3 \in \End(V)$, function composition is inherently associative. That is, $(T_1 \circ T_2) \circ T_3 = T_1 \circ (T_2 \circ T_3)$.
-    \item \textbf{Existence of Multiplicative Identity}: The identity map $\id_V \colon V \to V$ is an endomorphism. For any $T \in \End(V)$, we have $T \circ \id_V = T$ and $\id_V \circ T = T$. Thus, $\id_V$ is the multiplicative identity.
-    \item \textbf{Distributivity}: For any $T, T_1, T_2 \in \End(V)$, we must show both left and right distributivity.
-    \begin{itemize}
-      \item \textbf{Left Distributivity}: For any $v \in V$,
-      \[ (T \circ (T_1 + T_2))(v) = T((T_1 + T_2)(v)) = T(T_1(v) + T_2(v)). \]
-      By the linearity of $T$, this equals $T(T_1(v)) + T(T_2(v)) = (T \circ T_1)(v) + (T \circ T_2)(v) = (T \circ T_1 + T \circ T_2)(v)$.
-      Hence, $T \circ (T_1 + T_2) = T \circ T_1 + T \circ T_2$.
-      \item \textbf{Right Distributivity}: For any $v \in V$,
-      \begin{align*}
-        ((T_1 + T_2) \circ T)(v) &= (T_1 + T_2)(T(v)) \\
-        &= T_1(T(v)) + T_2(T(v)) \\
-        &= (T_1 \circ T)(v) + (T_2 \circ T)(v) \\
-        &= (T_1 \circ T + T_2 \circ T)(v).
-      \end{align*}
-      Hence, $(T_1 + T_2) \circ T = T_1 \circ T + T_2 \circ T$.
-    \end{itemize}
-  \end{enumerate}
-  Thus, $\End(V)$ is a ring with unity $\id_V$. It is generally not commutative, as demonstrated by matrix multiplication.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item By \cref{prop:hom_vector_space}, $\End(V)$ with the addition is a commutative group. The composition of maps is associative (\cref{ailem:composition_associative}), and we have $T \circ \id_V = T = \id_V \circ T$. For the distributive laws, let $T, T_1, T_2 \in \End(V)$ and $v \in V$. Since $T$ is linear, we have
+    \[
+    \bigl(T \circ (T_1 + T_2)\bigr)(v) = T\bigl(T_1(v) + T_2(v)\bigr) = T(T_1(v)) + T(T_2(v)) = (T \circ T_1 + T \circ T_2)(v).
+    \]
+    The other law follows from the definition of the sum:
+    \[
+    \bigl((T_1 + T_2) \circ T\bigr)(v) = T_1(T(v)) + T_2(T(v)) = (T_1 \circ T + T_2 \circ T)(v).
+    \]
 
-  Now, assume $V$ is finite-di\-men\-sional with $\dim V = n$, and let $\mathcal{B}$ be a basis for $V$. We have already established that $\Psi_{\mathcal{B}}^{\mathcal{B}} \colon \End(V) \to \M_{n \times n}(K)$ is a linear isomorphism, this being \cref{thm:homomorphism_isomorphism} with $W = V$ and $\mathcal{C} = \mathcal{B}$. To prove it is a ring isomorphism, we must show it preserves the multiplicative structure and the multiplicative identity.
-
-  \begin{enumerate}
-    \item \textbf{Preservation of Multiplication}: For any $T_1, T_2 \in \End(V)$, a fundamental result from Linear Algebra I states that the matrix representation of a composition of linear maps is the product of their matrix representations (the composition rule, on \cpageref{prop:representation_matrix_of_composition}). That is,
-    \[ \Psi_{\mathcal{B}}^{\mathcal{B}}(T_1 \circ T_2) = [T_1 \circ T_2]_{\mathcal{B}}^{\mathcal{B}} = [T_1]_{\mathcal{B}}^{\mathcal{B}} \cdot [T_2]_{\mathcal{B}}^{\mathcal{B}} = \Psi_{\mathcal{B}}^{\mathcal{B}}(T_1) \cdot \Psi_{\mathcal{B}}^{\mathcal{B}}(T_2). \]
-    \item \textbf{Preservation of Multiplicative Identity}: The matrix representation of the identity endomorphism with respect to any basis $\mathcal{B}$ is the identity matrix $I_n$ (the Proposition on \cpageref{prop:identity_represents_id}).
-    \[ \Psi_{\mathcal{B}}^{\mathcal{B}}(\id_V) = [\id_V]_{\mathcal{B}}^{\mathcal{B}} = I_n. \]
-  \end{enumerate}
-  Since $\Psi_{\mathcal{B}}^{\mathcal{B}}$ is a bijective linear map that preserves both multiplication and the multiplicative identity, it is an isomorphism of rings.
+    \item By \cref{thm:homomorphism_isomorphism}, the map is bijective and respects the addition. It also respects the multiplication, because $[T_1 \circ T_2]_{\mathcal{B}}^{\mathcal{B}} = [T_1]_{\mathcal{B}}^{\mathcal{B}} \cdot [T_2]_{\mathcal{B}}^{\mathcal{B}}$ by \cref{prop:composition_is_product} \textbf{(a)}. Finally, we have $[\id_V]_{\mathcal{B}}^{\mathcal{B}} = I_n$ by \cref{prop:identity_represents_id} \textbf{(a)}.
+\end{enumerate}
+For $n \ge 2$, the ring $\M_{n \times n}(K)$ is not commutative. By \textbf{(b)}, the ring $\End(V)$ is not commutative either.
 \end{proof}
-
 
 \subsection{The Dual Space}
-An important special case of $\Hom(V,W)$ is when $W=K$.
 
-\begin{definition}[The Dual Space and Linear Functionals]
+The field $K$ is a vector space over itself, so we may choose $W = K$. This case is so important that it has its own name.
+
 % def:18.a.5
-  \label{def:dual_space}
-  Let $V$ be a vector space over $K$. The \newterm{dual space} of $V$ is defined to be the vector space $V^* := \Hom(V,K)$. The elements of $V^*$ are linear maps $\ell \colon V \to K$, and are sometimes called \newterm[linear functional]{functionals}.
+\begin{definition}[Dual Space]
+\label{def:dual_space}
+Let $V$ be a vector space over $K$. The vector space $V^* := \Hom(V, K)$ is called the \newterm{dual space} of $V$. Its elements, the linear maps $\ell \colon V \to K$, are called \newterm[linear functional]{linear functionals} (or just \emph{functionals}) on $V$.
 \end{definition}
 
+A functional assigns a number to every vector. We have already met many examples.
+
+\begin{example}[Linear Functionals]
+\label{ex:linear_functionals}
+The following maps are linear functionals.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item the map $\mathbb{R}^2 \to \mathbb{R}$ with $(x_1, x_2) \mapsto 2x_1 - 3x_2$;
+    \item for a fixed $c \in K$, the evaluation $K[x] \to K$, $p \mapsto p(c)$;
+    \item the integral $C([a, b]) \to \mathbb{R}$, $f \mapsto \int_a^b f(x) \, dx$.
+\end{enumerate}
+\end{example}
+
+For the coordinate space $K^n$, we know all functionals.
+
+\begin{example}[Rows Are Functionals on Columns]
+\label{ex:rows_are_functionals}
+Let $a = (a_1, \dots, a_n) \in K_{\text{row}}^n$ be a row vector. The product of $a$ with a column $x \in K^n$ is a $1 \times 1$ matrix, that is, an element of $K$. Hence, $a$ defines the linear functional
+\[
+T_a \colon K^n \to K, \qquad x \mapsto a \cdot x = a_1 x_1 + \dots + a_n x_n.
+\]
+By \cref{lem:all_linear_maps_are_matrices}, every linear map $K^n \to K$ has this form for exactly one $1 \times n$ matrix $a$, and by \cref{thm:homomorphism_isomorphism}, the assignment $a \mapsto T_a$ is an isomorphism $K_{\text{row}}^n \to (K^n)^*$. We can therefore think of $K^n$ as the space of columns and of its dual space as the space of rows. For example, the functional in \cref{ex:linear_functionals} \textbf{(a)} is the row $(2, -3)$.
+\end{example}
+
 % cor:18.a.6
-\begin{corollary}[Dimensionality of the Dual Space]
-  \label{cor:dim_dual}
-  Let $V$ be a finite-di\-men\-sional vector space over $K$. Then, $\dim V^* = \dim V$.
+\begin{corollary}[The Dimension of the Dual Space]
+\label{cor:dim_dual}
+If $V$ is a finite-di\-men\-sional vector space, then $\dim V^* = \dim V$.
 \end{corollary}
 
 \begin{proof}
-  We have $\dim V^* = \dim \Hom(V,K) = \dim V \cdot \dim K = \dim V \cdot 1 = \dim V$, using \cref{cor:dim_hom} for the middle equality and, for the one after it, that $K$ is one-dimensional as a vector space over itself, with basis $(1)$.
+By \cref{cor:dim_hom}, we have $\dim V^* = \dim V \cdot \dim K = \dim V \cdot 1$.
 \end{proof}
 
-\begin{exercise}[Dimension of Kernel of Linear Functionals]
+\begin{exercise}[The Kernel of a Functional]
 \label{exc:dim_kernel_linear_functional_sc}
-Let $V$ be a vector space over a field $K$ with $\dim V = 4$. Does there exist a linear functional $\varphi \in V^*$ such that $\dim \ker(\varphi) = 2$?
-\begin{enumerate}
-    \item True
-    \item False
-\end{enumerate}
+Let $V$ be a vector space of dimension $4$. Is there a linear functional $\varphi \in V^*$ with $\dim \ker(\varphi) = 2$?
 \exinfo{Problem Sheet 14, Single Choice Question 1.}
 \exsol{sol:dim_kernel_linear_functional_sc}
 \end{exercise}
 
-Let $V = K_{\text{col}}^n$. Then, we can identify $V^*$ with $K_{\text{row}}^n$ as follows: If $\ell \in K_{\text{row}}^n$, then $\ell$ defines a functional $f_{\ell} \colon K_{\text{col}}^n \to K$ by $f_{\ell}(v) := \ell \cdot v \in \M_{1 \times 1}(K) \cong K$. % Extractor: Opus 5
-The map $D \colon K_{\text{row}}^n \to (K_{\text{col}}^n)^*$ defined by $D(\ell) := f_{\ell}$ is a linear map, and it is in fact an isomorphism; the notes leave the verification to the reader, and it is carried out among the solutions at the end of this section.
+\subsection{The Dual Basis}
 
-\begin{exercise}[The Row Space as the Dual of the Column Space]
-\label{exc:row_space_is_dual}
-Show that the map $D \colon K_{\text{row}}^n \to (K_{\text{col}}^n)^*$, $D(\ell) := f_{\ell}$, is a linear map and an isomorphism.
-\exsol{sol:row_space_is_dual}
-\end{exercise}
+Let $\mathcal{B} = (v_1, \dots, v_n)$ be a basis of $V$. By \cref{thm:existence_uniqueness_linear_map}, a functional on $V$ is determined by its values at $v_1, \dots, v_n$, and we may choose these values as we like. In the simplest case, one of them is $1$ and all others are $0$.
 
-% Extractor: Gemini 3.1 Pro
-
-% Creator: Opus 5
-% The v_i^* are Prof. Biran's, defined here in running prose, with 18.a.7
-% standing directly underneath as a statement about them. Unnumbered, so that
-% 18.a.1--18.a.12 are untouched; cite it with \cpageref.
-\begin{definition*}[The Functionals Dual to a Basis]
+\begin{aidefinition}[Coordinate Functionals]
 \label{def:dual_basis_functionals}
-\defterm{dual basis}
-% Extractor: Gemini 3.1 Pro
-Let $V$ be a finite-di\-men\-sional vector space over $K$, and let $\mathcal{B} = (v_1, \dots, v_n)$ be a basis for $V$. For $1 \leq i \leq n$, define a functional $v_i^* \in V^*$ as follows: $v_i^*(v_j) := \delta_{ij}$. This means that $v_i^*(v_i) = 1$, and $v_i^*(v_j) = 0$ for all $j \neq i$. Since $v_1, \dots, v_n$ form a basis for $V$, our definition determines uniquely a well-defined functional $v_i^* \colon V \to K$
-% Creator: Opus 5
-(this is \cref{thm:existence_uniqueness_linear_map}: prescribing the values on a basis arbitrarily determines one and only one linear map).
-\end{definition*}
-% Extractor: Gemini 3.1 Pro
+Let $V$ be a finite-di\-men\-sional vector space, and let $\mathcal{B} = (v_1, \dots, v_n)$ be a basis of $V$. For $1 \le i \le n$, let $v_i^* \in V^*$ be the linear functional with
+\[
+v_i^*(v_j) = \delta_{ij} = \begin{cases} 1 & \text{if } j = i, \\ 0 & \text{if } j \ne i. \end{cases}
+\]
+We call $v_1^*, \dots, v_n^*$ the \newterm[coordinate functional]{coordinate functionals} of $\mathcal{B}$.
+\end{aidefinition}
+
+The name has a simple reason. If $v = a_1 v_1 + \dots + a_n v_n$, then $v_i^*(v) = a_i$. Hence, $v_i^*$ reads off the $i$-th coordinate of a vector.
 
 % lem:18.a.7
-\begin{lemma}[Construction of the Dual Basis]
-  \label{lem:dual_basis}
-  The elements $v_1^*, \dots, v_n^* \in V^*$ form a basis for $V^*$. This basis is called the \newterm{dual basis} to $\mathcal{B}$. We denote this basis by $\mathcal{B}^* = (v_1^*, \dots, v_n^*)$. Moreover, for all $\ell \in V^*$, $\ell = \sum_{i=1}^n \ell(v_i) \cdot v_i^*$.
+\begin{lemma}[Dual Basis]
+\label{lem:dual_basis}
+Let $\mathcal{B} = (v_1, \dots, v_n)$ be a basis of $V$. The functionals $v_1^*, \dots, v_n^*$ form a basis of $V^*$. It is called the \newterm{dual basis} of $\mathcal{B}$, and we denote it by $\mathcal{B}^* := (v_1^*, \dots, v_n^*)$. For every $\ell \in V^*$, we have
+\[
+\ell = \ell(v_1) \cdot v_1^* + \dots + \ell(v_n) \cdot v_n^*.
+\]
 \end{lemma}
 
 \begin{proof}
-  Let $\ell \in V^*$. We claim that $\ell = \sum_{i=1}^n \ell(v_i) \cdot v_i^*$, or in other words, we claim that $\ell(v) = \sum_{i=1}^n \ell(v_i) \cdot v_i^*(v)$. Indeed, both sides of the equation are linear maps $V \to K$, and therefore, it is enough to check that it holds for $v = v_1, v = v_2, \dots, v = v_n$, because $v_1, \dots, v_n$ form a basis for $V$ (two linear maps that agree on a basis are equal, by the uniqueness half of \cref{thm:existence_uniqueness_linear_map}). And indeed, for $v = v_k$, we have:
-  \[ \sum_{i=1}^n \ell(v_i) \cdot v_i^*(v_k) = \sum_{i=1}^n \ell(v_i) \cdot \delta_{ik} = \ell(v_k). \]
-  The claim just proven shows that $v_1^*, \dots, v_n^*$ span $V^*$. Since $\dim V^* = \dim V = n$ by \cref{cor:dim_dual}, it follows that $v_1^*, \dots, v_n^*$ form a basis for $V^*$: a list of $n$ vectors spanning an $n$-dimensional space is a basis, by \cref{thm:basis_equivalent_characterizations}.
+We begin with the equation. Both sides are linear maps $V \to K$. By \cref{thm:existence_uniqueness_linear_map}, it is enough to compare their values at the vectors of the basis $\mathcal{B}$. At $v_k$, the right-hand side has the value
+\[
+\sum_{i=1}^n \ell(v_i) \cdot v_i^*(v_k) = \sum_{i=1}^n \ell(v_i) \cdot \delta_{ik} = \ell(v_k).
+\]
+Hence, the equation holds, and $v_1^*, \dots, v_n^*$ generate $V^*$. Since $\dim V^* = n$ by \cref{cor:dim_dual}, these $n$ functionals form a basis by \cref{thm:basis_equivalent_characterizations}.
 \end{proof}
 
-\begin{question}Let $V$ be a finite-di\-men\-sional vector space over $K$, and let $\mathcal{B}$ and $\mathcal{C}$ be two bases for $V$. $\mathcal{B}^*$ and $\mathcal{C}^*$ are two bases for $V^*$. What is the relation between $[\id_{V^*}]_{\mathcal{B}^*}^{\mathcal{C}^*}$ and $[\id_V]_{\mathcal{B}}^{\mathcal{C}}$?
-\end{question}
+In other words, the coordinates of a functional $\ell$ with respect to $\mathcal{B}^*$ are its values at the vectors of $\mathcal{B}$.
+
+\begin{example}[Two Dual Bases]
+\label{ex:two_dual_bases}
+Let $V = \mathbb{R}^2$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item For the standard basis $(e_1, e_2)$, we have $e_1^*(x_1, x_2) = x_1$ and $e_2^*(x_1, x_2) = x_2$. The functional $\ell$ with $\ell(x_1, x_2) = 2x_1 - 3x_2$ has the values $\ell(e_1) = 2$ and $\ell(e_2) = -3$, and indeed $\ell = 2 e_1^* - 3 e_2^*$.
+
+    \item Now, let $\mathcal{C} = (w_1, w_2)$ with $w_1 := (1, 0)$ and $w_2 := (1, 1)$. We have
+    \[
+    (x_1, x_2) = (x_1 - x_2) \cdot w_1 + x_2 \cdot w_2,
+    \]
+    so $w_1^*(x_1, x_2) = x_1 - x_2$ and $w_2^*(x_1, x_2) = x_2$.
+\end{enumerate}
+The two bases have the same first vector $e_1 = w_1$, but $e_1^* \ne w_1^*$. The functional $v_i^*$ depends on the whole basis and not only on the vector $v_i$.
+\end{example}
+
+The example also shows why we do not identify $V$ with $V^*$. For finite-di\-men\-sional $V$, the two spaces have the same dimension, so they are isomorphic. A basis $\mathcal{B}$ even gives us an isomorphism, which sends $v_i$ to $v_i^*$. But another basis gives another isomorphism, and no basis is better than the others. In general, there is no canonical isomorphism from $V$ to $V^*$.
+
+How does the dual basis change if we choose another basis of $V$? We compare the change of basis matrices of $V$ and of $V^*$.
 
 % prop:18.a.8
-\begin{proposition}[Dual Change of Basis and Transposition]
-  \label{prop:dual_change_of_basis}
-  The relationship between transition matrices in the dual space and the primal space is characterized by transposition and inversion. Specifically, the transition matrix between dual bases $\mathcal{C}^*$ and $\mathcal{B}^*$ is the transpose of the inverse transition matrix between the original bases $\mathcal{C}$ and $\mathcal{B}$:
-  \[
-  [\id_{V^*}]_{\mathcal{B}^*}^{\mathcal{C}^*} = \left( [\id_V]_{\mathcal{C}}^{\mathcal{B}} \right)\transp = \left( \left( [\id_V]_{\mathcal{B}}^{\mathcal{C}} \right)^{-1} \right)\transp.
-  \]
-  Thus, the coordinate transformation in the dual space corresponds to the transpose of the inverse transformation in the primal space. The second equality is \cref{cor:change_of_basis_formula}, which gives $[\id_V]_{\mathcal{C}}^{\mathcal{B}} = ([\id_V]_{\mathcal{B}}^{\mathcal{C}})^{-1}$.
+\begin{proposition}[Change of the Dual Basis]
+\label{prop:dual_change_of_basis}
+Let $\mathcal{B}$ and $\mathcal{C}$ be bases of a finite-di\-men\-sional vector space $V$. Then
+\[
+[\id_{V^*}]_{\mathcal{B}^*}^{\mathcal{C}^*} = \left( [\id_V]_{\mathcal{C}}^{\mathcal{B}} \right)\transp = \left( \left( [\id_V]_{\mathcal{B}}^{\mathcal{C}} \right)^{-1} \right)\transp.
+\]
 \end{proposition}
 
 \begin{proof}
-  Let $\mathcal{B} = (v_1, \dots, v_n)$, and let $\mathcal{C} = (w_1, \dots, w_n)$. We have 
-  \[[\id_V]_{\mathcal{C}}^{\mathcal{B}} = \begin{pmatrix} | & & | \\ [v_1]_{\mathcal{C}} & \dots & [v_n]_{\mathcal{C}} \\ | & & | \end{pmatrix}.\]
-  Let $A := [\id_V]_{\mathcal{C}}^{\mathcal{B}}$ and write $A = (a_{ij})$. By definition, $v_i = \sum_{k=1}^n a_{ki} w_k$, its $i$-th column being $[v_i]_{\mathcal{C}}$ (the column description of a representation matrix, on \cpageref{prop:columns_of_representation_matrix}).
-  Let $\mathcal{C}^* = (w_1^*, \dots, w_n^*)$ be the dual basis of $\mathcal{C}$. We apply the previous lemma to $\ell = w_j^*$ and the basis $\mathcal{B}$:
-  \[ w_j^* = \sum_{i=1}^n w_j^*(v_i) \cdot v_i^* = \sum_{i=1}^n w_j^*\left(\sum_{k=1}^n a_{ki} w_k\right) \cdot v_i^* = \sum_{i=1}^n a_{ji} v_i^*. \]
-  Here, only $k = j$ remains from the inner sum. This says that $[w_j^*]_{\mathcal{B}^*} = (a_{j1}, \dots, a_{jn})\transp$, which is the $j$-th column of $A\transp$; reading those columns off by the same column description, this implies that $[\id_{V^*}]_{\mathcal{B}^*}^{\mathcal{C}^*} = A\transp = ([\id_V]_{\mathcal{C}}^{\mathcal{B}})\transp$.
+The second equation is \cref{cor:change_of_basis_formula} \textbf{(a)}. For the first one, let $\mathcal{B} = (v_1, \dots, v_n)$ and $\mathcal{C} = (w_1, \dots, w_n)$, and let $A = (a_{ij}) := [\id_V]_{\mathcal{C}}^{\mathcal{B}}$. The $i$-th column of $A$ contains the coordinates of $v_i$ with respect to $\mathcal{C}$. Hence, the $j$-th coordinate is $w_j^*(v_i) = a_{ji}$. By \cref{lem:dual_basis}, applied to the functional $w_j^*$ and the basis $\mathcal{B}$, we obtain
+\[
+w_j^* = w_j^*(v_1) \cdot v_1^* + \dots + w_j^*(v_n) \cdot v_n^* = a_{j1} v_1^* + \dots + a_{jn} v_n^*.
+\]
+The coefficients form the $j$-th column of $[\id_{V^*}]_{\mathcal{B}^*}^{\mathcal{C}^*}$. At the same time, they form the $j$-th row of $A$. Therefore, $[\id_{V^*}]_{\mathcal{B}^*}^{\mathcal{C}^*} = A\transp$.
 \end{proof}
 
+The roles of the two bases are interchanged. The matrix of $V$ translates from $\mathcal{B}$ to $\mathcal{C}$, and its transpose translates from $\mathcal{C}^*$ to $\mathcal{B}^*$.
+
+\begin{example}[Computing a Dual Basis]
+Let $w_1, \dots, w_n$ be a basis of $K^n$, and let $P$ be the matrix with these columns. The equation $P^{-1} \cdot P = I_n$ says that the product of the $i$-th row of $P^{-1}$ with $w_j$ is $\delta_{ij}$. Hence, the functionals $w_1^*, \dots, w_n^*$ are the rows of $P^{-1}$, in the sense of \cref{ex:rows_are_functionals}. For the basis $\mathcal{C}$ of \cref{ex:two_dual_bases}, we have
+\[
+P = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \qquad \text{and} \qquad P^{-1} = \begin{pmatrix} 1 & -1 \\ 0 & 1 \end{pmatrix}.
+\]
+The rows $(1, -1)$ and $(0, 1)$ are the functionals $x_1 - x_2$ and $x_2$ that we found before.
+\end{example}
+
 \subsection{The Dual Map}
+
+A linear map $T \colon V \to W$ also gives us a map between the dual spaces. If $\ell$ is a functional on $W$, then we can first apply $T$ and then $\ell$:
+\begin{center}
+\begin{tikzcd}[column sep=large]
+V \arrow[r, "T"] \arrow[rr, bend right=25, "\ell \, \circ \, T"'] & W \arrow[r, "\ell"] & K
+\end{tikzcd}
+\end{center}
+The result is a functional on $V$. Note the direction: functionals on $W$ become functionals on $V$.
+
 % lem:18.a.9
-\begin{lemma}[Definition of the Dual Map]
-  \label{lem:dual_map}
-  Let $V$ and $W$ be vector spaces over $K$, and let $T \colon V \to W$ be a linear map. Define a new map $T^* \colon W^* \to V^*$ by $T^*(\ell) := \ell \circ T$ for all $\ell \in W^*$. Then, $T^*$ is a linear map. It is called the \newterm{dual map} to $T$.
+\begin{lemma}[Dual Map]
+\label{lem:dual_map}
+Let $T \colon V \to W$ be a linear map. The map
+\[
+T^* \colon W^* \to V^*, \qquad T^*(\ell) := \ell \circ T,
+\]
+is linear. It is called the \newterm{dual map} of $T$.
 \end{lemma}
 
 \begin{proof}
-  Let $\ell \in W^*$, meaning $\ell \colon W \to K$ is linear. Clearly, $\ell \circ T \colon V \to K$ is a linear map because both $T$ and $\ell$ are linear, so $T^*(\ell) := \ell \circ T \in V^*$. This shows that $T^* \colon W^* \to V^*$ has its target indeed in $V^*$, as claimed.
-
-  We will show now that $T^*$ is a linear map. Let $\ell \in W^*$, and let $\alpha \in K$. We have that $T^*(\alpha \ell) \in V^*$ is the map:
-  \[
-  T^*(\alpha \ell)(v) = ((\alpha \ell) \circ T)(v) = (\alpha \ell)(T(v)) = \alpha \ell(T(v)) = \alpha \cdot (\ell \circ T)(v) = \alpha (T^* \ell)(v).
-  \]
-  So, $T^*(\alpha \ell) = \alpha \cdot T^*(\ell)$. Similarly, one shows that $T^*(\ell_1 + \ell_2) = T^*(\ell_1) + T^*(\ell_2)$.
+For every $\ell \in W^*$, the composition $\ell \circ T$ is linear by \cref{lem:composition_linear}, so it belongs to $V^*$. Now, let $\ell_1, \ell_2 \in W^*$ and $\alpha_1, \alpha_2 \in K$. For every $v \in V$, we have
+\[
+T^*(\alpha_1 \ell_1 + \alpha_2 \ell_2)(v) = (\alpha_1 \ell_1 + \alpha_2 \ell_2)(T(v)) = \alpha_1 \cdot \ell_1(T(v)) + \alpha_2 \cdot \ell_2(T(v)).
+\]
+This is the value of $\alpha_1 T^*(\ell_1) + \alpha_2 T^*(\ell_2)$ at $v$. Hence, $T^*$ is linear.
 \end{proof}
 
 % prop:18.a.10
-\begin{proposition}[Functoriality and Composition of Duals]
-  \label{prop:dual_functoriality}
-  Let $U, V, W$ be vector spaces over $K$, and let $T \colon V \to W$ and $S \colon W \to U$ be linear maps. Consider the dual maps $T^* \colon W^* \to V^*$ and $S^* \colon U^* \to W^*$. Then, $(S \circ T)^* = T^* \circ S^*$.
+\begin{proposition}[Rules for Dual Maps]
+\label{prop:dual_functoriality}
+Let $T \colon V \to W$ and $S \colon W \to U$ be linear maps.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item We have $(S \circ T)^* = T^* \circ S^*$.
+    \item We have $(\id_V)^* = \id_{V^*}$.
+    \item If $T$ is an isomorphism, then $T^*$ is an isomorphism as well, and $(T^*)^{-1} = (T^{-1})^*$.
+\end{enumerate}
 \end{proposition}
 
-% Extractor: Opus 5
-The notes mark this proof as an exercise; it is carried out among the solutions at the end of the section, together with the following one.
+\begin{proof}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item For every $\ell \in U^*$, we have $(S \circ T)^*(\ell) = \ell \circ S \circ T = T^*(\ell \circ S) = T^*(S^*(\ell))$.
+    \item For every $\ell \in V^*$, we have $(\id_V)^*(\ell) = \ell \circ \id_V = \ell$.
+    \item By \textbf{(a)} and \textbf{(b)}, we have $T^* \circ (T^{-1})^* = (T^{-1} \circ T)^* = (\id_V)^* = \id_{V^*}$. In the same way, we obtain $(T^{-1})^* \circ T^* = (T \circ T^{-1})^* = \id_{W^*}$. \qedhere
+\end{enumerate}
+\end{proof}
 
-\begin{exercise}[Duals of Compositions, of the Identity and of the Zero Map]
-  \label{exc:dual_functoriality}
-  Let $V$ be a vector space over $K$. Prove \cref{prop:dual_functoriality}, and show that:
-  \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item $(\id_V)^* = \id_{V^*}$.
-    \item $(0 \colon V \to V)^* = (0 \colon V^* \to V^*)$.
-  \end{enumerate}
-\exsol{sol:dual_functoriality}
-\end{exercise}
+\begin{remark}[Reversed Arrows]
+We can apply $(-)^*$ to vector spaces and to linear maps. It turns every vector space $V$ into the vector space $V^*$ and every linear map $T \colon V \to W$ into a linear map $T^* \colon W^* \to V^*$ in the opposite direction. In category theory, an assignment that has the properties \textbf{(a)} and \textbf{(b)} and reverses the arrows is called a \newterm{contravariant functor}.
+\end{remark}
 
-% Extractor: Gemini 3.1 Pro
+Which matrix describes the dual map? The answer gives a meaning to the transpose of a matrix.
 
-\begin{summary}[Dual Spaces as a Contravariant Functor]
-In summary, applying $(-)^*$, or $\Hom(-,K)$, takes every vector space $V$ and gives us a new vector space $V^*$. It also takes any linear map $T \colon V \to W$ and gives us a new map $T^*$ between the duals of $V$ and $W$, but the arrow is reversed: $T^* \colon W^* \to V^*$. This is an example of a \newterm{contravariant functor}.
-\end{summary}
-
-\begin{lemma}[Transposition of the Representation Matrix]
 % lem:18.a.11
-  \label{lem:dual_map_transpose}
-  Let $S \colon V \to W$ be a linear map between two finite-di\-men\-sional vector spaces $V$ and $W$ over $K$. Let $\mathcal{B}$ be a basis for $V$, and let $\mathcal{C}$ be a basis for $W$. Consider $S^* \colon W^* \to V^*$ and the bases $\mathcal{C}^*, \mathcal{B}^*$ for $W^*, V^*$, respectively. Then, $[S^*]_{\mathcal{B}^*}^{\mathcal{C}^*} = ([S]_{\mathcal{C}}^{\mathcal{B}})\transp$.
+\begin{lemma}[The Matrix of the Dual Map]
+\label{lem:dual_map_transpose}
+Let $T \colon V \to W$ be a linear map between finite-di\-men\-sional vector spaces, let $\mathcal{B}$ be a basis of $V$, and let $\mathcal{C}$ be a basis of $W$. Then
+\[
+[T^*]_{\mathcal{B}^*}^{\mathcal{C}^*} = \left( [T]_{\mathcal{C}}^{\mathcal{B}} \right)\transp.
+\]
 \end{lemma}
 
 \begin{proof}
-  Write $\mathcal{B} = (v_1, \dots, v_n)$, $\mathcal{C} = (w_1, \dots, w_m)$, and $A := [S]_{\mathcal{C}}^{\mathcal{B}} = (a_{ij})$. The matrix $A$ satisfies $S(v_j) = \sum_{i=1}^m a_{ij} w_i$. Now, for $w_j^* \in \mathcal{C}^*$, we have
-  \[ S^*(w_j^*) = w_j^* \circ S = \sum_{i=1}^n (w_j^* \circ S)(v_i) \cdot v_i^* = \sum_{i=1}^n w_j^*(S(v_i)) \cdot v_i^*, \]
-  where the second equality follows from the Lemma on the Dual Basis, \cref{lem:dual_basis}, applied to the functional $w_j^* \circ S \in V^*$ and the basis $\mathcal{B}$. Substituting $S(v_i)$, we get
-  \[ \sum_{i=1}^n w_j^*\left(\sum_{k=1}^m a_{ki} w_k\right) \cdot v_i^* = \sum_{i=1}^n a_{ji} v_i^*. \]
-  % Comment at Gemini: dont use a transposed row-vector here:
-  The coordinates of $S^*(w_j^*)$ in the basis $\mathcal{B}^* = (v_1^*, \dots, v_n^*)$ are
-  \[
-  \begin{pmatrix} a_{j1} \\ \vdots \\ a_{jn} \end{pmatrix},
-  \]
-  which corresponds to row $j$ in $A$, represented as a column (i.e., column $j$ in $A\transp$).
-% Creator: Opus 5
-  These coordinates are, for $1 \le j \le m$, precisely the columns of $[S^*]_{\mathcal{B}^*}^{\mathcal{C}^*}$ (the column description of a representation matrix, on \cpageref{prop:columns_of_representation_matrix}), and they agree column by column with those of $A\transp$. Hence, $[S^*]_{\mathcal{B}^*}^{\mathcal{C}^*} = A\transp = ([S]_{\mathcal{C}}^{\mathcal{B}})\transp$, as claimed.
+Let $\mathcal{B} = (v_1, \dots, v_n)$ and $\mathcal{C} = (w_1, \dots, w_m)$, and let $A = (a_{ij}) := [T]_{\mathcal{C}}^{\mathcal{B}}$. The $i$-th column of $A$ contains the coordinates of $T(v_i)$ with respect to $\mathcal{C}$, so $w_j^*(T(v_i)) = a_{ji}$. By \cref{lem:dual_basis}, applied to the functional $T^*(w_j^*) = w_j^* \circ T$ on $V$, we obtain
+\[
+T^*(w_j^*) = w_j^*(T(v_1)) \cdot v_1^* + \dots + w_j^*(T(v_n)) \cdot v_n^* = a_{j1} v_1^* + \dots + a_{jn} v_n^*.
+\]
+The coefficients form the $j$-th column of $[T^*]_{\mathcal{B}^*}^{\mathcal{C}^*}$ by \cref{prop:columns_of_representation_matrix}, and they form the $j$-th row of $A$.
 \end{proof}
 
-\begin{exercise}[Dual Map Injectivity and Surjectivity Equivalences]
-\label{exc:dual_map_equivalences_sc}
-Let $f \colon V \to W$ be a linear map between vector spaces over $K$. Which of the following five assertions is \emph{not} equivalent to the others in general?
+For $T = \id_V$, this is \cref{prop:dual_change_of_basis} again.
+
+\begin{example}[The Dual Map of $T_A$]
+Let $A \in \M_{m \times n}(K)$, and let $T_A \colon K^n \to K^m$ be the map $x \mapsto A \cdot x$. As in \cref{ex:rows_are_functionals}, we regard the functionals on $K^m$ and on $K^n$ as rows. For a row $a \in K_{\text{row}}^m$, the functional $T_A^*(a)$ sends $x \in K^n$ to
+\[
+a \cdot (A \cdot x) = (a \cdot A) \cdot x.
+\]
+Hence, $T_A^*$ is the map $a \mapsto a \cdot A$ from $K_{\text{row}}^m$ to $K_{\text{row}}^n$. The matrix $A$ multiplies columns from the left and rows from the right. If we write the rows as columns, then the map becomes $a\transp \mapsto A\transp \cdot a\transp$, and we see the transpose.
+\end{example}
+
+A matrix and its transpose have the same rank. This gives us a close relation between $T$ and $T^*$.
+
+\begin{aiproposition}[The Rank of the Dual Map, beyond the lecture]
+\label{aiprop:rank_of_dual_map}
+Let $T \colon V \to W$ be a linear map between finite-di\-men\-sional vector spaces.
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item $f$ is injective.
+    \item We have $\rank(T^*) = \rank(T)$.
+    \item The map $T$ is injective if and only if $T^*$ is surjective.
+    \item The map $T$ is surjective if and only if $T^*$ is injective.
+\end{enumerate}
+\end{aiproposition}
+
+\begin{proof}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Let $A := [T]_{\mathcal{C}}^{\mathcal{B}}$ for some bases $\mathcal{B}$ of $V$ and $\mathcal{C}$ of $W$. The map $T_A$ is the composition of $T$ with two isomorphisms, so $\rank(T) = \rank(T_A) = \rank(A)$ by \cref{lemma:rank_invariance_isomorphisms}. In the same way, we have $\rank(T^*) = \rank(A\transp)$ by \cref{lem:dual_map_transpose}. Both numbers are equal by \cref{thm:rank_row_column_equality}.
+
+    \item By \cref{thm:rank_nullity}, $T$ is injective if and only if $\rank(T) = \dim V$. The map $T^* \colon W^* \to V^*$ is surjective if and only if $\rank(T^*) = \dim V^*$. By \textbf{(a)} and \cref{cor:dim_dual}, the two conditions are the same.
+
+    \item The map $T$ is surjective if and only if $\rank(T) = \dim W$, and $T^*$ is injective if and only if $\rank(T^*) = \dim W^*$. Again, the two conditions are the same. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{exercise}[Which Statement Is Different?]
+\label{exc:dual_map_equivalences_sc}
+Let $f \colon V \to W$ be a linear map between finite-di\-men\-sional vector spaces. Four of the following five statements are equivalent for all such maps $f$. Which one is not equivalent to the others?
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item The map $f$ is injective.
     \item The dual map $f^* \colon W^* \to V^*$ is surjective.
-    \item The zero element of $V$ is the only element mapped to the zero element of $W$ ($\ker f = \{0\}$).
-    \item There exists a linear map $g \colon W \to V$ such that $f \circ g = \id_W$.
-    \item For every $v \in V \setminus \{0\}$, there exists $\ell \in W^*$ such that $\ell(f(v)) \ne 0$.
-    \item All five assertions are equivalent.
+    \item The zero vector of $V$ is the only element that $f$ sends to the zero vector of $W$.
+    \item There is a linear map $g \colon W \to V$ with $f \circ g = \id_W$.
+    \item For every $v \in V$ with $v \ne 0$, there is an $\ell \in W^*$ with $\ell(f(v)) \ne 0$.
 \end{enumerate}
 \exinfo{Problem Sheet 14, Single Choice Question 4.}
 \exsol{sol:dual_map_equivalences_sc}
 \end{exercise}
 
-\begin{exercise}[Isomorphisms between Hom Spaces and Trace Pairing]
+\begin{exercise}[Two Isomorphisms]
 \label{exc:hom_dual_isomorphism_trace_pairing}
-Let $V$ and $W$ be finite-di\-men\-sional vector spaces over a field $K$.
+Let $V$ and $W$ be finite-di\-men\-sional vector spaces.
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item Show that $\Hom(V, W) \cong \Hom(W^*, V^*)$ via the assignment $T \mapsto T^*$.
-    \item Let $\Tr \in \Hom(V, V)^*$ be the trace functional defined by $\Tr(T) := \Tr([T]_{\mathcal{B}}^{\mathcal{B}}) = \sum_{i=1}^n ([T]_{\mathcal{B}}^{\mathcal{B}})_{ii}$ for any chosen basis $\mathcal{B}$ of $V$.
-    Show that the linear map
+    \item Show that the map $\Hom(V, W) \to \Hom(W^*, V^*)$, $T \mapsto T^*$, is an isomorphism.
+
+    \item Let $\mathcal{B}$ be a basis of $V$. For $T \in \End(V)$, let $\Tr(T)$ be the sum of the diagonal entries of the matrix $[T]_{\mathcal{B}}^{\mathcal{B}}$. This number is called the trace of $T$, and we will see in \cref{ch:eigenvalues} that it does not depend on the choice of $\mathcal{B}$. Show that the map
     \[
-    \Theta \colon \Hom(V, V) \longrightarrow \Hom(V, V)^*, \qquad T \longmapsto \left( S \mapsto \Tr(S \circ T) \right)
+    \Theta \colon \End(V) \to \End(V)^*, \qquad \Theta(T)(S) := \Tr(S \circ T),
     \]
-    is an isomorphism of vector spaces.
+    is an isomorphism.
 \end{enumerate}
 \exinfo{Problem Sheet 14, Problem 3.}
 \exsol{sol:hom_dual_isomorphism_trace_pairing}
 \end{exercise}
-% Extractor: Gemini 3.1 Pro
 
-\subsection{Reflexivity}
-Let $V$ be a vector space over $K$. We have $V^*$, but also $V^{**} := (V^*)^*$, obtained by applying the dual operation one more time to $V^*$. $V^{**}$ is sometimes called the \newterm{bidual space} of $V$. Is there any relation between $V^{**}$ and $V$?
+\subsection{The Bidual Space}
 
+The dual space $V^*$ is a vector space, so it has a dual space as well. The space $V^{**} := (V^*)^*$ is called the \newterm{bidual space} of $V$. Its elements assign a number to every functional $\ell \in V^*$. Every vector $v \in V$ gives us such an assignment: it sends $\ell$ to the number $\ell(v)$.
+
+% thm:18.a.12
 \begin{theorem}[The Canonical Isomorphism to the Bidual Space]
 \label{thm:natural_map_injective}
-  Let $V$ be a finite-di\-men\-sional vector space over $K$. Then, there is a canonical isomorphism $\tau \colon V \to (V^*)^*$ given by: for $v \in V$, $\tau(v) \colon V^* \to K$ is the map $\tau(v)(\ell) := \ell(v)$ for all $\ell \in V^*$.
+Let $V$ be a finite-di\-men\-sional vector space. The map
+\[
+\tau \colon V \to V^{**}, \qquad \tau(v)(\ell) := \ell(v) \quad \text{for all } v \in V \text{ and } \ell \in V^*,
+\]
+is an isomorphism.
 \end{theorem}
 
-\begin{remark}
-  The map $\tau \colon V \to (V^*)^*$ exists and is defined in the same way as above regardless of $V$ being finite- or infinite-di\-men\-sional. Moreover, $\tau$ is always injective. However, when $V$ is infinite-di\-men\-sional, $\tau$ fails to be surjective.
-\end{remark}
-
 \begin{proof}
-  We claim that $\tau$ is a linear map. Indeed, if $v \in V$ and $\alpha \in K$, we have
-  \begin{align*}
-    \tau(\alpha v) &= (V^* \ni \ell \mapsto \ell(\alpha v) \in K) \\
-    &= (V^* \ni \ell \mapsto \alpha \ell(v) \in K) \\
-    &= \alpha \cdot (V^* \ni \ell \mapsto \ell(v) \in K) = \alpha \tau(v).
-  \end{align*}
-  Similarly, one shows that $\tau(v' + v'') = \tau(v') + \tau(v'')$.
+\textbf{The map is well-defined and linear.} Let $v \in V$. By the definition of the operations in $V^*$, we have $(\alpha_1 \ell_1 + \alpha_2 \ell_2)(v) = \alpha_1 \ell_1(v) + \alpha_2 \ell_2(v)$. Hence, $\tau(v) \colon V^* \to K$ is linear, and $\tau(v) \in V^{**}$. The map $\tau$ is linear as well: for every $\ell \in V^*$, we have
+\[
+\tau(\alpha_1 v_1 + \alpha_2 v_2)(\ell) = \ell(\alpha_1 v_1 + \alpha_2 v_2) = \alpha_1 \ell(v_1) + \alpha_2 \ell(v_2) = \bigl(\alpha_1 \tau(v_1) + \alpha_2 \tau(v_2)\bigr)(\ell).
+\]
 
-  We now claim that $\tau$ is injective. To see this, we will show that $\ker(\tau) = 0$, which suffices by \cref{prop:injectivity_kernel} \textbf{(a)}. Indeed, let $v \in \ker(\tau)$, meaning $\tau(v) = 0$. Then, $\ell(v) = 0$ for all $\ell \in V^*$. Choose a basis $\mathcal{B} = (v_1, \dots, v_n)$ for $V$. Write $v = c_1 v_1 + \dots + c_n v_n$. Apply $v_k^*$ to $v$, and we obtain $v_k^*(c_1 v_1 + \dots + c_n v_n) = 0$. But $v_k^*(c_1 v_1 + \dots + c_n v_n) = c_k$. Therefore, $c_k = 0$, and this holds for $1 \leq k \leq n$, which implies that $v = 0$. This proves that $\tau$ is injective.
+\textbf{The map is injective.} Let $v \in \ker(\tau)$. Then $\ell(v) = 0$ for all $\ell \in V^*$. We choose a basis $(v_1, \dots, v_n)$ of $V$. The coordinates of $v$ are $v_1^*(v), \dots, v_n^*(v)$, and all of them are $0$. Hence, $v = 0$.
 
-  To finish the proof, note that $\dim(V^*)^* = \dim V^* = \dim V$, by two applications of \cref{cor:dim_dual}. Therefore, since $\tau \colon V \to (V^*)^*$ is injective, it must be an isomorphism: between two spaces of the same finite dimension, an injective linear map is already bijective, by \cref{cor:equal_dim_iso} \textbf{(c)}.
+\textbf{The map is bijective.} By \cref{cor:dim_dual}, we have $\dim V^{**} = \dim V^* = \dim V$. Therefore, the injective map $\tau$ is an isomorphism by \cref{cor:equal_dim_iso} \textbf{(c)}.
 \end{proof}
 
-\begin{remark}
-  \Cref{thm:natural_map_injective} is not true for infinite-di\-men\-sional vector spaces. More specifically, $\tau \colon V \to (V^*)^*$ is injective, but not surjective. In fact, when $V$ is infinite-di\-men\-sional, $(V^*)^*$ is not isomorphic to $V$.
+The basis in the proof only helps us to see that $\tau$ is injective. The definition of $\tau$ does not need a basis, so $\tau$ is a canonical isomorphism in the sense of \cref{rem:significance_of_iso}. We may therefore identify $V$ with $V^{**}$: a vector is the same as a functional on the functionals.
+
+\begin{remark}[Infinite-Dimensional Vector Spaces]
+The map $\tau$ is defined for every vector space $V$, and it is always injective. If $V$ is infinite-di\-men\-sional, however, then $\tau$ is not surjective, and the space $V^{**}$ is not even isomorphic to $V$. We do not prove these facts here.
 \end{remark}
 
-\subsection{Naturality}
-The map $\tau \colon V \to (V^*)^*$ exists for every space $V$, and it is defined in the same way. To distinguish $\tau$'s for different spaces, we denote it by $\tau_V \colon V \to (V^*)^*$.
+The map $\tau$ is also compatible with linear maps. We write $\tau_V$ and $\tau_W$ for the maps that belong to $V$ and to $W$. A linear map $T \colon V \to W$ has a dual map $T^* \colon W^* \to V^*$, and this map has a dual map $T^{**} \colon V^{**} \to W^{**}$. The next proposition says that $T^{**}$ becomes $T$ if we identify $V$ with $V^{**}$ and $W$ with $W^{**}$.
 
-% Creator: Opus 5
-% The naturality condition stood in the running prose as a picture alone, with
-% no statement attached to it and no proof. Unnumbered, so that Prof. Biran's
-% 18.a.1--18.a.12 are untouched; cite it with \cpageref.
-\begin{proposition*}[Naturality of the Canonical Map to the Bidual]
+\begin{aiproposition}[Naturality of the Map $\tau$]
 \label{prop:naturality_of_tau}
-% Extractor: Gemini 3.1 Pro
-Let $V$ and $W$ be two vector spaces over $K$. Then, for any linear map $T \colon V \to W$, we have the following naturality condition, represented by a commutative diagram:
-
+Let $T \colon V \to W$ be a linear map. Then $T^{**} \circ \tau_V = \tau_W \circ T$, that is, the following diagram is commutative.
 \begin{center}
-  \begin{tikzpicture}[node distance=3cm, auto, thick]
-    \node (V) {$V$};
-    \node (Vdual) [right of=V] {$(V^*)^*$};
-    \node (W) [below of=V, node distance=2cm] {$W$};
-    \node (Wdual) [right of=W] {$(W^*)^*$};
-
-    \draw[->] (V) to node {$\tau_V$} (Vdual);
-    \draw[->] (V) to node[swap] {$T$} (W);
-    \draw[->] (W) to node[swap] {$\tau_W$} (Wdual);
-    \draw[->] (Vdual) to node {$(T^*)^*$} (Wdual);
-  \end{tikzpicture}
+\begin{tikzcd}[row sep=large, column sep=huge]
+    V \arrow[r, "T"] \arrow[d, "\tau_V"'] & W \arrow[d, "\tau_W"] \\
+    V^{**} \arrow[r, "T^{**}"'] & W^{**}
+\end{tikzcd}
 \end{center}
-% Creator: Opus 5
-In other words, $(T^*)^* \circ \tau_V = \tau_W \circ T$.
-\end{proposition*}
+\end{aiproposition}
 
 \begin{proof}
-Both sides are maps $V \to (W^*)^*$, so it is enough to compare their values at an arbitrary $v \in V$; those values are functionals on $W^*$, so it is enough in turn to compare them at an arbitrary $\ell \in W^*$. Unwinding the definition of the dual map, \cref{lem:dual_map}, twice, and that of $\tau$, which is the same formula for every space,
-\begin{align*}
-\Big( (T^*)^*\big(\tau_V(v)\big) \Big)(\ell)
-  &= \big(\tau_V(v) \circ T^*\big)(\ell) = \tau_V(v)\big(T^*(\ell)\big) = \big(T^*(\ell)\big)(v) \\
-  &= (\ell \circ T)(v) = \ell\big(T(v)\big) = \tau_W\big(T(v)\big)(\ell).
-\end{align*}
-Hence, $(T^*)^*(\tau_V(v)) = \tau_W(T(v))$ for every $v \in V$, which is precisely the commutativity of the square. Note that nothing here requires $V$ or $W$ to be finite-di\-men\-sional.
+Let $v \in V$. Both maps send $v$ to an element of $W^{**}$. We compare the values of these two elements at a functional $\ell \in W^*$:
+\[
+T^{**}(\tau_V(v))(\ell) = \bigl(\tau_V(v) \circ T^*\bigr)(\ell) = \tau_V(v)(\ell \circ T) = \ell(T(v)) = \tau_W(T(v))(\ell). \qedhere
+\]
 \end{proof}
-% Extractor: Gemini 3.1 Pro
 
-\begin{exercise}[Canonical Evaluation on Dual Bases]
-  \label{exc:tau_on_dual_bases}
-  Let $V$ be a finite-di\-men\-sional vector space over $K$, and let $\mathcal{B} = (v_1, \dots, v_n)$ be a basis for $V$. Let $\mathcal{B}^* = (v_1^*, \dots, v_n^*)$ be the dual basis, and let $(\mathcal{B}^*)^* = ((v_1^*)^*, \dots, (v_n^*)^*)$ be the basis for $(V^*)^*$ which is dual to $\mathcal{B}^*$. Show that $\tau(\mathcal{B}) = (\mathcal{B}^*)^*$, meaning $\tau(v_i) = (v_i^*)^*$ for all $1 \leq i \leq n$.
-  \exinfo{Problem Sheet 14, Problem 2.}
+\begin{exercise}[The Dual Basis of the Dual Basis]
+\label{exc:tau_on_dual_bases}
+Let $\mathcal{B} = (v_1, \dots, v_n)$ be a basis of a finite-di\-men\-sional vector space $V$. The dual basis $\mathcal{B}^* = (v_1^*, \dots, v_n^*)$ is a basis of $V^*$, so it has a dual basis $((v_1^*)^*, \dots, (v_n^*)^*)$ in $V^{**}$. Show that $\tau(v_i) = (v_i^*)^*$ for all $1 \le i \le n$.
+\exinfo{Problem Sheet 14, Problem 2.}
 \exsol{sol:tau_on_dual_bases}
 \end{exercise}
 
-\begin{exercise}[Every Finite-Dimensional Space is a Dual Space]
+\begin{exercise}[Is Every Vector Space a Dual Space?]
 \label{exc:every_finite_dim_is_dual_sc}
-Is every finite-di\-men\-sional vector space $V$ over $K$ isomorphic to the dual space of some finite-di\-men\-sional vector space?
-\begin{enumerate}
-    \item True
-    \item False
-\end{enumerate}
+Is every finite-di\-men\-sional vector space isomorphic to the dual space of some finite-di\-men\-sional vector space?
 \exinfo{Problem Sheet 14, Single Choice Question 2.}
 \exsol{sol:every_finite_dim_is_dual_sc}
 \end{exercise}
 
-% Creator: Opus 5
-\subsection{Solutions to the Exercises}
-\label{sec:solutions_hom_dual}
-
-\begin{exercisesolution}[Proof of \cref{exc:hom_axioms}]
-\label{sol:hom_axioms}
-For the linearity of $\alpha \cdot T$: for $a \in K$ and $v, v' \in V$,
-\[
-(\alpha T)(a v + v') = \alpha \, T(av + v') = \alpha \big( a T(v) + T(v') \big) = a \cdot \alpha T(v) + \alpha T(v') = a \, (\alpha T)(v) + (\alpha T)(v').
-\]
-
-The vector space axioms for $\Hom(V,W)$ all reduce to the corresponding axioms in $W$, because both operations are defined pointwise. For instance, associativity of addition: for all $v \in V$,
-\[
-\big((T_1 + T_2) + T_3\big)(v) = \big(T_1(v) + T_2(v)\big) + T_3(v) = T_1(v) + \big(T_2(v) + T_3(v)\big) = \big(T_1 + (T_2 + T_3)\big)(v),
-\]
-using associativity in $W$ in the middle; since two maps agreeing at every $v$ are equal, $(T_1 + T_2) + T_3 = T_1 + (T_2 + T_3)$. The same pattern gives commutativity, $1 \cdot T = T$, $(\alpha\beta) \cdot T = \alpha \cdot (\beta \cdot T)$, and the two distributive laws, the one for $\alpha \cdot (T_1 + T_2)$ is written out in the text above. The additive inverse of $T$ is $(-1) \cdot T$, since $(T + (-1)T)(v) = T(v) - T(v) = 0$ for all $v$.
-
-For the additivity of $\Psi_{\mathcal{C}}^{\mathcal{B}}$: its $j$-th column at $T_1 + T_2$ is
-\[
-[(T_1 + T_2)(v_j)]_{\mathcal{C}} = [T_1(v_j) + T_2(v_j)]_{\mathcal{C}} = [T_1(v_j)]_{\mathcal{C}} + [T_2(v_j)]_{\mathcal{C}},
-\]
-because the coordinate map $\Phi_{\mathcal{C}}$ is linear. Columnwise addition of matrices is addition of matrices, so $\Psi_{\mathcal{C}}^{\mathcal{B}}(T_1 + T_2) = \Psi_{\mathcal{C}}^{\mathcal{B}}(T_1) + \Psi_{\mathcal{C}}^{\mathcal{B}}(T_2)$.
-\end{exercisesolution}
-
-\begin{exercisesolution}[Proof of \cref{exc:row_space_is_dual}]
-\label{sol:row_space_is_dual}
-Linearity of $D$: for $\ell, \ell' \in K^n_{\text{row}}$, $\alpha \in K$ and every $v \in K^n_{\text{col}}$,
-\[
-f_{\alpha \ell + \ell'}(v) = (\alpha \ell + \ell') \cdot v = \alpha (\ell \cdot v) + \ell' \cdot v = \alpha f_{\ell}(v) + f_{\ell'}(v),
-\]
-by the distributivity of matrix multiplication, so $D(\alpha \ell + \ell') = \alpha D(\ell) + D(\ell')$.
-
-Injectivity: if $D(\ell) = 0$, then $\ell \cdot v = 0$ for every $v \in K^n_{\text{col}}$; taking $v = e_i$ picks out the $i$-th entry of $\ell$, so every entry of $\ell$ vanishes and $\ell = 0$. Since $\dim K^n_{\text{row}} = n = \dim K^n_{\text{col}} = \dim (K^n_{\text{col}})^*$ by \cref{cor:dim_dual}, an injective linear map between these two spaces is an isomorphism by \cref{cor:equal_dim_iso}.
-\end{exercisesolution}
-
-\begin{exercisesolution}[Proof of \cref{prop:dual_functoriality} and of \cref{exc:dual_functoriality}]
-\label{sol:dual_functoriality}
-For the composition rule, both $(S \circ T)^*$ and $T^* \circ S^*$ are maps $U^* \to V^*$, so it suffices to evaluate them at an arbitrary $\ell \in U^*$:
-\[
-(S \circ T)^*(\ell) = \ell \circ (S \circ T) = (\ell \circ S) \circ T = T^*(\ell \circ S) = T^*\big(S^*(\ell)\big) = (T^* \circ S^*)(\ell),
-\]
-using only the associativity of composition. Hence, $(S \circ T)^* = T^* \circ S^*$.
-
-\begin{enumerate}[label=\textbf{(\alph*)}]
-    \item For $\ell \in V^*$ we have $(\id_V)^*(\ell) = \ell \circ \id_V = \ell$, so $(\id_V)^* = \id_{V^*}$.
-    \item For $\ell \in V^*$ and $v \in V$, $\big(0^*(\ell)\big)(v) = \ell(0(v)) = \ell(0_V) = 0$, so $0^*(\ell)$ is the zero functional for every $\ell$, that is, $0^*$ is the zero map $V^* \to V^*$. \qedhere
-\end{enumerate}
-\end{exercisesolution}
-
-\begin{exercisesolution}[Proof of \cref{exc:tau_on_dual_bases}]
-\label{sol:tau_on_dual_bases}
-Both $\tau(v_i)$ and $(v_i^*)^*$ are elements of $(V^*)^*$, that is, functionals on $V^*$. Since $\mathcal{B}^* = (v_1^*, \dots, v_n^*)$ is a basis of $V^*$, it suffices to check that they agree on each $v_j^*$. By the definition of $\tau$,
-\[
-\tau(v_i)(v_j^*) = v_j^*(v_i) = \delta_{ji} = \delta_{ij},
-\]
-while by the definition of the basis dual to $\mathcal{B}^*$,
-\[
-(v_i^*)^*(v_j^*) = \delta_{ij}.
-\]
-The two agree on every member of a basis of $V^*$, hence $\tau(v_i) = (v_i^*)^*$ for all $i$, that is, $\tau(\mathcal{B}) = (\mathcal{B}^*)^*$.
-\end{exercisesolution}
-
-% Extractor: Gemini 3.1 Pro
-\setcounter{section}{1}
 \renewcommand{\thetheorem}{18.b.\arabic{theorem}}
 \setcounter{theorem}{0}
-\section{Direct Sums}
 
-\subsection{The External Direct Sum}
+\section{Direct Sums}
+\label{sec:direct_sums}
+
+\subsection{The Direct Sum of Two Vector Spaces}
+
+In \cref{ch:sums}, we added two linear subspaces of the same vector space. Now, let $V$ and $W$ be two vector spaces that have nothing to do with each other. A sum $v + w$ with $v \in V$ and $w \in W$ makes no sense, but we can form the pair $(v, w)$.
 
 % prop:18.b.1
-\begin{proposition}[Vector Space Structure of the Cartesian Product]
-  \label{prop:direct_sum_structure}
-  Let $V$ and $W$ be two vector spaces over $K$. Then, the Cartesian product $V \times W$ becomes a vector space over $K$, provided we endow it with the following operations:
-  \begin{itemize}
-    \item $(v_1, w_1) + (v_2, w_2) := (v_1 + v_2, w_1 + w_2)$ for all $(v_1, w_1), (v_2, w_2) \in V \times W$.
-    \item $\alpha \cdot (v, w) := (\alpha v, \alpha w)$ for all $\alpha \in K$ and $(v, w) \in V \times W$.
-  \end{itemize}
-  The zero element of this space is given by $0_{V \times W} := (0_V, 0_W)$. This new vector space $V \times W$ is usually denoted by $V \oplus W$ and is called the direct sum of $V$ and $W$.
+\begin{proposition}[Direct Sum]
+\label{prop:direct_sum_structure}
+Let $V$ and $W$ be vector spaces over $K$. The Cartesian product $V \times W$ with the operations
+\[
+(v_1, w_1) + (v_2, w_2) := (v_1 + v_2, \, w_1 + w_2) \qquad \text{and} \qquad \alpha \cdot (v, w) := (\alpha v, \, \alpha w)
+\]
+is a vector space over $K$. Its zero vector is $(0_V, 0_W)$. This vector space is called the \newterm[external direct sum]{direct sum} of $V$ and $W$, and we denote it by $V \oplus W$.
 \end{proposition}
 
-% Extractor: Opus 5
-\begin{exercise}[The Axioms for $V \oplus W$, and the Canonical Maps]
-  \label{exc:direct_sum_axioms}
-  Verify that all vector space axioms are satisfied by $V \times W$ under the componentwise operations above, so that \cref{prop:direct_sum_structure} holds. Check also that the four canonical maps of the following remark are linear, that $p_V$ and $p_W$ are surjective, and that $i_V$ and $i_W$ are injective.
-\exsol{sol:direct_sum_axioms}
-\end{exercise}
+\begin{proof}
+We calculate separately in the two entries. For the first entries, all axioms hold because $V$ is a vector space, and for the second entries, they hold because $W$ is a vector space. For example, the inverse element of $(v, w)$ is $(-v, -w)$.
+\end{proof}
 
-\begin{exercise}[Graph of a Linear Map]
-\label{exc:graph_of_linear_map}
-Let $V$ and $W$ be vector spaces over a field $K$, and let $T \colon V \to W$ be a function. We define the \newterm{graph} of $T$, denoted by $\Gamma(T)$, as the subset of the direct sum $V \oplus W$ given by
+For example, $K \oplus K$ is the coordinate space $K^2$. If we write the entries of two columns below each other, we obtain an isomorphism $K^m \oplus K^n \to K^{m+n}$.
+
+\begin{aiproposition}[The Dimension of a Direct Sum, beyond the lecture]
+\label{aiprop:dim_direct_sum}
+Let $V$ and $W$ be finite-di\-men\-sional vector spaces with the bases $(v_1, \dots, v_n)$ and $(w_1, \dots, w_m)$. Then the vectors
 \[
-\Gamma(T) := \{(v, T(v)) \in V \oplus W \mid v \in V\}.
+(v_1, 0), \; \dots, \; (v_n, 0), \; (0, w_1), \; \dots, \; (0, w_m)
 \]
-Prove that $T$ is a linear map if and only if its graph $\Gamma(T)$ is a linear subspace of $V \oplus W$.
-\begin{remark}
-Formally, a function $T \colon V \to W$ can be viewed as a subset $T \subseteq V \times W = V \oplus W$ such that for each $v \in V$ there exists a unique $w \in W$ with $(v, w) \in T$. Thus, a function from $V$ to $W$ is linear if and only if it is a linear subspace of $V \oplus W$.
-\end{remark}
-\exhint[Hint (Y. St\"aubli)]{Classically, prove the two directions separately: show first that if $T$ is linear, then $\Gamma(T)$ is closed under addition and scalar multiplication; then show that if $\Gamma(T)$ is a subspace, $T$ preserves addition and scalar multiplication.}
+form a basis of $V \oplus W$. In particular, $\dim(V \oplus W) = \dim V + \dim W$.
+\end{aiproposition}
+
+\begin{proof}
+A linear combination of these vectors with the coefficients $\alpha_1, \dots, \alpha_n, \beta_1, \dots, \beta_m \in K$ is equal to
+\[
+\bigl(\alpha_1 v_1 + \dots + \alpha_n v_n, \; \beta_1 w_1 + \dots + \beta_m w_m\bigr).
+\]
+Every element of $V \oplus W$ can be written in this form with exactly one choice of the coefficients, because we have a basis of $V$ and a basis of $W$. By \cref{prop:unique_representation}, the vectors form a basis.
+\end{proof}
+
+We can go from the two spaces to their direct sum and back.
+
+\begin{aidefinition}[Canonical Embeddings and Projections]
+\label{def:canonical_maps_direct_sum}
+Let $V$ and $W$ be vector spaces.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item The \newterm[canonical embedding]{canonical embeddings} are the maps
+    \[
+    i_V \colon V \to V \oplus W, \;\; i_V(v) := (v, 0), \qquad \text{and} \qquad i_W \colon W \to V \oplus W, \;\; i_W(w) := (0, w).
+    \]
+    \item The \newterm[canonical projection]{canonical projections} are the maps
+    \[
+    p_V \colon V \oplus W \to V, \;\; p_V(v, w) := v, \qquad \text{and} \qquad p_W \colon V \oplus W \to W, \;\; p_W(v, w) := w.
+    \]
+\end{enumerate}
+\end{aidefinition}
+
+All four maps are linear, because we calculate separately in the two entries. The embeddings are injective, and the projections are surjective. The images of the two embeddings are the linear subspaces
+\[
+V \times \{0\} = \{(v, 0) \mid v \in V\} \qquad \text{and} \qquad \{0\} \times W = \{(0, w) \mid w \in W\}
+\]
+of $V \oplus W$. The first one is a copy of $V$, and the second one is a copy of $W$. Only the zero vector lies in both of them, and every element of $V \oplus W$ is a sum $(v, w) = (v, 0) + (0, w)$. Hence, $V \oplus W$ is the direct sum of these two linear subspaces in the sense of \cref{aidef:internal_direct_sum}. This explains why we use the same name and the same sign.
+
+\begin{exercise}[The Graph of a Linear Map]
+\label{exc:graph_of_linear_map}
+Let $T \colon V \to W$ be a map between two vector spaces. Its graph
+\[
+\Graph(T) = \{(v, T(v)) \mid v \in V\}
+\]
+is a subset of $V \oplus W$. Show that $T$ is linear if and only if $\Graph(T)$ is a linear subspace of $V \oplus W$.
 \exinfo{Problem Sheet 15, Problem 3.}
 \exsol{sol:graph_of_linear_map}
 \end{exercise}
 
-% Extractor: Gemini 3.1 Pro
-
-\begin{remark}[Canonical Maps associated with Direct Sums]
-  The direct sum $V \oplus W$ is naturally equipped with several canonical linear maps:
-  \begin{enumerate}
-    \item \textbf{Canonical Embeddings}:
-    \begin{itemize}
-      \item $i_V \colon V \to V \oplus W$ defined by $i_V(v) := (v, 0)$.
-      \item $i_W \colon W \to V \oplus W$ defined by $i_W(w) := (0, w)$.
-    \end{itemize}
-    \item \textbf{Canonical Projections}:
-    \begin{itemize}
-      \item $p_V \colon V \oplus W \to V$ defined by $p_V(v, w) := v$.
-      \item $p_W \colon V \oplus W \to W$ defined by $p_W(v, w) := w$.
-    \end{itemize}
-  \end{enumerate}
-  Clearly, all these maps are linear. Furthermore, the projections $p_V$ and $p_W$ are surjective, while the embeddings $i_V$ and $i_W$ are injective. By virtue of these embeddings, we can often identify $V$ and $W$ as subspaces of $V \oplus W$ through the identifications $v \leftrightarrow (v, 0)$ and $w \leftrightarrow (0, w)$.
-\end{remark}
-
-\subsection{Internal Direct Sums and Complements}
-
-% prop:18.b.2
-\begin{proposition}[Isomorphism to a Complementary Subspace]
-  \label{prop:direct_sum_complement}
-  Let $V$ be a vector space over $K$, and let $U \subseteq V$ be a subspace. Suppose $U' \subseteq V$ is another subspace that acts as a complement of $U$ in $V$, which by \cref{def:complement} means that $U + U' = V$ and $U \cap U' = \{0\}$. Then, the map
-  \[
-  \varphi \colon U \oplus U' \to V, \quad \varphi(u, u') := u + u'
-  \]
-  is a linear isomorphism.
-\end{proposition}
-
-\begin{proof}
-  The linearity of $\varphi$ follows immediately from the definitions of the operations in $U \oplus U'$ and the linearity of addition in $V$.
-
-  To establish injectivity, suppose $\varphi(u, u') = 0$, which implies $u + u' = 0$, and therefore $u = -u'$. Since $u \in U$ and $u' \in U'$, it follows that $u = -u' \in U \cap U'$. However, as $U'$ is a complement of $U$, we have $U \cap U' = \{0\}$ by definition. Consequently, $u = u' = 0$, which shows that $\ker(\varphi) = \{0_{U \oplus U'}\}$. Thus, $\varphi$ is injective.
-
-  Regarding surjectivity, we observe that since $U'$ is a complement of $U$ in $V$, we have $U + U' = V$ by definition. Thus, for any $v \in V$, there exist $u \in U$ and $u' \in U'$ such that $u + u' = v$. This implies $\varphi(u, u') = v$, and therefore $\Img(\varphi) = V$. This proves that $\varphi$ is surjective, and consequently, an isomorphism.
-\end{proof}
-
-\begin{remark}
-  While $U \oplus U'$ is formally a different vector space from $V$, the existence of the canonical isomorphism $\varphi$ allows us to treat $V$ as the direct sum of its internal subspaces whenever a complement is specified.
-\end{remark}
-
-Geometrically, in $\mathbb{R}^2$, this represents the decomposition of any vector $v$ uniquely into a sum of a vector $u \in U$ and a vector $u' \in U'$, constructed via a parallelogram parallel to the complementary subspaces.
-
-\begin{center}
-  \begin{tikzpicture}[scale=1.2]
-    % Axes/Subspaces
-    \draw[thick, blue] (-2,-1) -- (3,1.5) node[right] {$U$}; % Line U
-    \draw[thick, red] (-1,2) -- (1.5,-3) node[right] {$U'$}; % Line U'
-
-    % Vectors
-    \draw[->, thick, blue!60!black] (0,0) -- (1.6,0.8) node[midway, above left] {$u$}; % Vector u in U
-    \draw[->, thick, red!60!black] (0,0) -- (0.5,-1) node[midway, left] {$u'$}; % Vector u' in U'
-
-    % Parallelogram and Resultant
-    \draw[dashed, gray] (1.6,0.8) -- (2.1,-0.2); % Parallel line for parallelogram
-    \draw[dashed, gray] (0.5,-1) -- (2.1,-0.2); % Parallel line for parallelogram
-    \draw[->, very thick, purple] (0,0) -- (2.1,-0.2) node[right] {$v = u + u'$}; % Resultant vector v
-
-    % Origin
-    \filldraw (0,0) circle (1.5pt) node[above left] {$0$};
-  \end{tikzpicture}
-\end{center}
-
-Similarly, we can extend this intuition to $\mathbb{R}^3$. Consider $U$ to be the $z$-axis (a line through the origin) and $U'$ to be the $xy$-plane (a plane through the origin). Then $U$ and $U'$ are subspaces of $\mathbb{R}^3$.
-\begin{itemize}
-  \item $U = \Sp(e_3) = \{(0,0,z) \mid z \in \mathbb{R}\}$
-  \item $U' = \Sp(e_1, e_2) = \{(x,y,0) \mid x,y \in \mathbb{R}\}$
-\end{itemize}
-Any vector $v = (x,y,z) \in \mathbb{R}^3$ can be uniquely written as a sum of a vector $u \in U$ and a vector $u' \in U'$:
-$v = (0,0,z) + (x,y,0)$.
-Here, $u = (0,0,z) \in U$ and $u' = (x,y,0) \in U'$.
-Furthermore, $U \cap U' = \{(0,0,0)\}$, which is the zero vector.
-Thus, $\mathbb{R}^3 = U \oplus U'$. Geometrically, this means any point in 3D space can be reached by first moving along the $z$-axis and then moving in the $xy$-plane.
-
-\begin{center}
-  \begin{tikzpicture}[scale=1.2, x={(0.8cm,0.4cm)}, y={(-0.8cm,0.4cm)}, z={(0cm,1.2cm)}]
-    % Coordinate axes
-    \draw[->, gray!50] (0,0,0) -- (3,0,0);
-    \draw[->, gray!50] (0,0,0) -- (0,3,0);
-    \draw[->, gray!50] (0,0,0) -- (0,0,3.5) node[above] {$\mathbb{R}^3$};
-    \node[right] at (3,0,0) {$x$};
-    \node[left] at (0,3,0) {$y$};
-    \node[above] at (0,0,3.5) {$z$};
-
-    % The subspace U' (xy-plane)
-    \filldraw[blue!10, draw=blue, thick, opacity=0.6] (-2,-2,0) -- (2,-2,0) -- (2,2,0) -- (-2,2,0) -- cycle; % xy-plane
-    \node[blue] at (2, -1.5, 0) {$U'$ (xy-plane)};
-
-    % The subspace U (z-axis)
-    \draw[thick, red] (0,0,-1) -- (0,0,3) node[above] {$U$ (z-axis)}; % z-axis
-
-    % A vector v
-    \coordinate (v_coord) at (1.5, 1.5, 2);
-    \draw[->, very thick, purple] (0,0,0) -- (v_coord) node[above right] {$v$};
-
-    % Decomposition of v
-    \coordinate (u_prime_coord) at (1.5, 1.5, 0);
-    \coordinate (u_coord) at (0, 0, 2);
-    \draw[->, thick, blue!60!black] (0,0,0) -- (u_prime_coord) node[below right] {$u'$};
-    \draw[->, thick, red!60!black] (0,0,0) -- (u_coord) node[above left] {$u$};
-    \draw[dashed, gray] (u_prime_coord) -- (v_coord);
-    \draw[dashed, gray] (u_coord) -- (v_coord);
-    \filldraw (0,0,0) circle (1.5pt) node[below] {$0$};
-  \end{tikzpicture}
-\end{center}
-
-\begin{exercise}[Subspaces, Complements, and Dual Spaces \faHeart]
-\label{exc:subspace_complement_dual_decomposition}
-Let $V$ be a finite-di\-men\-sional vector space over a field $K$.
-\begin{enumerate}
-    \item Let $U \subseteq V$ be a linear subspace and $W \subseteq V$ a linear complement ($V = U \oplus W$). Define an explicit isomorphism between $V$ and the external direct sum $U \oplus W$.
-    \item Show that every linear functional $\alpha \colon U \to K$ can be extended to a linear functional $\tilde{\alpha} \colon V \to K$ (i.e., $\tilde{\alpha}|_U = \alpha$). Does $\tilde{\alpha}$ depend on the choice of the complement $W$ of $U$?
-    \item Construct a canonical isomorphism
-    \[
-    V^* \cong U^* \oplus W^*.
-    \]
-\end{enumerate}
-\exhint[Hint (Y. St\"aubli)]{(a) Recall the canonical map $(u, w) \mapsto u + w$ from the lecture. (b) Every linear map is uniquely determined by its values on a basis; extend a basis of $U$ to $V$ using a basis of $W$. (c) For $\ell \in V^*$, consider the restricted functionals $\ell|_U = \ell \circ \iota_U \in U^*$ and $\ell|_W = \ell \circ \iota_W \in W^*$. Use these to define a linear map $\psi \colon V^* \to U^* \oplus W^*$ and prove that it is bijective.}
-\exinfo{Problem Sheet 15, Problem 4.}
-\exsol{sol:subspace_complement_dual_decomposition}
-\end{exercise}
-
-\begin{exercise}[Direct Sum Decompositions of Homomorphism Spaces \faHeart]
+\begin{exercise}[Linear Maps into and out of a Direct Sum]
 \label{exc:hom_direct_sum_decompositions}
-Let $U, V, W_1, W_2$ be finite-di\-men\-sional vector spaces over a field $K$.
-\begin{enumerate}
-    \item Construct an explicit natural isomorphism
-    \[
-    \Hom(V, W_1 \oplus W_2) \cong \Hom(V, W_1) \oplus \Hom(V, W_2).
-    \]
-    \item Construct an explicit natural isomorphism
-    \[
-    \Hom(V \oplus U, W_1) \cong \Hom(V, W_1) \oplus \Hom(U, W_1).
-    \]
+Let $U$, $V$, $W_1$ and $W_2$ be vector spaces. Find an isomorphism for each of the following two statements, without choosing a basis.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item $\Hom(V, W_1 \oplus W_2) \cong \Hom(V, W_1) \oplus \Hom(V, W_2)$
+    \item $\Hom(U \oplus V, W_1) \cong \Hom(U, W_1) \oplus \Hom(V, W_1)$
 \end{enumerate}
-\exhint[Hint (Y. St\"aubli)]{While dimension-counting shows the spaces are isomorphic, the goal is to construct explicit coordinate-free isomorphisms: (a) For $f \in \Hom(V, W_1 \oplus W_2)$, consider the compositions $\pi_{W_1} \circ f$ and $\pi_{W_2} \circ f$ with the canonical projections, and define $\Phi(f) := (\pi_{W_1} \circ f, \pi_{W_2} \circ f)$; exhibit its inverse explicitly. (b) For $f \in \Hom(V \oplus U, W_1)$, consider the precompositions $f \circ \iota_V$ and $f \circ \iota_U$ with the canonical inclusions.}
-\exinfo{Problem Sheet 15, Problem 6 (parts a and b).}
+\exhint[Hint (Y. St\"aubli)]{Use the canonical projections in \textbf{(a)} and the canonical embeddings in \textbf{(b)}.}
+\exinfo{Problem Sheet 15, Problem 6, first two parts.}
 \exsol{sol:hom_direct_sum_decompositions}
 \end{exercise}
 
-\subsection{Generalization to Multiple Summands}
+\subsection{Direct Sums and Complements}
 
-The concept of a direct sum can be extended to any finite collection of vector spaces $U_1, \dots, U_m$ over $K$. We define their direct sum as:
+Now, let $V$ be a single vector space, and let $U$ and $U'$ be two linear subspaces that are complements of each other. By \cref{def:complement}, this means that $U + U' = V$ and $U \cap U' = \{0\}$. In \cref{ch:sums}, we wrote $V = U \oplus U'$ in this situation. The next proposition says that this does not contradict the new meaning of $U \oplus U'$.
+
+% prop:18.b.2
+\begin{proposition}[The Direct Sum of Two Complements]
+\label{prop:direct_sum_complement}
+Let $U \subseteq V$ be a linear subspace, and let $U' \subseteq V$ be a complement of $U$. The map
 \[
-U_1 \oplus \dots \oplus U_m := U_1 \times \dots \times U_m,
+\varphi \colon U \oplus U' \to V, \qquad \varphi(u, u') := u + u',
 \]
-endowed with coordinatewise operations.
-
-For an infinite family of vector spaces $\{U_i\}_{i \in I}$, we define the direct sum $\bigoplus_{i \in I} U_i$ as the set of functions $t \colon I \to \bigcup_{i \in I} U_i$ such that $t(i) \in U_i$ for all $i \in I$, and $t(i) \neq 0$ for at most finitely many indices $i \in I$. This ensures that any element of the direct sum can be represented as a finite formal sum of components.
-
-% Creator: Opus 5
-\subsection{Solutions to the Exercises}
-\label{sec:solutions_direct_sums}
-
-\begin{exercisesolution}[Proof of \cref{exc:direct_sum_axioms}]
-\label{sol:direct_sum_axioms}
-Every axiom for $V \times W$ is checked coordinatewise and reduces to the same axiom in $V$ and in $W$. For instance, for $(v_1,w_1), (v_2,w_2), (v_3,w_3) \in V \times W$,
-\[
-\big((v_1,w_1) + (v_2,w_2)\big) + (v_3,w_3) = (v_1 + v_2 + v_3, \; w_1 + w_2 + w_3) = (v_1,w_1) + \big((v_2,w_2) + (v_3,w_3)\big),
-\]
-using associativity in $V$ in the first coordinate and in $W$ in the second. The same pattern gives commutativity, the neutral element $(0_V, 0_W)$, the additive inverse $-(v,w) = (-v,-w)$, and the four axioms involving scalars, for instance $\alpha \cdot \big((v_1,w_1) + (v_2,w_2)\big) = (\alpha v_1 + \alpha v_2, \alpha w_1 + \alpha w_2) = \alpha (v_1,w_1) + \alpha (v_2,w_2)$.
-
-The canonical maps are linear for the same reason: $i_V(\alpha v + v') = (\alpha v + v', 0) = \alpha (v,0) + (v',0) = \alpha \, i_V(v) + i_V(v')$, and
-\[
-p_V\big(\alpha (v,w) + (v',w')\big) = p_V(\alpha v + v', \; \alpha w + w') = \alpha v + v' = \alpha \, p_V(v,w) + p_V(v',w'),
-\]
-and symmetrically for $i_W$ and $p_W$.
-
-The projections are surjective, since $p_V(v, 0) = v$ for every $v \in V$ and $p_W(0,w) = w$ for every $w \in W$. The embeddings are injective, since $i_V(v) = (v,0) = (0,0)$ forces $v = 0$, so $\ker(i_V) = \{0\}$, and likewise for $i_W$.
-\end{exercisesolution}
-
-% Extractor: Gemini 3.1 Pro
-
-\setcounter{section}{2}
-\renewcommand{\thetheorem}{18.c.\arabic{theorem}}
-\setcounter{theorem}{0}
-\section{Quotient Spaces}
-
-\subsection{Equivalence Relation and the Quotient Space}
-
-Let $V$ be a vector space over $K$, and let $U \subseteq V$ be a subspace. We will define a new vector space over $K$, denoted by $V/U$, together with a linear map $\pi \colon V \to V/U$ such that $\pi$ is surjective and $\ker(\pi) = U$. The space $V/U$ will have some other good properties. The space $V/U$ will be called the \newterm{quotient} of $V$ by $U$, or $V$ modulo $U$, and the map $\pi$ the \newterm{quotient map}, or the \newterm{projection onto the quotient space}.
-
-We begin by defining a relation on $V$. For $v_1, v_2 \in V$, we define $v_1 \sim v_2$ if and only if $v_1 - v_2 \in U$.
-
-\begin{lemma*}[Equivalence Relation on $V$]
-\label{lem:quotient_equivalence_relation}
-  The relation $\sim$ defines an equivalence relation on $V$.
-\end{lemma*}
+from the vector space of all pairs $(u, u')$ to $V$ is an isomorphism.
+\end{proposition}
 
 \begin{proof}
-  Reflexivity: For all $v \in V$, $v \sim v$ because $v - v = 0 \in U$.
-
-  Symmetry: If $v_1 \sim v_2$, then $v_1 - v_2 \in U$. Since $U$ is a subspace, $-(v_1 - v_2) = v_2 - v_1 \in U$, which implies $v_2 \sim v_1$.
-
-  Transitivity: If $v_1 \sim v_2$ and $v_2 \sim v_3$, then $v_1 - v_2 \in U$ and $v_2 - v_3 \in U$. Because $U$ is a subspace, their sum is in $U$:
-  \[ (v_1 - v_2) + (v_2 - v_3) = v_1 - v_3 \in U, \]
-  which means $v_1 \sim v_3$.
+The map is linear, because for $\alpha_1, \alpha_2 \in K$, $u_1, u_2 \in U$ and $u_1', u_2' \in U'$, we have
+\[
+(\alpha_1 u_1 + \alpha_2 u_2) + (\alpha_1 u_1' + \alpha_2 u_2') = \alpha_1 (u_1 + u_1') + \alpha_2 (u_2 + u_2').
+\]
+By \cref{cor:trivial_intersection}, every $v \in V$ has exactly one decomposition $v = u + u'$ with $u \in U$ and $u' \in U'$. In other words, there is exactly one pair $(u, u')$ with $\varphi(u, u') = v$, so $\varphi$ is bijective.
 \end{proof}
 
-We denote the equivalence class of $v \in V$ by $[v]$. Thus,
-\[ [v] = v + U = \{v + u \mid u \in U\}. \]
-
-% def:18.c.1
-\begin{definition}[The Quotient Space]
-  \label{def:quotient_space}
-\defterm{quotient space}
-  Let $V$ be a vector space over $K$, and let $U \subseteq V$ be a subspace. We define $V/U := V/\sim$ to be the set of equivalence classes of the equivalence relation $\sim$, which is one by the Lemma on \cpageref{lem:quotient_equivalence_relation}. So, the elements of $V/U$ are $[v]$, where $v \in V$.
-  
-  Alternatively, each element in $V/U$ is a set of the form $v + U$, where $v \in V$. The space $V/U$ is called the quotient of $V$ by $U$ (or modulo $U$).
-\end{definition}
-\bigbreak
-Geometrically, the nature of the quotient space $\mathbb{R}^2/U$ depends on the dimension of $U$:
-\begin{itemize}
-  \item If $U = \{0\}$ is the trivial subspace, then each equivalence class $[v] = v + \{0\} = \{v\}$ is simply a single \textbf{point}. In this case, no points are \qt{collapsed} together, and therefore $\mathbb{R}^2/\{0\} \cong \mathbb{R}^2$.
-  \item If $U$ is a \textbf{line} through the origin, the equivalence classes $[v]$ forming the space $\mathbb{R}^2/U$ are the lines parallel to $U$, as seen in \cref{fig:quotient_r2}.
-\end{itemize}
+A pair $(u, u')$ and the sum $u + u'$ therefore contain the same information. For example, the space $\mathbb{R}^3$ is the direct sum of the plane $U := \Sp(e_1, e_2)$ and the line $U' := \Sp(e_3)$, because $(x, y, z) = (x, y, 0) + (0, 0, z)$, see \cref{fig:direct_sum_space}.
 
 \begin{figure}[ht!]
   \centering
-  \begin{tikzpicture}[scale=0.6]
-    % The subspace U (origin line)
-    \draw[very thick, blue] (-4,-1) -- (4,1) node[right] {$U = [0]$};
-
-    % Other equivalence classes (Cosets)
-    \draw[thick, red] (-4, 1) -- (4, 3) node[right] {$v + U = [v]$};
-    \draw[thick, green!60!black] (-4, -3) -- (4, -1) node[right] {$w + U = [w]$};
-
-    % Vectors defining the shift
-    \draw[->, thick] (0,0) -- (0,2) node[midway, left] {$v$};
-    \draw[->, thick] (0,0) -- (1,-1.75) node[midway, right] {$w$};
-
-    % Origin
-    \filldraw (0,0) circle (2pt) node[below right] {$0$};
+  \begin{tikzpicture}[scale=1.05, font=\small, >={Stealth[length=2.2mm]}, x={(0.85cm,0.22cm)}, y={(-0.62cm,0.36cm)}, z={(0cm,0.95cm)}]
+    \draw[ThemeGreen, thick] (0,0,-1.1) -- (0,0,0);
+    \fill[ThemeSecondary!25, opacity=0.85] (-2.2,-2,0) -- (2.8,-2,0) -- (2.8,2.2,0) -- (-2.2,2.2,0) -- cycle;
+    \draw[ThemeSecondary] (-2.2,-2,0) -- (2.8,-2,0) -- (2.8,2.2,0) -- (-2.2,2.2,0) -- cycle;
+    \node[ThemeSecondary, right] at (2.8,-2,0) {$U$};
+    \draw[ThemeGreen, thick] (0,0,0) -- (0,0,2.9) node[above] {$U'$};
+    \draw[gray, dashed] (1.9,-0.9,0) -- (1.9,-0.9,2);
+    \draw[gray, dashed] (0,0,2) -- (1.9,-0.9,2);
+    \draw[ThemeSecondary, very thick, ->] (0,0,0) -- (1.9,-0.9,0) node[midway, below=1pt] {$u$};
+    \draw[ThemeGreen, very thick, ->] (0,0,0) -- (0,0,2) node[midway, left=1pt] {$u'$};
+    \draw[ThemeAccent, very thick, ->] (0,0,0) -- (1.9,-0.9,2) node[right] {$v = u + u'$};
+    \fill (0,0,0) circle (1.4pt);
   \end{tikzpicture}
-  \caption{Geometric interpretation of the quotient space $\mathbb{R}^2/U$.}
+  \caption{The space $\mathbb{R}^3$ is the direct sum of the horizontal plane $U$ and the vertical line $U'$. Every vector $v$ belongs to exactly one pair $(u, u')$.}
+  \label{fig:direct_sum_space}
+\end{figure}
+
+\begin{exercise}[Complements and Dual Spaces]
+\label{exc:subspace_complement_dual_decomposition}
+Let $V$ be a finite-di\-men\-sional vector space, let $U \subseteq V$ be a linear subspace, and let $W$ be a complement of $U$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Let $\alpha \in U^*$. Use $W$ to construct a functional $\tilde{\alpha} \in V^*$ with $\tilde{\alpha}|_U = \alpha$. Does $\tilde{\alpha}$ depend on the choice of $W$?
+    \item Show that the map $V^* \to U^* \oplus W^*$, $\ell \mapsto (\ell|_U, \ell|_W)$, is an isomorphism.
+\end{enumerate}
+\exinfo{Problem Sheet 15, Problem 4. Its first part is \cref{prop:direct_sum_complement}.}
+\exsol{sol:subspace_complement_dual_decomposition}
+\end{exercise}
+
+\subsection{More than Two Summands}
+
+The direct sum of finitely many vector spaces $U_1, \dots, U_m$ is defined in the same way. It is the Cartesian product
+\[
+U_1 \oplus \dots \oplus U_m := U_1 \times \dots \times U_m
+\]
+with the operations in every entry.
+
+For infinitely many vector spaces, one more condition is necessary. Let $(U_i)_{i \in I}$ be a family of vector spaces. The direct sum $\bigoplus_{i \in I} U_i$ consists of all families $(u_i)_{i \in I}$ with $u_i \in U_i$ for all $i \in I$ and with $u_i \ne 0$ for only \emph{finitely many} $i \in I$. The operations are again performed in every entry. Because of the condition, every element of the direct sum is a finite sum of elements that belong to the single spaces, and infinite sums do not occur.
+
+For example, let $I = \mathbb{Z}_{\ge 0}$ and $U_i := K$ for all $i$. The direct sum consists of all sequences $(a_0, a_1, a_2, \dots)$ in $K$ with only finitely many non-zero entries. If we take the entries as coefficients, we obtain the polynomials $a_0 + a_1 x + a_2 x^2 + \dots$, so this direct sum is isomorphic to $K[x]$.
+
+\renewcommand{\thetheorem}{18.c.\arabic{theorem}}
+\setcounter{theorem}{0}
+
+\section{Quotient Spaces}
+\label{sec:quotient_spaces}
+
+\subsection{Cosets of a Linear Subspace}
+
+In \cref{cor:non_homogeneous_solutions}, we have seen that the set of solutions of a system $Ax = b$ has the form $y + \Sol(A, 0)$. For different vectors $b$, we obtain different sets of this kind, and they are parallel to each other. In this section, we study all sets $y + U$ for a fixed linear subspace $U$. We will see that we can calculate with these sets as with vectors, so they form a new vector space.
+
+The idea is the same as for the integers modulo $n$ in \cref{ch:fields}. There, we treated two integers as equal if their difference is a multiple of $n$. Now, we treat two vectors as equal if their difference lies in $U$.
+
+Throughout this section, $V$ is a vector space over $K$, and $U \subseteq V$ is a linear subspace. For $v, v' \in V$, we write
+\[
+v \sim v' \qquad \text{if } v - v' \in U.
+\]
+
+\begin{ailemma}[An Equivalence Relation on $V$]
+\label{lem:quotient_equivalence_relation}
+The relation $\sim$ is an equivalence relation on $V$. In other words, the following holds for all $v, v', v'' \in V$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item We have $v \sim v$. \hfill\textit{(reflexivity)}
+    \item If $v \sim v'$, then $v' \sim v$. \hfill\textit{(symmetry)}
+    \item If $v \sim v'$ and $v' \sim v''$, then $v \sim v''$. \hfill\textit{(transitivity)}
+\end{enumerate}
+\end{ailemma}
+
+\begin{proof}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item We have $v - v = 0 \in U$.
+    \item If $v - v' \in U$, then the vector $v' - v = -(v - v')$ lies in $U$ as well.
+    \item The vector $v - v'' = (v - v') + (v' - v'')$ is a sum of two elements of $U$. \qedhere
+\end{enumerate}
+\end{proof}
+
+Which vectors are equivalent to a given vector $v \in V$? These are the vectors $x$ with $x - v \in U$, that is, the vectors of the form $x = v + u$ with $u \in U$. They form the set
+\[
+[v] := v + U = \{v + u \mid u \in U\}.
+\]
+In general, the set of all elements that are equivalent to $v$ is called the \newterm{equivalence class} of $v$. Here, it is also called the \newterm{coset} of $v$ with respect to $U$. Two cosets are either equal or disjoint.
+
+\begin{ailemma}[Equal Cosets]
+\label{ailem:equal_cosets}
+Let $v, v' \in V$. If $v - v' \in U$, then $[v] = [v']$. If $v - v' \notin U$, then $[v] \cap [v'] = \emptyset$.
+\end{ailemma}
+
+\begin{proof}
+Suppose that $v \sim v'$. If $x \sim v$, then $x \sim v'$ by transitivity. The converse holds for the same reason. Hence, exactly the same vectors are equivalent to $v$ and to $v'$, and this means that $[v] = [v']$.
+
+Now, suppose that there is an $x \in [v] \cap [v']$. Then $v \sim x$ and $x \sim v'$, so $v \sim v'$. Hence, if $v - v' \notin U$, then there is no such $x$.
+\end{proof}
+
+Every vector $v$ lies in the coset $[v]$, so the cosets form a partition of $V$ (\cref{def:partition}).
+
+% def:18.c.1
+\begin{definition}[Quotient Space]
+\label{def:quotient_space}
+Let $U \subseteq V$ be a linear subspace. The set of all cosets with respect to $U$ is called the \newterm{quotient space} of $V$ by $U$ (or $V$ \emph{modulo} $U$). It is denoted by
+\[
+V/U := \{[v] \mid v \in V\} = \{v + U \mid v \in V\}.
+\]
+\end{definition}
+
+A coset $[v]$ is a set of vectors of $V$, but it is a single element of $V/U$. The vector $v$ is called a \newterm{representative} of the coset. By \cref{ailem:equal_cosets}, every vector in $[v]$ is a representative of the same coset.
+
+For $V = \mathbb{R}^2$, we can draw the cosets. If $U$ is a line through the origin, then the cosets are the lines that are parallel to $U$, see \cref{fig:quotient_r2}. In $\mathbb{R}^3$, the cosets with respect to a plane are the parallel planes, and the cosets with respect to a line are the parallel lines, see \cref{fig:quotient_r3}. There are also two extreme cases. For $U = \{0\}$, every coset $[v] = \{v\}$ consists of a single vector, so we have not changed anything. For $U = V$, there is only one coset, namely $V$ itself.
+
+\begin{figure}[ht!]
+  \centering
+  \begin{tikzpicture}[scale=0.95, font=\small, >={Stealth[length=2.2mm]}]
+    \draw[ThemePurple, dashed, thick] (-0.63,-2.1) -- (0.75,2.5) node[above] {$W$};
+    \draw[ThemeSecondary, very thick] (-3.6,-0.9) -- (3.8,0.95) node[right] {$U = [0]$};
+    \draw[ThemeGreen, thick] (-3.6,0.5) -- (3.8,2.35) node[right] {$v + U = [v]$};
+    \draw[ThemeAccent, thick] (-3.6,-2.1) -- (3.8,-0.25) node[right] {$v' + U = [v']$};
+    \draw[->, very thick, ThemeGreen] (0,0) -- (1.9,1.875) node[pos=0.62, right=2pt] {$v$};
+    \draw[->, very thick, ThemeAccent] (0,0) -- (1.5,-0.825) node[pos=0.5, below=1pt] {$v'$};
+    \fill[ThemePurple] (0.454,1.5135) circle (1.7pt);
+    \fill[ThemePurple] (-0.389,-1.297) circle (1.7pt);
+    \fill (0,0) circle (1.7pt) node[above left] {$0$};
+  \end{tikzpicture}
+  \caption{Three elements of the quotient space $\mathbb{R}^2/U$ for a line $U$. Every line that is parallel to $U$ is one element. The dashed line $W$ is a complement of $U$. It meets every coset in exactly one point.}
   \label{fig:quotient_r2}
 \end{figure}
 
-Similarly, we can extend this intuition to $\mathbb{R}^3$, as illustrated in \cref{fig:quotient_r3}:
-\begin{itemize}
-  \item If $U = \{0\}$ is the trivial subspace, then each equivalence class $[v] = \{v\}$ is simply a \textbf{point}. Since no two distinct vectors are identified, the quotient space $\mathbb{R}^3/\{0\}$ is isomorphic to $\mathbb{R}^3$ itself.
-  \item If $U$ is a \textbf{plane} through the origin, then $\mathbb{R}^3/U$ is 1-dimensional (by \cref{prop:dim_quotient}) and therefore isomorphic to a line. Each element $[v]$ is a plane parallel to $U$. The quotient space can be viewed as the set of all such parallel planes \qt{stacked} along a transversal direction (see \cref{fig:quotient_plane} and \cref{prop:iso_complement}).
-  \item If $U$ is a \textbf{line} through the origin, then $\mathbb{R}^3/U$ is 2-dimensional (by \cref{prop:dim_quotient}) and therefore isomorphic to a plane. Each element $[v]$ is a line parallel to $U$ (see \cref{fig:quotient_line} and \cref{prop:iso_complement}).
-  \item If $U = \mathbb{R}^3$ is the entire space, then there is only one equivalence class, $[v] = \mathbb{R}^3$. The quotient space $\mathbb{R}^3/\mathbb{R}^3$ is the zero vector space, with dimension $0$.
-\end{itemize}
-
-\begin{remark}
-  The crucial insight is that an equivalence class $[v] = v + U = \{v + u \mid u \in U\}$ is not merely a single vector, but a translate of the subspace $U$. Consequently, the \qt{shape} or dimension of $[v]$ is identical to the dimension of $U$. Specifically:
-  \begin{itemize}
-    \item If $U$ is a line, then every $[v]$ is a line parallel to $U$.
-    \item If $U$ is a plane, then every $[v]$ is a plane parallel to $U$.
-  \end{itemize}
-  The dimension of the quotient space $V/U$ represents the number of independent directions available to shift these objects. For instance, in $\mathbb{R}^3$, if $U$ is a line (1-dimensional), there are 2 independent directions in which one can move this line to obtain a distinct parallel line (effectively moving the line across a 2-dimensional plane). 
-  
-  Thus, the space of all such lines is 2-dimensional. This geometric intuition aligns perfectly with the dimension formula established in \cref{prop:dim_quotient}. In the case where $U = \{0\}$, the equivalence class is a point (0-dimensional), and we retain all 3 degrees of freedom of the ambient space.
-\end{remark}
-
-\begin{figure}[h!]
+\begin{figure}[ht!]
   \centering
-  \begin{subfigure}[b]{0.31\textwidth}
+  \begin{subfigure}[b]{0.46\textwidth}
     \centering
-    \begin{tikzpicture}[scale=0.7, x={(0.8cm,0.4cm)}, y={(-0.8cm,0.4cm)}, z={(0cm,1.2cm)}]
-      % Plane Case
-      \draw[->, gray!50] (0,0,0) -- (2.5,0,0) node[right, scale=0.7] {$x$};
-      \draw[->, gray!50] (0,0,0) -- (0,2.5,0) node[left, scale=0.7] {$y$};
-      \draw[->, gray!50] (0,0,0) -- (0,0,3) node[above, scale=0.7] {$z$};
-      \filldraw[blue!10, draw=blue, thick, opacity=0.5] (-1.5,-1.5,0) -- (1.5,-1.5,0) -- (1.5,1.5,0) -- (-1.5,1.5,0) -- cycle;
-      \node[blue, scale=0.8] at (1.5, -1, 0) {$U$};
-      \filldraw[red!10, draw=red, thick, opacity=0.5] (-1.5,-1.5,2) -- (1.5,-1.5,2) -- (1.5,1.5,2) -- (-1.5,1.5,2) -- cycle;
-      \node[red, scale=0.8] at (1.5, -1, 2) {$v + U$};
-      \draw[->, very thick, black] (0,0,0) -- (0.8,0.6,2) node[midway, above left, scale=0.8] {$v$};
-      \filldraw (0,0,0) circle (1.2pt);
+    \begin{tikzpicture}[scale=0.95, font=\small, >={Stealth[length=2.2mm]}, x={(0.85cm,0.22cm)}, y={(-0.62cm,0.36cm)}, z={(0cm,0.95cm)}]
+      \foreach \h/\c in {-1.2/gray, 0/ThemeSecondary, 1.2/ThemeGreen} {
+        \fill[\c!30, opacity=0.8] (-1.7,-1.5,\h) -- (1.9,-1.5,\h) -- (1.9,1.5,\h) -- (-1.7,1.5,\h) -- cycle;
+        \draw[\c] (-1.7,-1.5,\h) -- (1.9,-1.5,\h) -- (1.9,1.5,\h) -- (-1.7,1.5,\h) -- cycle;
+      }
+      \node[ThemeSecondary, right] at (1.9,-1.5,0) {$U$};
+      \node[ThemeGreen, right] at (1.9,-1.5,1.2) {$v + U$};
+      \draw[->, very thick, ThemeAccent] (0,0,0) -- (0.9,0.2,1.2) node[midway, left=1pt] {$v$};
+      \fill (0,0,0) circle (1.4pt);
     \end{tikzpicture}
-    \caption{Plane case ($1D$-quotient)}
+    \caption{$U$ is a plane}
     \label{fig:quotient_plane}
-  \end{subfigure}%
-  \hspace{1cm}%
-  \begin{subfigure}[b]{0.31\textwidth}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.46\textwidth}
     \centering
-    \begin{tikzpicture}[scale=0.7, x={(0.8cm,0.4cm)}, y={(-0.8cm,0.4cm)}, z={(0cm,0.7cm)}]
-      % Line Case (Shorter Z)
-      \draw[->, gray!50] (0,0,0) -- (2.5,0,0) node[right, scale=0.7] {$x$};
-      \draw[->, gray!50] (0,0,0) -- (0,2.5,0) node[left, scale=0.7] {$y$};
-      \draw[->, gray!50] (0,0,0) -- (0,0,3.5) node[above, scale=0.7] {$z$};
-      \draw[thick, blue] (0,0,-1) -- (0,0,3) node[above, scale=0.8] {$U$};
-      \draw[thick, red] (2,1,-1) -- (2,1,3) node[above, scale=0.8] {$v + U$};
-      % Vector v in foreground
-      \draw[->, very thick, black] (0,0,0) -- (2,1,0) node[midway, below, scale=0.8] {$v$};
-      \filldraw (0,0,0) circle (1.2pt);
+    \begin{tikzpicture}[scale=0.95, font=\small, >={Stealth[length=2.2mm]}, x={(0.85cm,0.22cm)}, y={(-0.62cm,0.36cm)}, z={(0cm,0.95cm)}]
+      \foreach \a/\b in {-1.6/1.4, 0/1.4, 1.6/1.4, -1.6/0, -1.6/-1.4, 0/-1.4, 1.6/-1.4} {
+        \draw[gray!60] (\a,\b,-1.2) -- (\a,\b,1.7);
+      }
+      \draw[ThemeSecondary, very thick] (0,0,-1.2) -- (0,0,1.7) node[above] {$U$};
+      \draw[ThemeGreen, very thick] (1.6,0,-1.2) -- (1.6,0,1.7) node[above] {$v + U$};
+      \draw[->, very thick, ThemeAccent] (0,0,0) -- (1.6,0,0.35) node[midway, above=1pt] {$v$};
+      \fill (0,0,0) circle (1.4pt);
     \end{tikzpicture}
-    \caption{Line case ($2D$-quotient)}
+    \caption{$U$ is a line}
     \label{fig:quotient_line}
   \end{subfigure}
-  \caption{Geometric interpretation of the quotient space $\mathbb{R}^3/U$.}
+  \caption{Elements of the quotient space $\mathbb{R}^3/U$. If $U$ is a plane, the elements are the planes that are parallel to $U$. If $U$ is a line, they are the lines that are parallel to $U$.}
   \label{fig:quotient_r3}
 \end{figure}
 
-\subsection{The Vector Space Structure of \texorpdfstring{$V/U$}{V/U}}
+\subsection{Calculating with Cosets}
 
-We want to turn $V/U$ into a vector space over $K$. We define addition as $[v_1] + [v_2] := [v_1 + v_2]$ for all $[v_1], [v_2] \in V/U$. Alternatively, this can be written as $(v_1 + U) + (v_2 + U) := (v_1 + v_2) + U$. For scalar multiplication, let $\alpha \in K$ and $[v] \in V/U$. We define $\alpha \cdot [v] := [\alpha v]$. The zero element is defined as $0_{V/U} := [0_V] = U$.
+We want to add two cosets and multiply a coset by a scalar. The natural idea is to calculate with representatives:
+\[
+[v_1] + [v_2] := [v_1 + v_2] \qquad \text{and} \qquad \alpha \cdot [v] := [\alpha v].
+\]
+But a coset has many representatives. We have to make sure that the result does not depend on the ones we choose. If this is the case, we say that the operations are \emph{well-defined}.
 
 % prop:18.c.2
-\begin{proposition}[Well-definedness of Operations in $V/U$]
-  \label{prop:quotient_operations}
-  The operations defined above are well-defined. Moreover, they give $V/U$ the structure of a vector space over $K$.
+\begin{proposition}[The Operations on $V/U$]
+\label{prop:quotient_operations}
+The two operations above are well-defined, and with them, $V/U$ is a vector space over $K$. Its zero vector is $[0] = U$.
 \end{proposition}
 
 \begin{proof}
-  To establish well-definedness, we must show that the operations do not depend on the choice of representatives.
-  For scalar multiplication, suppose $[v] = [v']$, and let $\alpha \in K$. We need to show that $[\alpha v] = [\alpha v']$. Indeed, since $[v] = [v']$, we have $v - v' \in U$. Because $U$ is a subspace, $\alpha(v - v') = \alpha v - \alpha v' \in U$. Consequently, $[\alpha v] = [\alpha v']$.
+\textbf{The operations are well-defined.} Suppose that $[v_1] = [v_1']$ and $[v_2] = [v_2']$. Then $v_1 - v_1' \in U$ and $v_2 - v_2' \in U$. Since $U$ is a linear subspace, we have
+\[
+(v_1 + v_2) - (v_1' + v_2') = (v_1 - v_1') + (v_2 - v_2') \in U \qquad \text{and} \qquad \alpha v_1 - \alpha v_1' = \alpha (v_1 - v_1') \in U.
+\]
+Hence, $[v_1 + v_2] = [v_1' + v_2']$ and $[\alpha v_1] = [\alpha v_1']$.
 
-  Similarly, for addition, suppose $[v_1] = [v_1']$ and $[v_2] = [v_2']$. We need to show that $[v_1 + v_2] = [v_1' + v_2']$. By assumption, $v_1 - v_1' \in U$ and $v_2 - v_2' \in U$. Adding these yields:
-  \[ (v_1 + v_2) - (v_1' + v_2') = (v_1 - v_1') + (v_2 - v_2') \in U. \]
-  Therefore, $v_1 + v_2 \sim v_1' + v_2'$, which implies $[v_1 + v_2] = [v_1' + v_2']$. This proves that the operations are well-defined.
-
-  It remains to show that they satisfy the axioms of a vector space. These follow directly from the corresponding axioms in $V$; the notes leave that verification to the reader, and it is carried out among the solutions at the end of this section.
+\textbf{The axioms hold.} We calculate with representatives, and these are elements of the vector space $V$. Therefore, every axiom for $V/U$ follows from the same axiom for $V$. For example, \textbf{(V4)} holds, because
+\[
+[v_1] + [v_2] = [v_1 + v_2] = [v_2 + v_1] = [v_2] + [v_1].
+\]
+The coset $[0]$ is the zero vector, because $[v] + [0] = [v + 0] = [v]$, and the inverse element of $[v]$ is $[-v]$.
 \end{proof}
 
-% Extractor: Opus 5
-\begin{exercise}[The Axioms for $V/U$]
-  \label{exc:quotient_axioms}
-  Complete the proof of \cref{prop:quotient_operations} by checking that the operations on $V/U$ satisfy the axioms of a vector space.
-\exsol{sol:quotient_axioms}
-\end{exercise}
-
-% Extractor: Gemini 3.1 Pro
-
-We now define a map $\pi \colon V \to V/U$ by $\pi(v) := [v] \in V/U$ for all $v \in V$.
+In the picture, we add two parallel lines in the following way. We choose a point on each of them, add the two points, and draw the parallel line through the result. The proposition says that we always obtain the same line.
 
 % prop:18.c.3
-\begin{proposition}[The Quotient Map]
-  \label{prop:quotient_map}
-  The map $\pi \colon V \to V/U$ is a linear map. Moreover, it is surjective (i.e., $\Img(\pi) = V/U$), and $\ker(\pi) = U$.
+\begin{proposition}[Quotient Map]
+\label{prop:quotient_map}
+The map $\pi \colon V \to V/U$ with $\pi(v) := [v]$ is linear and surjective, and its kernel is $\ker(\pi) = U$. It is called the \newterm{quotient map}.
 \end{proposition}
 
 \begin{proof}
-  Linearity: For $v_1, v_2 \in V$, $\pi(v_1 + v_2) = [v_1 + v_2] = [v_1] + [v_2] = \pi(v_1) + \pi(v_2)$. For $\alpha \in K$ and $v \in V$, $\pi(\alpha v) = [\alpha v] = \alpha [v] = \alpha \pi(v)$.
-
-  Surjectivity: Let $x \in V/U$. By definition, $x$ is an equivalence class $[v]$ of some element $v \in V$. Thus, $x = \pi(v)$.
-
-  Kernel: We claim that $\ker(\pi) = U$. First, let $v \in \ker(\pi)$, meaning $\pi(v) = 0$. Then, $[v] = [0]$, which implies $v = v - 0 \in U$. Hence, $\ker(\pi) \subseteq U$. Conversely, let $u \in U$. Then, $u \sim 0$ because $u - 0 \in U$. Therefore, $\pi(u) = [u] = [0] = 0$, so $u \in \ker(\pi)$. This shows that $U \subseteq \ker(\pi)$, completing the proof.
+The operations on $V/U$ are defined in such a way that $\pi$ is linear:
+\[
+\pi(v_1 + v_2) = [v_1 + v_2] = [v_1] + [v_2] = \pi(v_1) + \pi(v_2) \qquad \text{and} \qquad \pi(\alpha v) = [\alpha v] = \alpha \cdot [v] = \alpha \cdot \pi(v).
+\]
+The map is surjective, because every element of $V/U$ has the form $[v]$. A vector $v$ lies in the kernel if and only if $[v] = [0]$, that is, if and only if $v = v - 0 \in U$.
 \end{proof}
 
-\begin{proposition}[Dimension of the Quotient Space]
+We know that the kernel of a linear map is a linear subspace (\cref{prop:kernel_image}). Now we see that every linear subspace is the kernel of a linear map.
+
 % prop:18.c.4
-  \label{prop:dim_quotient}
-  Suppose that $V$ is a finite-di\-men\-sional vector space. Then, $V/U$ is also finite-di\-men\-sional, and $\dim V/U = \dim V - \dim U$.
+\begin{proposition}[The Dimension of the Quotient Space]
+\label{prop:dim_quotient}
+Let $V$ be a finite-di\-men\-sional vector space. Then $V/U$ is finite-di\-men\-sional, and
+\[
+\dim(V/U) = \dim V - \dim U.
+\]
 \end{proposition}
 
 \begin{proof}
-  We have seen that $\pi \colon V \to V/U$ is a surjective linear map, this being \cref{prop:quotient_map}. This guarantees that $V/U$ is finite-di\-men\-sional. (Generally, if $T \colon W' \to W''$ is a surjective linear map and $W'$ is finite-di\-men\-sional, then $W''$ is also finite-di\-men\-sional, because the images of a basis of $W'$ span $W''$).
-
-  We now apply the Rank-Nullity Theorem, \cref{thm:rank_nullity}, to $\pi$:
-  \[ \dim V = \dim \ker(\pi) + \dim \Img(\pi). \]
-  Since $\ker(\pi) = U$ and $\Img(\pi) = V/U$, again by \cref{prop:quotient_map}, we obtain $\dim V/U = \dim V - \dim U$.
+The quotient map $\pi \colon V \to V/U$ is surjective. By \cref{lem:image_spanned_by_basis}, the images of a basis of $V$ generate $V/U$, so $V/U$ is finite-di\-men\-sional. The rank-nullity theorem (\cref{thm:rank_nullity}) gives
+\[
+\dim V = \dim \ker(\pi) + \dim \Img(\pi) = \dim U + \dim(V/U). \qedhere
+\]
 \end{proof}
 
-\subsection{The Isomorphism Theorem and Universal Property}
+\begin{example}[Dimensions of Quotient Spaces]
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item If $U \subseteq \mathbb{R}^3$ is a plane, then $\dim(\mathbb{R}^3/U) = 1$. There is only one direction in which we can move the plane to obtain other cosets. If $U$ is a line, then $\dim(\mathbb{R}^3/U) = 2$, because we can move the line in two independent directions.
+
+    \item The space $V/U$ can be finite-di\-men\-sional even if $V$ and $U$ are infinite-di\-men\-sional. Let $V := K[x]$ and $U := \{p \in K[x] \mid p(0) = 0\}$. For every polynomial $p$, the difference $p - p(0)$ lies in $U$, so $[p] = [p(0)] = p(0) \cdot [1]$. Hence, $V/U$ is generated by the single element $[1]$, and this is not the zero vector, because the polynomial $1$ does not lie in $U$. Therefore, $\dim(V/U) = 1$.
+\end{enumerate}
+\end{example}
+
+\subsection{The First Isomorphism Theorem}
+
+Let $T \colon V \to W$ be a linear map. If two vectors differ by an element of $\ker(T)$, then $T$ sends them to the same vector. Hence, $T$ has the same value on all elements of a coset with respect to $\ker(T)$. If we pass to the quotient space $V/\ker(T)$, then $T$ becomes injective.
 
 % thm:18.c.5
-\begin{theorem}[The First Isomorphism Theorem]
-  \label{thm:first_isomorphism}
+\begin{theorem}[First Isomorphism Theorem]
+\label{thm:first_isomorphism}
 \defterm{first isomorphism theorem}
-  Let $V$ and $W$ be vector spaces over $K$, and let $T \colon V \to W$ be a linear map. We define a new map $\overline{T} \colon V/\ker(T) \to \Img(T)$ as follows: For $x \in V/\ker(T)$, choose a representative $v \in V$ such that $x = [v]$. Define $\overline{T}(x) := T(v)$. Then:
-  \begin{enumerate}
-    \item $\overline{T}$ is well-defined and is a linear map.
-    \item $\overline{T} \colon V/\ker(T) \to \Img(T)$ is an isomorphism.
-    \item {The following diagram commutes: $T = i \circ \overline{T} \circ \pi$, where $i \colon \Img(T) \to W$ is the inclusion map.
-      \begin{center}
-        \begin{tikzpicture}[node distance=3cm, auto, thick]
-          \node (V) {$V$};
-          \node (W) [right of=V, node distance=4cm] {$W$};
-          \node (Vmod) [below of=V] {$V/\ker(T)$};
-          \node (Im) [below of=W] {$\Img(T)$};
-
-          \draw[->] (V) to node {$T$} (W);
-          \draw[->] (V) to node[swap] {$\pi$} (Vmod);
-          \draw[->] (Vmod) to node {$\overline{T} \ (\cong)$} (Im);
-          \draw[->] (Im) to node[swap] {$i$} (W);
-        \end{tikzpicture}
-      \end{center}
-    }
-
-  \end{enumerate}
-\end{theorem}
-
-\begin{proof}
-  \begin{enumerate}
-    \item To show that $\overline{T}$ is well-defined, suppose $x = [v] = [v']$. We must show that $T(v) = T(v')$. Indeed, $[v] = [v']$ implies that $v - v' \in \ker(T)$, meaning $T(v - v') = 0$. By linearity, $T(v) = T(v')$.
-
-    The linearity of $\overline{T}$ is straightforward: $\overline{T}(\alpha[v]) = \overline{T}([\alpha v]) = T(\alpha v) = \alpha T(v) = \alpha \overline{T}([v])$. Also, $\overline{T}([v_1] + [v_2]) = \overline{T}([v_1 + v_2]) = T(v_1 + v_2) = T(v_1) + T(v_2) = \overline{T}([v_1]) + \overline{T}([v_2])$.
-
-    \item To show that $\overline{T}$ is injective, let $x \in \ker(\overline{T})$, and write $x = [v]$ for some $v \in V$. Then, $\overline{T}(x) = T(v) = 0$, meaning $v \in \ker(T)$. This implies that $x = [v] = 0_{V/\ker(T)}$.
-
-    To show that $\overline{T}$ is surjective, let $w \in \Img(T)$. Then, there exists $v \in V$ such that $T(v) = w$. Consequently, $\overline{T}([v]) = T(v) = w$, proving surjectivity.
-
-    \item The commutativity of the diagram follows immediately from the definitions; the notes leave this to the reader, and it is checked among the solutions at the end of this section.
-  \end{enumerate}
-\end{proof}
-
-% Extractor: Opus 5
-\begin{exercise}[Commutativity of the Diagram in \cref{thm:first_isomorphism}]
-  \label{exc:first_iso_diagram}
-  Check that $T = i \circ \overline{T} \circ \pi$, where $i \colon \Img(T) \to W$ is the inclusion.
-\exsol{sol:first_iso_diagram}
-\end{exercise}
-
-% Extractor: Gemini 3.1 Pro
-
-\begin{theorem}[Universal Property of Quotient Spaces]
-% thm:18.c.6
-  \label{thm:universal_property_quotient}
-  Let $V$ be a vector space over $K$, and let $U \subseteq V$ be a subspace. The quotient space $V/U$ has the following universal property: For every vector space $W$ and every linear map $T \colon V \to W$ for which $T(U) = 0$ (i.e., for which $\ker(T) \supseteq U$), there exists a unique linear map $T' \colon V/U \to W$ such that $T = T' \circ \pi$, that is, such that the following triangle commutes:
-  \begin{center}
-  \begin{tikzcd}[row sep=large, column sep=large]
-  V \arrow[r, "T"] \arrow[d, "\pi"'] & W \\
-  V/U \arrow[ur, "T'"'] &
-  \end{tikzcd}
-  \end{center}
-  Moreover, $\ker(T') = \ker(T)/U$.
-\end{theorem}
-
-\begin{remark}
-  In algebraic jargon, every linear map $T \colon V \to W$ that maps $U$ to $0$ factors through $V/U$ via $T = T' \circ \pi$, and moreover, in a unique way. We say that $T$ induces the map $T'$, or that $T$ descends to a map $T' \colon V/U \to W$.
-\end{remark}
-
-\begin{proof}
-  We define $T' \colon V/U \to W$ as follows: let $x \in V/U$. Choose $v \in V$ such that $x = [v]$. Define $T'(x) := T(v)$.
-
-  \begin{exercise}[Well-definedness and Linearity of the Induced Map]
-    \label{exc:induced_map_well_defined}
-    \begin{enumerate}[label=\textbf{(\alph*)}]
-      \item Show that $T'$ is well-defined (i.e., if $[v] = [v']$, then $T(v) = T(v')$).
-      \item Show that $T'$ is linear.
-    \end{enumerate}
-  \exsol{sol:induced_map_well_defined}
-\end{exercise}
-
-  The diagram commutes by construction, since for all $v \in V$, $T' \circ \pi(v) = T'([v]) = T(v)$.
-
-  For uniqueness, suppose $T = T'' \circ \pi$ is another factorization. We will show that $T'' = T'$. Let $x \in V/U$. Since $\pi$ is surjective, there exists $v \in V$ such that $x = \pi(v)$. We then have $T(v) = T'(\pi(v))$ and $T(v) = T''(\pi(v))$, which immediately yields $T'(x) = T''(x)$.
-\end{proof}
-
-\begin{exercise}[Kernel of the Induced Quotient Map]
-  \label{exc:kernel_induced_map}
-  Prove that $\ker(T') = \ker(T)/U$.
-\exsol{sol:kernel_induced_map}
-\end{exercise}
-
-\begin{exercise}[Properties of Induced Maps on Quotient Spaces \faHeart]
-\label{exc:properties_induced_quotient_maps}
-Let $V$ and $W$ be vector spaces over a field $K$, let $U \subseteq V$ be a linear subspace, and let $f \colon V \to W$ be a linear map such that $U \subseteq \ker(f)$. Consider the induced linear map
+Let $T \colon V \to W$ be a linear map. We define a map
 \[
-\bar{f} \colon V/U \longrightarrow W, \qquad v + U \longmapsto f(v),
+\overline{T} \colon V/\ker(T) \to \Img(T), \qquad \overline{T}([v]) := T(v).
 \]
-guaranteed by the universal property of quotient spaces. Show that:
-\begin{enumerate}
-    \item $\ker(\bar{f}) = \ker(f)/U$.
-    \item $\bar{f}$ is injective if and only if $U = \ker(f)$.
-    \item $\bar{f}$ is surjective if and only if $f$ is surjective.
-    \item If $f$ is surjective, then $\bar{f}$ induces a canonical isomorphism $V/\ker(f) \cong W$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item The map $\overline{T}$ is well-defined and linear.
+    \item The map $\overline{T}$ is an isomorphism.
+    \item Let $\pi \colon V \to V/\ker(T)$ be the quotient map, and let $i \colon \Img(T) \to W$ be the inclusion $w \mapsto w$. Then $T = i \circ \overline{T} \circ \pi$, that is, the following diagram is commutative.
+    \begin{center}
+    \begin{tikzcd}[row sep=large, column sep=huge]
+        V \arrow[r, "T"] \arrow[d, "\pi"'] & W \\
+        V/\ker(T) \arrow[r, "\overline{T}"'] & \Img(T) \arrow[u, "i"']
+    \end{tikzcd}
+    \end{center}
 \end{enumerate}
-\exhint[Hint (Y. St\"aubli)]{(a) Note that $[v] \in \ker(\bar{f}) \iff f(v) = 0 \iff v \in \ker(f)$. (b) Use (a) and the fact that for a subspace $X \subseteq Y$, $Y/X = \{0\} \iff Y = X$. (c), (d) Combine (b) and the definition of $\Img(\bar{f})$.}
-\exinfo{Problem Sheet 15, Problem 2.}
+\end{theorem}
+
+\begin{proof}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Suppose that $[v] = [v']$. Then $v - v' \in \ker(T)$, so $T(v) - T(v') = T(v - v') = 0$. Hence, $T(v) = T(v')$, and $\overline{T}$ is well-defined. It is linear, because
+    \begin{align*}
+    \overline{T}\bigl(\alpha_1 [v_1] + \alpha_2 [v_2]\bigr) &= \overline{T}\bigl([\alpha_1 v_1 + \alpha_2 v_2]\bigr) = T(\alpha_1 v_1 + \alpha_2 v_2) \\
+    &= \alpha_1 T(v_1) + \alpha_2 T(v_2) = \alpha_1 \overline{T}([v_1]) + \alpha_2 \overline{T}([v_2]).
+    \end{align*}
+
+    \item If $\overline{T}([v]) = 0$, then $T(v) = 0$, so $v \in \ker(T)$ and $[v] = [0]$. Hence, $\overline{T}$ is injective. It is surjective, because every element of $\Img(T)$ has the form $T(v) = \overline{T}([v])$.
+
+    \item For every $v \in V$, we have $i(\overline{T}(\pi(v))) = \overline{T}([v]) = T(v)$. \qedhere
+\end{enumerate}
+\end{proof}
+
+For a finite-di\-men\-sional space $V$, we already know from the rank-nullity theorem that $V/\ker(T)$ and $\Img(T)$ have the same dimension. The theorem gives us an isomorphism between them, and we do not have to choose a basis.
+
+\begin{example}[Two Quotient Spaces]
+\label{ex:first_isomorphism_theorem}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item The map $T \colon \mathbb{R}^3 \to \mathbb{R}^2$ with $T(x, y, z) := (x, y)$ is linear and surjective, and its kernel is the line $\Sp(e_3)$. Hence,
+    \[
+    \mathbb{R}^3/\Sp(e_3) \cong \mathbb{R}^2.
+    \]
+    The elements on the left-hand side are the vertical lines. The isomorphism sends every vertical line to the point $(x, y)$ in which it meets the horizontal plane.
+
+    \item Let $A \in \M_{m \times n}(K)$. For the map $T_A \colon K^n \to K^m$, the theorem says that
+    \[
+    K^n/\Sol(A, 0) \cong \ColS(A).
+    \]
+    By \cref{cor:non_homogeneous_solutions}, the elements on the left-hand side are the non-empty sets $\Sol(A, b)$. The isomorphism sends $\Sol(A, b)$ to $b$. In other words, there is exactly one coset for every right-hand side $b$ for which the system $Ax = b$ has a solution.
+\end{enumerate}
+\end{example}
+
+\subsection{The Universal Property}
+
+How can we define a linear map $V/U \to W$? We would like to start with a linear map $T \colon V \to W$ and send $[v]$ to $T(v)$. This only works if $T$ has the same value at all representatives of a coset. In particular, $T$ has to be zero on $U = [0]$. The next theorem says that this condition is sufficient.
+
+% thm:18.c.6
+\begin{theorem}[Universal Property of the Quotient Space]
+\label{thm:universal_property_quotient}
+\defterm{universal property of the quotient space}
+Let $U \subseteq V$ be a linear subspace, and let $T \colon V \to W$ be a linear map with $U \subseteq \ker(T)$. Then there is exactly one linear map $T' \colon V/U \to W$ with $T = T' \circ \pi$, that is, such that the following diagram is commutative.
+\begin{center}
+\begin{tikzcd}[row sep=large, column sep=huge]
+    V \arrow[r, "T"] \arrow[d, "\pi"'] & W \\
+    V/U \arrow[ur, "T'"'] &
+\end{tikzcd}
+\end{center}
+Moreover, $\ker(T') = \ker(T)/U$.
+\end{theorem}
+
+\begin{proof}
+\textbf{There is at most one such map.} If $T = T' \circ \pi$, then $T'([v]) = T'(\pi(v)) = T(v)$ for all $v \in V$. Hence, $T$ determines all values of $T'$.
+
+\textbf{There is such a map.} We define $T'([v]) := T(v)$. This is well-defined: if $[v] = [v']$, then $v - v' \in U \subseteq \ker(T)$, so $T(v) = T(v')$. The map $T'$ is linear for the same reason as the map $\overline{T}$ in the proof of \cref{thm:first_isomorphism}. By definition, we have $T' \circ \pi = T$.
+
+\textbf{The kernel.} We have $T'([v]) = 0$ if and only if $v \in \ker(T)$. Hence, $\ker(T')$ consists of the cosets $[v]$ with $v \in \ker(T)$. This is the quotient space of $\ker(T)$ by its linear subspace $U$.
+\end{proof}
+
+We say that $T$ \emph{factors through} the quotient space $V/U$, and that $T$ \emph{induces} the map $T'$. For $U = \ker(T)$, the induced map $T'$ has the same values as the map $\overline{T}$ of the first isomorphism theorem.
+
+\begin{exercise}[Properties of the Induced Map]
+\label{exc:properties_induced_quotient_maps}
+Let $T \colon V \to W$ be a linear map with $U \subseteq \ker(T)$, and let $T' \colon V/U \to W$ be the induced map. Show the following statements.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item The map $T'$ is injective if and only if $U = \ker(T)$.
+    \item The map $T'$ is surjective if and only if $T$ is surjective.
+    \item If $T$ is surjective, then there is a canonical isomorphism $V/\ker(T) \cong W$.
+\end{enumerate}
+\exinfo{Problem Sheet 15, Problem 2. Its first part is contained in \cref{thm:universal_property_quotient}.}
 \exsol{sol:properties_induced_quotient_maps}
 \end{exercise}
 
-\subsection{Quotients, Complements, and Dual Spaces}
+\subsection{Quotient Spaces and Complements}
 
-Let $V$ be a vector space over $K$, and let $U \subseteq V$ be a subspace. Let $W \subseteq V$ be a complement of $U$ in the sense of \cref{def:complement} (i.e., $W$ is a subspace such that $U \cap W = \{0\}$ and $U + W = V$).
+The elements of $V/U$ are sets of vectors. If we prefer to work with vectors, we can choose one representative in every coset. A complement of $U$ makes this choice for us, and the choice respects the operations. In \cref{fig:quotient_r2}, for example, the line $W$ meets every coset in exactly one point.
 
-\begin{proposition}[Canonical Isomorphism from a Complement]
 % prop:18.c.7
-  \label{prop:iso_complement}
-  Under the assumptions above, there is a canonical isomorphism $Q \colon W \to V/U$, defined by $Q(w) := [w] \in V/U$ for all $w \in W$.
+\begin{proposition}[Complements Are Isomorphic to the Quotient Space]
+\label{prop:iso_complement}
+Let $W \subseteq V$ be a complement of $U$. The map
+\[
+Q \colon W \to V/U, \qquad Q(w) := [w],
+\]
+is an isomorphism. Its inverse map sends the coset $[u + w]$ with $u \in U$ and $w \in W$ to the vector $w$.
 \end{proposition}
 
-\begin{remark}
-  The isomorphism $Q$ is canonical only once the complement $W$ is specified. In general, there are many choices of complements to $U$, and there is no preferred choice.
-\end{remark}
-
 \begin{proof}
-  Consider the inclusion map $i \colon W \to V$ and the projection map $\pi \colon V \to V/U$. Since $Q = \pi \circ i$, $Q$ is a linear map.
-
-  We claim that $\ker(Q) = \{0\}$. Indeed, if $w \in \ker(Q)$, then $[w] = 0$, implying that $w \in U$. However, since $w \in W$, we must have $w \in U \cap W = \{0\}$, and therefore $w = 0$. This shows that $\ker(Q) = \{0\}$.
-
-  We also claim that $Q$ is surjective. Let $x \in V/U$ and choose $v \in V$ such that $x = [v]$. Since $V = U + W$, there exist $u \in U$ and $w \in W$ such that $v = w + u$. It follows that $[v] = [w + u] = [w]$, so $Q(w) = x$. This proves that $Q$ is surjective, and consequently, an isomorphism.
+The map $Q$ is the restriction of the quotient map $\pi$ to $W$, so it is linear. If $Q(w) = [0]$, then $w \in U$, and therefore $w \in U \cap W = \{0\}$. Hence, $Q$ is injective. Now, let $[v] \in V/U$. Since $V = U + W$, we can write $v = u + w$ with $u \in U$ and $w \in W$. Then $v - w = u \in U$, so $[v] = [w] = Q(w)$. Hence, $Q$ is surjective, and its inverse map sends $[u + w]$ to $w$.
 \end{proof}
 
-\begin{exercise}[Inverse Isomorphism from a Complement]
-  \label{exc:inverse_from_complement}
-  Describe the inverse of $Q$, $Q^{-1} \colon V/U \xrightarrow{\cong} W$.
-\exsol{sol:inverse_from_complement}
-\end{exercise}
+If a complement $W$ is given, then the isomorphism $Q$ does not depend on any further choice. But a linear subspace usually has many complements, and none of them is better than the others (\cref{rem:complement_not_unique}). The quotient space $V/U$ is a substitute for a complement that exists without any choice.
 
-\begin{exercise}[Basis of a Quotient Space]
+Together with a basis of $U$, a basis of $V/U$ gives us a basis of $V$, and the other way around.
+
+\begin{aicorollary}[Bases of the Quotient Space, beyond the lecture]
+\label{aicor:basis_of_quotient}
+Let $V$ be a finite-di\-men\-sional vector space, let $u_1, \dots, u_k$ be a basis of $U$, and let $v_1, \dots, v_r \in V$. The following statements are equivalent.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item The vectors $u_1, \dots, u_k, v_1, \dots, v_r$ form a basis of $V$.
+    \item The cosets $[v_1], \dots, [v_r]$ form a basis of $V/U$.
+\end{enumerate}
+\end{aicorollary}
+
+\begin{proof}
+\textbf{(a) implies (b).} The span $W := \Sp(v_1, \dots, v_r)$ is a complement of $U$, as we have seen in the proof of \cref{prop:existence_complement}. The isomorphism $Q \colon W \to V/U$ sends the basis $v_1, \dots, v_r$ of $W$ to $[v_1], \dots, [v_r]$. By \cref{thm:iso_preserves_bases}, this is a basis of $V/U$.
+
+\textbf{(b) implies (a).} By \cref{prop:dim_quotient}, we have $\dim V = \dim U + \dim(V/U) = k + r$. Hence, it is enough to show that the $k + r$ vectors generate $V$ (\cref{thm:basis_equivalent_characterizations}). Let $v \in V$. We can write $[v] = \beta_1 [v_1] + \dots + \beta_r [v_r]$ with $\beta_1, \dots, \beta_r \in K$. This means that the vector $v - \beta_1 v_1 - \dots - \beta_r v_r$ lies in $U$, so it is a linear combination of $u_1, \dots, u_k$. Hence, $v$ is a linear combination of all $k + r$ vectors.
+\end{proof}
+
+\begin{exercise}[A Basis of a Quotient Space]
 \label{exc:basis_of_quotient_space_r5}
-Consider the linear subspace
+Let $V := \mathbb{R}^5$, and let
 \[
-U := \Sp\left( \begin{pmatrix} 2 \\ 2 \\ 2 \\ 2 \\ 2 \end{pmatrix}, \begin{pmatrix} 1 \\ 2 \\ 2 \\ 2 \\ 2 \end{pmatrix}, \begin{pmatrix} 1 \\ 1 \\ 2 \\ 2 \\ 2 \end{pmatrix} \right) \subseteq V := \mathbb{R}^5.
+U := \Sp\bigl((2, 2, 2, 2, 2), \; (1, 2, 2, 2, 2), \; (1, 1, 2, 2, 2)\bigr) \subseteq V.
 \]
-Determine a subset of the standard basis $(e_1, e_2, e_3, e_4, e_5)$ of $\mathbb{R}^5$ whose image under the canonical quotient map $\pi \colon V \to V/U$ forms a basis of the quotient space $V/U$.
-\exhint[Hint (Y. St\"aubli)]{Recall that $V/U \cong U'$ for any complement $U'$ of $U$. Find which standard basis vectors can be selected to form a complement of $U$ in $\mathbb{R}^5$.}
+Find some of the standard vectors $e_1, \dots, e_5$ whose cosets form a basis of $V/U$.
 \exinfo{Problem Sheet 15, Problem 1.}
 \exsol{sol:basis_of_quotient_space_r5}
 \end{exercise}
 
-\subsection{Quotients, Complements, and Annihilators}
+\subsection{Annihilators}
 
-\begin{proposition}[Annihilators and Dual Quotients]
+At the end of this chapter, we connect quotient spaces with dual spaces. Which functionals on $V$ are zero on the whole subspace $U$? By the universal property, these are the functionals that come from the quotient space $V/U$.
+
 % prop:18.c.8
-  \label{prop:annihilator_dual_quotient}
-  Let $U \subseteq V$ be a subspace, and define the \newterm{annihilator} $U^\perp := \{\ell \in V^* \mid \ell|_U = 0\}$. Then:
-  \begin{enumerate}
-    \item $U^\perp \subseteq V^*$ is a linear subspace.
-    \item There is a canonical isomorphism $(V/U)^* \cong U^\perp$.
-    \item If $V$ is finite-di\-men\-sional, then $U^* \cong V^*/U^\perp$.
-  \end{enumerate}
+\begin{proposition}[Annihilators and Quotient Spaces]
+\label{prop:annihilator_dual_quotient}
+Let $U \subseteq V$ be a linear subspace. The set
+\[
+U^\perp := \{\ell \in V^* \mid \ell(u) = 0 \text{ for all } u \in U\}
+\]
+is called the \newterm{annihilator} of $U$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item The annihilator $U^\perp$ is a linear subspace of $V^*$.
+    \item The map $L \colon (V/U)^* \to U^\perp$ with $L(S) := S \circ \pi$ is an isomorphism.
+    \item Suppose that $V$ is finite-di\-men\-sional. Then the map $V^*/U^\perp \to U^*$, $[\ell] \mapsto \ell|_U$, is an isomorphism. In particular, $\dim U^\perp = \dim V - \dim U$.
+\end{enumerate}
 \end{proposition}
 
 \begin{proof}
-  \begin{enumerate}
-    \item Clearly, the zero functional vanishes on $U$. For $\ell_1, \ell_2 \in U^\perp$ and $\alpha, \beta \in K$, we have $(\alpha \ell_1 + \beta \ell_2)(u) = \alpha \ell_1(u) + \beta \ell_2(u) = 0$ for all $u \in U$, establishing that $U^\perp$ is a subspace.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item The zero functional lies in $U^\perp$. If $\ell_1, \ell_2 \in U^\perp$ and $\alpha_1, \alpha_2 \in K$, then $\alpha_1 \ell_1(u) + \alpha_2 \ell_2(u) = 0$ for all $u \in U$, so $\alpha_1 \ell_1 + \alpha_2 \ell_2 \in U^\perp$.
 
-    \item We define a map $L \colon (V/U)^* \to U^\perp$ as follows: Let $S \in (V/U)^*$, i.e., $S \colon V/U \to K$. Define $L(S) \in V^*$ to be $L(S) := S \circ \pi$.
+    \item For $S \in (V/U)^*$ and $u \in U$, we have $S(\pi(u)) = S([0]) = 0$. Hence, $S \circ \pi$ lies in $U^\perp$. The map $L$ is linear, because it has the same values as the dual map $\pi^*$ (\cref{lem:dual_map}). Now, let $\ell \in U^\perp$. This means that $\ell \colon V \to K$ is a linear map with $U \subseteq \ker(\ell)$. By \cref{thm:universal_property_quotient}, there is exactly one linear map $S \colon V/U \to K$ with $\ell = S \circ \pi = L(S)$. Therefore, $L$ is bijective.
 
-    \begin{exercise}[The Map $L$ Lands in $U^\perp$ and is Linear]
-      \label{exc:annihilator_L}
-      \begin{enumerate}[label=\textbf{(\alph*)}]
-        \item Show that for all $S \in (V/U)^*$, $S \circ \pi \in U^\perp$.
-        \item Show that $L$ is a linear map.
-      \end{enumerate}
-    \exsol{sol:annihilator_L}
-\end{exercise}
-    
-    We claim that $L$ is an isomorphism. To see this, we define a map $P \colon U^\perp \to (V/U)^*$ as follows. Let $T \in U^\perp$, i.e., $T \colon V \to K$ such that $T|_U = 0$. By the Universal Property of Quotients, \cref{thm:universal_property_quotient} applied with $W = K$, there exists a unique $T' \colon V/U \to K$ such that $T = T' \circ \pi$. Define $P(T) := T'$.
+    \item We consider the restriction $R \colon V^* \to U^*$, $R(\ell) := \ell|_U$. This is the dual map of the inclusion $U \to V$, so it is linear. Its kernel is $U^\perp$.
 
-    We claim that $L \circ P = \id_{U^\perp}$ and $P \circ L = \id_{(V/U)^*}$. Indeed, for all $S \colon V/U \to K$, we have $P \circ L(S) = P(S \circ \pi) = S$, because of the uniqueness statement in \cref{thm:universal_property_quotient}. Also, for all $T \in U^\perp$, $L \circ P(T) = L(T') = T' \circ \pi = T$. This proves that $L$ is bijective, and since we know $L$ is linear, it is an isomorphism. It follows that $P$ is also a linear isomorphism, being the inverse map of the bijective linear map $L$ (\cref{lem:bijective_is_iso}).
+    The map $R$ is surjective. To see this, let $\psi \in U^*$. We choose a basis $u_1, \dots, u_k$ of $U$ and extend it to a basis of $V$. By \cref{thm:existence_uniqueness_linear_map}, there is an $\ell \in V^*$ with $\ell(u_i) = \psi(u_i)$ for all $i$ that is zero at the other vectors of this basis. The functionals $\ell|_U$ and $\psi$ have the same values on a basis of $U$, so $R(\ell) = \ell|_U = \psi$.
 
-    \item Assume $V$ is finite-di\-men\-sional. Consider the restriction map $R \colon V^* \to U^*$ defined by $R(\varphi) := \varphi|_U$ for all $\varphi \in V^*$. 
-
-    \begin{exercise}[Linearity of the Restriction Map]
-      \label{exc:restriction_linear}
-      Show that $R$ is a linear map.
-    \exsol{sol:restriction_linear}
-\end{exercise}
-
-    We claim that $R$ is surjective. Indeed, let $\psi \in U^*$. We need to show that there exists $\varphi \in V^*$ such that $\varphi|_U = \psi$. The finite-dimensionality of $V$ is important here. Pick a basis $u_1, \dots, u_k$ for $U$, and extend it to a basis $u_1, \dots, u_k, v_{k+1}, \dots, v_n$ of $V$, which is possible by the Steinitz Exchange Lemma in the form of \cref{lem:strong_steinitz}. Define a linear map $\varphi \colon V \to K$ by $\varphi(u_i) := \psi(u_i)$ for all $1 \leq i \leq k$, and $\varphi(v_j) := 0$ for all $k < j \leq n$; prescribing the values on a basis in this way does define one and only one linear map, by \cref{thm:existence_uniqueness_linear_map}. Clearly, $\varphi|_U = \psi$ because $\varphi$ and $\psi$ coincide on the elements of a basis of $U$, and two linear maps on $U$ agreeing on a basis of $U$ are equal (the uniqueness half of the same theorem). This proves $\Img(R) = U^*$.
-
-    We claim that $\ker(R) = U^\perp$. Indeed, this follows directly from definitions: $\ker(R) = \{\varphi \in V^* \mid \varphi|_U = 0\} = U^\perp$.
-    By the First Isomorphism Theorem, \cref{thm:first_isomorphism} applied to $R$, we get an induced isomorphism $\overline{R} \colon V^*/\ker(R) \to \Img(R)$, which is to say $\overline{R} \colon V^*/U^\perp \xrightarrow{\cong} U^*$.
-  \end{enumerate}
+    By \cref{thm:first_isomorphism}, $R$ induces the isomorphism $V^*/U^\perp \to U^*$ of the statement. For the dimensions, this means that $\dim V^* - \dim U^\perp = \dim U^*$. With \cref{cor:dim_dual}, we obtain $\dim U^\perp = \dim V - \dim U$. \qedhere
+\end{enumerate}
 \end{proof}
 
-\begin{exercise}[Relationship between Annihilator of Image and Kernel of Dual Map]
-  \label{exc:annihilator_image_kernel_dual}
-  Let $T \colon V \to W$ be a linear map between vector spaces. Prove that the annihilator of the image of $T$ is equal to the kernel of its dual map:
-  \[ (\Img T)^\perp = \ker(T^*). \]
+\begin{example}[Annihilators and Equations]
+Let $U \subseteq K^n$ be a linear subspace. As in \cref{ex:rows_are_functionals}, we regard the functionals on $K^n$ as rows. A row $(a_1, \dots, a_n)$ lies in $U^\perp$ if and only if
+\[
+a_1 x_1 + \dots + a_n x_n = 0 \qquad \text{for all } (x_1, \dots, x_n) \in U.
+\]
+Hence, the annihilator consists of all homogeneous linear equations that hold on $U$. For $U := \Sp((1, 1, 1)) \subseteq \mathbb{R}^3$, for example, we obtain $U^\perp = \{(a_1, a_2, a_3) \mid a_1 + a_2 + a_3 = 0\}$. This space has dimension $3 - 1 = 2$. A basis is given by the rows $(1, -1, 0)$ and $(0, 1, -1)$, and the two equations $x_1 = x_2$ and $x_2 = x_3$ describe the line $U$.
+\end{example}
+
+\begin{exercise}[The Annihilator of the Image]
+\label{exc:annihilator_image_kernel_dual}
+Let $T \colon V \to W$ be a linear map.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Show that $(\Img T)^\perp = \ker(T^*)$.
+    \item Suppose that $W$ is finite-di\-men\-sional. Conclude that $T$ is surjective if and only if $T^*$ is injective.
+\end{enumerate}
 \exsol{sol:annihilator_image_kernel_dual}
 \end{exercise}
 
-% Creator: Opus 5
-\subsection{Solutions to the Exercises}
-\label{sec:solutions_quotients}
+\begin{lookback}
+We have built new vector spaces in three ways. The dimension of $\Hom(V, W)$ is the product of the two dimensions, the dimension of $V \oplus W$ is their sum, and the dimension of $V/U$ is a difference.
 
-\begin{exercisesolution}[Proof of \cref{exc:quotient_axioms}]
-\label{sol:quotient_axioms}
-Every axiom is inherited from $V$ by passing to classes. For instance, associativity: for $v_1, v_2, v_3 \in V$,
-\[
-\big([v_1] + [v_2]\big) + [v_3] = [v_1 + v_2] + [v_3] = [(v_1 + v_2) + v_3] = [v_1 + (v_2 + v_3)] = [v_1] + \big([v_2] + [v_3]\big),
-\]
-where the middle step is associativity in $V$. Commutativity is identical. The class $[0_V] = U$ is neutral, since $[v] + [0_V] = [v + 0_V] = [v]$, and $[-v]$ is an additive inverse of $[v]$, since $[v] + [-v] = [0_V]$. For scalars, $\alpha([v_1] + [v_2]) = [\alpha(v_1+v_2)] = [\alpha v_1 + \alpha v_2] = \alpha[v_1] + \alpha[v_2]$, and similarly $(\alpha + \beta)[v] = \alpha[v] + \beta[v]$, $(\alpha\beta)[v] = \alpha(\beta[v])$ and $1 \cdot [v] = [v]$. Each of these is the corresponding axiom in $V$ with brackets placed around it, which is legitimate precisely because the operations were shown to be well defined.
-\end{exercisesolution}
-
-\begin{exercisesolution}[Proof of \cref{exc:first_iso_diagram}]
-\label{sol:first_iso_diagram}
-Both $T$ and $i \circ \overline{T} \circ \pi$ are maps $V \to W$, so we evaluate at an arbitrary $v \in V$:
-\[
-\big(i \circ \overline{T} \circ \pi\big)(v) = i\big(\overline{T}([v])\big) = i\big(T(v)\big) = T(v),
-\]
-using the definition of $\pi$, then the definition of $\overline{T}$ on the class $[v]$ with representative $v$, and finally that $i$ is the inclusion of $\Img(T)$ into $W$.
-\end{exercisesolution}
-
-\begin{exercisesolution}[Proof of \cref{exc:induced_map_well_defined}]
-\label{sol:induced_map_well_defined}
-\begin{enumerate}[label=\textbf{(\alph*)}]
-    \item Suppose $[v] = [v']$. Then $v - v' \in U \subseteq \ker(T)$ by the hypothesis $T(U) = 0$, so $T(v - v') = 0$ and hence $T(v) = T(v')$. So, the value $T'([v]) := T(v)$ does not depend on the representative chosen.
-    \item For $\alpha \in K$ and $[v], [v'] \in V/U$,
-    \[
-    T'\big(\alpha [v] + [v']\big) = T'\big([\alpha v + v']\big) = T(\alpha v + v') = \alpha T(v) + T(v') = \alpha \, T'([v]) + T'([v']),
-    \]
-    using the definition of the operations on $V/U$, then the definition of $T'$, then the linearity of $T$. \qedhere
-\end{enumerate}
-\end{exercisesolution}
-
-\begin{exercisesolution}[Proof of \cref{exc:kernel_induced_map}]
-\label{sol:kernel_induced_map}
-First, note that $\ker(T) \supseteq U$, so the quotient $\ker(T)/U$ makes sense and is a subspace of $V/U$: its elements are the classes $[v]$ with $v \in \ker(T)$.
-
-Let $x \in V/U$ and write $x = [v]$. Then
-\[
-x \in \ker(T') \iff T'([v]) = 0 \iff T(v) = 0 \iff v \in \ker(T) \iff x \in \ker(T)/U,
-\]
-where the second step is the definition of $T'$. The middle equivalence is legitimate for either representative of $x$, since $T'$ is well defined. Hence, $\ker(T') = \ker(T)/U$.
-\end{exercisesolution}
-
-\begin{exercisesolution}[Proof of \cref{exc:inverse_from_complement}]
-\label{sol:inverse_from_complement}
-Let $x \in V/U$. Since $V = U + W$, any representative $v$ of $x$ can be written as $v = u + w$ with $u \in U$ and $w \in W$, and then $x = [v] = [w]$. The map
-\[
-Q^{-1} \colon V/U \to W, \qquad Q^{-1}(x) := w, \quad \text{where } x = [u + w] \text{ with } u \in U, \, w \in W,
-\]
-is the inverse of $Q$. It is well defined: if $u + w = u' + w'$ with $u,u' \in U$ and $w,w' \in W$, then $w - w' = u' - u \in U \cap W = \{0\}$, so $w = w'$. And indeed $Q^{-1}(Q(w)) = Q^{-1}([w]) = w$ for $w \in W$, while $Q(Q^{-1}([v])) = Q(w) = [w] = [v]$.
-
-Equivalently, and more compactly: $Q^{-1} = p_W \circ (\text{choice of representative})$, where $p_W$ is the projection of $V = U \oplus W$ onto $W$ furnished by \cref{prop:direct_sum_complement}; the content of the verification above is exactly that this projection is well defined on classes.
-\end{exercisesolution}
-
-\begin{exercisesolution}[Proof of \cref{exc:annihilator_L}]
-\label{sol:annihilator_L}
-\begin{enumerate}[label=\textbf{(\alph*)}]
-    \item Let $S \in (V/U)^*$ and $u \in U$. Then $\pi(u) = [u] = 0_{V/U}$, because $u \in U = \ker(\pi)$, and therefore
-    \[
-    (S \circ \pi)(u) = S(0_{V/U}) = 0.
-    \]
-    So $S \circ \pi$ vanishes on $U$, that is, $S \circ \pi \in U^\perp$.
-    \item For $S, S' \in (V/U)^*$ and $\alpha \in K$, and every $v \in V$,
-    \begin{align*}
-    L(\alpha S + S')(v) &= \big((\alpha S + S') \circ \pi\big)(v) = (\alpha S + S')\big(\pi(v)\big) \\
-    &= \alpha \, S(\pi(v)) + S'(\pi(v)) = \big(\alpha L(S) + L(S')\big)(v),
-    \end{align*}
-    so $L(\alpha S + S') = \alpha L(S) + L(S')$. \qedhere
-\end{enumerate}
-\end{exercisesolution}
-
-\begin{exercisesolution}[Proof of \cref{exc:restriction_linear}]
-\label{sol:restriction_linear}
-For $\varphi, \varphi' \in V^*$, $\alpha \in K$ and every $u \in U$,
-\[
-R(\alpha \varphi + \varphi')(u) = (\alpha \varphi + \varphi')|_U(u) = \alpha \varphi(u) + \varphi'(u) = \big(\alpha R(\varphi) + R(\varphi')\big)(u),
-\]
-since the operations on $V^*$ are defined pointwise. Two functionals on $U$ agreeing at every $u \in U$ are equal, so $R(\alpha \varphi + \varphi') = \alpha R(\varphi) + R(\varphi')$.
-\end{exercisesolution}
-
-\begin{exercisesolution}[Proof of \cref{exc:annihilator_image_kernel_dual}]
-\label{sol:annihilator_image_kernel_dual}
-Both sides are subsets of $W^*$. For $\ell \in W^*$, the notes' chain of equivalences reads
-\[
-\ell \in (\Img T)^\perp \iff \ell|_{\Img(T)} = 0 \iff \ell \circ T = 0 \iff T^*(\ell) = 0 \iff \ell \in \ker(T^*).
-\]
-The middle equivalence is the only one with content: $\ell \circ T$ is the zero map on $V$ exactly when $\ell(T(v)) = 0$ for every $v \in V$, and the values $T(v)$ are precisely the elements of $\Img(T)$, so this says exactly that $\ell$ vanishes on $\Img(T)$. The remaining steps are the definitions of $U^\perp$, of $T^*$, and of the kernel.
-\end{exercisesolution}
+The dual space $V^*$ deserves special attention. It has the same dimension as $V$, but there is no canonical isomorphism between the two spaces. Only the bidual space $V^{**}$ brings us back to $V$. Dual maps reverse the direction of all arrows, and their matrices are the transposed ones. Quotient spaces allow us to ignore a linear subspace. Every linear map $T$ induces an isomorphism from $V/\ker(T)$ to $\Img(T)$, so apart from its kernel, a linear map loses nothing. We will return to dual spaces in \cref{ch:dual_inner}, where an inner product provides the missing connection between $V$ and $V^*$, and to quotient spaces in \cref{ch:jordan}.
+\end{lookback}
 
 \input{content/18-vs-out-of-old-ones-solutions.tex}
-
-\begin{ainote}
-Three lectures stand behind this chapter: $\Hom$, duals and biduals in 18.a,
-direct sums in 18.b, quotients in 18.c. They share one move. Each takes vector
-spaces already in hand and manufactures a new one from them, and in each case
-the work is to check that what comes out is again a vector space and to find its
-dimension. The dual is the case to watch, because $V^*$ and $V$ have the same
-dimension without there being any canonical isomorphism between them, while $V$
-and $V^{**}$ do have one. \Cref{thm:natural_map_injective} and the naturality of
-$\tau$ on \cpageref{prop:naturality_of_tau} are where that distinction is made
-precise, and it is worth reading them together: the first says the map exists
-and is injective, the second says it does not depend on any choice.
-
-The notes leave two things to the lecture rather than to the page. Where they
-say only \qt{explain briefly the structure of a ring} and \qt{explain what is a
-homomorphism of rings}, both given orally, this book has to write something
-down, since it uses the word from \cpageref{rem:matrix_ring} onwards and states
-\cref{cor:endomorphism_ring} as an isomorphism of rings. \Cref{aidef:ring} and
-\cref{aidef:ring_homomorphism} fill that gap, and are marked as not being Prof.
-Biran's. The notes also mark fourteen results \qt{Exc.}, from the vector space
-axioms for $\Hom(V,W)$ to $(\Img T)^\perp = \ker(T^*)$; all fourteen are
-exercises here, and each of the three sections closes with their solutions.
-\end{ainote}
-

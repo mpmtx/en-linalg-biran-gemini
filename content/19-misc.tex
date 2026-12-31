@@ -1,423 +1,413 @@
 \renewcommand{\thetheorem}{19.\arabic{theorem}}
 \setcounter{theorem}{0}
-\setcounter{chapter}{18} % Chapter 19
-% ---------------------------------------------------------------------------
-% Provenance of the prose in this file.
-%   % Extractor: <model>   the block below was transcribed from Prof. Biran's
-%                          handwritten notes by that model
-%   % Creator:   <model>   the block below was written by that model and has no
-%                          counterpart in the notes
-% A tag holds until the next tag.
-% ---------------------------------------------------------------------------
+\setcounter{chapter}{18}
 
 \chapter{Miscellaneous Topics and Motivation}\label{ch:misc}
 
-% Extractor: Gemini 3.1 Pro
+This chapter contains three short topics. Each of them uses the tools of the last chapters in a new situation.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item We know that every $n$-di\-men\-sional vector space over $K$ is isomorphic to $K^n$. The first section shows why it is still not a good idea to replace all these spaces by $K^n$.
 
-\section{Geometric Motivation: Why Abstraction Matters}
+    \item The second section is about lines and planes that do not have to contain the zero vector. We prove Thales' theorem without coordinates. Quotient spaces make the proof very short.
 
-It is a common temptation to simply identify every $n$-dimensional vector space over $K$ with the standard coordinate space $K^n$. However, while they are algebraically isomorphic for any fixed parameter, they may not be \qt{continuously} isomorphic when the vector spaces depend dynamically on parameters.
+    \item The third section returns to the Fibonacci sequences. It asks the question that leads to the next two chapters.
+\end{enumerate}
 
-\subsection{The Möbius Vector Bundle}
+\section{Families of Vector Spaces}
+\label{sec:families_of_vector_spaces}
 
-\begin{definition}[A Continuous Family of Subspaces]
-  \label{def:mobius_family}
-\defterm{continuous family of subspaces}
-  Let $S \subseteq \mathbb{C}$ be the unit circle defined by $S = \{e^{i\theta} \mid \theta \in [0, 2\pi]\}$. For each $z = e^{i\theta} \in S$, we define a 1-dimensional subspace $L_z \subseteq \mathbb{R}^2$ as follows:
-  \[ L_z := \Sp \left( \left( \cos\tfrac{\theta}{2}, \, \sin\tfrac{\theta}{2} \right) \right). \]
-  The inner parentheses are those of the vector: $L_z$ is the span of the \emph{single} vector $(\cos\frac{\theta}{2}, \sin\frac{\theta}{2}) \in \mathbb{R}^2$, not of the two scalars.
-\end{definition}
+\subsection{One Line for Every Point of a Circle}
 
-Notice a topological anomaly: $z=1$ corresponds to both $\theta=0$ and $\theta=2\pi$.
-In the first case ($\theta=0$), the spanning vector is $(1,0)$, so $L_1 = \Sp\big((1,0)\big)$.
-In the second case ($\theta=2\pi$), the spanning vector is $(-1,0)$, which gives the exact same subspace $L_1 = \Sp\big((-1,0)\big)$. The line $L_z$ rotates at exactly half the speed of the point $z$.
+By \cref{cor:vs_isomorphic_to_kn}, every $n$-di\-men\-sional vector space $V$ over $K$ is isomorphic to $K^n$. However, an isomorphism $V \to K^n$ depends on the choice of a basis. For a single vector space, we can take any basis. In geometry, we often have a whole family of vector spaces, for example one for every point of a curve. Then we would like to choose all the bases in such a way that they fit together. The following example shows that this can be impossible.
 
-\begin{center}
-  \begin{tikzpicture}[scale=1.8]
-    % Background axes
-    \draw[gray!40, thin] (-1.5,0) -- (1.5,0);
-    \draw[gray!40, thin] (0,-1.5) -- (0,1.5);
+Let $S := \{z \in \mathbb{C} \mid |z| = 1\}$ be the unit circle. Every $z \in S$ has the form $z = \cos\theta + i \sin\theta$ with an angle $\theta \in [0, 2\pi]$. For this $z$, we consider the vector
+\[
+u(\theta) := \left( \cos\tfrac{\theta}{2}, \, \sin\tfrac{\theta}{2} \right) \in \mathbb{R}^2 \qquad \text{and the line} \qquad L_z := \Sp(u(\theta)) \subseteq \mathbb{R}^2.
+\]
+Is $L_z$ well-defined? The only point that belongs to two angles is $z = 1$. For $\theta = 0$, we obtain the vector $u(0) = (1, 0)$, and for $\theta = 2\pi$, we obtain the vector $u(2\pi) = (-1, 0)$. These vectors are different, but they generate the same line. Hence, $L_z$ is well-defined for every $z \in S$.
 
-    % Unit circle S
-    \draw[thick, blue] (0,0) circle (1);
-    \node[blue] at (0.8, -0.8) {$S$};
+When $z$ moves once around the circle, the line $L_z$ makes only half a turn, see \cref{fig:moebius_lines}. The vector $u(\theta)$ comes back with the opposite sign.
 
-    % theta = 0
-    \filldraw[black] (1,0) circle (1.5pt) node[below right] {$z=1$};
-    \draw[very thick, red!80!black] (-1.6,0) -- (1.6,0) node[right] {$L_1 (\theta=0)$};
+\begin{figure}[ht!]
+  \centering
+  \begin{subfigure}[b]{0.44\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=1, font=\small, >={Stealth[length=2mm]}]
+      \draw[gray!70] (0,0) circle (2);
+      \foreach \t in {0,30,...,330} {
+        \draw[ThemeSecondary, thick] ({2*cos(\t)-0.45*cos(\t/2)},{2*sin(\t)-0.45*sin(\t/2)}) -- ({2*cos(\t)},{2*sin(\t)});
+        \draw[ThemeAccent, thick, ->] ({2*cos(\t)},{2*sin(\t)}) -- ({2*cos(\t)+0.45*cos(\t/2)},{2*sin(\t)+0.45*sin(\t/2)});
+      }
+      \fill (2,0) circle (1.6pt);
+      \node[below right=1pt] at (2,0) {$z = 1$};
+      \node at (0,0) {$S$};
+    \end{tikzpicture}
+    \caption{The lines $L_z$}
+    \label{fig:moebius_lines}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.52\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=1.2, x={(1cm,0cm)}, y={(0cm,0.42cm)}, z={(0cm,0.9cm)},
+      declare function={mx(\t,\s)=(2+\s*cos(\t/2))*cos(\t); my(\t,\s)=(2+\s*cos(\t/2))*sin(\t); mz(\t,\s)=\s*sin(\t/2);}]
+      \foreach \k in {0,...,17} {
+        \foreach \m in {1,-1} {
+          \pgfmathsetmacro{\a}{85+\m*(5+10*\k)}
+          \pgfmathsetmacro{\b}{\a+10}
+          \pgfmathsetmacro{\c}{14+34*abs(sin((\a+5)/2))}
+          \fill[ThemeSecondary!\c] ({mx(\a,-0.62)},{my(\a,-0.62)},{mz(\a,-0.62)}) -- ({mx(\b,-0.62)},{my(\b,-0.62)},{mz(\b,-0.62)}) -- ({mx(\b,0.62)},{my(\b,0.62)},{mz(\b,0.62)}) -- ({mx(\a,0.62)},{my(\a,0.62)},{mz(\a,0.62)}) -- cycle;
+          \draw[ThemeSecondary!70, very thin] ({mx(\a,-0.62)},{my(\a,-0.62)},{mz(\a,-0.62)}) -- ({mx(\a,0.62)},{my(\a,0.62)},{mz(\a,0.62)});
+          \draw[ThemeSecondary, thick, line cap=round] ({mx(\a,-0.62)},{my(\a,-0.62)},{mz(\a,-0.62)}) -- ({mx(\b,-0.62)},{my(\b,-0.62)},{mz(\b,-0.62)});
+          \draw[ThemeSecondary, thick, line cap=round] ({mx(\a,0.62)},{my(\a,0.62)},{mz(\a,0.62)}) -- ({mx(\b,0.62)},{my(\b,0.62)},{mz(\b,0.62)});
+          \draw[ThemeAccent, line cap=round] ({mx(\a,0)},{my(\a,0)},{mz(\a,0)}) -- ({mx(\b,0)},{my(\b,0)},{mz(\b,0)});
+        }
+      }
+    \end{tikzpicture}
+    \caption{The Möbius strip}
+    \label{fig:moebius_strip}
+  \end{subfigure}
+  \caption{A family of lines. In (a), the line $L_z$ is drawn at the point $z$ of the circle, and the red arrow is the vector $u(\theta)$. In (b), the segments stand in planes that are perpendicular to the circle. They form a Möbius strip. The red circle is its center line.}
+  \label{fig:moebius}
+\end{figure}
 
-    % theta = pi/2
-    \filldraw[black] (0,1) circle (1.5pt) node[above left] {$z=i$};
-    \draw[very thick, purple] (-1.13,-1.13) -- (1.13,1.13) node[right] {$L_i (\theta=\frac{\pi}{2})$};
+Every single line $L_z$ is isomorphic to $\mathbb{R}$. Can we choose the isomorphisms $T_z \colon L_z \to \mathbb{R}$ in such a way that they change continuously with $z$? To make this precise, we collect all the lines in one set
+\[
+M := \{(z, v) \mid z \in S, \ v \in L_z\} \subseteq S \times \mathbb{R}^2.
+\]
+We say that the maps $T_z$ \textbf{depend continuously} on $z$ if the map $M \to \mathbb{R}$, $(z, v) \mapsto T_z(v)$, is continuous.
 
-    % theta = pi
-    \filldraw[black] (-1,0) circle (1.5pt) node[below left] {$z=-1$};
-    \draw[very thick, orange] (0,-1.6) -- (0,1.6) node[above] {$L_{-1} (\theta=\pi)$};
+\begin{aiproposition}[No Continuous Choice of Isomorphisms]
+\label{prop:mobius_nontrivial}
+There is no family of isomorphisms $T_z \colon L_z \to \mathbb{R}$ that depend continuously on $z \in S$.
+\end{aiproposition}
 
-    % Arcs showing the half-speed rotation
-    \draw[->, blue, thick] (0.3,0) arc (0:90:0.3) node[midway, right=2pt] {$\theta$};
-    \draw[->, purple, thick] (0.5,0) arc (0:45:0.5) node[midway, right=2pt] {$\frac{\theta}{2}$};
-  \end{tikzpicture}
-\end{center}
+\begin{proof}
+Suppose that there is such a family. For $\theta \in [0, 2\pi]$, we put $f(\theta) := T_z(u(\theta))$ with $z := \cos\theta + i \sin\theta$. Then $f \colon [0, 2\pi] \to \mathbb{R}$ is a continuous function. The vector $u(\theta)$ is never zero, and $T_z$ is injective. Hence, $f(\theta) \ne 0$ for all $\theta$.
 
-\begin{proposition}[Non-triviality of the Möbius Bundle]
-  \label{prop:mobius_nontrivial}
-  There does not exist a family of linear isomorphisms $T_z \colon L_z \to \mathbb{R}$ that depends continuously on the parameter $z \in S$.
-\end{proposition}
-
-\begin{proof}[Proof Sketch]
-  Consider the disjoint union of all these lines parameterized by $z$, which forms a space $M = \{ (z, v) \mid z \in S, v \in L_z \}$. Topologically, this forms a vector bundle over $S^1$ known as the Möbius strip.
-
-  If such a continuous family of isomorphisms $T_z$ existed, it would allow us to construct a global homeomorphism $\Phi \colon M \to S \times \mathbb{R}$. Removing the zero-section (the center circle where $v=0$) from both spaces would imply that $M \setminus \{0\} \cong S \times (\mathbb{R} \setminus \{0\})$.
-
-  However, $S \times (\mathbb{R} \setminus \{0\})$ consists of two disconnected cylinders, an \qt{upper} and a \qt{lower} half. In contrast, if you cut a Möbius strip down its centre line, it remains a single connected piece. This topological contradiction demonstrates that we cannot consistently and continuously identify all $L_z$ with $\mathbb{R}$. Abstraction is therefore necessary to handle \qt{twisted} families of spaces.
-% Extractor: Opus 5
-  This belongs to a branch of mathematics called topology. The conclusion for us is the one the notes draw: each $L_z$ is a one-dimensional vector space over $\mathbb{R}$, so $L_z \cong \mathbb{R}$ for every single $z$, and yet the whole family cannot be identified with $\mathbb{R}$ in a continuous way.
-% Extractor: Gemini 3.1 Pro
+The angles $0$ and $2\pi$ belong to the same point $z = 1$, and we have $u(2\pi) = -u(0)$. Since $T_1$ is linear, we obtain
+\[
+f(2\pi) = T_1(-u(0)) = -T_1(u(0)) = -f(0).
+\]
+Therefore, one of the numbers $f(0)$ and $f(2\pi)$ is positive, and the other one is negative. By the intermediate value theorem, the continuous function $f$ has a zero. This is a contradiction.
 \end{proof}
+
+\subsection{The Möbius Strip}
+
+The set $M$ has a well-known shape. We take a circle in three-di\-men\-sional space. At every point $z$ of this circle, we draw a segment of the line $L_z$ in the plane that is perpendicular to the circle. All these segments together form a \newterm{Möbius strip}, see \cref{fig:moebius_strip}. We obtain a model of it if we take a long strip of paper, give it half a twist and glue its two ends together.
+
+\Cref{prop:mobius_nontrivial} has a consequence that we can observe with this model. Suppose that there were isomorphisms $T_z$ that depend continuously on $z$. Then the map $(z, v) \mapsto (z, T_z(v))$ would identify $M$ with $S \times \mathbb{R}$, and this is a cylinder. If we cut a cylinder along its center line $S \times \{0\}$, it falls into two pieces. If we cut a Möbius strip along its center line, however, it remains in one piece.
+
+Questions of this kind belong to a branch of mathematics called \textbf{topology}. A family of vector spaces such as the lines $L_z$ is called a \textbf{vector bundle}. The tangent planes of a sphere are another example. Each of them is isomorphic to $\mathbb{R}^2$, but we cannot choose bases of all these planes that depend continuously on the point of the sphere. This is one of the reasons why we define vector spaces without choosing a basis, and why we distinguish canonical isomorphisms from those that depend on a choice (\cref{rem:significance_of_iso}).
 
 \section{Affine Geometry}
+\label{sec:affine_geometry}
 
-In our strict definition of a vector space, there is always a distinguished origin $0$. Affine geometry studies spaces that \qt{look like} vector spaces locally, but have forgotten their origin.
+\subsection{Affine Spaces}
 
-\begin{definition}[Affine Space]
-  \label{def:affine_space}
-  A subset $X \subseteq V$ is called an \newterm{affine space} if there exists a linear subspace $U \subseteq V$ and a translation vector $x_0 \in V$ such that $X = x_0 + U$.
+In a vector space, one point is special, namely the zero vector. In geometry, this is often unwanted. Most lines and planes do not contain the origin, and no point of them is better than the others. The sets in the following definition look like linear subspaces, but they have no origin.
 
-  We say that $X$ is modeled on the subspace $U$, and we write the \newterm{direction space} as $\vec{X} := U$. The elements of $X$ are called \newterm[point]{points}, while the elements of $\vec{X}$ are called \newterm[vector]{vectors}.
-% Extractor: Opus 5
-  The \newterm{dimension} of $X$ is defined as $\dim X := \dim U$.
-\end{definition}
+Throughout this section, $V$ is a vector space over a field $K$.
 
-\begin{remark}
-\label{rem:affine_x0_not_unique}
-The point $x_0$ in \cref{def:affine_space} is not uniquely determined by $X$, unless $\dim X = 0$: any point of $X$ will serve. The subspace $U$, on the other hand, \emph{is} uniquely determined by $X$, which is what makes the notation $\vec{X}$ legitimate. This is left as an exercise.
-\end{remark}
+\begin{aidefinition}[Affine Space]
+\label{def:affine_space}
+A subset $X \subseteq V$ is called an \newterm{affine space} if there are a linear subspace $U \subseteq V$ and a vector $x_0 \in V$ with
+\[
+X = x_0 + U = \{x_0 + u \mid u \in U\}.
+\]
+The linear subspace $U$ is called the \newterm{direction space} of $X$, and we denote it by $\vec{X}$. The elements of $X$ are called \newterm[point]{points}. If $U$ is finite-di\-men\-sional, we put $\dim X := \dim U$. An affine space of dimension $1$ is called an \newterm{affine line}, and an affine space of dimension $2$ is called an \newterm{affine plane}.
+\end{aidefinition}
 
-% Creator: Opus 5
-% The uniqueness of U is what makes the notation \vec{X} of the definition
-% above well defined, so the chapter cannot really do without it. The notes
-% leave it to the reader and the transcript repeated that; it is now an
-% exercise proper, with its solution at the end of the chapter.
-\begin{exercise}[The Direction Space is Determined by the Affine Space]
-\label{exc:direction_space_unique}
-Let $X \subseteq V$ be an affine space. Show that the subspace $U$ of \cref{def:affine_space} is uniquely determined by $X$, and that any point of $X$ may be taken as the base point $x_0$. Deduce that $x_0$ is unique precisely when $\dim X = 0$.
-\exsol{sol:direction_space_unique}
-\end{exercise}
+In the language of \cref{sec:quotient_spaces}, the affine spaces with the direction space $U$ are the cosets of $U$. They are the elements of the quotient space $V/U$.
 
-% Extractor: Gemini 3.1 Pro
-\begin{proposition}[Algebra of Affine Spaces]
-  \label{prop:affine_algebra}
-  Let $X$ be an affine space modeled on $\vec{X}$. Then:
-  \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item We cannot inherently add two points $p, q \in X$, as $p+q \notin X$ in general.
-    \item We can translate a point $p \in X$ by a vector $v \in \vec{X}$ to obtain a new point $p+v \in X$.
-    \item For any two points $p, q \in X$, their difference defines a unique vector $\vec{pq} := q - p \in \vec{X}$.
-  \end{enumerate}
-\end{proposition}
+We have called $U$ \emph{the} direction space of $X$. This makes sense only if there is no other linear subspace that fits the definition. The next lemma shows this.
 
-% Extractor: Opus 5
+\begin{ailemma}[The Direction Space Is Unique]
+\label{lem:direction_space_unique}
+Let $X = x_0 + U$ be an affine space.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item We have $U = \{q - p \mid p, q \in X\}$. In particular, $U$ is determined by $X$.
+    \item For every $p \in X$, we have $X = p + U$.
+\end{enumerate}
+\end{ailemma}
+
 \begin{proof}
-For \textbf{(b)}, write $p = x_0 + u$ with $u \in \vec{X}$. Then $p + v = x_0 + (u + v) \in x_0 + \vec{X} = X$, since $u + v \in \vec{X}$. For \textbf{(c)}, write $p = x_0 + u$ and $q = x_0 + v$ with $u, v \in \vec{X}$; then $q - p = v - u \in \vec{X}$. Statement \textbf{(a)} is the observation that on $X$ there is no longer a zero: an affine space has forgotten its origin.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Let $p = x_0 + u$ and $q = x_0 + u'$ with $u, u' \in U$. Then $q - p = u' - u$ lies in $U$. Conversely, every $u \in U$ is the difference of the two points $x_0 + u$ and $x_0$ of $X$.
+
+    \item Let $p \in X$. Then $p - x_0 \in U$. By \cref{ailem:equal_cosets}, the cosets $p + U$ and $x_0 + U$ are equal. \qedhere
+\end{enumerate}
 \end{proof}
 
-Note also that the two operations fit together as one expects: $p + \vec{pq} = q$ for all $p, q \in X$.
+By \textbf{(b)}, every point of $X$ can take the role of $x_0$. Hence, the vector $x_0$ is not determined by $X$, unless $X$ consists of a single point.
+
+We cannot add the points of an affine space. For example, $(0, 1)$ and $(1, 1)$ are points of the affine line $\{(x_1, x_2) \in \mathbb{R}^2 \mid x_2 = 1\}$, but their sum $(1, 2)$ is not. Two other operations are possible: we can move a point by a vector of the direction space, and we can subtract two points (\cref{fig:affine_space}).
+
+\begin{aiproposition}[Points and Vectors]
+\label{prop:affine_algebra}
+Let $X$ be an affine space.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item If $p \in X$ and $v \in \vec{X}$, then $p + v \in X$.
+    \item If $p, q \in X$, then $\overrightarrow{pq} := q - p$ is an element of $\vec{X}$.
+    \item For all $p, q, r \in X$, we have $p + \overrightarrow{pq} = q$ and $\overrightarrow{pq} + \overrightarrow{qr} = \overrightarrow{pr}$.
+\end{enumerate}
+\end{aiproposition}
+
+\begin{proof}
+Part \textbf{(a)} follows from \cref{lem:direction_space_unique} \textbf{(b)}, and part \textbf{(b)} follows from \cref{lem:direction_space_unique} \textbf{(a)}. For \textbf{(c)}, we calculate $p + (q - p) = q$ and $(q - p) + (r - q) = r - p$.
+\end{proof}
+
+\begin{figure}[ht!]
+  \centering
+  \begin{tikzpicture}[scale=1.05, font=\small, >={Stealth[length=2.2mm]}, x={(0.85cm,0.22cm)}, y={(-0.62cm,0.36cm)}, z={(0cm,0.95cm)}]
+    \fill[ThemeSecondary!25, opacity=0.85] (-1.9,-1.6,0) -- (2.7,-1.6,0) -- (2.7,1.7,0) -- (-1.9,1.7,0) -- cycle;
+    \draw[ThemeSecondary] (-1.9,-1.6,0) -- (2.7,-1.6,0) -- (2.7,1.7,0) -- (-1.9,1.7,0) -- cycle;
+    \node[ThemeSecondary, right] at (2.7,-1.6,0) {$U = \vec{X}$};
+    \draw[ThemeAccent, very thick, ->] (0,0,0) -- (1.7,-0.5,0) node[midway, below=1pt] {$\overrightarrow{pq}$};
+    \fill[ThemeGreen!25, opacity=0.85] (-1.9,-1.6,2.6) -- (2.7,-1.6,2.6) -- (2.7,1.7,2.6) -- (-1.9,1.7,2.6) -- cycle;
+    \draw[ThemeGreen] (-1.9,-1.6,2.6) -- (2.7,-1.6,2.6) -- (2.7,1.7,2.6) -- (-1.9,1.7,2.6) -- cycle;
+    \node[ThemeGreen, right] at (2.7,-1.6,2.6) {$X = x_0 + U$};
+    \draw[thick, ->] (0,0,0) -- (-0.7,0.6,2.6) node[pos=0.36, left=1pt] {$x_0$};
+    \draw[ThemeAccent, very thick, ->] (0.1,-0.35,2.6) -- (1.8,-0.85,2.6) node[midway, below=1pt] {$\overrightarrow{pq}$};
+    \fill (0.1,-0.35,2.6) circle (1.4pt) node[above=1pt] {$p$};
+    \fill (1.8,-0.85,2.6) circle (1.4pt) node[above=1pt] {$q$};
+    \fill (0,0,0) circle (1.4pt) node[below left=-1pt] {$0$};
+  \end{tikzpicture}
+  \caption{An affine plane $X$ and its direction space $U$. The difference of two points of $X$ is a vector of $U$.}
+  \label{fig:affine_space}
+\end{figure}
 
 \begin{example}[Affine Spaces]
 \label{ex:affine_spaces}
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item An \newterm{affine point} is an affine space $X = \{x\} \subseteq V$ with $\vec{X} = \{0\}$, so $\dim X = 0$.
-    \item An \newterm{affine line}: let $x, y \in V$ be distinct and put $v := \vec{xy}$. Then
+    \item Every point $x \in V$ gives an affine space $\{x\} = x + \{0\}$ of dimension $0$.
+
+    \item Every linear subspace $U \subseteq V$ is an affine space, because $U = 0 + U$. It is its own direction space.
+
+    \item Let $x, y \in V$ be two different points. Then
     \[
-    \ell_{xy} := \{x + t v \mid t \in K\}
+    \ell_{xy} := \{x + t \cdot \overrightarrow{xy} \mid t \in K\}
     \]
-    is an affine line, modeled on the one-dimensional subspace $\Sp(v)$.
-    \item In the same way one considers affine $2$-dimensional planes, and generally affine $k$-dimensional planes, modeled on $k$-dimensional subspaces.
-    \item Let $A \in \M_{m \times n}(K)$ and $b \in K^m$, and let $x_0 \in K^n$ be a solution of $Ax = b$. Then, by \cref{cor:non_homogeneous_solutions},
-    \[
-    \underbrace{\Sol(A, b)}_{\text{affine space}} = x_0 + \underbrace{\Sol(A, 0)}_{\text{vector space}},
-    \]
-    so the solution set of an inhomogeneous linear system is exactly an affine space modeled on the solution space of the associated homogeneous system.
+    is an affine line with the direction space $\Sp(\overrightarrow{xy})$. It contains $x$ (for $t = 0$) and $y$ (for $t = 1$). There is no other affine line with this property: the direction space of such a line has dimension $1$ and contains the non-zero vector $\overrightarrow{xy}$, so it is equal to $\Sp(\overrightarrow{xy})$.
+
+    \item Let $A \in \M_{m \times n}(K)$ and $b \in K^m$, and suppose that the system $Ax = b$ has a solution $x_0$. By \cref{cor:non_homogeneous_solutions}, we have $\Sol(A, b) = x_0 + \Sol(A, 0)$. Hence, the set of solutions is an affine space, and its direction space is the set of solutions of the homogeneous system.
 \end{enumerate}
 \end{example}
 
-\begin{remark}
-One can go further and define \newterm[affine map]{affine maps} $f \colon X \to Y$ between affine spaces, and, given an affine space $X$ and a subspace $U \subseteq \vec{X}$, a new affine space $X/U$ modeled on $\vec{X}/U$.
+\begin{exercise}[Intersections of Affine Spaces, beyond the lecture]
+\label{exc:intersection_affine_spaces}
+Let $X, Y \subseteq V$ be affine spaces with $X \cap Y \ne \emptyset$. Show that $X \cap Y$ is an affine space. What is its direction space?
+\exsol{sol:intersection_affine_spaces}
+\end{exercise}
+
+\begin{exercise}[Affine Spaces and Lines, beyond the lecture]
+\label{exc:affine_spaces_and_lines}
+Let $X \subseteq V$ be a non-empty subset with the following property: if $x$ and $y$ are two different points of $X$, then the whole line $\ell_{xy}$ is contained in $X$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Suppose that $1 + 1 \ne 0$ in $K$. Show that $X$ is an affine space.
+    \item Find a counterexample for $K = \mathbb{F}_2$.
+\end{enumerate}
+\exhint[Hint]{For \textbf{(a)}, fix a point $x_0 \in X$ and consider the set $U := \{x - x_0 \mid x \in X\}$. The midpoint of two points $x$ and $y$ lies on the line $\ell_{xy}$.}
+\exsol{sol:affine_spaces_and_lines}
+\end{exercise}
+
+\begin{remark}[Affine Maps]
+\label{rem:affine_maps}
+Let $X$ and $Y$ be affine spaces. A map $f \colon X \to Y$ is called an \newterm{affine map} if there is a linear map $\vec{f} \colon \vec{X} \to \vec{Y}$ with
+\[
+f(p + v) = f(p) + \vec{f}(v) \qquad \text{for all } p \in X \text{ and } v \in \vec{X}.
+\]
+For example, the affine maps $K \to K$ are the maps $x \mapsto ax + b$ with $a, b \in K$. There are also quotients: if $U \subseteq \vec{X}$ is a linear subspace, then $X/U := \{p + U \mid p \in X\}$ is an affine space in the vector space $V/U$, and its direction space is $\vec{X}/U$. We will not need these notions in this book.
 \end{remark}
 
-\begin{definition}[Parallel Affine Spaces]
+\subsection{Parallel Spaces and Ratios}
+
+Two lines in the plane are parallel if they have the same direction. This is easy to express with direction spaces.
+
+\begin{aidefinition}[Parallel Affine Spaces]
 \label{def:affine_parallel}
-Let $X, Y \subseteq V$ be affine spaces. We say that $X$ and $Y$ are \newterm{parallel}, written $X \parallel Y$, if $\vec{X} = \vec{Y}$; equivalently, if $X = p + U$ and $Y = q + U$ for one and the same subspace $U$. We say that $X$ is \newterm{weakly parallel} to $Y$ if $\vec{X} \subseteq \vec{Y}$.
-\end{definition}
+Let $X, Y \subseteq V$ be affine spaces. We say that $X$ and $Y$ are \newterm{parallel} and write $X \parallel Y$ if $\vec{X} = \vec{Y}$. We say that $X$ is \newterm{weakly parallel} to $Y$ if $\vec{X} \subseteq \vec{Y}$.
+\end{aidefinition}
 
-\begin{importantremark}[Ratios of Vectors on a Line]
-\label{rem:ratio_of_vectors}
-If $L$ is a \emph{one-dimensional} vector space over $K$, then vectors in $L$ can be divided by one another. Indeed, let $u, v \in L$ with $u \neq 0$. Since $\dim L = 1$, the vector $u$ alone is a basis of $L$, so there is a unique scalar $\lambda \in K$ with $v = \lambda \cdot u$, and we define
+Parallel affine spaces are cosets of the same linear subspace. By \cref{ailem:equal_cosets}, they are equal, or they have no point in common. The second notion compares spaces of different dimensions. For example, an affine line $\ell$ is weakly parallel to an affine plane $H$ if the vectors in the direction of $\ell$ belong to $\vec{H}$.
+
+In general, we cannot divide one vector by another. In a one-di\-men\-sional vector space, however, this is possible.
+
+\begin{aidefinition}[Ratio of Two Vectors]
+\label{def:ratio_of_vectors}
+Let $L$ be a one-di\-men\-sional vector space over $K$, and let $u, v \in L$ with $u \ne 0$. The vector $u$ forms a basis of $L$, so there is exactly one $\lambda \in K$ with $v = \lambda u$. This scalar is called the \newterm{ratio} of $v$ and $u$, and we write
 \[
-\frac{v}{u} := \lambda \in K.
+\frac{v}{u} := \lambda.
 \]
-Consequently, if $X$ is an affine line and $a, b, c \in X$ with $a \neq b$, then $\vec{ab}$ and $\vec{ac}$ both lie in the one-dimensional space $\vec{X}$ and $\vec{ab} \neq 0$, so the ratio
+\end{aidefinition}
+
+Linear maps preserve ratios. Let $T \colon L \to L'$ be a linear map between one-di\-men\-sional vector spaces with $T(u) \ne 0$. If $v = \lambda u$, then $T(v) = \lambda T(u)$, and this means that
+\begin{equation} \label{eq:linear_maps_preserve_ratios}
+\frac{T(v)}{T(u)} = \frac{v}{u}.
+\end{equation}
+
+Now, let $a$, $b$ and $c$ be points of an affine line $\ell$ with $a \ne b$. The vectors $\overrightarrow{ab}$ and $\overrightarrow{ac}$ lie in the one-di\-men\-sional vector space $\vec{\ell}$, and $\overrightarrow{ab} \ne 0$. Hence, the ratio
 \[
-\frac{\vec{ac}}{\vec{ab}} \in K
+\frac{\overrightarrow{ac}}{\rule{0pt}{2.9ex}\overrightarrow{ab}} \in K
 \]
-is defined. These are proportions, not distances: no notion of length is involved, and none is available, since $K$ need not be $\mathbb{R}$.
-\end{importantremark}
+is defined. It tells us where $c$ lies in comparison with $a$ and $b$. For $K = \mathbb{R}$, for example, the ratio is $\frac{1}{2}$ if $c$ is the midpoint of $a$ and $b$, and it is $2$ if $b$ is the midpoint of $a$ and $c$. We do not need the notion of length for this, so ratios make sense over every field $K$.
 
-% Extractor: Gemini 3.1 Pro
+\subsection{Thales' Theorem}
 
-\begin{center}
-  \begin{tikzpicture}[scale=1.5]
-    % Axes to imply ambient space V
-    \draw[->, gray!50] (0,0) -- (3.5,0) node[right] {$V$};
-    \draw[->, gray!50] (0,0) -- (0,3.5);
-    \draw[->, gray!50] (0,0) -- (-1.5,-1.5);
+We now consider three parallel planes in a three-di\-men\-sional vector space and two lines that intersect them. We first check that every line meets every plane in exactly one point.
 
-    % Subspace U (passing through origin)
-    \filldraw[blue!10, draw=blue, thick] (0,0) -- (2.5,0.5) -- (1.5,2) -- (-1,1.5) -- cycle;
-    \node[blue] at (1,0.5) {$U = \vec{X}$};
+\begin{ailemma}[The Intersection of a Line and a Plane]
+\label{lem:line_meets_plane}
+Let $\dim V = 3$, let $H \subseteq V$ be an affine plane, and let $\ell \subseteq V$ be an affine line that is not weakly parallel to $H$. Then $\ell$ and $H$ have exactly one point in common.
+\end{ailemma}
 
-    % Affine space X (displaced)
-    \filldraw[red!10, draw=red, thick] (0,1.5) -- (2.5,2.0) -- (1.5,3.5) -- (-1,3.0) -- cycle;
-    \node[red] at (1,3) {$X = x_0 + U$};
+\begin{proof}
+Let $U := \vec{H}$, and let $\ell = q + \Sp(w)$. Since $\ell$ is not weakly parallel to $H$, we have $w \notin U$. Therefore, the two vectors of a basis of $U$ together with $w$ are linearly independent, and they form a basis of the three-di\-men\-sional space $V$. Let $p \in H$. We can write $p - q = u + sw$ with $u \in U$ and $s \in K$. For $t \in K$, we obtain
+\[
+(q + tw) - p = (t - s) w - u.
+\]
+The point $q + tw$ of $\ell$ lies in $H = p + U$ if and only if this vector lies in $U$, that is, if and only if $(t - s) w \in U$. Since $w \notin U$, this holds only for $t = s$. Hence, $q + sw$ is the only common point of $\ell$ and $H$.
+\end{proof}
 
-    % Origin and translation
-    \filldraw[black] (0,0) circle (1.5pt) node[below] {$0$};
-    \draw[->, very thick, dashed] (0,0) -- (0,1.5) node[midway, left] {$x_0$};
-
-    % Points in X
-    \filldraw[black] (0.5, 2.0) circle (1.5pt) node[below] {$p$};
-    \filldraw[black] (2.0, 2.3) circle (1.5pt) node[right] {$q$};
-    \draw[->, very thick, purple] (0.5, 2.0) -- (2.0, 2.3) node[midway, above] {$\vec{pq} \in \vec{X}$};
-  \end{tikzpicture}
-\end{center}
-
-% Extractor: Opus 5
-\begin{theorem}[Thales' Theorem in Affine Geometry]
-  \label{thm:thales_affine}
+\begin{aitheorem}[Thales' Theorem]
+\label{thm:thales_affine}
 \defterm{Thales' theorem}
-  Let $V$ be a $3$-dimensional vector space over $K$, and let $H, H', H''$ be three distinct parallel $2$-dimensional affine planes in $V$. Let $\ell_1, \ell_2$ be two affine lines, neither of them weakly parallel to $H$, and put
-  \[
-  p_1 := H \cap \ell_1, \quad p_1' := H' \cap \ell_1, \quad p_1'' := H'' \cap \ell_1, \qquad p_2 := H \cap \ell_2, \quad p_2' := H' \cap \ell_2, \quad p_2'' := H'' \cap \ell_2.
-  \]
-  Then
-  \[ \frac{\vec{p_1 p_1''}}{\vec{p_1 p_1'}} = \frac{\vec{p_2 p_2''}}{\vec{p_2 p_2'}}. \]
-  In other words, this ratio does not depend on the line $\ell$ chosen, but only on the three planes $H, H', H''$.
-\end{theorem}
+Let $V$ be a three-di\-men\-sional vector space over $K$, and let $H, H', H'' \subseteq V$ be three different affine planes that are parallel to each other. Let $\ell_1$ and $\ell_2$ be two affine lines in $V$ that are not weakly parallel to $H$. For $i \in \{1, 2\}$, let $p_i$, $p_i'$ and $p_i''$ be the points in which $\ell_i$ meets $H$, $H'$ and $H''$. Then
+\[
+\frac{\overrightarrow{p_1 p_1''}}{\rule{0pt}{3.1ex}\overrightarrow{p_1 p_1'}} = \frac{\overrightarrow{p_2 p_2''}}{\rule{0pt}{3.1ex}\overrightarrow{p_2 p_2'}}.
+\]
+In other words, this ratio depends only on the three planes and not on the line.
+\end{aitheorem}
+
+\begin{figure}[ht!]
+  \centering
+  \begin{tikzpicture}[scale=1, font=\small, >={Stealth[length=2.2mm]}, x={(0.85cm,0.2cm)}, y={(-0.62cm,0.33cm)}, z={(0cm,1cm)}]
+    \draw[thick] (-1.12,0.52,-0.75) -- (-0.9,0.6,0);
+    \draw[thick] (1.75,-0.41,-0.75) -- (1.6,-0.3,0);
+    \foreach \h/\g/\n in {0/1.2/H, 1.2/3/H', 3/3.8/H''} {
+      \fill[ThemeSecondary!22, opacity=0.88] (-2.2,-1.6,\h) -- (2.8,-1.6,\h) -- (2.8,1.8,\h) -- (-2.2,1.8,\h) -- cycle;
+      \draw[ThemeSecondary] (-2.2,-1.6,\h) -- (2.8,-1.6,\h) -- (2.8,1.8,\h) -- (-2.2,1.8,\h) -- cycle;
+      \node[ThemeSecondary, right] at (2.8,-1.6,\h) {$\n$};
+      \draw[thick] ({-0.9+0.293*\h},{0.6+0.107*\h},\h) -- ({-0.9+0.293*\g},{0.6+0.107*\g},\g);
+      \draw[thick] ({1.6-0.2*\h},{-0.3+0.15*\h},\h) -- ({1.6-0.2*\g},{-0.3+0.15*\g},\g);
+    }
+    \node[above] at (0.213,1.007,3.8) {$\ell_1$};
+    \node[above] at (0.84,0.27,3.8) {$\ell_2$};
+    \fill[ThemeAccent] (-0.9,0.6,0) circle (1.7pt) node[left=1pt] {$p_1$};
+    \fill[ThemeAccent] (-0.548,0.728,1.2) circle (1.7pt) node[left=1pt] {$p_1'$};
+    \fill[ThemeAccent] (-0.021,0.921,3) circle (1.7pt) node[left=1pt] {$p_1''$};
+    \fill[ThemeAccent] (1.6,-0.3,0) circle (1.7pt) node[right=1pt] {$p_2$};
+    \fill[ThemeAccent] (1.36,-0.12,1.2) circle (1.7pt) node[right=1pt] {$p_2'$};
+    \fill[ThemeAccent] (1,0.15,3) circle (1.7pt) node[right=1pt] {$p_2''$};
+    \draw[->, thick] (4.7cm,1.7cm) -- (5.7cm,1.7cm) node[midway, above] {$\pi$};
+    \draw[thick] (6.6cm,-0.7cm) -- (6.6cm,3.9cm) node[above] {$V/U$};
+    \fill[ThemeSecondary] (6.6cm,0.1cm) circle (1.9pt) node[right=2pt] {$H$};
+    \fill[ThemeSecondary] (6.6cm,1.3cm) circle (1.9pt) node[right=2pt] {$H'$};
+    \fill[ThemeSecondary] (6.6cm,3.1cm) circle (1.9pt) node[right=2pt] {$H''$};
+  \end{tikzpicture}
+  \caption{Three parallel planes and two lines. The quotient map $\pi$ sends all points of a plane to the same point of the line $V/U$.}
+  \label{fig:thales}
+\end{figure}
 
 \begin{proof}
-Put $U := \vec{H} = \vec{H'} = \vec{H''}$, which is a $2$-dimensional subspace of $V$, the three planes being parallel. Consider the quotient $V/U$ and the projection $\pi \colon V \to V/U$. By \cref{prop:dim_quotient},
-\[
-\dim V/U = \dim V - \dim U = 3 - 2 = 1,
-\]
-and therefore, $V/U$ is a line, and ratios of its non-zero vectors are defined as in \cref{rem:ratio_of_vectors}.
+The three planes have the same direction space $U := \vec{H}$. They are different cosets of $U$, so they are three different elements of the vector space $V/U$. By \cref{prop:dim_quotient}, this space has the dimension $3 - 2 = 1$. Let $\pi \colon V \to V/U$ be the quotient map.
 
-Both ratios in the statement are defined: $p_1, p_1', p_1''$ lie on the affine line $\ell_1$, whose direction space is one-dimensional, and $\vec{p_1 p_1'} \neq 0$ because $p_1 \in H$ and $p_1' \in H'$ are points of distinct parallel planes. Put
+Let $i \in \{1, 2\}$. Since $p_i \in H$, we have $\pi(p_i) = H$. In the same way, we have $\pi(p_i') = H'$ and $\pi(p_i'') = H''$. The map $\pi$ is linear, so we obtain
 \[
-\lambda_1 := \frac{\vec{p_1 p_1''}}{\vec{p_1 p_1'}}, \qquad \lambda_2 := \frac{\vec{p_2 p_2''}}{\vec{p_2 p_2'}},
+\pi(\overrightarrow{p_i p_i'}) = \pi(p_i') - \pi(p_i) = H' - H \qquad \text{and} \qquad \pi(\overrightarrow{p_i p_i''}) = H'' - H.
 \]
-so that $\vec{p_1 p_1''} = \lambda_1 \vec{p_1 p_1'}$ and $\vec{p_2 p_2''} = \lambda_2 \vec{p_2 p_2'}$. Our task is to show $\lambda_1 = \lambda_2$.
-
-Now $\pi(\vec{p_1 p_1'}) = \pi(\vec{p_2 p_2'})$. Indeed,
+Here, we calculate with the planes as vectors of $V/U$. Since $H' \ne H$, the vector $H' - H$ is not zero. In particular, we have $\overrightarrow{p_i p_i'} \ne 0$, so the ratio in the theorem is defined. We apply \eqref{eq:linear_maps_preserve_ratios} to the restriction of $\pi$ to the direction space of $\ell_i$ and obtain
 \[
-\vec{p_1 p_1'} - \vec{p_2 p_2'} = \vec{p_1 p_2} + \vec{p_2' p_1'} \in U,
+\frac{\overrightarrow{p_i p_i''}}{\rule{0pt}{3.1ex}\overrightarrow{p_i p_i'}} = \frac{H'' - H}{H' - H}.
 \]
-because $p_1, p_2 \in H$ gives $\vec{p_1 p_2} \in \vec{H} = U$, and $p_2', p_1' \in H'$ gives $\vec{p_2' p_1'} \in \vec{H'} = U$; and $\ker(\pi) = U$ by \cref{prop:quotient_map}. The same argument with $H''$ in place of $H'$ gives $\pi(\vec{p_1 p_1''}) = \pi(\vec{p_2 p_2''})$. Combining, and using the linearity of $\pi$,
-\[
-\lambda_1 \, \pi(\vec{p_1 p_1'}) = \pi(\lambda_1 \vec{p_1 p_1'}) = \pi(\vec{p_1 p_1''}) = \pi(\vec{p_2 p_2''}) = \pi(\lambda_2 \vec{p_2 p_2'}) = \lambda_2 \, \pi(\vec{p_2 p_2'}) = \lambda_2 \, \pi(\vec{p_1 p_1'}).
-\]
-Finally, $\pi(\vec{p_1 p_1'}) \neq 0$: otherwise $\vec{p_1 p_1'} \in \ker(\pi) = U$, and since $\vec{p_1 p_1'}$ spans the direction space of $\ell_1$, this would make $\ell_1$ weakly parallel to $H$, which we excluded. Cancelling the non-zero vector $\pi(\vec{p_1 p_1'})$ in the one-dimensional space $V/U$ yields $\lambda_1 = \lambda_2$.
+The right-hand side does not depend on $i$.
 \end{proof}
 
-\begin{remark}
-Observe what this proof did \emph{not} use: no coordinates, no lengths, no angles, and no assumption on $K$ beyond its being a field. The whole argument is the observation that collapsing the direction $U$ of the three planes turns them into three points of a line, where the ratio is visible at once. The four points $p_1, p_2, p_1', p_2'$ need not lie in a common plane, and the same goes for $p_1, p_2, p_1'', p_2''$.
-\end{remark}
+In the quotient space $V/U$, every plane has become a point, and the three points lie on a line, see \cref{fig:thales}. There, we can read off the ratio directly. The proof uses no coordinates, no lengths and no angles, and it holds for every field $K$. Note also that the four points $p_1$, $p_1'$, $p_2$ and $p_2'$ do not have to lie in a common plane.
 
-% Extractor: Gemini 3.1 Pro
+The same proof works in other dimensions. In a two-di\-men\-sional vector space, it gives the version of the theorem that is taught in school, in which two lines intersect three parallel lines.
 
+\section{Fibonacci Sequences and Eigenvalues}
+\label{sec:fibonacci_eigenvalues}
+
+\subsection{The Matrix of the Shift Map}
+
+In \cref{ch:fibonacci}, we found a formula for the Fibonacci numbers with the help of two geometric sequences. We can now describe this method in the language of linear maps and bases.
+
+Let $\Fib$ be the vector space of all Fibonacci sequences (\cref{ex:fib_subspace}). By \cref{ex:other_bases}, the sequences $\mathcal{F}_{1,0}$ and $\mathcal{F}_{0,1}$ form a basis $\mathcal{B}$ of $\Fib$, and we have $\mathcal{F}_{a_0, a_1} = a_0 \cdot \mathcal{F}_{1,0} + a_1 \cdot \mathcal{F}_{0,1}$. Hence, $\dim \Fib = 2$, and the coordinate map of this basis sends a sequence to its first two terms:
+\[
+\Phi_{\mathcal{B}} \colon \Fib \to \mathbb{R}^2, \qquad (a_0, a_1, a_2, \dots) \mapsto (a_0, a_1).
+\]
+The shift map
+\[
+S \colon \Fib \to \Fib, \qquad (a_0, a_1, a_2, \dots) \mapsto (a_1, a_2, a_3, \dots),
+\]
+is linear. It sends $\mathcal{F}_{1,0}$ to $\mathcal{F}_{0,1}$, and it sends $\mathcal{F}_{0,1}$ to $\mathcal{F}_{1,1} = \mathcal{F}_{1,0} + \mathcal{F}_{0,1}$. The coordinates of these two images are the columns of the representation matrix of $S$ (\cref{prop:columns_of_representation_matrix}):
+\[
+A := [S]_{\mathcal{B}}^{\mathcal{B}} = \begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix}.
+\]
+In other words, the following diagram is commutative.
 \begin{center}
-  \begin{tikzpicture}[scale=1.3]
-    % Parallel planes (represented as lines in 2D projection)
-    \draw[very thick, blue] (-1, 3) -- (5, 3) node[right] {$H''$};
-    \draw[very thick, blue] (-1, 1.5) -- (5, 1.5) node[right] {$H'$};
-    \draw[very thick, blue] (-1, 0) -- (5, 0) node[right] {$H$};
+\begin{tikzcd}[row sep=large, column sep=huge]
+\Fib \arrow[r, "S"] \arrow[d, "\Phi_{\mathcal{B}}"'] & \Fib \arrow[d, "\Phi_{\mathcal{B}}"] \\
+\mathbb{R}^2 \arrow[r, "T_A"'] & \mathbb{R}^2
+\end{tikzcd}
+\end{center}
+The $n$-th term of a Fibonacci sequence is the first term of the sequence that we obtain after $n$ shifts. Hence, we need the map $S^n$, and its representation matrix is the power $A^n$. It is not easy to guess a formula for the entries of $A^n$.
 
-    % Transversal line 1
-    \draw[thick, black] (-0.5,-0.5) -- (1.5, 3.5) node[above] {$l_1$};
-    \filldraw (0, 0) circle (1.5pt) node[below right] {$p_1$};
-    \filldraw (0.75, 1.5) circle (1.5pt) node[below right] {$p_1'$};
-    \filldraw (1.5, 3) circle (1.5pt) node[above left] {$p_1''$};
+\subsection{A Better Basis}
 
-    % Transversal line 2
-    \draw[thick, black] (4.5,-0.5) -- (2.5, 3.5) node[above] {$l_2$};
-    \filldraw (4, 0) circle (1.5pt) node[below left] {$p_2$};
-    \filldraw (3.25, 1.5) circle (1.5pt) node[below left] {$p_2'$};
-    \filldraw (2.5, 3) circle (1.5pt) node[above right] {$p_2''$};
+We are free to choose another basis. Let $\varphi = \frac{1 + \sqrt{5}}{2}$ and $\psi = \frac{1 - \sqrt{5}}{2}$ be the two solutions of the equation $q^2 = q + 1$. The geometric sequences $\mathcal{F}_{1,\varphi} = (1, \varphi, \varphi^2, \dots)$ and $\mathcal{F}_{1,\psi} = (1, \psi, \psi^2, \dots)$ form a basis $\mathcal{C}$ of $\Fib$ as well. If we shift a geometric sequence, we only multiply it by a number:
+\[
+S(\mathcal{F}_{1,\varphi}) = \varphi \cdot \mathcal{F}_{1,\varphi} \qquad \text{and} \qquad S(\mathcal{F}_{1,\psi}) = \psi \cdot \mathcal{F}_{1,\psi}.
+\]
+Therefore, the representation matrix of $S$ with respect to $\mathcal{C}$ is a diagonal matrix, and its powers are easy to compute:
+\[
+[S]_{\mathcal{C}}^{\mathcal{C}} = \begin{pmatrix} \varphi & 0 \\ 0 & \psi \end{pmatrix} \qquad \text{and} \qquad [S^n]_{\mathcal{C}}^{\mathcal{C}} = \begin{pmatrix} \varphi^n & 0 \\ 0 & \psi^n \end{pmatrix}.
+\]
+The classical Fibonacci sequence is $\mathcal{F}_{0,1} = \frac{1}{\sqrt{5}} \cdot \mathcal{F}_{1,\varphi} - \frac{1}{\sqrt{5}} \cdot \mathcal{F}_{1,\psi}$. We apply $S^n$ to both sides and compare the first terms. This gives Binet's formula (\cref{thm:binet_formula}):
+\[
+a_n = \frac{1}{\sqrt{5}} \left( \varphi^n - \psi^n \right).
+\]
 
-    % Vector highlights (corrected)
-    \draw[->, very thick, red] (0,0) -- (0.75, 1.5) node[midway, left=2pt] {$\vec{p_1 p_1'}$}; % Vector p1 p1'
-    \draw[->, very thick, orange] (0.75, 1.5) -- (1.5, 3) node[midway, left=2pt] {$\vec{p_1' p_1''}$}; % Vector p1' p1''
-  \end{tikzpicture}
+\begin{exercise}[Another Recursion, beyond the lecture]
+\label{exc:another_recursion}
+Let $U \subseteq \mathbb{R}^\infty$ be the linear subspace of all sequences $(a_0, a_1, a_2, \dots)$ with $a_n = a_{n-1} + 2a_{n-2}$ for all $n \ge 2$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Find all geometric sequences $(1, q, q^2, \dots)$ in $U$.
+    \item Show that these sequences form a basis of $U$, and compute the representation matrix of the shift map $U \to U$ with respect to this basis.
+    \item Find a formula for the $n$-th term of the sequence in $U$ with $a_0 = 0$ and $a_1 = 1$.
+\end{enumerate}
+\exsol{sol:another_recursion}
+\end{exercise}
+
+\subsection{The General Question}
+
+The method works for every endomorphism $T$ of a finite-di\-men\-sional vector space $V$ if we find a basis of vectors that $T$ only multiplies by scalars. A scalar $\lambda \in K$ is called an \textbf{eigenvalue} of $T$ if there is a vector $v \ne 0$ in $V$ with
+\[
+T(v) = \lambda v,
+\]
+and every such vector is called an \textbf{eigenvector} for $\lambda$. \Cref{ch:eigenvalues} studies eigenvalues and eigenvectors in detail. Here, we only ask how we can find them.
+
+The equation $T(v) = \lambda v$ means that $(T - \lambda \cdot \id_V)(v) = 0$. Hence, $\lambda$ is an eigenvalue of $T$ if and only if the kernel of the endomorphism $T - \lambda \cdot \id_V$ contains a non-zero vector. By \cref{cor:equal_dim_iso} \textbf{(c)}, this holds if and only if $T - \lambda \cdot \id_V$ is not an isomorphism. Now, let $n := \dim V$, and let $A$ be the representation matrix of $T$ with respect to a basis $\mathcal{B}$ of $V$. By \cref{thm:homomorphism_isomorphism} and \cref{prop:identity_represents_id}, the matrix of $T - \lambda \cdot \id_V$ is $A - \lambda \cdot I_n$. With \cref{prop:representation_of_isomorphisms}, we obtain the following result:
+\begin{center}
+$\lambda$ is an eigenvalue of $T$ if and only if the matrix $A - \lambda \cdot I_n$ is not invertible.
 \end{center}
 
-\section{Introduction to Eigenvalues: Fibonacci Sequences}
-
-\subsection{The Vector Space of Fibonacci Sequences}
-
-Consider the set $\Fib \subseteq \mathbb{R}^\infty$ of all infinite real sequences $(a_0, a_1, a_2, \dots)$ that satisfy the linear recurrence relation $a_n = a_{n-1} + a_{n-2}$ for all $n \ge 2$.
-
-\begin{proposition}[Structure of $\Fib$]
-  \label{prop:fibonacci_structure}
-  The set $\Fib$ is a 2-dimensional subspace of $\mathbb{R}^\infty$. The evaluation map $F \colon \Fib \to \mathbb{R}^2$ sending a sequence to its first two terms, $(a_n) \mapsto (a_0, a_1)$, is a linear isomorphism.
-\end{proposition}
-
-% Creator: Opus 5
-% Neither the notes nor the transcript prove this, although the eigenvalue
-% computation below uses both halves of it: the isomorphism F to test
-% independence, and dim Fib = 2 to conclude that two independent sequences
-% form a basis. The proof is four lines.
-The notes state this without proof, and the computation at the end of this section uses both of its halves, so we supply one.
-
-\begin{proof}
-That $\Fib \subseteq \mathbb{R}^\infty$ is a linear subspace is \cref{ex:fib_subspace}. The map $F$ is linear, since both of its coordinates are, addition and scalar multiplication in $\mathbb{R}^\infty$ being defined entry by entry.
-
-$F$ is injective: if $(a_n) \in \Fib$ has $a_0 = a_1 = 0$, then $a_n = a_{n-1} + a_{n-2}$ gives $a_n = 0$ for every $n \ge 2$ by induction, so the sequence is the zero sequence and $\ker(F) = \{0\}$; now apply \cref{prop:injectivity_kernel} \textbf{(a)}. It is surjective: given $(c_0, c_1) \in \mathbb{R}^2$, set $a_0 := c_0$, $a_1 := c_1$ and define $a_n := a_{n-1} + a_{n-2}$ for $n \ge 2$. This recursion defines a sequence, it satisfies the Fibonacci relation by construction, so it lies in $\Fib$, and $F$ sends it to $(c_0, c_1)$.
-
-Being a bijective linear map, $F$ is an isomorphism by \cref{lem:bijective_is_iso}, and therefore $\dim \Fib = \dim \mathbb{R}^2 = 2$ by \cref{cor:iso_iff_equal_dimension}.
-\end{proof}
-
-To find a closed-form formula for the Fibonacci numbers (like Binet's formula), we study the \textbf{shift map} $S \colon \mathbb{R}^\infty \to \mathbb{R}^\infty$ defined by shifting the sequence one position to the left:
-\[ S(a_0, a_1, a_2, \dots) := (a_1, a_2, a_3, \dots). \]
-Since the shifted sequence also satisfies the Fibonacci recurrence, this map restricts to a linear endomorphism $S' \colon \Fib \to \Fib$.
-
-By utilizing the isomorphism $F$, we can translate the abstract shift operator $S'$ into concrete matrix multiplication on $\mathbb{R}^2$. The sequence $(a_0, a_1)$ shifts to $(a_1, a_2) = (a_1, a_0 + a_1)$, which corresponds to multiplication by the matrix $A = \left(\begin{smallmatrix} 0 & 1 \\ 1 & 1 \end{smallmatrix}\right)$.
-
-\begin{center}
-  \begin{tikzpicture}[node distance=3cm, auto, thick]
-    \node (Fib1) {$\Fib$};
-    \node (Fib2) [right of=Fib1, node distance=4cm] {$\Fib$};
-    \node (R1) [below of=Fib1, node distance=2cm] {$\mathbb{R}^2$};
-    \node (R2) [below of=Fib2, node distance=2cm] {$\mathbb{R}^2$};
-
-    \draw[->] (Fib1) to node {$S'$} (Fib2);
-    \draw[->] (Fib1) to node[swap] {$F$} node {$\cong$} (R1);
-    \draw[->] (Fib2) to node {$F$} node[swap] {$\cong$} (R2);
-    \draw[->] (R1) to node[swap] {$T_A$} (R2);
-  \end{tikzpicture}
-\end{center}
-
-\subsection{Eigenvalues and Eigenvectors}
-
-The problem of finding a geometric sequence $(1, \lambda, \lambda^2, \dots)$ inside $\Fib$ is equivalent to finding sequences that only scale by $\lambda$ when shifted. That is, we seek vectors $\mathcal{F}$ such that $S'(\mathcal{F}) = \lambda \mathcal{F}$.
-
-\begin{definition}[Eigenvalues and Eigenvectors]
-  \label{def:eigenvalue_motivation}
-  Let $V$ be a vector space and $T \in \End(V)$. A scalar $\lambda \in K$ is called an \newterm{eigenvalue} of $T$ if there exists a non-zero vector $v \in V$ such that:
-  \[ T(v) = \lambda v. \]
-  The vector $v$ is called an \newterm{eigenvector} of $T$ associated with the eigenvalue $\lambda$.
-\end{definition}
-
-% Extractor: Opus 5
-\begin{remark}[Reformulations of the Eigenvalue Condition]
-\label{rem:eigenvalue_reformulations}
-Unwinding the definition, $\lambda$ is an eigenvalue of $T$ if and only if the linear map $T - \lambda \cdot \id_V \colon V \to V$ has a non-trivial kernel, since $T(v) = \lambda v$ says exactly that $(T - \lambda \id_V)(v) = 0$.
-
-If we assume in addition that $V$ is finite-di\-men\-sional, then by \cref{cor:equal_dim_iso} \textbf{(c)} the last condition is equivalent to
+Let us test this for the shift map. We interchange the two rows of the matrix $A - \lambda \cdot I_2$ and then add $\lambda$ times the first row to the second row:
 \[
-T - \lambda \cdot \id_V \colon V \to V \quad \text{is \emph{not} an isomorphism,}
+\begin{pmatrix} -\lambda & 1 \\ 1 & 1 - \lambda \end{pmatrix}
+\;\longrightarrow\;
+\begin{pmatrix} 1 & 1 - \lambda \\ -\lambda & 1 \end{pmatrix}
+\;\longrightarrow\;
+\begin{pmatrix} 1 & 1 - \lambda \\ 0 & 1 + \lambda - \lambda^2 \end{pmatrix}.
 \]
-and, passing to a basis $\mathcal{B}$ of $V$ and writing $n := \dim V$, to
-\[
-[T]_{\mathcal{B}}^{\mathcal{B}} - \lambda \cdot I_n \in \M_{n \times n}(K) \quad \text{is \emph{not} invertible.}
-\]
-The last equivalence uses \cref{prop:representation_of_isomorphisms} together with $[\lambda \cdot \id_V]_{\mathcal{B}}^{\mathcal{B}} = \lambda I_n$ from \cref{prop:identity_represents_id} \textbf{(b)}. This is the form that will let us actually compute eigenvalues, once we have determinants: it turns the question into a question about a single matrix.
-\end{remark}
+By \cref{aiprop:invertible_iff_full_rank}, the matrix is not invertible if and only if $1 + \lambda - \lambda^2 = 0$. This is the equation $\lambda^2 = \lambda + 1$, and its solutions are $\varphi$ and $\psi$. In \cref{ch:fibonacci}, we found this equation because we were looking for geometric sequences. Now, we have found it by a calculation with the matrix $A$.
 
-\begin{proposition}[The Golden Ratio Diagonalises the Shift]
-\label{prop:fibonacci_eigenvalues}
-Put $\varphi := \frac{1 + \sqrt{5}}{2}$ and $\psi := \frac{1 - \sqrt{5}}{2}$. Then the two geometric sequences
-\[
-x_{1, \varphi} := (1, \varphi, \varphi^2, \dots), \qquad x_{1, \psi} := (1, \psi, \psi^2, \dots)
-\]
-belong to $\Fib$, and they form a basis of $\Fib$. Moreover, $\varphi$ and $\psi$ are eigenvalues of the shift $S' \colon \Fib \to \Fib$, with $x_{1,\varphi}$ and $x_{1,\psi}$ as associated eigenvectors.
-\end{proposition}
+For larger matrices, Gaussian elimination with an unknown $\lambda$ becomes complicated, because we have to distinguish many cases. It would be better to have a formula for a single number that tells us whether a square matrix is invertible. There is such a formula. This number is called the determinant, and it is the topic of the next chapter.
 
-\begin{proof}
-A geometric sequence $(1, \lambda, \lambda^2, \dots)$ lies in $\Fib$ precisely when $\lambda^n = \lambda^{n-1} + \lambda^{n-2}$ for all $n \ge 2$, that is, when $\lambda^2 = \lambda + 1$. (The case $n = 2$ already gives that equation, and conversely $\lambda^2 = \lambda + 1$ yields every other case on multiplying by $\lambda^{n-2}$. Note that $\lambda = 0$ is not a solution, so no division by zero is hidden here.) The roots of $\lambda^2 - \lambda - 1$ are exactly $\varphi$ and $\psi$, so both sequences lie in $\Fib$.
+\begin{lookback}
+The three topics have something in common: they show why it is useful to work without a fixed basis. The lines $L_z$ have no bases that fit together. In the proof of Thales' theorem, we did not choose any coordinates. Instead, we passed to the quotient space $V/U$, in which the three planes are points of a line. For the shift map, the obvious basis gave a matrix with complicated powers, and another basis turned it into a diagonal matrix.
 
-They are linearly independent: applying the isomorphism $F$ of \cref{prop:fibonacci_structure} sends them to $(1, \varphi)$ and $(1, \psi)$ in $\mathbb{R}^2$, which are independent because $\varphi \neq \psi$. Since $\dim \Fib = 2$, they form a basis.
+The vectors of this better basis are eigenvectors. In \cref{ch:determinants}, we define the determinant, and in \cref{ch:eigenvalues}, we use it to find the eigenvectors of an arbitrary endomorphism.
+\end{lookback}
 
-Finally, shifting a geometric sequence multiplies it by its ratio:
-\[
-S'(1, \lambda, \lambda^2, \dots) = (\lambda, \lambda^2, \lambda^3, \dots) = \lambda \cdot (1, \lambda, \lambda^2, \dots),
-\]
-so $x_{1,\varphi}$ and $x_{1,\psi}$ are eigenvectors of $S'$ with eigenvalues $\varphi$ and $\psi$.
-\end{proof}
-
-All that is left in order to recover the closed formula is to express the Fibonacci sequence itself in this basis. The Fibonacci sequence is $x_{0,1} = (0, 1, 1, 2, 3, 5, \dots)$, and we seek $\alpha, \beta \in \mathbb{R}$ with $\alpha \, x_{1,\varphi} + \beta \, x_{1,\psi} = x_{0,1}$. Comparing the first two entries gives the system
-\[
-\begin{cases}
-\alpha \cdot 1 + \beta \cdot 1 = 0, \\
-\alpha \cdot \varphi + \beta \cdot \psi = 1,
-\end{cases}
-\]
-whose solution is $\alpha = \frac{1}{\sqrt{5}}$ and $\beta = -\frac{1}{\sqrt{5}}$. Reading off the $n$-th entry recovers the formula from the first chapter,
-\[
-f_n = \frac{1}{\sqrt{5}} \left( \left( \frac{1 + \sqrt{5}}{2} \right)^{\! n} - \left( \frac{1 - \sqrt{5}}{2} \right)^{\! n} \right) \qquad \text{for all } n \ge 0.
-\]
-
-This is the whole method in miniature, and it is the motivation for the chapters to come: find the eigenvalues of an endomorphism, use the associated eigenvectors as a basis, and in that basis the map becomes multiplication by scalars, one coordinate at a time. What is still missing is a way to find the eigenvalues, and that is what determinants will provide.
-
-% Creator: Opus 5
-\subsection{Solutions to the Exercises}
-\label{sec:solutions_misc}
-
-\begin{exercisesolution}[Solution to \cref{exc:direction_space_unique}]
-\label{sol:direction_space_unique}
-Write $X = x_0 + U$ as in \cref{def:affine_space}. The key observation is that $U$ can be recovered from $X$ alone, without reference to $x_0$, as the set of differences of points of $X$:
-\[
-U = \{\, q - p \mid p, q \in X \,\}.
-\]
-Indeed, if $p = x_0 + u$ and $q = x_0 + u'$ with $u, u' \in U$, then $q - p = u' - u \in U$, which gives the inclusion $\supseteq$ read from right to left; and conversely every $u \in U$ arises as $u = (x_0 + u) - x_0$, a difference of two points of $X$. The right-hand side mentions only $X$, so if $X = x_0 + U = x_1 + U'$ for subspaces $U, U'$, both are equal to that same set of differences, and hence $U = U'$. This is what makes the notation $\vec{X} := U$ legitimate.
-
-For the base point, let $p \in X$ be arbitrary and write $p = x_0 + u$ with $u \in U$. Then
-\[
-p + U = x_0 + u + U = x_0 + U = X,
-\]
-the middle equality because $u + U = U$ for $u \in U$, a subspace being closed under addition and containing $-u$. So, every point of $X$ serves as a base point.
-
-Finally, the base point is unique exactly when $X$ has a single element. If $\dim X = \dim U = 0$ then $U = \{0_V\}$ and $X = \{x_0\}$, so there is nothing to choose. If $\dim X > 0$ then $U$ contains some $u \neq 0_V$, and $x_0$ and $x_0 + u$ are two distinct points of $X$, each of which is a valid base point by the paragraph above.
-\end{exercisesolution}
-
-\begin{ainote}
-This chapter is the one place in the book where the notes are mostly pictures
-and asides, and its two halves sit further apart than usual: affine spaces
-first, then a return to the Fibonacci question the book opened with.
-
-Two small observations carry more weight than their size suggests. The first is
-that in a one-dimensional space one vector may be divided by another
-(\cpageref{rem:ratio_of_vectors}); without it the fraction in the statement of
-\cref{thm:thales_affine} has no meaning at all. The second is that the base
-point $x_0$ of an affine space is not determined by $X$, while the direction
-space is (\cref{exc:direction_space_unique}), and it is the second half of that
-which lets the notation $\vec{X}$ mean anything: $U$ is the set of differences
-of points of $X$, a description in which no base point appears.
-
-\Cref{thm:thales_affine} needs its hypotheses stated tightly. The ambient space
-must be three-dimensional, the planes two-dimensional, and neither line weakly
-parallel to $H$; otherwise the intersections need not be single points. Prof.
-Biran's proof repays the attention he draws to it, calling it \qt{a truly
-coordinate-free proof}: collapse the common direction $U$ of the three planes,
-so that $V/U$ becomes a line, and the equality of ratios falls out. It is a
-striking use of the quotient construction from the previous chapter.
-
-The chapter then pays off chapter 1. The eigenvalue condition is restated as a
-non-trivial kernel, as failure to be an isomorphism, and as non-invertibility of
-$[T]_{\mathcal{B}}^{\mathcal{B}} - \lambda I_n$, which is what makes it
-computable; and then $\varphi$ and $\psi$ turn out to be the eigenvalues of the
-shift on $\Fib$, the two geometric sequences turn out to be a basis, and
-expanding the Fibonacci sequence in that basis returns Binet's formula. The
-substance of \cref{prop:fibonacci_structure}, which carries that last step, is
-that a Fibonacci sequence is determined by its first two terms and that any pair
-of reals starts one.
-\end{ainote}
-
+\input{content/19-misc-solutions.tex}
