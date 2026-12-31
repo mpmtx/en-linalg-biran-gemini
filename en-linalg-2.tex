@@ -254,7 +254,7 @@
 \makeatletter
 \newif\if@idxfirstsub
 \newcommand{\indexlayout}{%
-  \small\setlength{\parskip}{0pt plus 0.3pt}%
+  \small\setlength{\parskip}{0pt plus 0.3pt}\interlinepenalty=10000\relax
   \def\@idxitem{\par\hangindent 2.4em}%
   \def\item{\@idxfirstsubtrue\@idxitem}%
   \def\subitem{\par\if@idxfirstsub\nobreak\@idxfirstsubfalse\fi\hangindent 2.4em\hspace*{1.2em}}%
@@ -542,6 +542,9 @@
 % after another heading adds no space of its own, so consecutive headings stay together.
 \makeatletter
 \newcommand{\headingbefore}[1]{\if@nobreak 0pt\else #1\fi}
+% A heading right after another heading: hyperref sets the link target of the second one between the two, and TeX could
+% break the page after it, so that the first heading stood alone at the foot of the page.
+\patchcmd{\ttl@straight@ii}{\ttl@titlespace}{\nobreak\ttl@titlespace}{}{\PackageWarning{headings}{patch failed}}
 \makeatother
 \titlespacing*{\section}{0pt}{\headingbefore{1.26\textline plus 0.36\textline minus 0.07\textline}}{0.65\textline plus 0.07\textline}
 \titlespacing*{\subsection}{0pt}{\headingbefore{1.08\textline plus 0.36\textline minus 0.07\textline}}{0.43\textline plus 0.07\textline}
@@ -1039,6 +1042,10 @@
 \newcommand{\sheetnumber}[1]{Problem Sheet~#1 (\sheetdate{#1})}
 \newcommand{\sheet}[1]{\ifnum#1<15 Linear Algebra~I, Fall 2025\else Linear Algebra~II, Spring 2026\fi, \sheetnumber{#1}}
 
+% No page break between an exercise and its first note: TeX may break the page after a display and after a list, and the
+% \nobreak of the note comes too late for that. Hence, both penalties are switched off inside an exercise.
+\AtBeginEnvironment{exercise}{\postdisplaypenalty=10000 \@endparpenalty=10000 }
+
 % The environments stay for hand use. The commands call \exnoteopen directly rather than through
 % \begin, so that \exnote@peek runs after the note's group and sets its flag at the level of the
 % statement.
@@ -1101,6 +1108,12 @@
 }
 \DeclareMathOperator{\sgn}{sgn}
 \DeclareMathOperator{\Hom}{Hom}
+% Chapter 29: multilinear, symmetric and alternating maps, the permanent and the volume
+\DeclareMathOperator{\Mult}{Mult}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Alt}{Alt}
+\DeclareMathOperator{\perm}{perm}
+\DeclareMathOperator{\Vol}{Vol}
 % The identity is a map and not an operator name in front of an argument: with \DeclareMathOperator, a
 % plus or minus sign after \id_V would lose the space around it.
 \newcommand{\id}{\mathop{}\!{\operatorfont id}}
@@ -1282,6 +1295,7 @@
   \setlength{\columnsep}{2.2em}%
   \begin{multicols}{2}%
   \small\raggedright\setlength{\parindent}{0pt}\setlength{\parskip}{0pt plus 0.3pt}%
+  \interlinepenalty=10000 % no column break inside an entry
 }{\end{multicols}}
 \newcommand{\germanword}[1]{\textit{\textcolor{TextBoldColor}{#1}}}
 \newcommand{\glossaryitem}[2]{\par\hangindent 1.6em\relax #1 \textendash\ \germanword{#2}\par}
@@ -1398,6 +1412,11 @@
 \input{content/27-bilinear-and-quadratic-forms.tex}
 \input{content/28-jordan-a.tex}
 \input{content/28b-jordan-b.tex}
+\input{content/29a-multilinear-maps.tex}
+\input{content/29b-tensor-product.tex}
+\input{content/29c-tensor-maps.tex}
+\input{content/29d-exterior-powers.tex}
+\input{content/29e-determinants-volumes.tex}
 
 % The glossary and the index.
 \input{content/backmatter.tex}

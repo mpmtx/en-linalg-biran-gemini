@@ -18,7 +18,8 @@ yardstick any more and need not be checked (user, 2026-12-31).
 
 ## State of the book (2026-12-31)
 
-All chapters, their solutions and the page "About This Book" follow `gemini.md`. New text is written in the same
+All 29 chapters, their solutions and the page "About This Book" follow `gemini.md`. Chapter 29 (multilinear algebra)
+was written on 2026-12-31 from the five scans `source/29.*`; now every scan in `source/` has its chapter. New text is written in the same
 way: read everything around it, check every proof, build, look at the pages.
 
 The page (A4, 11pt, margins of 1 inch, header and footer), the spacing, the heading *Proof*, and the marks

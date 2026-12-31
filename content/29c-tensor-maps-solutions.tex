@@ -1,0 +1,49 @@
+\subsection{Solutions to the Exercises}\label{sec:solutions_tensor_maps}
+
+\begin{exercisesolution}[Solution to \cref{exc:tensor_direct_sum}]
+\label{sol:tensor_direct_sum}
+The map $U \times (V \oplus W) \to (U \otimes V) \oplus (U \otimes W)$, $(u, (v, w)) \mapsto (u \otimes v, u \otimes w)$ is bilinear, because each of its two components is bilinear. Hence, there is a linear map $\varphi$ with $\varphi(u \otimes (v, w)) = (u \otimes v, u \otimes w)$.
+
+We construct the inverse with \cref{prop:tensor_of_maps}. Let $\iota_V \colon V \to V \oplus W$ and $\iota_W \colon W \to V \oplus W$ be the canonical embeddings, and let
+\[
+\chi \colon (U \otimes V) \oplus (U \otimes W) \to U \otimes (V \oplus W), \qquad \chi(x, y) := (\id_U \otimes \iota_V)(x) + (\id_U \otimes \iota_W)(y).
+\]
+For all $u \in U$, $v \in V$ and $w \in W$, we have
+\begin{align*}
+\chi \bigl( \varphi(u \otimes (v, w)) \bigr) &= u \otimes (v, 0) + u \otimes (0, w) = u \otimes (v, w), \\
+\varphi \bigl( \chi(u \otimes v, 0) \bigr) &= \varphi(u \otimes (v, 0)) = (u \otimes v, 0), \\
+\varphi \bigl( \chi(0, u \otimes w) \bigr) &= \varphi(u \otimes (0, w)) = (0, u \otimes w).
+\end{align*}
+The arguments on the left-hand sides generate the two spaces. Hence, $\chi \circ \varphi$ and $\varphi \circ \chi$ are the identity, and $\varphi$ is an isomorphism.
+\end{exercisesolution}
+
+\begin{exercisesolution}[Solution to \cref{exc:kronecker_invariants}]
+\label{sol:kronecker_invariants}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item We have $(T_A \otimes T_B)(v \otimes w) = Av \otimes Bw = (\lambda v) \otimes (\mu w) = \lambda \mu \cdot v \otimes w$. Since $v \ne 0$ and $w \ne 0$, we also have $v \otimes w \ne 0$ by \cref{exc:equal_pure_tensors} \textbf{(a)}.
+
+    \item The diagonal of $A \otimes B$ consists of the diagonals of the blocks $a_{11} B, \dots, a_{mm} B$. Hence, the trace is $\sum_{i=1}^m a_{ii} \cdot \Tr(B) = \Tr(A) \cdot \Tr(B)$.
+
+    \item By the multiplication rule in \cref{ex:kronecker_product}, we have $A \otimes B = (A \otimes I_p) \cdot (I_m \otimes B)$. The matrix $I_m \otimes B$ is a block diagonal matrix with $m$ blocks $B$, so its determinant is $\det(B)^m$. The matrix $A \otimes I_p$ describes the map $T_A \otimes \id$ with respect to the basis $e_1 \otimes e_1, e_1 \otimes e_2, \dots, e_m \otimes e_p$. We now sort this basis by the second index first. With respect to the new order, the matrix of the same map is $I_p \otimes A$, that is, a block diagonal matrix with $p$ blocks $A$. A change of the basis does not change the determinant of an endomorphism. Hence, $\det(A \otimes I_p) = \det(A)^p$, and the product rule for determinants yields the claim. \qedhere
+\end{enumerate}
+\end{exercisesolution}
+
+\begin{exercisesolution}[Solution to \cref{exc:hom_as_tensors}]
+\label{sol:hom_as_tensors}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item For $f \in U^*$ and $v \in V$, let $\psi(f, v) \colon U \to V$ be the map $u \mapsto f(u) \cdot v$. It is linear, because $f$ is linear, so $\psi(f, v) \in \Hom(U, V)$. The vector $f(u) \cdot v$ depends linearly on $f$ and on $v$. Hence, $\psi \colon U^* \times V \to \Hom(U, V)$ is bilinear, and the universal property yields exactly one linear map $\Theta$ with $\Theta(f \otimes v) = \psi(f, v)$.
+
+    \item Let $u_1, \dots, u_m$ be a basis of $U$ with the dual basis $f_1, \dots, f_m$, and let $v_1, \dots, v_n$ be a basis of $V$. The map $\Theta(f_i \otimes v_j)$ sends $u_i$ to $v_j$ and all other basis vectors of $U$ to $0$. Hence, its representation matrix is the matrix unit $E_{ji}$. The matrix units form a basis of $\M_{n \times m}(K)$, and by \cref{thm:homomorphism_isomorphism}, the maps $\Theta(f_i \otimes v_j)$ form a basis of $\Hom(U, V)$. Therefore, $\Theta$ sends a basis to a basis, and it is an isomorphism.
+
+    \item The image of $\Theta(f \otimes v)$ is contained in the line $\Sp(v)$, so the rank is at most $1$. Conversely, let $T \in \Hom(U, V)$ have the rank $1$, and let $\Img(T) = \Sp(v)$. For every $u \in U$, there is exactly one number $f(u) \in K$ with $T(u) = f(u) \cdot v$. Since $T$ is linear, $f$ is linear as well. Hence, $T = \Theta(f \otimes v)$. The zero map is $\Theta(0 \otimes 0)$. Therefore, the pure tensors correspond to the linear maps of rank at most $1$. \qedhere
+\end{enumerate}
+\end{exercisesolution}
+
+\begin{exercisesolution}[Solution to \cref{exc:trace_as_contraction}]
+\label{sol:trace_as_contraction}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item The map $V^* \times V \to K$, $(f, v) \mapsto f(v)$ is bilinear by \cref{ex:multilinear_maps} \textbf{(c)}. The universal property yields the map $c$.
+
+    \item Both sides are linear in $T$. Hence, it is enough to check the equation for the maps $T = \Theta(f_i \otimes v_j)$, where $v_1, \dots, v_n$ is a basis of $V$ and $f_1, \dots, f_n$ is the dual basis. By the solution of \cref{exc:hom_as_tensors}, the matrix of $T$ is $E_{ji}$. Its trace is $1$ for $i = j$ and $0$ for $i \ne j$. On the other hand, $c(f_i \otimes v_j) = f_i(v_j)$ has the same values. \qedhere
+\end{enumerate}
+\end{exercisesolution}

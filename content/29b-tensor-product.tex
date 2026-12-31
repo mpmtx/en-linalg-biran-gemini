@@ -1,0 +1,277 @@
+\renewcommand{\thetheorem}{29.b.\arabic{theorem}}
+\setcounter{theorem}{0}
+\section{The Tensor Product}\label{sec:tensor_product}
+
+\subsection{From Bilinear Maps to Linear Maps}
+
+Our methods for linear maps do not work for bilinear maps. Even the image of a bilinear map can cause problems.
+
+\begin{exercise}[The Image of a Bilinear Map]
+\label{exc:image_of_bilinear_map}
+Let $\psi \colon K^m \times K^n \to \M_{m \times n}(K)$ be the bilinear map with $\psi(u, v) := u v\transp$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Which matrices lie in the image of $\psi$?
+    \item For which $m$ and $n$ is the image a linear subspace of $\M_{m \times n}(K)$?
+\end{enumerate}
+\exsol{sol:image_of_bilinear_map}
+\end{exercise}
+
+Therefore, we would like to replace bilinear maps by linear maps. \cref{prop:multilinear_bases} shows us how this could work. Suppose that $U$ has a basis with $m$ vectors and that $V$ has a basis with $n$ vectors. Then a bilinear map $U \times V \to W$ is determined by $mn$ values in $W$, which we can choose freely. But the same is true for a linear map $X \to W$, where $X$ is a vector space of the dimension $mn$. We only have to match the vectors of a basis of $X$ with the pairs of basis vectors of $U$ and $V$.
+
+Now, we want to describe such a space $X$ without choosing bases. It comes with a bilinear map $\tau \colon U \times V \to X$, and every other bilinear map on $U \times V$ is the composition of $\tau$ with exactly one linear map on $X$. There is a simple picture for this. For $U = K^m$ and $V = K^n$, we will be able to take the $m \times n$ matrices for $X$, and $\tau(u, v)$ will be the multiplication table of $u$ and $v$, that is, the matrix with the entries $u_i v_j$ (\cref{fig:multiplication_table}). The following definition describes the same idea for arbitrary vector spaces.
+
+% Def. 29.b.1
+\begin{definition}[Tensor Product]
+\label{def:tensor_product}
+Let $U$ and $V$ be vector spaces over $K$. A \newterm{tensor product} of $U$ and $V$ is a vector space $X$ over $K$ together with a bilinear map $\tau \colon U \times V \to X$ that has the following \newterm[universal property!of the tensor product]{universal property}: for every vector space $W$ over $K$ and for every bilinear map $\psi \colon U \times V \to W$, there is exactly one linear map $\varphi \colon X \to W$ with $\psi = \varphi \circ \tau$, that is, such that the following diagram is commutative.
+\begin{center}
+\begin{tikzcd}[row sep=large, column sep=huge]
+    U \times V \arrow[r, "\tau"] \arrow[dr, "\psi"'] & X \arrow[d, dashed, "\varphi"] \\
+    & W
+\end{tikzcd}
+\end{center}
+\end{definition}
+
+The definition does not tell us what the elements of $X$ look like. It only tells us how we can use $X$: the linear maps $X \to W$ correspond to the bilinear maps $U \times V \to W$. The next proposition shows that this is enough to determine $X$. This is similar to the universal property of the quotient space (\cref{thm:universal_property_quotient}).
+
+\begin{proposition}[Uniqueness of the Tensor Product]
+\label{prop:tensor_uniqueness}
+Let $(X, \tau)$ and $(X', \tau')$ be two tensor products of $U$ and $V$. Then there is exactly one linear map $h \colon X \to X'$ with $\tau' = h \circ \tau$, and this map is an isomorphism.
+\end{proposition}
+
+\begin{proof}
+We use the universal property four times. The map $\tau' \colon U \times V \to X'$ is bilinear. Hence, the universal property of $(X, \tau)$ gives us exactly one linear map $h \colon X \to X'$ with $\tau' = h \circ \tau$. In the same way, the universal property of $(X', \tau')$ gives us a linear map $h' \colon X' \to X$ with $\tau = h' \circ \tau'$.
+
+We claim that $h'$ is the inverse of $h$. The composition $h' \circ h \colon X \to X$ satisfies
+\[
+(h' \circ h) \circ \tau = h' \circ \tau' = \tau.
+\]
+The identity satisfies the same equation, $\id_X \circ \tau = \tau$. But by the universal property of $(X, \tau)$, there is only one linear map $\varphi \colon X \to X$ with $\varphi \circ \tau = \tau$. Hence, $h' \circ h = \id_X$. If we interchange the roles of the two tensor products, we obtain $h \circ h' = \id_{X'}$.
+\end{proof}
+
+In other words, two tensor products of $U$ and $V$ are not only isomorphic. There is exactly one isomorphism between them that is compatible with the bilinear maps $\tau$ and $\tau'$. Therefore, it does not matter which of them we take.
+
+\subsection{The Construction}
+
+We still have to show that a tensor product exists. The idea is as follows. We begin with a vector space that is so large that it has one basis vector for every pair $(u, v)$. Then we pass to a quotient space in which these basis vectors satisfy exactly the equations that make $\tau$ bilinear.
+
+For the first step, we need a vector space whose basis is a given set $S$, although we may not know how to add the elements of $S$. A linear combination of elements of $S$ is given by its coefficients, that is, by a finitely supported function $S \to K$ (\cref{def:finitely_supported}).
+
+\begin{aidefinition}[Formal Linear Combinations]
+\label{aidef:formal_combinations}
+Let $S$ be a set. We denote by $K^{(S)}$ the set of all finitely supported functions $c \colon S \to K$. Its elements are called \newterm[formal linear combination]{formal linear combinations} of the elements of $S$. For $s \in S$, let $\delta_s \in K^{(S)}$ be the function with $\delta_s(s) = 1$ and $\delta_s(t) = 0$ for all $t \in S$ with $t \ne s$.
+\end{aidefinition}
+
+The sum and the multiples of finitely supported functions are finitely supported. Hence, $K^{(S)}$ is a linear subspace of the space $K^S$ of all functions. For every $c \in K^{(S)}$, we have
+\[
+c = \sum_{s \in S} c(s) \cdot \delta_s,
+\]
+and there is no other way to write $c$ as a linear combination of the functions $\delta_s$, because the coefficient of $\delta_s$ is the value at $s$. Hence, the functions $\delta_s$ with $s \in S$ form a basis of $K^{(S)}$ by \cref{prop:unique_representation}. For example, if $S = \{\text{apple}, \text{pear}\}$, then $3 \cdot \delta_{\text{apple}} + 2 \cdot \delta_{\text{pear}}$ is an element of $\mathbb{R}^{(S)}$.
+
+\begin{ailemma}[Linear Maps on $K^{(S)}$]
+\label{ailem:maps_on_formal_combinations}
+Let $S$ be a set, let $W$ be a vector space, and let $f \colon S \to W$ be an arbitrary map. Then there is exactly one linear map $F \colon K^{(S)} \to W$ with $F(\delta_s) = f(s)$ for all $s \in S$.
+\end{ailemma}
+
+\begin{proof}
+If $F$ is linear, then $F(c) = \sum_{s \in S} c(s) \cdot F(\delta_s) = \sum_{s \in S} c(s) \cdot f(s)$. Hence, there is at most one such map. Conversely, the map $F$ with $F(c) := \sum_{s \in S} c(s) \cdot f(s)$ is well-defined, because only finitely many summands are different from zero. It is linear, and it has the prescribed values.
+\end{proof}
+
+\begin{theorem}[Existence of the Tensor Product]
+\label{thm:tensor_existence}
+Any two vector spaces $U$ and $V$ over $K$ have a tensor product.
+\end{theorem}
+
+\begin{proof}
+\textbf{The construction.} We consider the space $K^{(U \times V)}$ of formal linear combinations of pairs. In this proof, we write $(u | v)$ for the basis vector $\delta_{(u, v)}$. Note that $(u_1 + u_2 | v)$ and $(u_1 | v) + (u_2 | v)$ are two different elements of this space, because there are no relations between basis vectors. We now force the relations that we need. Let $R \subseteq K^{(U \times V)}$ be the set of all elements of the form
+\begin{align*}
+&(u_1 + u_2 | v) - (u_1 | v) - (u_2 | v), & &(\alpha u | v) - \alpha \cdot (u | v), \\
+&(u | v_1 + v_2) - (u | v_1) - (u | v_2), & &(u | \alpha v) - \alpha \cdot (u | v)
+\end{align*}
+with $u, u_1, u_2 \in U$, $v, v_1, v_2 \in V$ and $\alpha \in K$. We define
+\[
+N := \Sp(R), \qquad X := K^{(U \times V)}/N \qquad \text{and} \qquad \tau \colon U \times V \to X, \quad \tau(u, v) := [(u | v)].
+\]
+
+\textbf{The map $\tau$ is bilinear.} The element $(u_1 + u_2 | v) - (u_1 | v) - (u_2 | v)$ lies in $N$, so its coset is zero. This means that $\tau(u_1 + u_2, v) = \tau(u_1, v) + \tau(u_2, v)$. The other three types of elements of $R$ yield the other three equations.
+
+\textbf{There is at most one linear map $\varphi$.} The vectors $(u | v)$ generate $K^{(U \times V)}$. Hence, their cosets $\tau(u, v)$ generate $X$. If $\psi = \varphi \circ \tau$, then $\varphi(\tau(u, v)) = \psi(u, v)$ for all $u$ and $v$. Therefore, the values of $\varphi$ are given on a generating set of $X$, and this determines the linear map $\varphi$.
+
+\textbf{There is such a map.} Let $\psi \colon U \times V \to W$ be bilinear. By \cref{ailem:maps_on_formal_combinations}, there is a linear map
+\[
+F \colon K^{(U \times V)} \to W \qquad \text{with } F\bigl( (u | v) \bigr) = \psi(u, v) \text{ for all } u \in U \text{ and } v \in V.
+\]
+We claim that $F$ is zero on $R$. For the first type of elements, we have
+\[
+F\bigl( (u_1 + u_2 | v) - (u_1 | v) - (u_2 | v) \bigr) = \psi(u_1 + u_2, v) - \psi(u_1, v) - \psi(u_2, v) = 0,
+\]
+because $\psi$ is bilinear, and the other types are similar. Since $F$ is linear, it is also zero on $N = \Sp(R)$, that is, $N \subseteq \ker(F)$. By the universal property of the quotient space (\cref{thm:universal_property_quotient}), there is a linear map $\varphi \colon X \to W$ with $\varphi([c]) = F(c)$ for all $c \in K^{(U \times V)}$. In particular, $\varphi(\tau(u, v)) = F\bigl( (u | v) \bigr) = \psi(u, v)$.
+\end{proof}
+
+The space $K^{(U \times V)}$ is huge. For $U = V = \mathbb{R}$, its basis has one vector for every point of the plane. But the subspace $N$ is almost as large. We will see that $\mathbb{R} \otimes \mathbb{R}$ has only the dimension $1$.
+
+\subsection{Tensors}
+
+Since the tensor product is unique in the sense of \cref{prop:tensor_uniqueness}, we can give it a name.
+
+\begin{notation}[The Tensor Product]
+\label{not:tensor_product}
+The tensor product of $U$ and $V$ is denoted by $U \otimes V$ (read \qt{$U$ tensor $V$}). If the field is not clear from the context, we write $U \otimes_K V$. For $u \in U$ and $v \in V$, we write
+\[
+u \otimes v := \tau(u, v) \in U \otimes V.
+\]
+The elements of $U \otimes V$ are called \newterm[tensor]{tensors}. The elements of the form $u \otimes v$ are called \newterm[pure tensor]{pure tensors}.
+\end{notation}
+
+We can now calculate with tensors and forget the construction. All we need are the following rules.
+
+\begin{aiproposition}[Rules for Tensors]
+\label{aiprop:tensor_rules}
+Let $u, u_1, u_2 \in U$, $v, v_1, v_2 \in V$ and $\alpha \in K$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item We have
+    \begin{align*}
+    (u_1 + u_2) \otimes v &= u_1 \otimes v + u_2 \otimes v, \\
+    u \otimes (v_1 + v_2) &= u \otimes v_1 + u \otimes v_2, \\
+    (\alpha u) \otimes v &= \alpha \cdot (u \otimes v) = u \otimes (\alpha v).
+    \end{align*}
+    In particular, $0 \otimes v = 0$ and $u \otimes 0 = 0$.
+    \item Every tensor in $U \otimes V$ is a sum of finitely many pure tensors.
+    \item If $S$ generates $U$ and $Q$ generates $V$, then the tensors $s \otimes q$ with $s \in S$ and $q \in Q$ generate $U \otimes V$.
+\end{enumerate}
+\end{aiproposition}
+
+\begin{proof}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item These equations say that $\tau$ is bilinear. For $\alpha = 0$, the last one gives $0 \otimes v = 0 = u \otimes 0$.
+
+    \item In the proof of \cref{thm:tensor_existence}, we have seen that the pure tensors generate $U \otimes V$. Hence, every tensor has the form $\sum_{i=1}^r \alpha_i \cdot (u_i \otimes v_i)$, and by \textbf{(a)}, this is equal to $\sum_{i=1}^r (\alpha_i u_i) \otimes v_i$.
+
+    \item By \textbf{(b)}, it is enough to consider a pure tensor $u \otimes v$. We write $u$ as a linear combination of elements of $S$ and $v$ as a linear combination of elements of $Q$. If we expand $u \otimes v$ with \textbf{(a)}, we obtain a linear combination of tensors $s \otimes q$. \qedhere
+\end{enumerate}
+\end{proof}
+
+For example, in $K^2 \otimes K^2$, we have
+\[
+(e_1 + 2e_2) \otimes (3e_1 - e_2) = 3 \cdot e_1 \otimes e_1 - e_1 \otimes e_2 + 6 \cdot e_2 \otimes e_1 - 2 \cdot e_2 \otimes e_2.
+\]
+As in this formula, we leave out the brackets around a pure tensor. Note that $e_1 \otimes e_2$ and $e_2 \otimes e_1$ are different tensors, so the order of the factors matters.
+
+\begin{importantremark}[Not Every Tensor Is Pure]
+\label{irem:not_every_tensor_is_pure}
+The sum of two pure tensors is in general not a pure tensor. For example, we cannot simplify $e_1 \otimes e_1 + e_2 \otimes e_2 \in K^2 \otimes K^2$. In \cref{ex:tensors_and_matrices}, we will see why. In order to show that two linear maps on $U \otimes V$ are equal, it is still enough to compare their values at the pure tensors, because the pure tensors generate $U \otimes V$.
+\end{importantremark}
+
+\subsection{Basis and Dimension}
+
+By \cref{aiprop:tensor_rules} \textbf{(c)}, two bases of $U$ and $V$ give us a generating set of $U \otimes V$. Is it a basis? To answer this question, we construct the tensor product a second time. This time, we use bases, and the result is much more concrete.
+
+Let $S$ be a basis of $U$, and let $Q$ be a basis of $V$. Every $u \in U$ and every $v \in V$ can be written in exactly one way as
+\[
+u = \sum_{s \in S} x(s) \cdot s \qquad \text{and} \qquad v = \sum_{q \in Q} y(q) \cdot q
+\]
+with finitely supported functions $x \colon S \to K$ and $y \colon Q \to K$, the coordinates of $u$ and $v$.
+
+\begin{proposition}[A Second Construction of the Tensor Product]
+\label{prop:tensor_second_construction}
+Let $X := K^{(S \times Q)}$. For $u \in U$ and $v \in V$ with the coordinates $x$ and $y$, let $\tau(u, v) \in X$ be the function
+\[
+S \times Q \to K, \qquad (s, q) \mapsto x(s) \cdot y(q).
+\]
+Then $(X, \tau)$ is a tensor product of $U$ and $V$.
+\end{proposition}
+
+\begin{proof}
+The function $\tau(u, v)$ is finitely supported, because $x(s) \cdot y(q) \ne 0$ is only possible for finitely many $s$ and finitely many $q$. The coordinates $x$ depend linearly on $u$, and the coordinates $y$ depend linearly on $v$. Hence, $\tau$ is bilinear. For two basis vectors $s \in S$ and $q \in Q$, we have $\tau(s, q) = \delta_{(s, q)}$.
+
+Let $\psi \colon U \times V \to W$ be bilinear. If a linear map $\varphi \colon X \to W$ satisfies $\psi = \varphi \circ \tau$, then $\varphi(\delta_{(s, q)}) = \varphi(\tau(s, q)) = \psi(s, q)$ for all $s$ and $q$. By \cref{ailem:maps_on_formal_combinations}, there is exactly one linear map $\varphi$ with these values. It has the required property for all $u$ and $v$, because
+\[
+\varphi(\tau(u, v)) = \varphi \Bigl( \sum_{s \in S} \sum_{q \in Q} x(s) \, y(q) \cdot \delta_{(s, q)} \Bigr) = \sum_{s \in S} \sum_{q \in Q} x(s) \, y(q) \cdot \psi(s, q) = \psi(u, v).
+\]
+In the last step, we have used that $\psi$ is bilinear.
+\end{proof}
+
+\begin{corollary}[Basis and Dimension of the Tensor Product]
+\label{cor:tensor_basis}
+Let $S$ be a basis of $U$, and let $Q$ be a basis of $V$. Then the tensors $s \otimes q$ with $s \in S$ and $q \in Q$ are pairwise different, and they form a basis of $U \otimes V$. In particular, if $U$ and $V$ are finite-di\-men\-sional, then
+\[
+\dim(U \otimes V) = \dim U \cdot \dim V.
+\]
+\end{corollary}
+
+\begin{proof}
+Let $(X, \tau)$ be the tensor product of \cref{prop:tensor_second_construction}. By \cref{prop:tensor_uniqueness}, there is an isomorphism $h \colon U \otimes V \to X$ with $h(u \otimes v) = \tau(u, v)$ for all $u$ and $v$. It sends $s \otimes q$ to $\delta_{(s, q)}$, and these functions form a basis of $X$.
+\end{proof}
+
+We should not confuse this with the direct sum. The space $U \oplus V$ has the dimension $\dim U + \dim V$, while $U \otimes V$ has the dimension $\dim U \cdot \dim V$.
+
+For finite bases, the functions in \cref{prop:tensor_second_construction} are matrices: a function on $\{1, \dots, m\} \times \{1, \dots, n\}$ is the same as an $m \times n$ matrix. This gives us the best picture of the tensor product.
+
+\begin{example}[Tensors and Matrices]
+\label{ex:tensors_and_matrices}
+The map $K^m \times K^n \to \M_{m \times n}(K)$, $(u, v) \mapsto u v\transp$ is bilinear. Hence, there is exactly one linear map
+\[
+p \colon K^m \otimes K^n \to \M_{m \times n}(K) \qquad \text{with } p(u \otimes v) = u v\transp \text{ for all } u \in K^m \text{ and } v \in K^n.
+\]
+It sends the basis vector $e_i \otimes e_j$ to the matrix unit $E_{ij}$. Therefore, $p$ sends a basis to a basis, and it is an isomorphism:
+\[
+K^m \otimes K^n \cong \M_{m \times n}(K).
+\]
+The matrix of a pure tensor $u \otimes v$ is the multiplication table of the entries of $u$ and $v$, see \cref{fig:multiplication_table}. By \cref{exc:image_of_bilinear_map}, the pure tensors correspond to the matrices of rank $0$ or $1$. Now, we can see why $e_1 \otimes e_1 + e_2 \otimes e_2$ is not a pure tensor: its matrix is $\left( \begin{smallmatrix} 1 & 0 \\ 0 & 1 \end{smallmatrix} \right)$, and this matrix has the rank $2$.
+\end{example}
+
+\begin{figure}[ht!]
+  \centering
+  \begin{tikzpicture}[x=1.05cm, y=0.72cm, font=\small]
+    \fill[ThemeSecondary!10] (0,0) rectangle (3,-2);
+    \foreach \j/\y in {1/3, 2/4, 3/5} \node[text=ThemeGreen] at (\j-0.5, 0.5) {$\y$};
+    \foreach \i/\x in {1/1, 2/2} \node[text=ThemeAccent] at (-0.5, 0.5-\i) {$\x$};
+    \foreach \j/\a/\b in {1/3/6, 2/4/8, 3/5/10} { \node at (\j-0.5,-0.5) {$\a$}; \node at (\j-0.5,-1.5) {$\b$}; }
+    \draw[gray] (-1,0) -- (3,0) (0,1) -- (0,-2);
+    \draw[gray!50] (0,-1) -- (3,-1) (1,0) -- (1,-2) (2,0) -- (2,-2) (0,-2) -- (3,-2) -- (3,0);
+    \node[anchor=west, align=left] at (3.8,-0.5) {$(\textcolor{ThemeAccent}{1}, \textcolor{ThemeAccent}{2}) \otimes (\textcolor{ThemeGreen}{3}, \textcolor{ThemeGreen}{4}, \textcolor{ThemeGreen}{5}) = 3 \cdot e_1 \otimes e_1 + 4 \cdot e_1 \otimes e_2 + 5 \cdot e_1 \otimes e_3$\\[1ex]
+    $\phantom{(1, 2) \otimes (3, 4, 5) =} + 6 \cdot e_2 \otimes e_1 + 8 \cdot e_2 \otimes e_2 + 10 \cdot e_2 \otimes e_3$};
+  \end{tikzpicture}
+  \caption{A pure tensor in $\mathbb{R}^2 \otimes \mathbb{R}^3$ is a multiplication table. An arbitrary tensor is an arbitrary $2 \times 3$ matrix.}
+  \label{fig:multiplication_table}
+\end{figure}
+
+\begin{exercise}[The Rank of a Tensor, beyond the lecture]
+\label{exc:tensor_rank}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Write the tensor
+    \[
+    t := e_1 \otimes e_1 + 2 \cdot e_1 \otimes e_2 + 3 \cdot e_2 \otimes e_1 + 6 \cdot e_2 \otimes e_2 + e_3 \otimes e_1 + e_3 \otimes e_2 \in \mathbb{Q}^3 \otimes \mathbb{Q}^2
+    \]
+    as a sum of as few pure tensors as possible.
+    \item Let $t \in K^m \otimes K^n$, and let $A := p(t)$ be the matrix of $t$. Show that $\rank(A)$ is the smallest number $r$ such that $t$ is a sum of $r$ pure tensors.
+\end{enumerate}
+\exsol{sol:tensor_rank}
+\end{exercise}
+
+\begin{exercise}[Equality of Pure Tensors, beyond the lecture]
+\label{exc:equal_pure_tensors}
+Let $U$ and $V$ be finite-di\-men\-sional, $u, u' \in U$ and $v, v' \in V$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Show that $u \otimes v = 0$ if and only if $u = 0$ or $v = 0$.
+    \item Suppose that $u \ne 0$ and $v \ne 0$. Show that $u \otimes v = u' \otimes v'$ if and only if there is a number $c \in K$ with $c \ne 0$ such that $u' = c u$ and $v' = c^{-1} v$.
+\end{enumerate}
+\exhint{For a functional $f \in U^*$, the map $U \times V \to V$, $(x, y) \mapsto f(x) \cdot y$ is bilinear.}
+\exsol{sol:equal_pure_tensors}
+\end{exercise}
+
+\begin{exercise}[Polynomials in Two Variables, beyond the lecture]
+\label{exc:polynomials_as_tensors}
+Let $K[x, y]$ be the vector space of all polynomials in two variables $x$ and $y$. The products $x^i y^j$ with $i, j \ge 0$ form a basis of it. Show that there is an isomorphism
+\[
+K[x] \otimes K[y] \to K[x, y] \qquad \text{with } p \otimes q \mapsto p(x) \cdot q(y) \text{ for all } p \in K[x] \text{ and } q \in K[y].
+\]
+Which polynomials correspond to $p \otimes q$, and which tensor corresponds to $x + y$?
+\exsol{sol:polynomials_as_tensors}
+\end{exercise}
+
+\begin{lookback}
+The tensor product $U \otimes V$ is defined by what it does: every bilinear map on $U \times V$ becomes a linear map on $U \otimes V$. This property determines the space and the bilinear map $(u, v) \mapsto u \otimes v$ up to exactly one isomorphism. We have constructed the tensor product twice, first as a quotient space and then with bases. The second construction shows that the products $s \otimes q$ of basis vectors form a basis. For $K^m$ and $K^n$, the tensors are the $m \times n$ matrices, and the pure tensors are the matrices of rank at most $1$.
+\end{lookback}
+
+\input{content/29b-tensor-product-solutions.tex}

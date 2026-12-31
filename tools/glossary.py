@@ -30,6 +30,7 @@ alternating group | alternierende Gruppe
 angle | Winkel
 annihilator | Annullator
 antilinear map | antilineare Abbildung, semilineare Abbildung
+antisymmetric | antisymmetrisch, schiefsymmetrisch
 assumption | Annahme, Voraussetzung
 augmented matrix | erweiterte Matrix
 automorphism | Automorphismus
@@ -39,6 +40,8 @@ basis extension property | Basisergänzungssatz
 bidual space | Bidualraum
 bijective | bijektiv
 bilinear form | Bilinearform
+bilinear map | bilineare Abbildung
+binomial coefficient | Binomialkoeffizient
 block diagonal matrix | Blockdiagonalmatrix
 canonical | kanonisch
 cardinality | Mächtigkeit, Kardinalität
@@ -78,6 +81,7 @@ coordinate vector | Koordinatenvektor
 coset | Nebenklasse, Restklasse
 countable | abzählbar
 Cramer's rule | cramersche Regel
+cross product | Kreuzprodukt, Vektorprodukt
 cycle | Zykel, Zyklus
 cyclic subspace | zyklischer Unterraum
 De Morgan's laws | de-morgansche Gesetze
@@ -122,6 +126,8 @@ Euclidean space | euklidischer Raum
 even permutation | gerade Permutation
 existential quantifier | Existenzquantor
 extension of a map | Fortsetzung einer Abbildung
+exterior power | äussere Potenz
+exterior product, wedge product | äusseres Produkt, Dachprodukt
 family of vectors | Familie von Vektoren
 Fibonacci sequence | Fibonacci-Folge
 field | Körper
@@ -130,6 +136,7 @@ finite field | endlicher Körper
 First Isomorphism Theorem | Homomorphiesatz
 fixed point | Fixpunkt
 football theorem | Satz vom Fussball
+formal linear combination | formale Linearkombination
 free variable | freie Variable
 Frobenius norm | Frobeniusnorm
 function | Funktion
@@ -177,6 +184,7 @@ Jordan chain | Jordankette
 Jordan normal form | jordansche Normalform
 kernel | Kern
 Kronecker delta | Kronecker-Delta
+Kronecker product | Kronecker-Produkt
 Laplace expansion | laplacescher Entwicklungssatz
 leading coefficient | Leitkoeffizient
 leading principal minor | führender Hauptminor
@@ -200,9 +208,11 @@ map | Abbildung
 matrix | Matrix
 matrix multiplication | Matrixmultiplikation
 minimal polynomial | Minimalpolynom
+minor | Minor
 Möbius strip | Möbiusband
 monic polynomial | normiertes Polynom
 monomorphism | Monomorphismus
+multilinear map | multilineare Abbildung
 multiple | Vielfaches
 multiple zero | mehrfache Nullstelle
 multiplicative inverse | multiplikatives Inverses
@@ -227,9 +237,11 @@ orthogonal matrix | orthogonale Matrix
 orthogonal projection | Orthogonalprojektion
 orthonormal basis | Orthonormalbasis
 orthonormal system | Orthonormalsystem
+parallelepiped | Parallelepiped, Spat
 parallelogram identity | Parallelogrammidentität
 particular solution | spezielle Lösung, partikuläre Lösung
 partition of a set | Zerlegung einer Menge
+permanent | Permanente
 permutation | Permutation
 permutation matrix | Permutationsmatrix
 pivot | Pivotelement
@@ -248,6 +260,7 @@ projection | Projektion
 proof | Beweis
 proof by contradiction | Widerspruchsbeweis
 proper subset | echte Teilmenge
+pure tensor | reiner Tensor
 Pythagoras' theorem | Satz des Pythagoras
 QR-decomposition | QR-Zerlegung
 quadratic form | quadratische Form
@@ -312,6 +325,8 @@ symmetric difference | symmetrische Differenz
 symmetric group | symmetrische Gruppe
 symmetric matrix | symmetrische Matrix
 system of linear equations | lineares Gleichungssystem
+tensor | Tensor
+tensor product | Tensorprodukt
 Thales' theorem | Strahlensatz
 theorem | Satz, Theorem
 trace | Spur
@@ -334,6 +349,7 @@ Vandermonde matrix | Vandermonde-Matrix
 variable | Variable, Unbekannte
 vector | Vektor
 vector space | Vektorraum
+volume | Volumen
 well-defined | wohldefiniert
 Wilson's theorem | Satz von Wilson
 zero map | Nullabbildung

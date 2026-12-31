@@ -1,0 +1,154 @@
+\renewcommand{\thetheorem}{29.d.\arabic{theorem}}
+\setcounter{theorem}{0}
+\section{Exterior Powers}\label{sec:exterior_powers}
+
+\subsection{From Alternating Maps to Linear Maps}
+
+For alternating maps, there is a construction that is similar to the tensor product. Let $V$ be a vector space, and let $k \ge 1$. We write $V^k := V \times \dots \times V$ for the set of all lists of $k$ vectors in $V$. We look for a vector space $Y$ such that the alternating multilinear maps $V^k \to W$ become linear maps $Y \to W$.
+
+% Def. 29.d.1
+\begin{definition}[Exterior Power]
+\label{def:exterior_power}
+Let $V$ be a vector space over $K$, and let $k \ge 1$. A $k$-th \newterm{exterior power} of $V$ is a vector space $Y$ over $K$ together with an alternating multilinear map $\lambda \colon V^k \to Y$ that has the following \newterm[universal property!of the exterior power]{universal property}: for every vector space $W$ over $K$ and for every alternating multilinear map $\psi \colon V^k \to W$, there is exactly one linear map $\varphi \colon Y \to W$ with $\psi = \varphi \circ \lambda$, that is, such that the following diagram is commutative.
+\begin{center}
+\begin{tikzcd}[row sep=large, column sep=huge]
+    V^k \arrow[r, "\lambda"] \arrow[dr, "\psi"'] & Y \arrow[d, dashed, "\varphi"] \\
+    & W
+\end{tikzcd}
+\end{center}
+\end{definition}
+
+\begin{proposition}[Uniqueness of the Exterior Power]
+\label{prop:exterior_uniqueness}
+Let $(Y, \lambda)$ and $(Y', \lambda')$ be two $k$-th exterior powers of $V$. Then there is exactly one linear map $h \colon Y \to Y'$ with $\lambda' = h \circ \lambda$, and this map is an isomorphism.
+\end{proposition}
+
+\begin{proof}
+The proof of \cref{prop:tensor_uniqueness} only uses the universal property. Hence, we can repeat it word for word, with alternating multilinear maps on $V^k$ in the place of bilinear maps on $U \times V$.
+\end{proof}
+
+\begin{theorem}[Existence of the Exterior Power]
+\label{thm:exterior_existence}
+Every vector space $V$ over $K$ has a $k$-th exterior power for every $k \ge 1$.
+\end{theorem}
+
+\begin{proof}
+As for the tensor product, we begin with a huge vector space and force the relations that we need. We consider the space $K^{(V^k)}$ of formal linear combinations (\cref{aidef:formal_combinations}), and we write $(v_1 | \dots | v_k)$ for the basis vector $\delta_{(v_1, \dots, v_k)}$. Let $R \subseteq K^{(V^k)}$ be the set of all elements of the following three types. In the first two types, only the $j$-th entry changes, and $j$ can be any number in $\{1, \dots, k\}$.
+\begin{enumerate}[label=\textbf{(\roman*)}]
+    \item $(\dots | v_j + v_j' | \dots) - (\dots | v_j | \dots) - (\dots | v_j' | \dots)$
+    \item $(\dots | \alpha v_j | \dots) - \alpha \cdot (\dots | v_j | \dots)$ with $\alpha \in K$
+    \item $(v_1 | \dots | v_k)$ with $v_i = v_j$ for some $i \ne j$
+\end{enumerate}
+We define $N := \Sp(R)$, $Y := K^{(V^k)}/N$ and $\lambda(v_1, \dots, v_k) := [(v_1 | \dots | v_k)]$. The elements of the types \textbf{(i)} and \textbf{(ii)} are zero in $Y$, so $\lambda$ is multilinear. The elements of the type \textbf{(iii)} are zero in $Y$, so $\lambda$ is alternating.
+
+Let $\psi \colon V^k \to W$ be an alternating multilinear map. There is at most one linear map $\varphi$ with $\psi = \varphi \circ \lambda$, because the elements $\lambda(v_1, \dots, v_k)$ generate $Y$. In order to show that there is one, let $F \colon K^{(V^k)} \to W$ be the linear map with $F\bigl( (v_1 | \dots | v_k) \bigr) = \psi(v_1, \dots, v_k)$ from \cref{ailem:maps_on_formal_combinations}. Since $\psi$ is multilinear and alternating, $F$ is zero on $R$, and hence also on $N$. By \cref{thm:universal_property_quotient}, there is a linear map $\varphi \colon Y \to W$ with $\varphi([c]) = F(c)$ for all $c$. This yields $\varphi(\lambda(v_1, \dots, v_k)) = \psi(v_1, \dots, v_k)$.
+\end{proof}
+
+\begin{notation}[Exterior Powers]
+\label{not:exterior_power}
+The $k$-th exterior power of $V$ is denoted by $\Lambda^k V$. For $v_1, \dots, v_k \in V$, we write
+\[
+v_1 \wedge v_2 \wedge \dots \wedge v_k := \lambda(v_1, \dots, v_k) \in \Lambda^k V.
+\]
+This is called the \newterm{exterior product} or the \newterm{wedge product} of $v_1, \dots, v_k$. For $k = 1$, the space $V$ with the map $\lambda = \id_V$ has the universal property, so we put $\Lambda^1 V := V$. Moreover, we define $\Lambda^0 V := K$.
+\end{notation}
+
+\begin{aiproposition}[Rules for Exterior Products]
+\label{aiprop:wedge_rules}
+Let $v_1, \dots, v_k \in V$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item The exterior product $v_1 \wedge \dots \wedge v_k$ is linear in each of its factors.
+    \item If $v_i = v_j$ for some $i \ne j$, then $v_1 \wedge \dots \wedge v_k = 0$.
+    \item For all $\sigma \in S_k$, we have $v_{\sigma(1)} \wedge \dots \wedge v_{\sigma(k)} = \sgn(\sigma) \cdot v_1 \wedge \dots \wedge v_k$. In particular, $w \wedge v = -v \wedge w$.
+    \item The exterior products $v_1 \wedge \dots \wedge v_k$ of all lists of $k$ vectors generate $\Lambda^k V$.
+    \item Let $b_1, \dots, b_n$ be a basis of $V$, and let $k \le n$. Then
+    \begin{equation}
+    \label{eq:wedge_expansion}
+    v_1 \wedge \dots \wedge v_k = \sum_{1 \le i_1 < \dots < i_k \le n} M_{(i_1, \dots, i_k)}(v_1, \dots, v_k) \cdot b_{i_1} \wedge \dots \wedge b_{i_k}.
+    \end{equation}
+    The coefficients are the minors of the matrix with the coordinates of $v_1, \dots, v_k$ in its rows.
+\end{enumerate}
+\end{aiproposition}
+
+\begin{proof}
+The map $\lambda$ is multilinear and alternating. This is \textbf{(a)} and \textbf{(b)}, and \textbf{(c)} follows from \cref{lem:alternating_antisymmetric}. We have seen \textbf{(d)} in the proof of \cref{thm:exterior_existence}, and \textbf{(e)} is \cref{ailem:alternating_expansion} for the map $\varphi = \lambda$.
+\end{proof}
+
+With these rules, we can calculate. For example, in $\Lambda^2 K^3$, we have
+\begin{align*}
+(e_1 + 2e_2) \wedge (3e_1 - e_3) &= 3 \cdot \underbrace{e_1 \wedge e_1}_{= \, 0} - e_1 \wedge e_3 + 6 \cdot \underbrace{e_2 \wedge e_1}_{= \, -e_1 \wedge e_2} - 2 \cdot e_2 \wedge e_3 \\
+&= -6 \cdot e_1 \wedge e_2 - e_1 \wedge e_3 - 2 \cdot e_2 \wedge e_3.
+\end{align*}
+The three coefficients are the minors of the matrix $\left( \begin{smallmatrix} 1 & 2 & 0 \\ 3 & 0 & -1 \end{smallmatrix} \right)$.
+
+\subsection{Basis and Dimension}
+
+\begin{proposition}[Basis and Dimension of the Exterior Powers]
+\label{prop:exterior_basis}
+Let $V$ be a finite-di\-men\-sional vector space with the basis $b_1, \dots, b_n$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item For $1 \le k \le n$, the elements $b_{i_1} \wedge \dots \wedge b_{i_k}$ with $1 \le i_1 < \dots < i_k \le n$ form a basis of $\Lambda^k V$.
+    \item We have
+    \[
+    \dim \Lambda^k V = \binom{n}{k} \quad \text{for } 0 \le k \le n \qquad \text{and} \qquad \Lambda^k V = \{0\} \quad \text{for } k > n.
+    \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item By \cref{aiprop:wedge_rules} \textbf{(d)} and \textbf{(e)}, these elements generate $\Lambda^k V$. In order to show that they are linearly independent, we use the minors. For every increasing list $J$ of $k$ indices, the minor $M_J \colon V^k \to K$ is an alternating multilinear map (\cref{prop:dim_alt}). By the universal property, there is a linear map
+    \[
+    \varphi_J \colon \Lambda^k V \to K \qquad \text{with } \varphi_J(v_1 \wedge \dots \wedge v_k) = M_J(v_1, \dots, v_k) \text{ for all } v_1, \dots, v_k \in V.
+    \]
+    For an increasing list $I = (i_1, \dots, i_k)$, we write $b_I := b_{i_1} \wedge \dots \wedge b_{i_k}$. By \eqref{eq:minors_dual}, we have $\varphi_J(b_I) = 1$ if $I = J$, and $\varphi_J(b_I) = 0$ if $I \ne J$. Now, let $\sum_I c_I \cdot b_I = 0$ with $c_I \in K$. If we apply $\varphi_J$ to both sides, we obtain $c_J = 0$. This holds for every $J$, so all coefficients are zero.
+
+    \item For $1 \le k \le n$, there are $\binom{n}{k}$ increasing lists. For $k = 0$, we have $\dim K = 1 = \binom{n}{0}$. For $k > n$, we write every factor of $v_1 \wedge \dots \wedge v_k$ as a linear combination of $b_1, \dots, b_n$ and expand the product. In every summand, there are $k > n$ factors from the set $\{b_1, \dots, b_n\}$, so two of them are equal, and the summand is zero. Since these products generate $\Lambda^k V$, we have $\Lambda^k V = \{0\}$. \qedhere
+\end{enumerate}
+\end{proof}
+
+For a space of the dimension $3$, the exterior powers $\Lambda^0 V, \Lambda^1 V, \Lambda^2 V, \Lambda^3 V$ have the dimensions $1, 3, 3, 1$. For the dimension $4$, we obtain $1, 4, 6, 4, 1$. These are the rows of Pascal's triangle.
+
+The universal property itself is also a statement about vector spaces. For $W = K$, it describes the dual space of $\Lambda^k V$.
+
+\begin{aicorollary}[Alternating Maps as Linear Maps]
+\label{aicor:alt_as_dual}
+Let $V$ and $W$ be vector spaces, and let $k \ge 1$. The map
+\[
+\Hom(\Lambda^k V, W) \to \Alt^k(V, W), \qquad \varphi \mapsto \varphi \circ \lambda
+\]
+is an isomorphism. In particular, $(\Lambda^k V)^* \cong \Alt^k(V, K)$.
+\end{aicorollary}
+
+\begin{proof}
+If $\varphi$ is linear, then $\varphi \circ \lambda$ is multilinear and alternating, because $\lambda$ has these properties. The map $\varphi \mapsto \varphi \circ \lambda$ is linear, and the universal property says that it is bijective.
+\end{proof}
+
+\begin{example}[The Cross Product, beyond the lecture]
+\label{ex:cross_product}
+For $V = K^3$, the spaces $V$ and $\Lambda^2 V$ have the same dimension. Let $\gamma \colon \Lambda^2 K^3 \to K^3$ be the isomorphism with
+\[
+\gamma(e_2 \wedge e_3) := e_1, \qquad \gamma(e_3 \wedge e_1) := e_2 \qquad \text{and} \qquad \gamma(e_1 \wedge e_2) := e_3.
+\]
+For $u = (u_1, u_2, u_3)$ and $v = (v_1, v_2, v_3)$, \eqref{eq:wedge_expansion} yields
+\[
+u \times v := \gamma(u \wedge v) = \begin{pmatrix} u_2 v_3 - u_3 v_2 \\ u_3 v_1 - u_1 v_3 \\ u_1 v_2 - u_2 v_1 \end{pmatrix}.
+\]
+For $K = \mathbb{R}$, this is the \newterm{cross product}, which is used in geometry and in physics. The rules for the exterior product explain its properties: it is bilinear, $u \times u = 0$ and $v \times u = -u \times v$. There is no such product of two vectors in $\mathbb{R}^4$, because $\dim \Lambda^2 \mathbb{R}^4 = 6$. In general, the exterior product of two vectors is not a vector of the same space.
+\end{example}
+
+\begin{exercise}[Exterior Products of Two Vectors, beyond the lecture]
+\label{exc:decomposable_two_vectors}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Show that every element of $\Lambda^2 K^3$ has the form $u \wedge v$ with $u, v \in K^3$.
+    \item Show that there is exactly one linear map $S \colon \Lambda^2 K^n \to \M_{n \times n}(K)$ with $S(u \wedge v) = u v\transp - v u\transp$ for all $u, v \in K^n$.
+    \item Show that $e_1 \wedge e_2 + e_3 \wedge e_4 \in \Lambda^2 K^4$ does not have the form $u \wedge v$.
+\end{enumerate}
+\exsol{sol:decomposable_two_vectors}
+\end{exercise}
+
+\begin{lookback}
+The exterior power $\Lambda^k V$ turns alternating multilinear maps on $V^k$ into linear maps. We calculate with the products $v_1 \wedge \dots \wedge v_k$ as with ordinary products, but the sign changes if we interchange two factors, and a product with two equal factors is zero. If $V$ has the dimension $n$, then $\Lambda^k V$ has the dimension $\binom{n}{k}$, and the coordinates of $v_1 \wedge \dots \wedge v_k$ are minors.
+\end{lookback}
+
+\input{content/29d-exterior-powers-solutions.tex}

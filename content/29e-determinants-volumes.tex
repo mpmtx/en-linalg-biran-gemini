@@ -1,0 +1,275 @@
+\renewcommand{\thetheorem}{29.e.\arabic{theorem}}
+\setcounter{theorem}{0}
+\section{Determinants, Linear Independence and Volumes}\label{sec:exterior_applications}
+
+\subsection{Exterior Powers of a Linear Map}
+
+A linear map $f \colon V \to W$ does not only act on single vectors. It also acts on exterior products.
+
+\begin{proposition}[Exterior Power of a Linear Map]
+\label{prop:exterior_power_of_map}
+Let $f \colon V \to W$ be a linear map, and let $k \ge 1$. Then there is exactly one linear map $\Lambda^k f \colon \Lambda^k V \to \Lambda^k W$ with
+\[
+\Lambda^k f(v_1 \wedge \dots \wedge v_k) = f(v_1) \wedge \dots \wedge f(v_k) \qquad \text{for all } v_1, \dots, v_k \in V.
+\]
+We have $\Lambda^k(\id_V) = \id_{\Lambda^k V}$. If $g \colon W \to X$ is another linear map, then $\Lambda^k(g \circ f) = \Lambda^k g \circ \Lambda^k f$.
+\end{proposition}
+
+\begin{proof}
+The map $V^k \to \Lambda^k W$, $(v_1, \dots, v_k) \mapsto f(v_1) \wedge \dots \wedge f(v_k)$ is multilinear, because $f$ is linear. It is alternating, because $v_i = v_j$ implies $f(v_i) = f(v_j)$. Hence, the universal property yields the map $\Lambda^k f$. The two rules hold for all products $v_1 \wedge \dots \wedge v_k$, and these products generate $\Lambda^k V$.
+\end{proof}
+
+\subsection{The Determinant without a Matrix}
+
+The determinant is an alternating multilinear map, so it is no surprise that it appears in the exterior powers.
+
+\begin{lemma}[Exterior Products and Determinants]
+\label{lem:wedge_determinant}
+Let $v_1, \dots, v_n \in K^n$, and let $A \in \M_{n \times n}(K)$ be the matrix with the rows $v_1, \dots, v_n$. Then
+\[
+v_1 \wedge \dots \wedge v_n = \det(A) \cdot e_1 \wedge \dots \wedge e_n.
+\]
+Since $\det(A) = \det(A\transp)$, the same formula holds for the matrix with the columns $v_1, \dots, v_n$.
+\end{lemma}
+
+\begin{proof}
+For $k = n$, there is only one increasing list of indices, namely $(1, \dots, n)$. Hence, the sum in \eqref{eq:wedge_expansion} has only one summand, and its coefficient is the determinant of the whole matrix $A$.
+\end{proof}
+
+For example, we can calculate a determinant with the rules for exterior products:
+\begin{align*}
+(e_1 + e_2) \wedge (e_2 + e_3) \wedge (e_1 + e_3) &= e_1 \wedge e_2 \wedge e_3 + e_2 \wedge e_3 \wedge e_1 \\
+&= 2 \cdot e_1 \wedge e_2 \wedge e_3,
+\end{align*}
+because all other summands contain two equal factors. Therefore, the matrix with the rows $(1, 1, 0)$, $(0, 1, 1)$ and $(1, 0, 1)$ has the determinant $2$.
+
+Now, let $V$ be a vector space of the dimension $n \ge 1$, and let $f \in \End(V)$. The space $\Lambda^n V$ has the dimension $1$. Hence, the linear map $\Lambda^n f \colon \Lambda^n V \to \Lambda^n V$ is the multiplication by a number. Which number is it?
+
+\begin{proposition}[The Determinant of an Endomorphism as a Factor]
+\label{prop:det_as_factor}
+\index{determinant!and exterior powers}
+Let $V$ be a finite-di\-men\-sional vector space with $n := \dim V \ge 1$, and let $f \in \End(V)$. Then
+\[
+\Lambda^n f(x) = \det(f) \cdot x \qquad \text{for all } x \in \Lambda^n V.
+\]
+\end{proposition}
+
+\begin{proof}
+Let $\mathcal{B} = (b_1, \dots, b_n)$ be a basis of $V$, and let $A := [f]_{\mathcal{B}}^{\mathcal{B}}$. The coordinates of $f(b_1), \dots, f(b_n)$ are the columns of $A$, that is, the rows of $A\transp$. Hence, \eqref{eq:wedge_expansion} with $k = n$ yields
+\[
+\Lambda^n f(b_1 \wedge \dots \wedge b_n) = f(b_1) \wedge \dots \wedge f(b_n) = \det(A\transp) \cdot b_1 \wedge \dots \wedge b_n = \det(f) \cdot b_1 \wedge \dots \wedge b_n.
+\]
+Since $b_1 \wedge \dots \wedge b_n$ is a basis of $\Lambda^n V$, the claim follows.
+\end{proof}
+
+This gives us a new view of the determinant. In \cref{cor:det_endomorphism}, we have defined $\det(f)$ with a representation matrix, and we had to show that the result does not depend on the basis. Now, we can define $\det(f)$ as the factor by which $f$ acts on the line $\Lambda^n V$, and we do not need a basis at all. The product rule is also contained in this description. By \cref{prop:exterior_power_of_map}, we have $\Lambda^n(g \circ f) = \Lambda^n g \circ \Lambda^n f$, and this means that $\det(g \circ f) = \det(g) \cdot \det(f)$.
+
+\begin{exercise}[The Characteristic Polynomial and Exterior Powers, beyond the lecture]
+\label{exc:characteristic_polynomial_exterior}
+\index{characteristic polynomial!and exterior powers}
+Let $V$ be a finite-di\-men\-sional vector space with $n := \dim V \ge 1$, and let $f \in \End(V)$. Show that
+\[
+\det(f - x \cdot \id_V) = \sum_{k=0}^n \Tr(\Lambda^k f) \cdot (-x)^{n-k} \qquad \text{for all } x \in K.
+\]
+Here, $\Lambda^0 f$ is the identity on $\Lambda^0 V = K$. Which well-known statements do we obtain for $k = n$ and for $k = 1$?
+\exhint{Apply $\Lambda^n(f - x \cdot \id_V)$ to $b_1 \wedge \dots \wedge b_n$, and expand the product.}
+\exsol{sol:characteristic_polynomial_exterior}
+\end{exercise}
+
+\subsection{Linear Independence}
+
+If two of the vectors $v_1, \dots, v_k$ are equal, then their exterior product is zero. This is only a special case of the following fact.
+
+\begin{proposition}[Exterior Products and Linear Independence]
+\label{prop:wedge_independence}
+\index{linear independence!and exterior products}
+Let $V$ be a finite-di\-men\-sional vector space, and let $v_1, \dots, v_k \in V$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item The vectors $v_1, \dots, v_k$ are linearly independent if and only if $v_1 \wedge \dots \wedge v_k \ne 0$.
+    \item Suppose that $v_1, \dots, v_k$ are linearly independent, and let $v \in V$. Then $v \in \Sp(v_1, \dots, v_k)$ if and only if $v \wedge v_1 \wedge \dots \wedge v_k = 0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Suppose that $v_1, \dots, v_k$ are linearly independent. We extend them to a basis $v_1, \dots, v_n$ of $V$. By \cref{prop:exterior_basis} \textbf{(a)}, $v_1 \wedge \dots \wedge v_k$ belongs to a basis of $\Lambda^k V$. Hence, it is not zero.
+
+    Conversely, suppose that $v_1, \dots, v_k$ are linearly dependent. Then one of them is a linear combination of the others, $v_j = \sum_{i \ne j} \alpha_i v_i$. We insert this sum into the product $v_1 \wedge \dots \wedge v_k$ and expand it. Every summand contains one of the vectors $v_i$ with $i \ne j$ twice, so it is zero. Hence, $v_1 \wedge \dots \wedge v_k = 0$.
+
+    \item Since $v_1, \dots, v_k$ are linearly independent, $v$ lies in their span if and only if the vectors $v, v_1, \dots, v_k$ are linearly dependent. By \textbf{(a)}, this holds if and only if $v \wedge v_1 \wedge \dots \wedge v_k = 0$. \qedhere
+\end{enumerate}
+\end{proof}
+
+A linear subspace has many bases. By \textbf{(b)}, the exterior product of the vectors of one basis contains all the information about the subspace. The next corollary says that it does not contain much more.
+
+\begin{aicorollary}[Subspaces and Exterior Products, beyond the lecture]
+\label{aicor:subspaces_as_lines}
+Let $v_1, \dots, v_k$ and $w_1, \dots, w_k$ be two linearly independent lists of vectors in a finite-di\-men\-sional vector space $V$. They have the same span if and only if there is a number $c \in K$ with
+\[
+w_1 \wedge \dots \wedge w_k = c \cdot v_1 \wedge \dots \wedge v_k.
+\]
+\end{aicorollary}
+
+\begin{proof}
+Suppose that both lists are bases of the same subspace $U$. We apply \cref{ailem:alternating_expansion} to the alternating map $U^k \to \Lambda^k V$, $(u_1, \dots, u_k) \mapsto u_1 \wedge \dots \wedge u_k$ and to the basis $v_1, \dots, v_k$ of $U$. Since $\dim U = k$, there is only one summand, and $w_1 \wedge \dots \wedge w_k$ is a multiple of $v_1 \wedge \dots \wedge v_k$.
+
+Conversely, suppose that the equation holds. Then $c \ne 0$, because $w_1 \wedge \dots \wedge w_k \ne 0$. Let $v \in V$. The map $\Lambda^k V \to \Lambda^{k+1} V$ with $u_1 \wedge \dots \wedge u_k \mapsto v \wedge u_1 \wedge \dots \wedge u_k$ is well-defined and linear, because the right-hand side is multilinear and alternating in $u_1, \dots, u_k$. If we apply it to the equation, we obtain
+\[
+v \wedge w_1 \wedge \dots \wedge w_k = c \cdot v \wedge v_1 \wedge \dots \wedge v_k.
+\]
+Hence, one side is zero if and only if the other side is zero. By \cref{prop:wedge_independence} \textbf{(b)}, the two lists have the same span.
+\end{proof}
+
+So, every $k$-di\-men\-sional subspace of $V$ corresponds to a line in $\Lambda^k V$. We know an example from geometry. A plane in $\mathbb{R}^3$ through the origin is determined by the direction of a normal vector, and the cross product of two vectors that span the plane is such a normal vector (\cref{ex:cross_product}).
+
+\begin{exercise}[Rank and Minors, beyond the lecture]
+\label{exc:rank_and_minors}
+\index{rank!and minors}
+Let $A \in \M_{m \times n}(K)$. A minor of $A$ of the size $r$ is the determinant of an $r \times r$ matrix that we obtain by choosing $r$ rows and $r$ columns of $A$. Show that $\rank(A)$ is the largest number $r$ for which $A$ has a minor of the size $r$ that is not zero. (For $A = 0$, there is no such minor, and the rank is $0$.)
+\exsol{sol:rank_and_minors}
+\end{exercise}
+
+\subsection{Volumes}
+
+For the rest of this section, we work in $\mathbb{R}^n$ with the standard scalar product. Let $v_1, \dots, v_k \in \mathbb{R}^n$ with $1 \le k \le n$. The set
+\[
+P(v_1, \dots, v_k) := \{t_1 v_1 + \dots + t_k v_k \mid t_1, \dots, t_k \in [0, 1]\} \subseteq \mathbb{R}^n
+\]
+is called the \newterm{parallelepiped} with the edges $v_1, \dots, v_k$. For $k = 1$, it is a line segment, and for $k = 2$, it is a parallelogram. What is its $k$-di\-men\-sional volume, that is, its length for $k = 1$ and its area for $k = 2$?
+
+For $k = n$, we know the answer from analysis: the volume is $\lvert \det(S) \rvert$, where $S$ is the matrix with the columns $v_1, \dots, v_n$. We have explained this for $n = 2$ in \cref{ch:determinants}.
+
+For $k < n$, the parallelepiped is contained in a subspace $U \subseteq \mathbb{R}^n$ of the dimension $k$. We choose an orthonormal basis $q_1, \dots, q_k$ of $U$. The coordinates with respect to this basis describe the points of $U$ by points of $\mathbb{R}^k$, and they preserve all lengths and angles (\cref{ailem:norm_in_orthonormal_basis}). Hence, the volume of $P(v_1, \dots, v_k)$ should be $\lvert \det(S) \rvert$, where the columns of $S \in \M_{k \times k}(\mathbb{R})$ are the coordinates of $v_1, \dots, v_k$. This number seems to depend on the choice of the orthonormal basis. But the entry of $S\transp S$ in row $i$ and column $j$ is the scalar product of the coordinate vectors of $v_i$ and $v_j$, and by \cref{ailem:norm_in_orthonormal_basis}, this is $\langle v_i, v_j \rangle$. Therefore,
+\begin{equation}
+\label{eq:gram_determinant}
+\det(S)^2 = \det(S\transp) \cdot \det(S) = \det(S\transp S) = \det \begin{pmatrix} \langle v_1, v_1 \rangle & \cdots & \langle v_1, v_k \rangle \\ \vdots & & \vdots \\ \langle v_k, v_1 \rangle & \cdots & \langle v_k, v_k \rangle \end{pmatrix}.
+\end{equation}
+On the right-hand side, there are only the given vectors. It is the determinant of their Gram matrix. This leads to the following definition.
+
+\begin{aidefinition}[Volume of a Parallelepiped]
+\label{aidef:k_volume}
+\index{Gram matrix}
+For $v_1, \dots, v_k \in \mathbb{R}^n$ with $1 \le k \le n$, we define the \newterm[volume of a parallelepiped]{$k$-di\-men\-sional volume} of $P(v_1, \dots, v_k)$ by
+\[
+\Vol_k \bigl( P(v_1, \dots, v_k) \bigr) := \sqrt{\det \bigl( \langle v_i, v_j \rangle \bigr)_{1 \le i, j \le k}}.
+\]
+By \eqref{eq:gram_determinant}, the determinant under the root is not negative.
+\end{aidefinition}
+
+For $k = 1$, this is the length $\sqrt{\langle v_1, v_1 \rangle} = \|v_1\|$. For $k = 2$, let $\theta$ be the angle between $v_1$ and $v_2$. Then we obtain the formula that we know from school:
+\[
+\sqrt{\|v_1\|^2 \, \|v_2\|^2 - \langle v_1, v_2 \rangle^2} = \sqrt{\|v_1\|^2 \, \|v_2\|^2 \cdot (1 - \cos^2 \theta)} = \|v_1\| \cdot \|v_2\| \cdot \sin \theta.
+\]
+
+Now, we compare the volume with the exterior product $v_1 \wedge \dots \wedge v_k$. Both are zero if and only if the vectors are linearly dependent. In fact, there is a much closer connection.
+
+\begin{proposition}[Exterior Products and Volumes]
+\label{prop:wedge_volume}
+Let $1 \le k \le n$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item There is exactly one scalar product on $\Lambda^k \mathbb{R}^n$ with
+    \[
+    \langle v_1 \wedge \dots \wedge v_k, w_1 \wedge \dots \wedge w_k \rangle = \det \bigl( \langle v_i, w_j \rangle \bigr)_{1 \le i, j \le k} \qquad \text{for all } v_1, \dots, v_k, w_1, \dots, w_k \in \mathbb{R}^n.
+    \]
+    \item With this scalar product, the elements $e_{i_1} \wedge \dots \wedge e_{i_k}$ with $1 \le i_1 < \dots < i_k \le n$ form an orthonormal basis of $\Lambda^k \mathbb{R}^n$.
+    \item For all $v_1, \dots, v_k \in \mathbb{R}^n$, we have
+    \[
+    \| v_1 \wedge \dots \wedge v_k \| = \Vol_k \bigl( P(v_1, \dots, v_k) \bigr).
+    \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For an increasing list $I = (i_1, \dots, i_k)$, let $e_I := e_{i_1} \wedge \dots \wedge e_{i_k}$. These elements form a basis of $\Lambda^k \mathbb{R}^n$. We define a scalar product by
+\[
+\Bigl\langle \sum_I a_I \cdot e_I, \; \sum_I b_I \cdot e_I \Bigr\rangle := \sum_I a_I \cdot b_I,
+\]
+so that this basis is orthonormal. We have to check the formula in \textbf{(a)}. Let $A$ be the $k \times n$ matrix with the rows $v_1, \dots, v_k$, and let $B$ be the $k \times n$ matrix with the rows $w_1, \dots, w_k$. By \eqref{eq:wedge_expansion}, the coordinates of $v_1 \wedge \dots \wedge v_k$ are the minors $\det(A_I)$, and those of $w_1 \wedge \dots \wedge w_k$ are the minors $\det(B_I)$. Hence, the Cauchy-Binet formula (\cref{aicor:cauchy_binet}) for the product of $A$ and $B\transp$ yields
+\[
+\langle v_1 \wedge \dots \wedge v_k, w_1 \wedge \dots \wedge w_k \rangle = \sum_I \det(A_I) \cdot \det(B_I) = \det(A B\transp).
+\]
+The entry of $A B\transp$ in row $i$ and column $j$ is $\langle v_i, w_j \rangle$. This proves that a scalar product with the property in \textbf{(a)} exists, and it also proves \textbf{(b)}. There is only one such scalar product, because the exterior products of $k$ vectors generate $\Lambda^k \mathbb{R}^n$. Finally, \textbf{(c)} is the formula in \textbf{(a)} for $w_i = v_i$.
+\end{proof}
+
+The coordinates of $v_1 \wedge \dots \wedge v_k$ in this orthonormal basis are minors. This leads to a surprising generalization of Pythagoras' theorem.
+
+\begin{aicorollary}[Pythagoras' Theorem for Volumes, beyond the lecture]
+\label{aicor:pythagoras_volumes}
+\index{Pythagoras' theorem!for volumes}
+Let $v_1, \dots, v_k \in \mathbb{R}^n$ with $1 \le k \le n$, and let $A$ be the matrix with the rows $v_1, \dots, v_k$. Then the square of the $k$-di\-men\-sional volume of $P(v_1, \dots, v_k)$ is the sum of the squares of all minors of $A$ of the size $k$.
+\end{aicorollary}
+
+\begin{proof}
+By \cref{prop:wedge_volume} \textbf{(c)}, the volume is the norm of $v_1 \wedge \dots \wedge v_k$. The square of the norm is the sum of the squares of the coordinates in an orthonormal basis (\cref{ailem:norm_in_orthonormal_basis}), and by \eqref{eq:wedge_expansion}, these coordinates are the minors of $A$.
+\end{proof}
+
+\begin{example}[A Parallelogram and Its Shadows, beyond the lecture]
+\label{ex:shadows}
+\index{area of a parallelogram}
+What does this mean for a parallelogram in $\mathbb{R}^3$ with the sides $v = (v_1, v_2, v_3)$ and $w = (w_1, w_2, w_3)$? If light falls on it from above, its shadow on the horizontal plane is the parallelogram with the sides $(v_1, v_2)$ and $(w_1, w_2)$. The area of this shadow is $\lvert v_1 w_2 - v_2 w_1 \rvert$, and this is one of the three minors up to its sign. The other two minors belong to the shadows on the two vertical planes, see \cref{fig:shadows}. Hence, the square of the area of the parallelogram is the sum of the squares of the areas of its three shadows. For $k = 1$, the shadows of a vector are its coordinates, and we obtain Pythagoras' theorem.
+
+For example, let $v = (1, 2, 2)$ and $w = (2, 0, 1)$. The three minors are $-4$, $-3$ and $2$, and the sum of their squares is $16 + 9 + 4 = 29$. The Gram matrix gives the same result:
+\[
+\det \begin{pmatrix} \langle v, v \rangle & \langle v, w \rangle \\ \langle w, v \rangle & \langle w, w \rangle \end{pmatrix} = \det \begin{pmatrix} 9 & 4 \\ 4 & 5 \end{pmatrix} = 45 - 16 = 29.
+\]
+Hence, the parallelogram has the area $\sqrt{29}$. This is also the length of the cross product $v \times w$.
+\end{example}
+
+\begin{figure}[ht!]
+  \centering
+  \begin{tikzpicture}[scale=1.02, font=\small, >={Stealth[length=2.2mm]}, x={(-0.52cm,-0.36cm)}, y={(1cm,-0.05cm)}, z={(0cm,1cm)}]
+    % the three planes
+    \fill[gray!7] (0,0,0) -- (4.8,0,0) -- (4.8,5.2,0) -- (0,5.2,0) -- cycle;
+    \fill[gray!14] (0,0,0) -- (0,5.2,0) -- (0,5.2,3.6) -- (0,0,3.6) -- cycle;
+    \fill[gray!10] (0,0,0) -- (4.8,0,0) -- (4.8,0,3.6) -- (0,0,3.6) -- cycle;
+    \draw[gray!70, ->] (0,0,0) -- (5.4,0,0) node[left, text=black] {$x$};
+    \draw[gray!70, ->] (0,0,0) -- (0,5.7,0) node[right, text=black] {$y$};
+    \draw[gray!70, ->] (0,0,0) -- (0,0,4.1) node[above, text=black] {$z$};
+    % corners: P = (3.6,2.3,1.5), v = (0.4,1.9,0.3), w = (-1,0.4,1.4)
+    \fill[ThemeSecondary!35] (3.6,2.3,0) -- (4,4.2,0) -- (3,4.6,0) -- (2.6,2.7,0) -- cycle;
+    \fill[ThemeGreen!30] (0,2.3,1.5) -- (0,4.2,1.8) -- (0,4.6,3.2) -- (0,2.7,2.9) -- cycle;
+    \fill[ThemeAccent1!40] (3.6,0,1.5) -- (4,0,1.8) -- (3,0,3.2) -- (2.6,0,2.9) -- cycle;
+    \foreach \a/\b/\c in {3.6/2.3/1.5, 4/4.2/1.8, 3/4.6/3.2, 2.6/2.7/2.9} {
+      \draw[gray!65, densely dotted] (\a,\b,\c) -- (\a,\b,0);
+      \draw[gray!65, densely dotted] (\a,\b,\c) -- (0,\b,\c);
+      \draw[gray!65, densely dotted] (\a,\b,\c) -- (\a,0,\c);
+    }
+    \fill[ThemePrimary!45, fill opacity=0.75] (3.6,2.3,1.5) -- (4,4.2,1.8) -- (3,4.6,3.2) -- (2.6,2.7,2.9) -- cycle;
+    \draw[ThemePrimary, thick] (4,4.2,1.8) -- (3,4.6,3.2) -- (2.6,2.7,2.9);
+    \draw[ThemePrimary, very thick, ->] (3.6,2.3,1.5) -- (4,4.2,1.8) node[midway, below=1pt] {$v$};
+    \draw[ThemePrimary, very thick, ->] (3.6,2.3,1.5) -- (2.6,2.7,2.9) node[midway, left=1pt] {$w$};
+  \end{tikzpicture}
+  \caption{A parallelogram in space and its shadows on the three coordinate planes. The square of its area is the sum of the squares of the areas of the three shadows.}
+  \label{fig:shadows}
+\end{figure}
+
+\begin{exercise}[Volumes in $\mathbb{R}^4$, beyond the lecture]
+\label{exc:volumes_r4}
+Let $v_1 := (1, 0, 1, 0)$, $v_2 := (0, 1, 0, 1)$ and $v_3 := (1, 1, 0, 0)$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Determine the area of the parallelogram $P(v_1, v_2)$.
+    \item Determine the three-di\-men\-sional volume of $P(v_1, v_2, v_3)$ in two ways: with the Gram matrix and with minors.
+\end{enumerate}
+\exsol{sol:volumes_r4}
+\end{exercise}
+
+\begin{exercise}[Hadamard's Inequality, beyond the lecture]
+\label{exc:hadamard}
+\index{Hadamard's inequality}
+Let $A \in \M_{n \times n}(\mathbb{R})$ be a matrix with the columns $v_1, \dots, v_n$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Show that $\lvert \det(A) \rvert \le \|v_1\| \cdots \|v_n\|$.
+    \item Suppose that all columns are different from zero. Show that we have equality if and only if the columns are pairwise orthogonal.
+    \item What do these statements say about parallelepipeds?
+\end{enumerate}
+\exhint{Use the $QR$-decomposition of $A$ (\cref{thm:qr_decomposition_invertible}).}
+\exsol{sol:hadamard}
+\end{exercise}
+
+\begin{lookback}
+The exterior product knows a lot about its factors. We have $v_1 \wedge \dots \wedge v_k \ne 0$ if and only if the vectors are linearly independent. In this case, the line through $v_1 \wedge \dots \wedge v_k$ determines the span of the vectors, and in $\mathbb{R}^n$, the norm of $v_1 \wedge \dots \wedge v_k$ is the volume of the parallelepiped. For a space $V$ of the dimension $n$, an endomorphism $f$ acts on the line $\Lambda^n V$ as the multiplication by $\det(f)$.
+
+This is the end of the book. In the first chapter, we studied one map with one argument, the shift of a sequence. In the last chapter, we have seen that maps with many arguments also belong to linear algebra, if we choose the right vector spaces. The subject continues in other courses. In analysis, the derivative of a function at a point is a linear map, the second derivative is a symmetric bilinear form, and differential forms have their values in the spaces $\Alt^k(V, \mathbb{R})$. In algebra, the field is replaced by a ring, and vector spaces become modules. The ideas are the same: find the linear structure, choose a good basis, and look for statements that do not depend on this choice.
+\end{lookback}
+
+\input{content/29e-determinants-volumes-solutions.tex}

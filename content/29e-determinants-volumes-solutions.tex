@@ -1,0 +1,60 @@
+\subsection{Solutions to the Exercises}\label{sec:solutions_exterior_applications}
+
+\begin{exercisesolution}[Solution to \cref{exc:characteristic_polynomial_exterior}]
+\label{sol:characteristic_polynomial_exterior}
+Let $b_1, \dots, b_n$ be a basis of $V$, and let $A = (a_{ij})$ be the matrix of $f$ with respect to this basis. By \cref{prop:det_as_factor}, the number $\det(f - x \cdot \id_V)$ is the coefficient of $b_1 \wedge \dots \wedge b_n$ in
+\[
+\bigl( f(b_1) - x b_1 \bigr) \wedge \dots \wedge \bigl( f(b_n) - x b_n \bigr).
+\]
+We expand this product. In the $i$-th factor, we have to choose between $f(b_i)$ and $-x b_i$. Let $I \subseteq \{1, \dots, n\}$ be the set of the numbers $i$ for which we choose $f(b_i)$. This gives us one summand for every subset $I$. If $I$ has $k$ elements, the summand has the factor $(-x)^{n-k}$, and the remaining product contains $f(b_i)$ for $i \in I$ and $b_i$ for $i \notin I$.
+
+By \cref{lem:wedge_determinant}, this product is the determinant of a matrix times $b_1 \wedge \dots \wedge b_n$. The matrix has the $i$-th column of $A$ for $i \in I$ and the $i$-th column of $I_n$ for $i \notin I$. We expand its determinant along the columns with $i \notin I$, one after the other. Each of them contains a single $1$ on the diagonal. Hence, the determinant is the minor $d_I$ of $A$ with the rows and the columns that belong to $I$. This yields
+\[
+\det(f - x \cdot \id_V) = \sum_{k=0}^n (-x)^{n-k} \cdot \sum_{|I| = k} d_I.
+\]
+It remains to show that the inner sum is the trace of $\Lambda^k f$. The elements $b_{i_1} \wedge \dots \wedge b_{i_k}$ with $I = \{i_1 < \dots < i_k\}$ form a basis of $\Lambda^k V$. By \eqref{eq:wedge_expansion}, the coefficient of $b_{i_1} \wedge \dots \wedge b_{i_k}$ in $\Lambda^k f(b_{i_1} \wedge \dots \wedge b_{i_k}) = f(b_{i_1}) \wedge \dots \wedge f(b_{i_k})$ is the minor $d_I$. These coefficients are the diagonal entries of the matrix of $\Lambda^k f$, and their sum is the trace. For $k = 0$, both the trace and the minor of the empty set are $1$.
+
+For $k = n$, we see that the constant term of the characteristic polynomial is $\Tr(\Lambda^n f) = \det(f)$. For $k = 1$, we see that the coefficient of $(-x)^{n-1}$ is $\Tr(f)$. Both statements are contained in \cref{lem:char_poly_coeffs}.
+\end{exercisesolution}
+
+\begin{exercisesolution}[Solution to \cref{exc:rank_and_minors}]
+\label{sol:rank_and_minors}
+We show that $\rank(A) \ge r$ if and only if $A$ has a minor of the size $r$ that is not zero. Let $\alpha_1, \dots, \alpha_m$ be the rows of $A$. The rank of $A$ is at least $r$ if and only if there are $r$ linearly independent rows $\alpha_{j_1}, \dots, \alpha_{j_r}$. By \cref{prop:wedge_independence} \textbf{(a)}, this means that $\alpha_{j_1} \wedge \dots \wedge \alpha_{j_r} \ne 0$ for some choice of $r$ rows. By \eqref{eq:wedge_expansion} and \cref{prop:exterior_basis}, the coordinates of this element are the determinants of the $r \times r$ matrices that we obtain from these rows by choosing $r$ columns. Hence, the product is not zero if and only if one of these minors is not zero.
+\end{exercisesolution}
+
+\begin{exercisesolution*}[Solution to \cref{exc:volumes_r4}]
+\label{sol:volumes_r4}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item We have $\langle v_1, v_1 \rangle = \langle v_2, v_2 \rangle = 2$ and $\langle v_1, v_2 \rangle = 0$. The determinant of the Gram matrix is $2 \cdot 2 - 0 = 4$, so the area is $\sqrt{4} = 2$. The parallelogram is a square with sides of the length $\sqrt{2}$.
+
+    \item The Gram matrix yields
+    \[
+    \det \begin{pmatrix} 2 & 0 & 1 \\ 0 & 2 & 1 \\ 1 & 1 & 2 \end{pmatrix} = 2 \cdot (4 - 1) + 1 \cdot (0 - 2) = 4.
+    \]
+    Hence, the volume is $\sqrt{4} = 2$. For the second way, we write the vectors into the rows of the matrix
+    \[
+    \begin{pmatrix} 1 & 0 & 1 & 0 \\ 0 & 1 & 0 & 1 \\ 1 & 1 & 0 & 0 \end{pmatrix}.
+    \]
+    If we leave out the last, the third, the second or the first column, we obtain the determinants $-1$, $-1$, $1$ and $1$. The sum of their squares is $4$, and we find the volume $2$ again. \qedhere
+\end{enumerate}
+\end{exercisesolution*}
+
+\begin{exercisesolution}[Solution to \cref{exc:hadamard}]
+\label{sol:hadamard}
+If the columns are linearly dependent, then $\det(A) = 0$, and the inequality holds. If, in addition, all columns are different from zero, then the right-hand side is positive. Hence, we do not have equality. In this case, the columns are also not pairwise orthogonal, because otherwise they would be linearly independent.
+
+Now, suppose that the columns are linearly independent. Then $A$ is invertible, and there is a $QR$-decomposition $A = QR$ with an orthogonal matrix $Q$ and an upper triangular matrix $R = (r_{ij})$. The $j$-th column of $A$ is $v_j = Q \cdot (R e_j)$. Since $Q$ preserves the norm, we have
+\[
+\|v_j\|^2 = \|R e_j\|^2 = r_{1j}^2 + \dots + r_{jj}^2 \ge r_{jj}^2.
+\]
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Since $\lvert \det(Q) \rvert = 1$, we obtain
+    \[
+    \lvert \det(A) \rvert = \lvert \det(R) \rvert = \lvert r_{11} \rvert \cdots \lvert r_{nn} \rvert \le \|v_1\| \cdots \|v_n\|.
+    \]
+
+    \item We have equality if and only if $r_{ij} = 0$ for all $i < j$, that is, if and only if $R$ is a diagonal matrix. In this case, the columns $v_j = r_{jj} \cdot Q e_j$ are pairwise orthogonal. Conversely, suppose that the columns of $A$ are pairwise orthogonal. Then $R\transp R = A\transp A$ is a diagonal matrix. The entry of $R\transp R$ in row $1$ and column $j$ is $r_{11} r_{1j}$. Since $r_{11} \ne 0$, we obtain $r_{1j} = 0$ for all $j > 1$. Then the entry in row $2$ and column $j$ is $r_{22} r_{2j}$, and we obtain $r_{2j} = 0$ for all $j > 2$. We go on like this and see that $R$ is a diagonal matrix.
+
+    \item The volume of a parallelepiped is at most the product of the lengths of its edges. If the edges have given lengths, then the volume is as large as possible exactly if the edges are pairwise orthogonal. \qedhere
+\end{enumerate}
+\end{exercisesolution}

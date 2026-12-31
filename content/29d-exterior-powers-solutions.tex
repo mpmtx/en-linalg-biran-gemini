@@ -1,0 +1,20 @@
+\subsection{Solutions to the Exercises}\label{sec:solutions_exterior_powers}
+
+\begin{exercisesolution}[Solution to \cref{exc:decomposable_two_vectors}]
+\label{sol:decomposable_two_vectors}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Every element of $\Lambda^2 K^3$ can be written as $x = a \cdot e_2 \wedge e_3 + b \cdot e_3 \wedge e_1 + c \cdot e_1 \wedge e_2$ with $a, b, c \in K$. If $c \ne 0$, then
+    \[
+    \left( e_1 - \frac{a}{c} \cdot e_3 \right) \wedge (c e_2 - b e_3) = c \cdot e_1 \wedge e_2 - b \cdot e_1 \wedge e_3 - a \cdot e_3 \wedge e_2 = x.
+    \]
+    If we replace $e_1, e_2, e_3$ by $e_2, e_3, e_1$ and $a, b, c$ by $b, c, a$, the form of $x$ does not change. Hence, the cases $a \ne 0$ and $b \ne 0$ are similar. Finally, for $a = b = c = 0$, we have $x = 0 = e_1 \wedge e_1$.
+
+    \item The map $K^n \times K^n \to \M_{n \times n}(K)$, $(u, v) \mapsto u v\transp - v u\transp$ is bilinear, and it is alternating, because $u u\transp - u u\transp = 0$. The universal property yields exactly one linear map $S$.
+
+    \item The columns of $u v\transp - v u\transp$ are linear combinations of $u$ and $v$. Hence, the rank of $S(u \wedge v)$ is at most $2$. On the other hand, the matrix
+    \[
+    S(e_1 \wedge e_2 + e_3 \wedge e_4) = \begin{pmatrix} 0 & 1 & 0 & 0 \\ -1 & 0 & 0 & 0 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & -1 & 0 \end{pmatrix}
+    \]
+    has the rank $4$. Therefore, $e_1 \wedge e_2 + e_3 \wedge e_4$ is not of the form $u \wedge v$. \qedhere
+\end{enumerate}
+\end{exercisesolution}

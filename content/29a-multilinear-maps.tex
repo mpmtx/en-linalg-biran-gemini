@@ -1,0 +1,312 @@
+\renewcommand{\thetheorem}{29.a.\arabic{theorem}}
+\setcounter{theorem}{0}
+\setcounter{chapter}{28}
+\chapter{Multilinear Algebra}\label{ch:multilinear}
+
+A linear map has one argument. But many operations of linear algebra have two or more arguments and are linear in each of them: the product of two matrices, a scalar product, the value $f(v)$ of a functional $f$ at a vector $v$, or the determinant as a function of the rows of a matrix. Such maps are called multilinear. In general, they are not linear, so our theorems on kernels, images and ranks do not apply to them.
+
+This chapter shows how we can use linear algebra nevertheless. For two vector spaces $U$ and $V$, we construct a new vector space $U \otimes V$, the tensor product, such that every bilinear map on $U \times V$ becomes a linear map on $U \otimes V$. For alternating maps, the exterior powers $\Lambda^k V$ do the same. They lead to a description of the determinant that does not need a matrix, to a new test for linear independence and to a formula for volumes in $\mathbb{R}^n$.
+
+Throughout this chapter, $K$ is a field, and all vector spaces are vector spaces over $K$. They may be infinite-di\-men\-sional, unless we say otherwise.
+
+\section{Multilinear Maps}\label{sec:multilinear_maps}
+
+\subsection{Definition and Examples}
+
+% Def. 29.a.1 (without a number in the lecture, like all statements of this chapter)
+\begin{definition}[Multilinear Map]
+\label{def:multilinear_map}
+Let $V_1, \dots, V_k$ and $W$ be vector spaces. A map $\varphi \colon V_1 \times \dots \times V_k \to W$ is called \newterm[multilinear map]{multilinear} or \newterm[k-linear map@$k$-linear map]{$k$-linear} if it is linear in each of its $k$ arguments while the others are fixed. In other words, for every $j \in \{1, \dots, k\}$ and for all vectors $v_i \in V_i$ with $i \ne j$, the map
+\[
+V_j \to W, \qquad v \mapsto \varphi(v_1, \dots, v_{j-1}, v, v_{j+1}, \dots, v_k)
+\]
+is linear. The set of all these maps is denoted by $\Mult(V_1, \dots, V_k; W)$. If $V_1 = \dots = V_k = V$, we write $\Mult^k(V, W)$.
+\end{definition}
+
+For $k = 1$, these are the linear maps. For $k = 2$, we say \newterm[bilinear map]{bilinear} instead of $2$-linear. We have already met two special cases. The bilinear forms of \cref{ch:bilinear_forms} are the bilinear maps $V \times V \to K$. The $n$-linear functions of \cref{sec:determinant_functions} are the $n$-linear maps $K_{\text{row}}^n \times \dots \times K_{\text{row}}^n \to K$, applied to the rows of an $n \times n$ matrix.
+
+\begin{example}[Multilinear Maps]
+\label{ex:multilinear_maps}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item The product $K \times \dots \times K \to K$, $(x_1, \dots, x_k) \mapsto x_1 \cdots x_k$ is $k$-linear.
+
+    \item By \cref{prop:matrix_multiplication_properties}, the multiplication $\M_{m \times n}(K) \times \M_{n \times p}(K) \to \M_{m \times p}(K)$ of matrices is bilinear. A special case is the product of a column and a row. This is the bilinear map
+    \[
+    K^m \times K^n \to \M_{m \times n}(K), \qquad (u, v) \mapsto u v\transp.
+    \]
+
+    \item The value $T(v)$ depends linearly on $v$, and it also depends linearly on $T$. Hence, the map $\Hom(V, W) \times V \to W$ with $(T, v) \mapsto T(v)$ is bilinear. For $W = K$, this is the map $V^* \times V \to K$ with $(f, v) \mapsto f(v)$.
+
+    \item We can multiply such values. For vector spaces $V_1, \dots, V_r$, the map
+    \[
+    V_1 \times \dots \times V_r \times V_1^* \times \dots \times V_r^* \to K, \qquad (v_1, \dots, v_r, f_1, \dots, f_r) \mapsto f_1(v_1) \cdots f_r(v_r)
+    \]
+    is multilinear with $2r$ arguments.
+\end{enumerate}
+\end{example}
+
+A multilinear map must not be confused with a linear map on the vector space $V_1 \times \dots \times V_k$. If we multiply all arguments by $c \in K$, then we can take out the factor $c$ from each of them, and we obtain
+\[
+\varphi(c v_1, \dots, c v_k) = c^k \cdot \varphi(v_1, \dots, v_k).
+\]
+Moreover, $\varphi(v_1, \dots, v_k) = 0$ as soon as one of the arguments is zero.
+
+\begin{exercise}[Which Maps Are Multilinear, beyond the lecture]
+\label{exc:multilinear_or_not}
+Which of the following maps are multilinear?
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item $\mathbb{R} \times \mathbb{R} \to \mathbb{R}$, $(x, y) \mapsto x + y$
+    \item $K^2 \times K^2 \to K$, $(u, v) \mapsto u_1 v_2 + u_2 v_1$
+    \item $V \times V \to V$, $(u, v) \mapsto v$, where $V \ne \{0\}$
+    \item $\M_{n \times n}(K) \times \M_{n \times n}(K) \to \M_{n \times n}(K)$, $(A, B) \mapsto AB - BA$
+    \item $\mathbb{R}[x] \times \mathbb{R}[x] \times \mathbb{R}[x] \to \mathbb{R}$, $(p, q, r) \mapsto \int_0^1 p(x) \cdot q(x) \cdot r'(x) \, dx$
+\end{enumerate}
+\exsol{sol:multilinear_or_not}
+\end{exercise}
+
+We can add two multilinear maps and multiply them by scalars. As for functions with values in $K$ (\cref{ex:function_space}), we do this separately at every point $(v_1, \dots, v_k)$.
+
+\begin{proposition}[The Vector Space of Multilinear Maps]
+\label{prop:mult_vector_space}
+The set $\Mult(V_1, \dots, V_k; W)$ is a linear subspace of the vector space of all maps $V_1 \times \dots \times V_k \to W$.
+\end{proposition}
+
+\begin{proof}
+The zero map is multilinear. Let $\varphi$ and $\psi$ be multilinear maps, and let $\alpha, \beta \in K$. We fix all arguments except the $j$-th one. Then $\varphi$ and $\psi$ become linear maps $V_j \to W$. By \cref{prop:hom_vector_space}, the map $\alpha \varphi + \beta \psi$ is linear in the $j$-th argument, too.
+\end{proof}
+
+\subsection{Symmetric and Alternating Maps}
+
+If all arguments come from the same vector space, we can interchange them. The most important multilinear maps react to this in one of the following ways.
+
+\begin{definition}[Symmetric, Alternating and Antisymmetric Maps]
+\label{def:symmetric_alternating_maps}
+Let $\varphi \in \Mult^k(V, W)$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item The map $\varphi$ is called \newterm[symmetric multilinear map]{symmetric} if
+    \[
+    \varphi(v_{\sigma(1)}, \dots, v_{\sigma(k)}) = \varphi(v_1, \dots, v_k) \qquad \text{for all } v_1, \dots, v_k \in V \text{ and } \sigma \in S_k.
+    \]
+    \item It is called \newterm[alternating multilinear map]{alternating} if $\varphi(v_1, \dots, v_k) = 0$ for all $v_1, \dots, v_k \in V$ such that $v_i = v_j$ for some $i \ne j$.
+    \item It is called \newterm[antisymmetric multilinear map]{antisymmetric} if
+    \[
+    \varphi(v_{\sigma(1)}, \dots, v_{\sigma(k)}) = \sgn(\sigma) \cdot \varphi(v_1, \dots, v_k) \qquad \text{for all } v_1, \dots, v_k \in V \text{ and } \sigma \in S_k.
+    \]
+\end{enumerate}
+The set of all symmetric maps in $\Mult^k(V, W)$ is denoted by $\Sym^k(V, W)$, and the set of all alternating maps by $\Alt^k(V, W)$.
+\end{definition}
+
+\begin{example}[Determinant and Permanent]
+\label{ex:determinant_permanent}
+We regard a matrix $A \in \M_{n \times n}(K)$ as the list of its $n$ rows.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item The determinant is an alternating $n$-linear map. By \cref{cor:det_pullout}, every other alternating $n$-linear map $K_{\text{row}}^n \times \dots \times K_{\text{row}}^n \to K$ is a multiple of it. Hence, the vector space $\Alt^n(K_{\text{row}}^n, K)$ has the dimension $1$.
+
+    \item If we leave out the signs in the Leibniz formula, we obtain the \newterm{permanent} of $A$. This is the number
+    \[
+    \perm(A) := \sum_{\sigma \in S_n} A(1, \sigma(1)) \cdot A(2, \sigma(2)) \cdots A(n, \sigma(n)).
+    \]
+    For example, the permanent of $\left( \begin{smallmatrix} a & b \\ c & d \end{smallmatrix} \right)$ is $ad + bc$. For the same reason as the determinant, the permanent is an $n$-linear map of the rows. It is symmetric, because a different order of the rows only changes the order of the factors and of the summands.
+\end{enumerate}
+\end{example}
+
+The next lemma compares the last two notions. For $n$-linear functions on matrices, we have seen both parts in \cref{prop:alternating_swap} and in \cref{rem:alternating_and_sign}.
+
+\begin{lemma}[Alternating and Antisymmetric Maps]
+\label{lem:alternating_antisymmetric}
+Let $\varphi \in \Mult^k(V, W)$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item If $\varphi$ is alternating, then $\varphi$ is antisymmetric.
+    \item If $\varphi$ is antisymmetric and $1 + 1 \ne 0$ in $K$, then $\varphi$ is alternating.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Let $i < j$. We put $v_i + v_j$ into the $i$-th position and also into the $j$-th position. The value of $\varphi$ is zero, because two arguments are equal. We expand it with the linearity in these two positions. For the sake of clarity, we do not write the other arguments, which do not change. Then
+    \[
+    0 = \varphi(v_i + v_j, v_i + v_j) = \underbrace{\varphi(v_i, v_i)}_{= \, 0} + \varphi(v_i, v_j) + \varphi(v_j, v_i) + \underbrace{\varphi(v_j, v_j)}_{= \, 0}.
+    \]
+    Hence, the value of $\varphi$ changes its sign if we interchange two arguments. Now, let $\sigma = \theta_1 \circ \dots \circ \theta_m$ be a composition of $m$ transpositions. Then we obtain the list $(v_{\sigma(1)}, \dots, v_{\sigma(k)})$ from $(v_1, \dots, v_k)$ by interchanging two entries $m$ times. Therefore, the value is multiplied by $(-1)^m = \sgn(\sigma)$.
+
+    \item Let $v_i = v_j$ with $i \ne j$, and let $\theta \in S_k$ be the transposition that interchanges $i$ and $j$. The lists $(v_{\theta(1)}, \dots, v_{\theta(k)})$ and $(v_1, \dots, v_k)$ are equal. On the other hand, $\varphi$ is antisymmetric, and $\sgn(\theta) = -1$. This yields $\varphi(v_1, \dots, v_k) = -\varphi(v_1, \dots, v_k)$. Hence, $(1 + 1) \cdot \varphi(v_1, \dots, v_k) = 0$. Since $1 + 1 \ne 0$, we can divide by this number and obtain $\varphi(v_1, \dots, v_k) = 0$. \qedhere
+\end{enumerate}
+\end{proof}
+
+The condition in \textbf{(b)} is necessary. In the field $\mathbb{F}_2$, we have $-1 = 1$, so antisymmetric and symmetric mean the same. The product $\mathbb{F}_2 \times \mathbb{F}_2 \to \mathbb{F}_2$, $(x, y) \mapsto xy$ is antisymmetric, but it is not alternating, because $1 \cdot 1 \ne 0$. This is why we work with alternating maps in this chapter. The theorems about them hold over every field.
+
+\begin{proposition}[Symmetric and Alternating Maps Form Subspaces]
+\label{prop:sym_alt_subspaces}
+The sets $\Sym^k(V, W)$ and $\Alt^k(V, W)$ are linear subspaces of $\Mult^k(V, W)$.
+\end{proposition}
+
+\begin{proof}
+A map $\varphi \in \Mult^k(V, W)$ is symmetric if and only if $\varphi(v_{\sigma(1)}, \dots, v_{\sigma(k)}) - \varphi(v_1, \dots, v_k) = 0$ for all $v_1, \dots, v_k$ and all $\sigma$. It is alternating if and only if $\varphi(v_1, \dots, v_k) = 0$ for certain lists of vectors. Both conditions hold for the zero map. If they hold for $\varphi$ and $\psi$, then they also hold for $\alpha \varphi + \beta \psi$.
+\end{proof}
+
+\begin{exercise}[Values in a Direct Sum]
+\label{exc:values_in_direct_sum}
+Let $V$, $W'$ and $W''$ be vector spaces. Show that there are isomorphisms
+\begin{align*}
+\Mult^k(V, W' \oplus W'') &\cong \Mult^k(V, W') \oplus \Mult^k(V, W''), \\
+\Sym^k(V, W' \oplus W'') &\cong \Sym^k(V, W') \oplus \Sym^k(V, W''), \\
+\Alt^k(V, W' \oplus W'') &\cong \Alt^k(V, W') \oplus \Alt^k(V, W'').
+\end{align*}
+\exsol{sol:values_in_direct_sum}
+\end{exercise}
+
+\begin{exercise}[Symmetric and Alternating Parts, beyond the lecture]
+\label{exc:symmetric_alternating_parts}
+Suppose that $1 + 1 \ne 0$ in $K$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Show that $\Mult^2(V, W) = \Sym^2(V, W) \oplus \Alt^2(V, W)$.
+    \item What does this say about the matrix of a bilinear form on $K^n$?
+\end{enumerate}
+\exsol{sol:symmetric_alternating_parts}
+\end{exercise}
+
+\subsection{Multilinear Maps and Bases}
+
+A linear map is determined by its values at the vectors of a basis, and we can choose these values freely (\cref{thm:existence_uniqueness_linear_map}). What do we have to know about a multilinear map?
+
+We begin with a bilinear map $\varphi \colon U \times V \to W$. Let $u_1, \dots, u_m$ be a basis of $U$, and let $v_1, \dots, v_n$ be a basis of $V$. For $u = \sum_{i=1}^m x_i u_i$ and $v = \sum_{j=1}^n y_j v_j$, we use first the linearity in the first argument and then the linearity in the second argument. This yields
+\[
+\varphi(u, v) = \sum_{i=1}^m x_i \cdot \varphi(u_i, v) = \sum_{i=1}^m \sum_{j=1}^n x_i y_j \cdot \varphi(u_i, v_j).
+\]
+Hence, the $mn$ vectors $\varphi(u_i, v_j)$ determine $\varphi$. For more than two arguments, only the notation is longer.
+
+\begin{proposition}[Multilinear Maps Are Determined by Bases]
+\label{prop:multilinear_bases}
+Let $V_1, \dots, V_k$ be finite-di\-men\-sional. For $1 \le \ell \le k$, let $b_{\ell, 1}, \dots, b_{\ell, n_\ell}$ be a basis of $V_\ell$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Choose a vector $w_{i_1, \dots, i_k} \in W$ for all indices $i_1, \dots, i_k$ with $1 \le i_\ell \le n_\ell$. Then there is exactly one multilinear map $\varphi \colon V_1 \times \dots \times V_k \to W$ with
+    \[
+    \varphi(b_{1, i_1}, b_{2, i_2}, \dots, b_{k, i_k}) = w_{i_1, \dots, i_k} \qquad \text{for all these indices}.
+    \]
+    \item If $W$ is finite-di\-men\-sional as well, then
+    \[
+    \dim \Mult(V_1, \dots, V_k; W) = \dim V_1 \cdots \dim V_k \cdot \dim W.
+    \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item \textbf{There is at most one such map.} For $1 \le \ell \le k$, let $v_\ell \in V_\ell$ be a vector with the coordinates $x_{\ell, 1}, \dots, x_{\ell, n_\ell}$, that is, $v_\ell = \sum_{i=1}^{n_\ell} x_{\ell, i} \cdot b_{\ell, i}$. We expand one argument after the other and obtain
+    \begin{equation}
+    \label{eq:multilinear_expansion}
+    \varphi(v_1, \dots, v_k) = \sum_{i_1 = 1}^{n_1} \dots \sum_{i_k = 1}^{n_k} x_{1, i_1} \cdots x_{k, i_k} \cdot \varphi(b_{1, i_1}, \dots, b_{k, i_k}).
+    \end{equation}
+    Hence, the values at the vectors of the bases determine all other values.
+
+    \textbf{There is such a map.} We define $\varphi$ by the formula \eqref{eq:multilinear_expansion}, but with the given vector $w_{i_1, \dots, i_k}$ in the place of $\varphi(b_{1, i_1}, \dots, b_{k, i_k})$. The coordinate $x_{\ell, i}$ is a linear function of $v_\ell$, and every summand contains exactly one coordinate of each of the vectors $v_1, \dots, v_k$. Hence, every summand is linear in every argument, and so is the sum. If we insert $b_{1, j_1}, \dots, b_{k, j_k}$, then the product of the coordinates is $1$ for $(i_1, \dots, i_k) = (j_1, \dots, j_k)$, and it is $0$ for all other indices. Therefore, $\varphi$ has the prescribed values.
+
+    \item Let $w_1, \dots, w_m$ be a basis of $W$. We write the values of $\varphi$ in coordinates:
+    \[
+    \varphi(b_{1, i_1}, \dots, b_{k, i_k}) = \sum_{j=1}^m a^j_{i_1, \dots, i_k} \cdot w_j \qquad \text{with } a^j_{i_1, \dots, i_k} \in K.
+    \]
+    There are $N := n_1 \cdots n_k \cdot m$ of these numbers. The map $\Mult(V_1, \dots, V_k; W) \to K^N$ that sends $\varphi$ to the list of these numbers is linear, and by \textbf{(a)}, it is bijective. Hence, the dimension is $N$. \qedhere
+\end{enumerate}
+\end{proof}
+
+For $k = 1$, the numbers $a^j_i$ are the entries of the representation matrix. For a bilinear form, they are the entries of the matrix in \cref{lem:matrix_rep_bilinear_form}. But for a bilinear map with values in $W$, or for a map with three arguments and values in $K$, we need numbers with three indices, and we can no longer write them into a matrix.
+
+\subsection{The Dimension of the Space of Alternating Maps}
+
+An alternating map is determined by far fewer values. As an example, let $\varphi \in \Alt^2(K^3, W)$, $u = (x_1, x_2, x_3)$ and $v = (y_1, y_2, y_3)$. The sum in \eqref{eq:multilinear_expansion} has nine summands. The three summands with $\varphi(e_i, e_i)$ are zero, and $\varphi(e_j, e_i) = -\varphi(e_i, e_j)$. Therefore, we can put the other six summands together in pairs:
+\begin{equation}
+\label{eq:alternating_k3}
+\varphi(u, v) = (x_1 y_2 - x_2 y_1) \cdot \varphi(e_1, e_2) + (x_1 y_3 - x_3 y_1) \cdot \varphi(e_1, e_3) + (x_2 y_3 - x_3 y_2) \cdot \varphi(e_2, e_3).
+\end{equation}
+Three values are enough to describe $\varphi$. Moreover, the coefficients are determinants. We obtain them if we write $u$ and $v$ into the rows of a $2 \times 3$ matrix and leave out one of its columns.
+
+We now do the same in general. Let $b_1, \dots, b_n$ be a basis of $V$, and let $v_1, \dots, v_k \in V$ with $k \le n$. We write the coordinates of $v_1, \dots, v_k$ into the rows of a matrix $A \in \M_{k \times n}(K)$. For a list $I = (i_1, \dots, i_k)$ of indices with $1 \le i_1 < \dots < i_k \le n$, let
+\[
+M_I(v_1, \dots, v_k) \in K
+\]
+be the determinant of the $k \times k$ matrix that consists of the columns $i_1, \dots, i_k$ of $A$. Such a determinant is called a \newterm{minor} of $A$ of the size $k$. An increasing list $I$ is determined by the set of its elements. Hence, the number of these lists is the number of subsets of $\{1, \dots, n\}$ with $k$ elements, and this is the \newterm{binomial coefficient}
+\[
+\binom{n}{k} = \frac{n!}{k! \cdot (n - k)!}.
+\]
+
+\begin{ailemma}[Expansion of an Alternating Map]
+\label{ailem:alternating_expansion}
+Let $V$ be a vector space with the basis $b_1, \dots, b_n$, let $1 \le k \le n$, and let $\varphi \in \Alt^k(V, W)$. For all $v_1, \dots, v_k \in V$, we have
+\[
+\varphi(v_1, \dots, v_k) = \sum_{1 \le i_1 < \dots < i_k \le n} M_{(i_1, \dots, i_k)}(v_1, \dots, v_k) \cdot \varphi(b_{i_1}, \dots, b_{i_k}).
+\]
+\end{ailemma}
+
+\begin{proof}
+Let $A = (x_{\ell, i})$ be the matrix with the coordinates of $v_1, \dots, v_k$ in its rows. By \eqref{eq:multilinear_expansion}, we have
+\[
+\varphi(v_1, \dots, v_k) = \sum_{j_1 = 1}^n \dots \sum_{j_k = 1}^n x_{1, j_1} \cdots x_{k, j_k} \cdot \varphi(b_{j_1}, \dots, b_{j_k}).
+\]
+If two of the indices $j_1, \dots, j_k$ are equal, then the summand is zero, because $\varphi$ is alternating. Otherwise, we can sort the indices. Then there are exactly one list $i_1 < \dots < i_k$ and exactly one permutation $\sigma \in S_k$ with $j_\ell = i_{\sigma(\ell)}$ for all $\ell$. Since $\varphi$ is antisymmetric, we have $\varphi(b_{j_1}, \dots, b_{j_k}) = \sgn(\sigma) \cdot \varphi(b_{i_1}, \dots, b_{i_k})$. We collect all summands that belong to the same list $i_1 < \dots < i_k$. The coefficient of $\varphi(b_{i_1}, \dots, b_{i_k})$ is
+\[
+\sum_{\sigma \in S_k} \sgn(\sigma) \cdot x_{1, i_{\sigma(1)}} \cdots x_{k, i_{\sigma(k)}}.
+\]
+By the Leibniz formula, this is the determinant of the columns $i_1, \dots, i_k$ of $A$, that is, the minor $M_{(i_1, \dots, i_k)}(v_1, \dots, v_k)$.
+\end{proof}
+
+\begin{proposition}[The Dimension of the Space of Alternating Maps]
+\label{prop:dim_alt}
+Let $V$ and $W$ be finite-di\-men\-sional vector spaces, and let $n := \dim V$ and $k \ge 1$. Then
+\[
+\dim \Alt^k(V, W) = \begin{cases} \dbinom{n}{k} \cdot \dim W & \text{if } k \le n, \\[2ex] 0 & \text{if } k > n. \end{cases}
+\]
+If $b_1, \dots, b_n$ is a basis of $V$ and $k \le n$, then the minors $M_I$ with $I = (i_1, \dots, i_k)$ and $1 \le i_1 < \dots < i_k \le n$ form a basis of $\Alt^k(V, K)$.
+\end{proposition}
+
+\begin{proof}
+Let $b_1, \dots, b_n$ be a basis of $V$, and let $\varphi \in \Alt^k(V, W)$. First, suppose that $k > n$. Then two of the indices in $\varphi(b_{j_1}, \dots, b_{j_k})$ are always equal, so all these values are zero. By \cref{prop:multilinear_bases}, this implies $\varphi = 0$.
+
+Now, let $k \le n$. We consider the linear map
+\[
+\Alt^k(V, W) \to W^{\binom{n}{k}}, \qquad \varphi \mapsto \bigl( \varphi(b_{i_1}, \dots, b_{i_k}) \bigr)_{1 \le i_1 < \dots < i_k \le n}.
+\]
+By \cref{ailem:alternating_expansion}, it is injective. In order to show that it is surjective, we first look at the minors. The coordinates of a vector depend linearly on the vector, and the determinant is an alternating multilinear map of the rows. Hence, $M_I \in \Alt^k(V, K)$. For two increasing lists $I$ and $J = (j_1, \dots, j_k)$, we claim that
+\begin{equation}
+\label{eq:minors_dual}
+M_I(b_{j_1}, \dots, b_{j_k}) = \begin{cases} 1 & \text{if } I = J, \\ 0 & \text{if } I \ne J. \end{cases}
+\end{equation}
+Indeed, the row $\ell$ of the matrix $A$ has the entry $1$ in the column $j_\ell$ and zeros elsewhere. If $I = J$, then the chosen columns form the matrix $I_k$. If $I \ne J$, then some index $j_\ell$ does not occur in $I$, and the row $\ell$ of the chosen columns is zero.
+
+Now, let $w_I \in W$ be an arbitrary vector for every increasing list $I$. Then $\varphi := \sum_I M_I \cdot w_I$ is an alternating multilinear map, and by \eqref{eq:minors_dual}, it has the value $w_J$ at $(b_{j_1}, \dots, b_{j_k})$. Hence, the map above is an isomorphism, and the formula for the dimension follows. For $W = K$, the minors $M_I$ are sent to the standard basis of $K^{\binom{n}{k}}$, so they form a basis of $\Alt^k(V, K)$.
+\end{proof}
+
+For $k = n$, there is only one increasing list, and the only minor is the determinant of the whole matrix. This is once more the statement that $\Alt^n(V, K)$ has the dimension $1$. For $K^3$ and $k = 2$, the three minors are the coefficients in \eqref{eq:alternating_k3}.
+
+As an application, we obtain a formula for the determinant of $AB$ in the case that $A$ and $B$ are not square matrices. For square matrices, it is the product rule for determinants (\cref{thm:det_multiplicative}).
+
+\begin{aicorollary}[Cauchy-Binet Formula, beyond the lecture]
+\label{aicor:cauchy_binet}
+\defterm{Cauchy-Binet formula}
+Let $k \le n$, $A \in \M_{k \times n}(K)$ and $B \in \M_{n \times k}(K)$. For an increasing list $I = (i_1, \dots, i_k)$, let $A_I$ be the $k \times k$ matrix of the columns $i_1, \dots, i_k$ of $A$, and let $B^I$ be the $k \times k$ matrix of the rows $i_1, \dots, i_k$ of $B$. Then
+\[
+\det(AB) = \sum_{1 \le i_1 < \dots < i_k \le n} \det(A_I) \cdot \det(B^I).
+\]
+\end{aicorollary}
+
+\begin{proof}
+We fix $B$. For rows $\alpha_1, \dots, \alpha_k \in K_{\text{row}}^n$, let $\varphi(\alpha_1, \dots, \alpha_k)$ be the determinant of the matrix with the rows $\alpha_1 B, \dots, \alpha_k B$. The map $\alpha \mapsto \alpha B$ is linear, and hence $\varphi \in \Alt^k(K_{\text{row}}^n, K)$. If $\alpha_1, \dots, \alpha_k$ are the rows of $A$, then $\varphi(\alpha_1, \dots, \alpha_k) = \det(AB)$. For the standard basis $\varepsilon_1, \dots, \varepsilon_n$ of $K_{\text{row}}^n$, the product $\varepsilon_i B$ is the $i$-th row of $B$, so $\varphi(\varepsilon_{i_1}, \dots, \varepsilon_{i_k}) = \det(B^I)$. Now, the claim is \cref{ailem:alternating_expansion}.
+\end{proof}
+
+For example, let $A = \left( \begin{smallmatrix} 1 & 2 & 0 \\ 0 & 1 & 3 \end{smallmatrix} \right)$ and $B = A\transp$. The three minors of $A$ of the size $2$ are $1$, $3$ and $6$. Hence, $\det(A A\transp) = 1^2 + 3^2 + 6^2 = 46$. We can check this directly, because $A A\transp = \left( \begin{smallmatrix} 5 & 2 \\ 2 & 10 \end{smallmatrix} \right)$. In \cref{sec:exterior_applications}, we will see what this means for areas.
+
+\begin{exercise}[The Dimension of the Space of Symmetric Maps, beyond the lecture]
+\label{exc:dim_sym}
+Let $V$ be a vector space with $n := \dim V < \infty$, and let $k \ge 1$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Show that $\dim \Sym^k(V, K) = \dbinom{n + k - 1}{k}$.
+    \item For $k \ge 3$ and $n \ge 2$, show that not every map in $\Mult^k(V, K)$ is the sum of a symmetric and an alternating map.
+\end{enumerate}
+\exhint{For \textbf{(a)}, how many lists $1 \le i_1 \le i_2 \le \dots \le i_k \le n$ are there? Consider the numbers $i_1, i_2 + 1, i_3 + 2, \dots, i_k + k - 1$.}
+\exsol{sol:dim_sym}
+\end{exercise}
+
+\begin{lookback}
+A multilinear map is linear in each of its arguments. It is determined by its values at all combinations of basis vectors, and these values can be chosen freely. For alternating maps, only the combinations with increasing indices count, and the coefficients in the expansion are the minors. Hence, the space $\Alt^k(V, K)$ has the dimension $\binom{n}{k}$. For $k = n$, this explains once more why there is only one determinant.
+\end{lookback}
+
+\input{content/29a-multilinear-maps-solutions.tex}

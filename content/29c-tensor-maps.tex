@@ -1,0 +1,221 @@
+\renewcommand{\thetheorem}{29.c.\arabic{theorem}}
+\setcounter{theorem}{0}
+\section{Linear Maps and Tensor Products}\label{sec:tensor_maps}
+
+\subsection{How to Define a Linear Map on a Tensor Product}
+
+A linear map on $U \otimes V$ is determined by its values at the pure tensors. But this does not mean that we can choose these values freely. The same problem already appears in $\mathbb{R}^3$. Let $v_1 := (1, 0, 0)$, $v_2 := (0, 1, 1)$ and $v_3 := (1, 1, 1)$. Is there a linear map $f \colon \mathbb{R}^3 \to \mathbb{R}^2$ with $f(v_1) = (1, 0)$, $f(v_2) = (0, 1)$ and $f(v_3) = (3, 1)$? The answer is no, because $v_3 = v_1 + v_2$, but $(3, 1) \ne (1, 0) + (0, 1)$. If the given vectors are linearly dependent, their images have to satisfy the same relations.
+
+There are many relations between the pure tensors, for example $(2u) \otimes v = u \otimes (2v)$. Hence, we have to be careful.
+
+\begin{importantremark}[Two Correct Ways and a Wrong One]
+\label{irem:maps_on_tensor_products}
+It is wrong to define a linear map $\varphi \colon U \otimes V \to W$ by only saying what $\varphi(u \otimes v)$ is for all $u$ and $v$, because such a map may not exist. For example, let $V \ne \{0\}$. There is no map $\varphi \colon U \otimes V \to V$ with $\varphi(u \otimes v) = v$ for all $u$ and $v$. Otherwise, the equation $0 \otimes v = 0$ would imply $\varphi(0) = v$ for every $v \in V$. The reason is that the map $U \times V \to V$ with $(u, v) \mapsto v$ is not bilinear.
+
+There are two correct ways.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item We begin with a map $\psi \colon U \times V \to W$, and we check that it is bilinear. Then the universal property yields exactly one linear map $\varphi \colon U \otimes V \to W$ with $\varphi(u \otimes v) = \psi(u, v)$ for all $u$ and $v$.
+    \item We choose a basis $S$ of $U$ and a basis $Q$ of $V$, and we choose the values $\varphi(s \otimes q)$ for all $s \in S$ and $q \in Q$. Since these tensors form a basis, there is exactly one linear map $\varphi$ with these values. If we need a formula for $\varphi(u \otimes v)$ with other vectors $u$ and $v$, we have to prove it.
+\end{enumerate}
+Usually, \textbf{(a)} is the better way, because it does not depend on a choice of bases.
+\end{importantremark}
+
+\subsection{Canonical Isomorphisms}
+
+The tensor product satisfies similar rules as the product of numbers. The field $K$ plays the role of $1$, and the zero space plays the role of $0$. However, we obtain isomorphic spaces and not equal ones.
+
+\begin{proposition}[Rules for Tensor Products]
+\label{prop:tensor_isomorphisms}
+\index{canonical isomorphism!of tensor products}
+Let $U$, $V$, $U_1$, $U_2$ and $U_3$ be vector spaces over $K$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item We have $U \otimes \{0\} = \{0\}$ and $\{0\} \otimes U = \{0\}$.
+    \item There is exactly one linear map $U \otimes K \to U$ with $u \otimes \alpha \mapsto \alpha u$ for all $u \in U$ and $\alpha \in K$, and it is an isomorphism. The same holds for the map $K \otimes U \to U$ with $\alpha \otimes u \mapsto \alpha u$.
+    \item There is exactly one linear map $U \otimes V \to V \otimes U$ with $u \otimes v \mapsto v \otimes u$ for all $u \in U$ and $v \in V$, and it is an isomorphism.
+    \item There is exactly one linear map
+    \[
+    (U_1 \otimes U_2) \otimes U_3 \to U_1 \otimes (U_2 \otimes U_3) \qquad \text{with } (u_1 \otimes u_2) \otimes u_3 \mapsto u_1 \otimes (u_2 \otimes u_3)
+    \]
+    for all $u_1 \in U_1$, $u_2 \in U_2$ and $u_3 \in U_3$, and it is an isomorphism.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+In all cases, there is at most one such linear map, because the values are given on a generating set. We show that the maps exist and that they are isomorphisms.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item The pure tensors generate $U \otimes \{0\}$, and all of them are zero, because $u \otimes 0 = 0$. The other case is similar.
+
+    \item The map $U \times K \to U$, $(u, \alpha) \mapsto \alpha u$ is bilinear. Hence, there is a linear map $\rho \colon U \otimes K \to U$ with $\rho(u \otimes \alpha) = \alpha u$. The map $\iota \colon U \to U \otimes K$ with $\iota(u) := u \otimes 1$ is also linear. We have $\rho(\iota(u)) = u$ for all $u \in U$, and
+    \[
+    \iota(\rho(u \otimes \alpha)) = (\alpha u) \otimes 1 = u \otimes \alpha \qquad \text{for all } u \in U \text{ and } \alpha \in K.
+    \]
+    Hence, $\iota \circ \rho$ does not change the pure tensors, and since they generate $U \otimes K$, it is the identity. Therefore, $\rho$ is an isomorphism. The proof for $K \otimes U$ is similar.
+
+    \item The map $U \times V \to V \otimes U$, $(u, v) \mapsto v \otimes u$ is bilinear, so there is a linear map $\kappa \colon U \otimes V \to V \otimes U$ with $\kappa(u \otimes v) = v \otimes u$. In the same way, there is a linear map $\kappa' \colon V \otimes U \to U \otimes V$ with $\kappa'(v \otimes u) = u \otimes v$. The compositions $\kappa' \circ \kappa$ and $\kappa \circ \kappa'$ do not change the pure tensors. Hence, both of them are the identity.
+
+    \item Let $S_i$ be a basis of $U_i$ for $i \in \{1, 2, 3\}$. (By \cref{rem:infinite_dimensional_bases}, there are bases also in the infinite-di\-men\-sional case.) We apply \cref{cor:tensor_basis} twice on each side. The tensors $(s_1 \otimes s_2) \otimes s_3$ with $s_i \in S_i$ form a basis of the space on the left-hand side, and the tensors $s_1 \otimes (s_2 \otimes s_3)$ form a basis of the space on the right-hand side. Hence, there is an isomorphism $a$ with
+    \[
+    a \bigl( (s_1 \otimes s_2) \otimes s_3 \bigr) = s_1 \otimes (s_2 \otimes s_3) \qquad \text{for all } s_i \in S_i.
+    \]
+    It remains to show that $a \bigl( (u_1 \otimes u_2) \otimes u_3 \bigr) = u_1 \otimes (u_2 \otimes u_3)$ for all vectors $u_i \in U_i$. Both sides are linear in each of the three vectors $u_1$, $u_2$ and $u_3$, and they are equal for basis vectors. If we expand the vectors $u_i$ in the bases, we see that both sides are always equal. \qedhere
+\end{enumerate}
+\end{proof}
+
+From now on, we use the isomorphism in \textbf{(d)} to identify the two spaces. We write $U_1 \otimes U_2 \otimes U_3$ and $u_1 \otimes u_2 \otimes u_3$ without brackets. In the same way, we can form the tensor product $V_1 \otimes \dots \otimes V_k$ of more than three vector spaces. It does for multilinear maps what $U \otimes V$ does for bilinear maps.
+
+\begin{aiproposition}[Multilinear Maps and Tensor Products, beyond the lecture]
+\label{aiprop:multilinear_tensor}
+Let $k \ge 2$, and let $\psi \colon V_1 \times \dots \times V_k \to W$ be a multilinear map. Then there is exactly one linear map $\varphi \colon V_1 \otimes \dots \otimes V_k \to W$ with
+\[
+\varphi(v_1 \otimes \dots \otimes v_k) = \psi(v_1, \dots, v_k) \qquad \text{for all } v_1 \in V_1, \dots, v_k \in V_k.
+\]
+\end{aiproposition}
+
+\begin{proof}
+Let $S_\ell$ be a basis of $V_\ell$ for $1 \le \ell \le k$. We apply \cref{cor:tensor_basis} several times and see that the tensors $s_1 \otimes \dots \otimes s_k$ with $s_\ell \in S_\ell$ form a basis of $V_1 \otimes \dots \otimes V_k$. Hence, there is exactly one linear map $\varphi$ with $\varphi(s_1 \otimes \dots \otimes s_k) = \psi(s_1, \dots, s_k)$ for all basis vectors $s_\ell \in S_\ell$. Both sides of the equation in the proposition are linear in each of the vectors $v_1, \dots, v_k$. Since they are equal for basis vectors, they are always equal.
+\end{proof}
+
+\begin{exercise}[Tensor Products and Direct Sums, beyond the lecture]
+\label{exc:tensor_direct_sum}
+Let $U$, $V$ and $W$ be vector spaces. Show that there is an isomorphism
+\[
+U \otimes (V \oplus W) \to (U \otimes V) \oplus (U \otimes W) \qquad \text{with } u \otimes (v, w) \mapsto (u \otimes v, u \otimes w)
+\]
+for all $u \in U$, $v \in V$ and $w \in W$.
+\exsol{sol:tensor_direct_sum}
+\end{exercise}
+
+\subsection{The Tensor Product of Two Linear Maps}
+
+Two linear maps act on the two factors of a pure tensor separately. The universal property turns this into a linear map on the whole tensor product.
+
+\begin{proposition}[Tensor Product of Linear Maps]
+\label{prop:tensor_of_maps}
+\index{tensor product!of linear maps|textbf}
+Let $f \colon U \to V$ and $f' \colon U' \to V'$ be linear maps. Then there is exactly one linear map $f \otimes f' \colon U \otimes U' \to V \otimes V'$ with
+\[
+(f \otimes f')(u \otimes u') = f(u) \otimes f'(u') \qquad \text{for all } u \in U \text{ and } u' \in U'.
+\]
+Moreover, the following rules hold.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item If $g \colon V \to W$ and $g' \colon V' \to W'$ are linear maps, then $(g \otimes g') \circ (f \otimes f') = (g \circ f) \otimes (g' \circ f')$.
+    \item We have $\id_U \otimes \id_{U'} = \id_{U \otimes U'}$, $f \otimes 0 = 0$ and $0 \otimes f' = 0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $\psi \colon U \times U' \to V \otimes V'$ be the map with $\psi(u, u') := f(u) \otimes f'(u')$. For a fixed $u'$, it is linear in $u$, because $f$ is linear and $v \otimes f'(u')$ depends linearly on $v$. In the same way, it is linear in $u'$. Hence, $\psi$ is bilinear, and the universal property yields the map $f \otimes f'$.
+
+For the rules, it is enough to compare the values at the pure tensors. For all $u \in U$ and $u' \in U'$, we have
+\[
+(g \otimes g') \bigl( (f \otimes f')(u \otimes u') \bigr) = (g \otimes g') \bigl( f(u) \otimes f'(u') \bigr) = g(f(u)) \otimes g'(f'(u')).
+\]
+This proves \textbf{(a)}. The rules in \textbf{(b)} follow from $\id_U(u) \otimes \id_{U'}(u') = u \otimes u'$, $f(u) \otimes 0 = 0$ and $0 \otimes f'(u') = 0$.
+\end{proof}
+
+\begin{corollary}[Tensor Product of Isomorphisms]
+\label{cor:tensor_of_isomorphisms}
+If $f \colon U \to V$ and $f' \colon U' \to V'$ are isomorphisms, then $f \otimes f'$ is an isomorphism, too, and $(f \otimes f')^{-1} = f^{-1} \otimes (f')^{-1}$.
+\end{corollary}
+
+\begin{proof}
+By the rules in \cref{prop:tensor_of_maps}, we have
+\[
+(f \otimes f') \circ (f^{-1} \otimes (f')^{-1}) = (f \circ f^{-1}) \otimes (f' \circ (f')^{-1}) = \id_V \otimes \id_{V'} = \id_{V \otimes V'},
+\]
+and the composition in the other order is $\id_{U \otimes U'}$ for the same reason.
+\end{proof}
+
+\begin{example}[The Kronecker Product, beyond the lecture]
+\label{ex:kronecker_product}
+What is the matrix of $f \otimes f'$? Let $A = (a_{ij}) \in \M_{m \times n}(K)$ and $B = (b_{k \ell}) \in \M_{p \times q}(K)$. We consider the map $T_A \otimes T_B \colon K^n \otimes K^q \to K^m \otimes K^p$. We have
+\[
+(T_A \otimes T_B)(e_j \otimes e_\ell) = A e_j \otimes B e_\ell = \sum_{i=1}^m \sum_{k=1}^p a_{ij} \, b_{k \ell} \cdot e_i \otimes e_k.
+\]
+We order the bases such that the second index runs first: $e_1 \otimes e_1, e_1 \otimes e_2, \dots, e_2 \otimes e_1, e_2 \otimes e_2, \dots$ Then the representation matrix of $T_A \otimes T_B$ is the block matrix
+\[
+A \otimes B := \begin{pmatrix} a_{11} B & \cdots & a_{1n} B \\ \vdots & & \vdots \\ a_{m1} B & \cdots & a_{mn} B \end{pmatrix} \in \M_{mp \times nq}(K).
+\]
+It is called the \newterm{Kronecker product} of $A$ and $B$. For example,
+\[
+\begin{pmatrix} 1 & 2 \\ 0 & 3 \end{pmatrix} \otimes \begin{pmatrix} 4 & 5 \\ 6 & 7 \end{pmatrix} = \begin{pmatrix} 4 & 5 & 8 & 10 \\ 6 & 7 & 12 & 14 \\ 0 & 0 & 12 & 15 \\ 0 & 0 & 18 & 21 \end{pmatrix}.
+\]
+The rule \textbf{(a)} in \cref{prop:tensor_of_maps} says that $(A \otimes B) \cdot (C \otimes D) = (AC) \otimes (BD)$ whenever the products $AC$ and $BD$ are defined.
+\end{example}
+
+\begin{exercise}[Trace, Determinant and Eigenvalues of a Kronecker Product, beyond the lecture]
+\label{exc:kronecker_invariants}
+Let $A \in \M_{m \times m}(K)$ and $B \in \M_{p \times p}(K)$. Show the following statements.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item If $v$ is an eigenvector of $A$ with the eigenvalue $\lambda$, and if $w$ is an eigenvector of $B$ with the eigenvalue $\mu$, then $v \otimes w$ is an eigenvector of $T_A \otimes T_B$ with the eigenvalue $\lambda \mu$.
+    \item $\Tr(A \otimes B) = \Tr(A) \cdot \Tr(B)$
+    \item $\det(A \otimes B) = \det(A)^p \cdot \det(B)^m$
+\end{enumerate}
+\exhint{For \textbf{(c)}, write $A \otimes B$ as a product with the factor $I_m \otimes B$.}
+\exsol{sol:kronecker_invariants}
+\end{exercise}
+
+\subsection{Tensor Products and Dual Spaces}
+
+From a functional $f \in U^*$ and a functional $g \in V^*$, we obtain a functional on $U \otimes V$: it sends $u \otimes v$ to the number $f(u) \cdot g(v)$. The next proposition says that we obtain all functionals on $U \otimes V$ as sums of these functionals.
+
+\begin{proposition}[The Dual Space of a Tensor Product]
+\label{prop:dual_of_tensor_product}
+Let $U$ and $V$ be finite-di\-men\-sional vector spaces over $K$. Then there is exactly one linear map $\Psi \colon U^* \otimes V^* \to (U \otimes V)^*$ with
+\[
+\Psi(f \otimes g)(u \otimes v) = f(u) \cdot g(v) \qquad \text{for all } f \in U^*, g \in V^*, u \in U \text{ and } v \in V,
+\]
+and it is an isomorphism.
+\end{proposition}
+
+\begin{proof}
+There is at most one such map, because the pure tensors $f \otimes g$ generate $U^* \otimes V^*$, and the pure tensors $u \otimes v$ generate $U \otimes V$.
+
+\textbf{Step 1.} We fix $f \in U^*$ and $g \in V^*$. The map $U \times V \to K$, $(u, v) \mapsto f(u) \cdot g(v)$ is bilinear, because $f$ and $g$ are linear. Hence, there is a linear map
+\[
+\Phi_{f, g} \colon U \otimes V \to K \qquad \text{with } \Phi_{f, g}(u \otimes v) = f(u) \cdot g(v) \text{ for all } u \in U \text{ and } v \in V.
+\]
+
+\textbf{Step 2.} We claim that $\Phi_{f, g} \in (U \otimes V)^*$ depends bilinearly on $f$ and $g$. For $f_1, f_2 \in U^*$ and $\alpha_1, \alpha_2 \in K$, we have
+\begin{align*}
+\Phi_{\alpha_1 f_1 + \alpha_2 f_2, g}(u \otimes v) &= \bigl( \alpha_1 f_1(u) + \alpha_2 f_2(u) \bigr) \cdot g(v) \\
+&= \alpha_1 \cdot \Phi_{f_1, g}(u \otimes v) + \alpha_2 \cdot \Phi_{f_2, g}(u \otimes v).
+\end{align*}
+The linear maps $\Phi_{\alpha_1 f_1 + \alpha_2 f_2, g}$ and $\alpha_1 \Phi_{f_1, g} + \alpha_2 \Phi_{f_2, g}$ are equal at all pure tensors. Hence, they are equal. In the same way, we see that $\Phi_{f, g}$ is linear in $g$. By the universal property of $U^* \otimes V^*$, there is a linear map $\Psi$ with $\Psi(f \otimes g) = \Phi_{f, g}$ for all $f$ and $g$. This is the map that we are looking for.
+
+\textbf{Step 3.} We show that $\Psi$ is an isomorphism. Let $u_1, \dots, u_m$ be a basis of $U$ with the dual basis $f_1, \dots, f_m$, and let $v_1, \dots, v_n$ be a basis of $V$ with the dual basis $g_1, \dots, g_n$. Then the tensors $u_i \otimes v_j$ form a basis of $U \otimes V$, and the tensors $f_k \otimes g_\ell$ form a basis of $U^* \otimes V^*$. We have
+\[
+\Psi(f_k \otimes g_\ell)(u_i \otimes v_j) = f_k(u_i) \cdot g_\ell(v_j) = \begin{cases} 1 & \text{if } k = i \text{ and } \ell = j, \\ 0 & \text{otherwise}. \end{cases}
+\]
+Hence, the functionals $\Psi(f_k \otimes g_\ell)$ form the dual basis of the basis $u_i \otimes v_j$. Therefore, $\Psi$ sends a basis to a basis, and it is an isomorphism.
+\end{proof}
+
+The spaces $U^* \otimes V^*$ and $(U \otimes V)^*$ have the same dimension, so we knew before that they are isomorphic. But the proposition says more. We have used bases only to show that $\Psi$ is bijective, and not for its definition. Hence, $\Psi$ does not depend on any choice, that is, it is a canonical isomorphism. The next exercise shows another important isomorphism of this kind.
+
+\begin{exercise}[Linear Maps as Tensors]
+\label{exc:hom_as_tensors}
+Let $U$ and $V$ be finite-di\-men\-sional vector spaces over $K$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Show that there is exactly one linear map $\Theta \colon U^* \otimes V \to \Hom(U, V)$ such that $\Theta(f \otimes v)$ is the map $U \to V$, $u \mapsto f(u) \cdot v$ for all $f \in U^*$ and $v \in V$.
+    \item Show that $\Theta$ is an isomorphism.
+    \item Which linear maps correspond to the pure tensors?
+\end{enumerate}
+\exsol{sol:hom_as_tensors}
+\end{exercise}
+
+\begin{exercise}[The Trace without a Matrix, beyond the lecture]
+\label{exc:trace_as_contraction}
+\index{trace!without a matrix}
+Let $V$ be a finite-di\-men\-sional vector space over $K$, and let $\Theta \colon V^* \otimes V \to \End(V)$ be the isomorphism from \cref{exc:hom_as_tensors}.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Show that there is exactly one linear map $c \colon V^* \otimes V \to K$ with $c(f \otimes v) = f(v)$ for all $f \in V^*$ and $v \in V$.
+    \item Show that $\Tr(T) = c(\Theta^{-1}(T))$ for all $T \in \End(V)$.
+\end{enumerate}
+\exsol{sol:trace_as_contraction}
+\end{exercise}
+
+\begin{lookback}
+In order to define a linear map on $U \otimes V$, we begin with a bilinear map on $U \times V$. In this way, we have found the canonical isomorphisms $U \otimes K \cong U$, $U \otimes V \cong V \otimes U$ and $(U_1 \otimes U_2) \otimes U_3 \cong U_1 \otimes (U_2 \otimes U_3)$, the tensor product $f \otimes f'$ of two linear maps, and the isomorphisms $U^* \otimes V^* \cong (U \otimes V)^*$ and $U^* \otimes V \cong \Hom(U, V)$ for finite-di\-men\-sional spaces. The last one says that linear maps are tensors, too. This is the reason why the matrix of a linear map and a tensor in $K^m \otimes K^n$ look the same.
+\end{lookback}
+
+\input{content/29c-tensor-maps-solutions.tex}

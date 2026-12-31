@@ -1,0 +1,66 @@
+\subsection{Solutions to the Exercises}\label{sec:solutions_multilinear_maps}
+
+\begin{exercisesolution}[Solution to \cref{exc:multilinear_or_not}]
+\label{sol:multilinear_or_not}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item This map is not multilinear. The value of a multilinear map is zero as soon as one argument is zero, but here, $(0, 1)$ is sent to $1$.
+
+    \item This map is bilinear. For a fixed $v$, the number $u_1 v_2 + u_2 v_1$ is a linear function of $u$. For a fixed $u$, it is a linear function of $v$. The map is also symmetric.
+
+    \item This map is not multilinear. For $v \ne 0$, the pair $(0, v)$ is sent to $v \ne 0$.
+
+    \item This map is bilinear. The products $(A, B) \mapsto AB$ and $(A, B) \mapsto BA$ are linear in $A$ and in $B$, and hence, so is their difference. Since $AA - AA = 0$, the map is alternating.
+
+    \item This map is $3$-linear. The derivative $r'$ depends linearly on $r$, the product is linear in each factor, and the integral is linear. \qedhere
+\end{enumerate}
+\end{exercisesolution}
+
+\begin{exercisesolution}[Solution to \cref{exc:values_in_direct_sum}]
+\label{sol:values_in_direct_sum}
+A map $\varphi \colon V \times \dots \times V \to W' \oplus W''$ has two components, that is,
+\[
+\varphi(v_1, \dots, v_k) = \bigl( \varphi'(v_1, \dots, v_k), \varphi''(v_1, \dots, v_k) \bigr) \qquad \text{for all } v_1, \dots, v_k \in V.
+\]
+Here, $\varphi'$ and $\varphi''$ are the compositions of $\varphi$ with the canonical projections. We send $\varphi$ to the pair $(\varphi', \varphi'')$.
+
+Addition and scalar multiplication in $W' \oplus W''$ are defined separately in each component. Hence, $\varphi$ is linear in its $j$-th argument if and only if $\varphi'$ and $\varphi''$ are linear in their $j$-th argument. Therefore, $\varphi \mapsto (\varphi', \varphi'')$ is a bijection from $\Mult^k(V, W' \oplus W'')$ to $\Mult^k(V, W') \oplus \Mult^k(V, W'')$. For the same reason, it is linear.
+
+Two elements of $W' \oplus W''$ are equal if and only if both components are equal. Hence, $\varphi$ is symmetric if and only if $\varphi'$ and $\varphi''$ are symmetric. In the same way, $\varphi$ is alternating if and only if $\varphi'$ and $\varphi''$ are alternating. Therefore, the isomorphism also gives the other two isomorphisms.
+\end{exercisesolution}
+
+\begin{exercisesolution}[Solution to \cref{exc:symmetric_alternating_parts}]
+\label{sol:symmetric_alternating_parts}
+Let $\frac{1}{2}$ denote the inverse of $1 + 1$ in $K$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item For $\varphi \in \Mult^2(V, W)$, we define two bilinear maps by
+    \[
+    \varphi_s(u, v) := \frac{1}{2} \bigl( \varphi(u, v) + \varphi(v, u) \bigr) \qquad \text{and} \qquad \varphi_a(u, v) := \frac{1}{2} \bigl( \varphi(u, v) - \varphi(v, u) \bigr).
+    \]
+    Then $\varphi_s$ is symmetric, $\varphi_a$ is alternating, because $\varphi_a(v, v) = 0$, and we have $\varphi = \varphi_s + \varphi_a$. This shows that $\Mult^2(V, W)$ is the sum of the two subspaces.
+
+    The sum is direct. Indeed, let $\varphi$ be both symmetric and alternating. By \cref{lem:alternating_antisymmetric}, it is also antisymmetric, and so $\varphi(u, v) = \varphi(v, u) = -\varphi(u, v)$ for all $u, v \in V$. Since $1 + 1 \ne 0$, this implies $\varphi = 0$.
+
+    \item A bilinear form $\varphi$ on $K^n$ has the form $\varphi(v, w) = v\transp A w$ with exactly one matrix $A \in \M_{n \times n}(K)$. The matrices of $\varphi_s$ and $\varphi_a$ are $\frac{1}{2} (A + A\transp)$ and $\frac{1}{2} (A - A\transp)$. Hence, \textbf{(a)} says that every square matrix is the sum of a symmetric and a skew-symmetric matrix in exactly one way. We have seen this in \cref{exc:linear_complements_matrix_subspaces}. \qedhere
+\end{enumerate}
+\end{exercisesolution}
+
+\begin{exercisesolution}[Solution to \cref{exc:dim_sym}]
+\label{sol:dim_sym}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Let $b_1, \dots, b_n$ be a basis of $V$, and let $\varphi \in \Sym^k(V, K)$. The value $\varphi(b_{j_1}, \dots, b_{j_k})$ does not change if we sort the indices. Hence, $\varphi$ is determined by its values at the sorted lists $i_1 \le i_2 \le \dots \le i_k$.
+
+    Conversely, we choose a number $c_I \in K$ for every sorted list $I$. By \cref{prop:multilinear_bases}, there is exactly one multilinear map $\varphi$ such that $\varphi(b_{j_1}, \dots, b_{j_k}) = c_I$ for all indices, where $I$ is the sorted list of $j_1, \dots, j_k$. This map is symmetric. Indeed, for $\sigma \in S_k$, the map $(v_1, \dots, v_k) \mapsto \varphi(v_{\sigma(1)}, \dots, v_{\sigma(k)})$ is multilinear as well, and it has the same values at all lists of basis vectors. Therefore, it is equal to $\varphi$.
+
+    This shows that $\Sym^k(V, K) \cong K^N$, where $N$ is the number of sorted lists $1 \le i_1 \le \dots \le i_k \le n$. If we add $\ell - 1$ to the $\ell$-th entry, we obtain the list
+    \[
+    i_1 < i_2 + 1 < i_3 + 2 < \dots < i_k + k - 1
+    \]
+    of numbers in $\{1, \dots, n + k - 1\}$. Every increasing list of $k$ numbers in this set comes from exactly one sorted list, because we can subtract the same numbers again. Hence, $N = \binom{n + k - 1}{k}$.
+
+    \item Suppose that $\varphi = \varphi_s + \varphi_a$ with a symmetric map $\varphi_s$ and an alternating map $\varphi_a$. We put the first argument behind the third one. This permutation of the arguments is a composition of two transpositions, so its sign is $1$. Hence, neither $\varphi_s$ nor $\varphi_a$ changes its value, and
+    \[
+    \varphi(v_2, v_3, v_1, v_4, \dots, v_k) = \varphi(v_1, v_2, v_3, v_4, \dots, v_k) \qquad \text{for all } v_1, \dots, v_k \in V.
+    \]
+    But this does not hold for all multilinear maps. For example, let $f$ and $g$ be the first two functionals of the dual basis of $b_1, \dots, b_n$, and let $\varphi(v_1, \dots, v_k) := f(v_1) \cdot g(v_2) \cdots g(v_k)$. Then $\varphi(b_1, b_2, b_2, \dots, b_2) = 1$, but $\varphi(b_2, b_2, b_1, b_2, \dots, b_2) = 0$. Therefore, this map $\varphi$ is not such a sum. \qedhere
+\end{enumerate}
+\end{exercisesolution}

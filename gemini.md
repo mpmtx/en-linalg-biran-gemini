@@ -93,7 +93,7 @@ sentence has to help the reader. The sister book, `algebra-1-book-fall-2026`, fo
   `\cref{...} \textbf{(b)}`.
 - The macros of the preamble, never `\operatorname{...}`: `\M \GL \ColS \RowS \Fib \Sp \Img \Ima \Rea \Eig
   \gEig \End \Hom \id \Tr \rank \rankcol \rankrow \sgn \Sol \Spec \diag \blockdiag \adj \dist \Orth \Unit
-  \SOrth \SUnit \transp \pivot`. `\Img` is the image of a map, `\Ima` the imaginary part.
+  \SOrth \SUnit \Mult \Sym \Alt \perm \Vol \transp \pivot`. `\Img` is the image of a map, `\Ima` the imaginary part.
 
 ## 5. Formulas
 

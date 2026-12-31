@@ -1,0 +1,49 @@
+\subsection{Solutions to the Exercises}\label{sec:solutions_tensor_product}
+
+\begin{exercisesolution}[Solution to \cref{exc:image_of_bilinear_map}]
+\label{sol:image_of_bilinear_map}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item The entry of $u v\transp$ in row $i$ and column $j$ is $u_i \cdot v_j$. By \cref{exc:rank_one_matrices}, the matrices of rank $1$ are exactly the non-zero matrices of this form. If $u = 0$ or $v = 0$, we obtain the zero matrix. Hence, the image consists of all matrices of rank at most $1$.
+
+    \item If $m = 1$ or $n = 1$, then every matrix in $\M_{m \times n}(K)$ has rank at most $1$. In this case, the image is the whole space. If $m, n \ge 2$, then $E_{11} = e_1 e_1\transp$ and $E_{22} = e_2 e_2\transp$ lie in the image, but their sum has the rank $2$. Hence, the image is a linear subspace if and only if $m = 1$ or $n = 1$. \qedhere
+\end{enumerate}
+\end{exercisesolution}
+
+\begin{exercisesolution}[Solution to \cref{exc:tensor_rank}]
+\label{sol:tensor_rank}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item The first two rows of the matrix
+    \[
+    p(t) = \begin{pmatrix} 1 & 2 \\ 3 & 6 \\ 1 & 1 \end{pmatrix}
+    \]
+    are multiples of $(1, 2)$. This leads to
+    \[
+    t = (e_1 + 3e_2) \otimes (e_1 + 2e_2) + e_3 \otimes (e_1 + e_2).
+    \]
+    One pure tensor is not enough, because the matrix has the rank $2$.
+
+    \item Suppose that $t = \sum_{i=1}^s u_i \otimes v_i$. Then $A = \sum_{i=1}^s u_i v_i\transp$. Every column of $A$ is a linear combination of $u_1, \dots, u_s$, so $\rank(A) = \dim \ColS(A) \le s$.
+
+    Conversely, let $r := \rank(A)$, and let $u_1, \dots, u_r$ be a basis of the column space of $A$. The $j$-th column of $A$ has the form $\sum_{i=1}^r c_{ij} u_i$ with $c_{ij} \in K$. Let $v_i := (c_{i1}, \dots, c_{in}) \in K^n$. Then $A = \sum_{i=1}^r u_i v_i\transp$. Since $p$ is an isomorphism, we obtain $t = \sum_{i=1}^r u_i \otimes v_i$. For $r = 0$, this is the empty sum $t = 0$. \qedhere
+\end{enumerate}
+\end{exercisesolution}
+
+\begin{exercisesolution}[Solution to \cref{exc:equal_pure_tensors}]
+\label{sol:equal_pure_tensors}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item If $u = 0$ or $v = 0$, then $u \otimes v = 0$ by \cref{aiprop:tensor_rules} \textbf{(a)}. Conversely, let $u \ne 0$ and $v \ne 0$. We extend $u$ to a basis of $U$ and take the first functional $f$ of the dual basis. Then $f(u) = 1$. The map $U \times V \to V$, $(x, y) \mapsto f(x) \cdot y$ is bilinear. Hence, there is a linear map $\varphi \colon U \otimes V \to V$ with $\varphi(x \otimes y) = f(x) \cdot y$ for all $x$ and $y$. Since $\varphi(u \otimes v) = v \ne 0$, we have $u \otimes v \ne 0$.
+
+    \item If $u' = cu$ and $v' = c^{-1} v$, then $u' \otimes v' = c \cdot c^{-1} \cdot (u \otimes v) = u \otimes v$. Conversely, suppose that $u \otimes v = u' \otimes v'$. We apply the map $\varphi$ from \textbf{(a)} to both sides and obtain $v = f(u') \cdot v'$. Since $v \ne 0$, the number $c := f(u')$ is not zero, and $v' = c^{-1} v$. Therefore,
+    \[
+    u \otimes v = u' \otimes (c^{-1} v) = (c^{-1} u') \otimes v, \qquad \text{that is,} \qquad (u - c^{-1} u') \otimes v = 0.
+    \]
+    By \textbf{(a)}, this implies $u = c^{-1} u'$. Hence, $u' = cu$. \qedhere
+\end{enumerate}
+\end{exercisesolution}
+
+\begin{exercisesolution}[Solution to \cref{exc:polynomials_as_tensors}]
+\label{sol:polynomials_as_tensors}
+The map $K[x] \times K[y] \to K[x, y]$, $(p, q) \mapsto p(x) \cdot q(y)$ is bilinear. Hence, there is a linear map $\varphi \colon K[x] \otimes K[y] \to K[x, y]$ with $\varphi(p \otimes q) = p(x) \cdot q(y)$ for all $p$ and $q$. By \cref{cor:tensor_basis}, the tensors $x^i \otimes y^j$ with $i, j \ge 0$ form a basis of $K[x] \otimes K[y]$. The map $\varphi$ sends them to the products $x^i y^j$, which form a basis of $K[x, y]$. Hence, $\varphi$ is an isomorphism.
+
+The pure tensors correspond to the polynomials in which the variables are separated, that is, to the products of a polynomial in $x$ and a polynomial in $y$. The polynomial $x + y$ corresponds to the tensor $x \otimes 1 + 1 \otimes y$. This tensor is not pure. Indeed, if we had $x + y = p(x) \cdot q(y)$, then $p(0) \cdot q(0) = 0$. In the case $p(0) = 0$, we insert $x = 0$ and obtain $y = 0$, which is a contradiction. In the case $q(0) = 0$, we insert $y = 0$ and obtain $x = 0$.
+\end{exercisesolution}
