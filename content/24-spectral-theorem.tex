@@ -150,37 +150,6 @@ Let $V$ be a finite-di\-men\-sional inner product space over $K$ (where $K = \ma
 \exsol{sol:symmetric_matrix_orthogonal_eigenvectors}
 \end{exercise}
 
-% Creator: Opus 5
-% The engine of the proof below, which reads norms off columns four separate
-% times and calls it "since B is orthonormal". The identity is stated nowhere
-% in the book: chs. 22a and 22b build orthonormal bases at length without ever
-% recording that coordinates taken in one compute the norm. Lifted out of the
-% proof so it can be cited; an ai environment, since the statement appears
-% nowhere in the notes, only inside this argument.
-\begin{ailemma}[Norm of a Vector in an Orthonormal Basis]
-\label{ailem:norm_in_orthonormal_basis}
-Let $V$ be a finite-di\-men\-sional inner product space over $K$ (where $K = \mathbb{R}$ or $\mathbb{C}$), and let $\mathcal{B} := (v_1, \dots, v_n)$ be an orthonormal basis for $V$. Then:
-\begin{enumerate}[label=\textbf{(\alph*)}]
-    \item For every $v = \sum_{i=1}^n a_i v_i \in V$ we have $\|v\|^2 = \sum_{i=1}^n |a_i|^2$. That is, $\Phi_{\mathcal{B}}$ carries the norm of $V$ to the standard norm of $K^n$.
-    \item Let $T \in \End(V)$ and write $[T]_{\mathcal{B}}^{\mathcal{B}} = (a_{ij})$. Then, for every $1 \leq j \leq n$,
-    \[
-        \|T v_j\|^2 = \sum_{i=1}^n |a_{ij}|^2,
-    \]
-    the norm of $T v_j$ being read off the $j$-th column of $[T]_{\mathcal{B}}^{\mathcal{B}}$.
-\end{enumerate}
-\end{ailemma}
-
-\begin{proof}
-\begin{enumerate}[label=\textbf{(\alph*)}]
-    \item Expand in both arguments, using linearity in the first variable and anti-linearity in the second (\cref{def:hermitian_product_complex}):
-    \[
-        \|v\|^2 = \left\langle \sum_{i=1}^n a_i v_i, \sum_{j=1}^n a_j v_j \right\rangle = \sum_{i=1}^n \sum_{j=1}^n a_i \overline{a_j} \langle v_i, v_j \rangle = \sum_{i=1}^n a_i \overline{a_i} = \sum_{i=1}^n |a_i|^2,
-    \]
-    where the third equality holds because $\langle v_i, v_j \rangle = \delta_{ij}$, the basis being orthonormal, so that only the diagonal terms survive. Over $K = \mathbb{R}$ the conjugation is trivial and the same computation reads $\|v\|^2 = \sum_i a_i^2$.
-
-    \item By the column description of the representation matrix (the Proposition on \cpageref{prop:columns_of_representation_matrix}), the entries $a_{1j}, \dots, a_{nj}$ of the $j$-th column are exactly the coefficients in $T v_j = \sum_{i=1}^n a_{ij} v_i$. Now apply \textbf{(a)} to $v := T v_j$.
-\end{enumerate}
-\end{proof}
 % Extractor: Gemini 3.1 Pro
 
 \begin{proof}[Proof of the Spectral Theorem over $\mathbb{C}$ (\cref{thm:spectral_thm_c})]

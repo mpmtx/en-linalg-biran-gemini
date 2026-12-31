@@ -16,9 +16,9 @@ yardstick any more and need not be checked (user, 2026-12-31).
 
 ## State of the revision (2026-12-31)
 
-The title page, the contents, the source lines of the exercises and Chapters 1 to 20 follow `gemini.md`. Still
-in the old style: Chapters 21 to 28 and `content/00-about-this-book.tex`. For each of these chapters, text and
-solutions: read everything, check every proof, rewrite, build, look at the pages. Chapters 5 to 20 are the model.
+The title page, the contents, the source lines of the exercises and Chapters 1 to 22 follow `gemini.md`. Still
+in the old style: Chapters 23 to 28 and `content/00-about-this-book.tex`. For each of these chapters, text and
+solutions: read everything, check every proof, rewrite, build, look at the pages. Chapters 5 to 22 are the model.
 
 The page size (A4), the spacing, the heading *Proof*, and the marks Q.E.D. and Solved are those of the Algebra
 book (`algebra-1-book-fall-2026/preamble`). The headings keep their hanging indents.
@@ -30,11 +30,10 @@ book (`algebra-1-book-fall-2026/preamble`). The headings keep their hanging inde
 - **References.** Every chapter has a label `ch:...`; use it instead of "ch. 21". Write "Gaussian elimination" and
   "elementary row operations".
 - **Statements without a number** in the lecture (`definition*`, `proposition*`, ...) become lettered ones, see
-  section 2 of `gemini.md`. Done in Chapters 1 to 20. The titles of new statements end in ", beyond the lecture".
+  section 2 of `gemini.md`. Done in Chapters 1 to 22. The titles of new statements end in ", beyond the lecture".
 - **Notation.** `\subseteq` instead of `\subset`, "codomain" instead of "target", `\chr` for the characteristic,
   no `\operatorname`, no `\germanterm`; `linsys` for systems of equations, `augmatrix` for augmented matrices.
-- **Chapter 21:** label the statement on the number of zeros of a polynomial and cite it in Chapter 7.
-  **Chapter 25:** the last steps of the solution to Problem Sheet 27 can be shorter (the inverse of A is J A^T J).
+- **Chapter 25:** the last steps of the solution to Problem Sheet 27 can be shorter (the inverse of A is J A^T J).
 - **Missing exercises:** Problem Sheet 28 for Chapter 28 (text in `exercises/`), and exercises for Chapter 26,
   among them a worked singular value decomposition.
 - **`00-about-this-book.tex`:** what the book is and where it comes from, the two parts, what the reader should

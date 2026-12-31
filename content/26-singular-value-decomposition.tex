@@ -123,7 +123,7 @@ P := \begin{pmatrix} | & & | & | & & | \\ c_1 & \dots & c_n & f_{n+1} & \dots & 
 \]
 Clearly, $P \in \Orth(m)$ (or $\Unit(m)$).
 % Creator: Opus 5
-(The extension is possible by \cref{exc:extend_orthonormal_system}, and $P$ is orthogonal, resp. unitary, directly by \cref{def:orthogonal_unitary_matrices}, since its columns are by construction an orthonormal basis of $K^m$).
+(The extension is possible by \cref{aicor:extension_orthonormal}, and $P$ is orthogonal, resp. unitary, directly by \cref{def:orthogonal_unitary_matrices}, since its columns are by construction an orthonormal basis of $K^m$).
 % Extractor: Gemini 3.1 Pro
 
 We have:
@@ -175,7 +175,7 @@ For $1 \le j \le k$, put $\lambda_j := +\sqrt{\eta_j} > 0$ and $c_j := \frac{1}{
 \[
 \langle c_j, c_i \rangle = \frac{1}{\lambda_i \lambda_j} \langle A q_j, A q_i \rangle = \frac{1}{\lambda_i \lambda_j} \langle B q_j, q_i \rangle = \frac{\eta_j}{\lambda_i \lambda_j} \delta_{ij} = \delta_{ij},
 \]
-so $c_1, \dots, c_k$ is an orthonormal system in $K^m$. Extend it to an orthonormal basis $c_1, \dots, c_m$ of $K^m$ (\cref{exc:extend_orthonormal_system}), and let $P \in \Orth(m)$ (resp.\ $\Unit(m)$) be the matrix with these columns. Now $A q_j = \lambda_j c_j$ for $1 \le j \le k$, and $A q_j = 0$ for $k < j \le n$ because $\|A q_j\|^2 = \eta_j = 0$. Comparing columns, $AQ = PD$, where $D$ is the matrix of \cref{thm:singular_value_decomposition} built from $\lambda_1, \dots, \lambda_k$, and therefore, $A = P D Q^{-1}$.
+so $c_1, \dots, c_k$ is an orthonormal system in $K^m$. Extend it to an orthonormal basis $c_1, \dots, c_m$ of $K^m$ (\cref{aicor:extension_orthonormal}), and let $P \in \Orth(m)$ (resp.\ $\Unit(m)$) be the matrix with these columns. Now $A q_j = \lambda_j c_j$ for $1 \le j \le k$, and $A q_j = 0$ for $k < j \le n$ because $\|A q_j\|^2 = \eta_j = 0$. Comparing columns, $AQ = PD$, where $D$ is the matrix of \cref{thm:singular_value_decomposition} built from $\lambda_1, \dots, \lambda_k$, and therefore, $A = P D Q^{-1}$.
 \end{ainote}
 
 

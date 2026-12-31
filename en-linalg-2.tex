@@ -899,7 +899,7 @@
 % demand (`exercisesolution*' below).
 \newcommand{\bookbadge}[1]{{\normalfont\sffamily\bfseries\small\color{ProofQEDText}#1}}
 \newcommand{\qedbadge}{\bookbadge{Q.E.D.}}
-\newcommand{\solvedbadge}{\bookbadge{\faCheck\hspace{0.35em}Solved}}
+\newcommand{\solvedbadge}{\mbox{\bookbadge{\faCheck\hspace{0.35em}Solved}}}% the box keeps the two parts on one line
 \renewcommand{\qedsymbol}{\qedbadge}
 
 % What the proof environment pushes onto amsthm's QED stack: the mark at the right margin, on the
@@ -1071,7 +1071,9 @@
 }
 \DeclareMathOperator{\sgn}{sgn}
 \DeclareMathOperator{\Hom}{Hom}
-\DeclareMathOperator{\id}{id}
+% The identity is a map and not an operator name in front of an argument: with \DeclareMathOperator, a
+% plus or minus sign after \id_V would lose the space around it.
+\newcommand{\id}{\mathop{}\!{\operatorfont id}}
 \DeclareMathOperator{\GL}{GL}
 \DeclareMathOperator{\Fib}{Fib}
 \DeclareMathOperator{\Img}{Im}

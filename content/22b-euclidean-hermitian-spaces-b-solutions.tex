@@ -1,227 +1,171 @@
-% Official Solution (Problem Sheet 23, Exercise 4)
+\subsection{Solutions to the Exercises}\label{sec:solutions_orthogonal_complement}
+
 \begin{exercisesolution*}[Solution to \cref{exc:orthogonal_projection_computation}]
 \label{sol:orthogonal_projection_computation}
-Let $U = \Sp(v_1, v_2) \subseteq \mathbb{R}^3$ with $v_1 = (1, 1, 1)\transp$ and $v_2 = (0, 2, 1)\transp$.
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item \textbf{Orthonormal bases for $U$ and $U^\perp$:}
-    Applying the Gram-Schmidt process to $(v_1, v_2)$:
-    \begin{align*}
-    w_1 &= \frac{v_1}{\|v_1\|} = \frac{1}{\sqrt{3}}\begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix}, \\
-    \langle v_2, w_1 \rangle &= \frac{0 + 2 + 1}{\sqrt{3}} = \sqrt{3}, \\
-    v_2 - \langle v_2, w_1 \rangle w_1 &= \begin{pmatrix} 0 \\ 2 \\ 1 \end{pmatrix} - \begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix} = \begin{pmatrix} -1 \\ 1 \\ 0 \end{pmatrix}, \\
-    w_2 &= \frac{1}{\sqrt{2}}\begin{pmatrix} -1 \\ 1 \\ 0 \end{pmatrix}.
-    \end{align*}
-    Thus $\mathcal{C}_U = (w_1, w_2)$ is an orthonormal basis for $U$.
-    For $U^\perp$, solving $\langle x, v_1 \rangle = x_1 + x_2 + x_3 = 0$ and $\langle x, v_2 \rangle = 2x_2 + x_3 = 0$ gives $x_3 = -2x_2$ and $x_1 = x_2$, so $U^\perp = \Sp\bigl((-1, -1, 2)\transp\bigr)$. Normalizing gives:
+    \item We apply the Gram-Schmidt process to $v_1$ and $v_2$. We have $\langle v_1, v_1 \rangle = 3$ and $\langle v_2, v_1 \rangle = 3$. Hence, $w_1 = v_1 = (1, 1, 1)$ and $w_2 = v_2 - w_1 = (-1, 1, 0)$. The normalizations
     \[
-    w_3 = \frac{1}{\sqrt{6}}\begin{pmatrix} -1 \\ -1 \\ 2 \end{pmatrix}.
+    u_1 = \frac{1}{\sqrt{3}} (1, 1, 1) \qquad \text{and} \qquad u_2 = \frac{1}{\sqrt{2}} (-1, 1, 0)
     \]
-    Thus $\mathcal{C}_{U^\perp} = (w_3)$ is an orthonormal basis for $U^\perp$.
-
-    \item \textbf{Representation matrices of the orthogonal projections:}
-    The projection $P_U \colon \mathbb{R}^3 \to U$ is given by $P_U(v) = \langle v, w_1 \rangle w_1 + \langle v, w_2 \rangle w_2$.
-    The $j$-th column of the representation matrix $[P_U]_{\mathcal{C}_U}^{\mathcal{E}_3}$ is $\left(\begin{smallmatrix} \langle e_j, w_1 \rangle \\ \langle e_j, w_2 \rangle \end{smallmatrix}\right)$:
+    form an orthonormal basis $\mathcal{C} = (u_1, u_2)$ of $U$. By \cref{cor:dim_orthogonal_complement}, $U^\perp$ has the dimension $1$. It is the set of solutions of $x_1 + x_2 + x_3 = 0$ and $2x_2 + x_3 = 0$. The solution with $x_2 = -1$ is $(-1, -1, 2)$. Hence, $u_3 = \frac{1}{\sqrt{6}} (-1, -1, 2)$ forms an orthonormal basis $\mathcal{D} = (u_3)$ of $U^\perp$.
+    \item By \cref{prop:matrix_representation_orthonormal}, the entry of $[P_U]_{\mathcal{C}}^{\mathcal{E}_3}$ in row $i$ and column $j$ is $\langle P_U(e_j), u_i \rangle$. Since $e_j - P_U(e_j) \in U^\perp$, this number is equal to $\langle e_j, u_i \rangle$, and this is the $j$-th entry of $u_i$. The same holds for $P_{U^\perp}$ and $u_3$. Therefore,
     \[
-    [P_U]_{\mathcal{C}_U}^{\mathcal{E}_3} = \begin{pmatrix}
-      \frac{1}{\sqrt{3}} & \frac{1}{\sqrt{3}} & \frac{1}{\sqrt{3}} \\
-      -\frac{1}{\sqrt{2}} & \frac{1}{\sqrt{2}} & 0
-    \end{pmatrix}.
-    \]
-    Similarly, for $P_{U^\perp} \colon \mathbb{R}^3 \to U^\perp$:
-    \[
-    [P_{U^\perp}]_{\mathcal{C}_{U^\perp}}^{\mathcal{E}_3} = \begin{pmatrix}
-      -\frac{1}{\sqrt{6}} & -\frac{1}{\sqrt{6}} & \frac{2}{\sqrt{6}}
-    \end{pmatrix}. \qedhere
+    [P_U]_{\mathcal{C}}^{\mathcal{E}_3} = \begin{pmatrix} \frac{1}{\sqrt{3}} & \frac{1}{\sqrt{3}} & \frac{1}{\sqrt{3}} \\[1mm] -\frac{1}{\sqrt{2}} & \frac{1}{\sqrt{2}} & 0 \end{pmatrix} \qquad \text{and} \qquad [P_{U^\perp}]_{\mathcal{D}}^{\mathcal{E}_3} = \begin{pmatrix} -\frac{1}{\sqrt{6}} & -\frac{1}{\sqrt{6}} & \frac{2}{\sqrt{6}} \end{pmatrix}. \qedhere
     \]
 \end{enumerate}
 \end{exercisesolution*}
 
-% Solution: Gemini / Official Hybrid (Problem Sheet 24, Exercise 3)
 \begin{exercisesolution}[Solution to \cref{exc:best_approximation_subspace}]
 \label{sol:best_approximation_subspace}
-Let $V$ be an inner product space, $U \subseteq V$ a finite-di\-men\-sional subspace, $v \in V$, and $u \in U$.
-We decompose the difference $v - u$ as:
+We write
 \[
-v - u = \big(v - P_U(v)\big) + \big(P_U(v) - u\big).
+v - u = \left( v - P_U(v) \right) + \left( P_U(v) - u \right).
 \]
-By \cref{prop:orthogonal_projection_properties} \textbf{(c)}, $v - P_U(v) \in U^\perp$.
-Since $P_U(v) \in U$ and $u \in U$, we have $P_U(v) - u \in U$.
-Therefore, $\big(v - P_U(v)\big) \perp \big(P_U(v) - u\big)$.
-Applying Pythagoras' theorem (\cref{thm:pythagoras}):
+The first summand lies in $U^\perp$ by \cref{prop:orthogonal_projection_properties} \textbf{(c)}, and the second summand lies in $U$. Hence, they are orthogonal, and Pythagoras' theorem yields
 \[
 \|v - u\|^2 = \|v - P_U(v)\|^2 + \|P_U(v) - u\|^2 \ge \|v - P_U(v)\|^2.
 \]
-Taking square roots yields $\|v - P_U(v)\| \le \|v - u\|$.
-Equality holds if and only if $\|P_U(v) - u\|^2 = 0 \iff u = P_U(v)$, proving that $P_U(v)$ is the unique closest point in $U$ to $v$.
+Equality holds if and only if $\|P_U(v) - u\| = 0$, that is, if and only if $u = P_U(v)$.
 \end{exercisesolution}
 
-% Solution: Gemini / Official Hybrid (Problem Sheet 24, Exercise 4)
 \begin{exercisesolution*}[Solution to \cref{exc:least_squares_polynomial_sine}]
 \label{sol:least_squares_polynomial_sine}
-Equip $V = C[-\pi, \pi]$ with the inner product $\langle f, g \rangle = \int_{-\pi}^\pi f(x) g(x) \, dx$.
-By the Best Approximation Theorem (\cref{exc:best_approximation_subspace}), the minimizing polynomial is the orthogonal projection $p = P_U(\sin x)$ onto $U = \mathbb{R}_{\le 5}[x]$.
-Since $\sin(x)$ is an odd function, $\langle \sin x, x^{2k} \rangle = 0$ for all even powers.
-Thus, $p(x)$ is an odd polynomial: $p(x) = c_1 x + c_3 x^3 + c_5 x^5$.
-The coefficients satisfy the normal equations $\langle p(x), x^k \rangle = \langle \sin x, x^k \rangle$ for $k \in \{1, 3, 5\}$:
+We use the scalar product $\langle f, g \rangle := \int_{-\pi}^{\pi} f(x) g(x) \, dx$ on $C[-\pi, \pi]$. Let $U$ be the linear subspace of all polynomials of degree at most $5$. The integral in the exercise is $\|\sin - p\|^2$. By \cref{exc:best_approximation_subspace}, the polynomial that we are looking for is the orthogonal projection $p = P_U(\sin)$.
+
+\textbf{Only odd powers occur.} The integral of an odd function over $[-\pi, \pi]$ is zero. Hence, the function $\sin$ and the powers $x$, $x^3$, $x^5$ are orthogonal to $1$, $x^2$ and $x^4$. Let $p$ be the orthogonal projection of $\sin$ onto $\Sp(x, x^3, x^5)$. Then $\sin - p$ is orthogonal to $x$, $x^3$ and $x^5$. It is also orthogonal to $1$, $x^2$ and $x^4$, so it lies in $U^\perp$. Therefore, $p$ is also the orthogonal projection of $\sin$ onto $U$, and it has the form $p = c_1 x + c_3 x^3 + c_5 x^5$.
+
+\textbf{The equations for the coefficients.} We need $\langle p, x^k \rangle = \langle \sin, x^k \rangle$ for $k = 1, 3, 5$. For odd $i$ and $k$, we have $\langle x^i, x^k \rangle = \frac{2 \pi^{i+k+1}}{i+k+1}$. Integration by parts yields
 \begin{align*}
-\langle \sin x, x \rangle &= \int_{-\pi}^\pi x \sin x \, dx = 2\pi, \\
-\langle \sin x, x^3 \rangle &= \int_{-\pi}^\pi x^3 \sin x \, dx = 2\pi^3 - 12\pi, \\
-\langle \sin x, x^5 \rangle &= \int_{-\pi}^\pi x^5 \sin x \, dx = 2\pi^5 - 40\pi^3 + 240\pi.
+\langle \sin, x \rangle &= 2 \pi, \\
+\langle \sin, x^3 \rangle &= 2 \pi^3 - 12 \pi, \\
+\langle \sin, x^5 \rangle &= 2 \pi^5 - 40 \pi^3 + 240 \pi.
 \end{align*}
-Computing the inner products of basis monomials $\langle x^i, x^j \rangle = \int_{-\pi}^\pi x^{i+j} \, dx = \frac{2\pi^{i+j+1}}{i+j+1}$ for odd $i, j$:
+Hence, we have to solve the system
 \[
 \begin{pmatrix}
-  \frac{2\pi^3}{3} & \frac{2\pi^5}{5} & \frac{2\pi^7}{7} \\
-  \frac{2\pi^5}{5} & \frac{2\pi^7}{7} & \frac{2\pi^9}{9} \\
-  \frac{2\pi^7}{7} & \frac{2\pi^9}{9} & \frac{2\pi^{11}}{11}
+\frac{2 \pi^3}{3} & \frac{2 \pi^5}{5} & \frac{2 \pi^7}{7} \\[1mm]
+\frac{2 \pi^5}{5} & \frac{2 \pi^7}{7} & \frac{2 \pi^9}{9} \\[1mm]
+\frac{2 \pi^7}{7} & \frac{2 \pi^9}{9} & \frac{2 \pi^{11}}{11}
 \end{pmatrix}
-\begin{pmatrix} c_1 \\ c_3 \\ c_5 \end{pmatrix}
-=
-\begin{pmatrix}
-  2\pi \\
-  2\pi^3 - 12\pi \\
-  2\pi^5 - 40\pi^3 + 240\pi
-\end{pmatrix}.
+\cdot \begin{pmatrix} c_1 \\ c_3 \\ c_5 \end{pmatrix}
+= \begin{pmatrix} 2 \pi \\ 2 \pi^3 - 12 \pi \\ 2 \pi^5 - 40 \pi^3 + 240 \pi \end{pmatrix}.
 \]
-The system is easiest to solve after substituting $t := \pi^2$ and writing $c_1 = A$, $c_3 = B/t$, $c_5 = C/t^2$: every power of $\pi$ then cancels out of the coefficient matrix, which becomes the constant rational matrix $\left(\tfrac{1}{i+j+1}\right)$ with $i, j \in \{1,3,5\}$, and only the right-hand side still carries $t$. That matrix is inverted once and for all by
+
+\textbf{The solution.} We divide the equation for $k$ by $2 \pi^{k+2}$ and use the unknowns $c_1$, $\pi^2 c_3$ and $\pi^4 c_5$. Then the system becomes
 \[
-    M := \begin{pmatrix} 1/3 & 1/5 & 1/7 \\ 1/5 & 1/7 & 1/9 \\ 1/7 & 1/9 & 1/11 \end{pmatrix},
-    \qquad
-    M^{-1} = \frac{1}{64} \begin{pmatrix} 3675 & -13230 & 10395 \\ -13230 & 56700 & -48510 \\ 10395 & -48510 & 43659 \end{pmatrix},
+\begin{pmatrix} \frac{1}{3} & \frac{1}{5} & \frac{1}{7} \\[1mm] \frac{1}{5} & \frac{1}{7} & \frac{1}{9} \\[1mm] \frac{1}{7} & \frac{1}{9} & \frac{1}{11} \end{pmatrix}
+\cdot \begin{pmatrix} c_1 \\ \pi^2 c_3 \\ \pi^4 c_5 \end{pmatrix}
+= \begin{pmatrix} \pi^{-2} \\ \pi^{-2} - 6 \pi^{-4} \\ \pi^{-2} - 20 \pi^{-4} + 120 \pi^{-6} \end{pmatrix},
 \]
-so that the reader can check the three coefficients below directly. Solving and substituting back gives the explicit coefficients of the least-squares polynomial approximation:
+and the inverse of the matrix on the left is
+\[
+\frac{1}{64} \begin{pmatrix} 3675 & -13230 & 10395 \\ -13230 & 56700 & -48510 \\ 10395 & -48510 & 43659 \end{pmatrix}.
+\]
+We multiply and obtain
 \begin{align*}
-c_1 &= \frac{105\left(\pi^4 - 153\pi^2 + 1485\right)}{8\pi^6} && \approx \phantom{-}0.987862, \\
-c_3 &= \frac{-315\left(\pi^4 - 125\pi^2 + 1155\right)}{4\pi^8} && \approx -0.155271, \\
-c_5 &= \frac{693\left(\pi^4 - 105\pi^2 + 945\right)}{8\pi^{10}} && \approx \phantom{-}0.005643. \qedhere
+c_1 &= \frac{105 \left( \pi^4 - 153 \pi^2 + 1485 \right)}{8 \pi^6} \approx 0.98786, \\
+c_3 &= - \frac{315 \left( \pi^4 - 125 \pi^2 + 1155 \right)}{4 \pi^8} \approx -0.15527, \\
+c_5 &= \frac{693 \left( \pi^4 - 105 \pi^2 + 945 \right)}{8 \pi^{10}} \approx 0.00564.
 \end{align*}
+These numbers are close to the coefficients $1$, $-\frac{1}{6} \approx -0.16667$ and $\frac{1}{120} \approx 0.00833$ of the Taylor polynomial of the sine at $0$, but they are not the same. The Taylor polynomial is better near $0$. On the whole interval, $p$ is better: for $p$, the integral is about $0.0001$, and for the Taylor polynomial, it is about $0.12$.
 \end{exercisesolution*}
 
-% Solution: Gemini / Official Hybrid (Problem Sheet 23, Exercise 5)
-% The two test-function steps of part (b) follow the official solution (tent
-% functions); added by Opus 5.5. The earlier text extended f by 0 to [0, 1],
-% which is discontinuous unless f(1/2) = 0, and gave no reason for h = 0 on (1/2, 1].
 \begin{exercisesolution*}[Solution to \cref{exc:infinite_dim_orthogonal_complements}]
 \label{sol:infinite_dim_orthogonal_complements}
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item Let $V_1 = \ell^2(\mathbb{N}_0)$ and $U_1 = K_0^\infty \subset V_1$.
-    For every $k \ge 0$, the sequence $e_k = (\delta_{kn})_{n=0}^\infty$ belongs to $U_1$.
-    If $v = (v_n)_{n=0}^\infty \in U_1^\perp$, then for every $k \ge 0$:
-    \[
-    v_k = \langle v, e_k \rangle = 0.
-    \]
-    Thus $v = (0, 0, 0, \dots) = 0$, which proves that $U_1^\perp = \{0\}$.
-    (Note that $U_1 \ne V_1$, so $(U_1^\perp)^\perp = \{0\}^\perp = V_1 \ne U_1$).
+    \item For $k \ge 0$, let $e_k \in U_1$ be the sequence whose term with the index $k$ is $1$ and whose other terms are $0$. Let $a = (a_0, a_1, a_2, \dots) \in U_1^\perp$. Then $a_k = \langle a, e_k \rangle = 0$ for all $k \ge 0$, and so $a = 0$. Hence, $U_1^\perp = \{0\}$ and $(U_1^\perp)^\perp = \{0\}^\perp = V_1$. This is different from $U_1$, because $V_1$ also contains sequences with infinitely many non-zero terms, for example $\left( 1, \frac{1}{2}, \frac{1}{4}, \frac{1}{8}, \dots \right)$. So \cref{thm:orthogonal_complement_finite_dim,cor:bidual_orthogonal_complement} do not hold for $U_1$.
 
-    \item Let $V_2 = C[0, 1]$ and $U_2 = \left\{ f \in C[0, 1] \;\middle|\; \int_0^{1/2} f(x) \, dx = 0 \right\}$.
-    Let $h \in U_2^\perp$.
-    \begin{itemize}
-        \item For any $g \in C[0, 1]$ supported in $(1/2, 1]$, we have $\int_0^{1/2} g(x)\,dx = 0$, so $g \in U_2$.
-        Hence $\int_{1/2}^1 h(x) g(x)\,dx = \langle h, g \rangle = 0$ for all such $g$, which implies $h(x) = 0$ on $(1/2, 1]$.
-        Indeed, suppose $h(x_0) \ne 0$ for some $x_0 \in (1/2, 1)$, say $h(x_0) > 0$ (otherwise replace $h$ by $-h$). By continuity, there is $n \in \mathbb{N}$ with $[x_0 - \frac{1}{n}, x_0 + \frac{1}{n}] \subset (1/2, 1)$ and $h(x) > \frac{1}{2} h(x_0)$ on this interval. The tent $g(x) := \max\bigl(0, \, 1 - n|x - x_0|\bigr)$ is such a function, yet
-        \[
-        \langle h, g \rangle = \int_{x_0 - 1/n}^{x_0 + 1/n} h(x) g(x)\,dx \ge \frac{h(x_0)}{2} \int_{x_0 - 1/n}^{x_0 + 1/n} g(x)\,dx = \frac{h(x_0)}{2n} > 0.
-        \]
-        So $h = 0$ on $(1/2, 1)$, and $h(1) = 0$ by continuity.
-        \item Fix $a < b$ in $(0, 1/2)$, and let $n \in \mathbb{N}$ be so large that $[a - \frac{1}{n}, a + \frac{1}{n}]$ and $[b - \frac{1}{n}, b + \frac{1}{n}]$ are disjoint subintervals of $(0, 1/2)$. The continuous function
-        \[
-        f_n(x) := n \max\bigl(0, \, 1 - n|x - a|\bigr) - n \max\bigl(0, \, 1 - n|x - b|\bigr)
-        \]
-        vanishes on $[1/2, 1]$ and is the difference of two tents of integral $1$, so $\int_0^{1/2} f_n(x)\,dx = 0$ and $f_n \in U_2$. Hence, $0 = \langle h, f_n \rangle = I_a(n) - I_b(n)$, where $I_c(n) := \int_{c - 1/n}^{c + 1/n} n\bigl(1 - n|x - c|\bigr) h(x)\,dx$. Since the weight $n(1 - n|x - c|)$ is non-negative with integral $1$ over $[c - \frac{1}{n}, c + \frac{1}{n}]$, we have $|I_c(n) - h(c)| \le \max_{|x - c| \le 1/n} |h(x) - h(c)|$, which tends to $0$ as $n \to \infty$ by continuity of $h$. Letting $n \to \infty$ gives $h(a) = h(b)$.
-        This implies that $h$ must be a constant $C$ on $(0, 1/2)$, and by continuity on $[0, 1/2]$.
-        \item Since $h \in C[0, 1]$ is continuous at $x = 1/2$, we must have $C = \lim_{x \to (1/2)^+} h(x) = 0$.
-    \end{itemize}
-    Thus $h(x) = 0$ for all $x \in [0, 1]$, proving that $U_2^\perp = \{0\}$. \qedhere
+    \item We show that $U_2^\perp = \{0\}$. Let $h \in U_2^\perp$. As test functions, we use tents. For a point $c$ and a number $\delta > 0$, let $t_{c, \delta}(x) := \max \left\{ 0, \; 1 - \frac{|x - c|}{\delta} \right\}$. This is a continuous function that is positive for $|x - c| < \delta$ and zero for all other $x$. For $\delta \le c \le 1 - \delta$, its integral over $[0, 1]$ is $\delta$.
+
+    \textbf{The function $h$ is zero on $\left[ \frac{1}{2}, 1 \right]$.} Suppose that $h(c) \ne 0$ for some $c$ with $\frac{1}{2} < c < 1$. We may assume that $h(c) > 0$, because otherwise we can replace $h$ by $-h$. By continuity, there is a $\delta > 0$ such that the interval $[c - \delta, c + \delta]$ is contained in $\left[ \frac{1}{2}, 1 \right]$ and $h$ is positive on it. The tent $t_{c, \delta}$ is zero on $\left[ 0, \frac{1}{2} \right]$, so it lies in $U_2$. But $h \cdot t_{c, \delta}$ is a continuous function that is nowhere negative and that is positive at $c$. Hence, $\langle h, t_{c, \delta} \rangle > 0$, which is a contradiction to $h \in U_2^\perp$. Therefore, $h$ is zero between $\frac{1}{2}$ and $1$, and by continuity also at these two points.
+
+    \textbf{The function $h$ is constant on $\left[ 0, \frac{1}{2} \right]$.} Suppose that $h(c) > h(d)$ for two points $c$ and $d$ with $0 < c, d < \frac{1}{2}$. By continuity, there are a real number $m$ and a $\delta > 0$ such that $h(x) > m$ for $|x - c| \le \delta$ and $h(x) < m$ for $|x - d| \le \delta$. We choose $\delta$ so small that both intervals are contained in $\left[ 0, \frac{1}{2} \right]$. Then the function $f := t_{c, \delta} - t_{d, \delta}$ lies in $U_2$, because both tents have the same integral. We obtain
+    \[
+    \langle h, f \rangle = \int_0^1 h(x) \, t_{c, \delta}(x) \, dx - \int_0^1 h(x) \, t_{d, \delta}(x) \, dx > m \delta - m \delta = 0,
+    \]
+    which is a contradiction. Hence, $h$ is constant between $0$ and $\frac{1}{2}$, and by continuity on the whole interval $\left[ 0, \frac{1}{2} \right]$.
+
+    Since $h \left( \frac{1}{2} \right) = 0$, this constant is $0$, and so $h = 0$. \qedhere
 \end{enumerate}
 \end{exercisesolution*}
 
-% Official Solution (Problem Sheet 23, Single/Multiple Choice)
 \begin{exercisesolution}[Solution to \cref{exc:orthogonality_unitary_true_false}]
 \label{sol:orthogonality_unitary_true_false}
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item Equality $\|v + w\| = \|v\| + \|w\|$ in an inner product space holds if and only if $\langle v, w \rangle = \|v\| \|w\|$, which by the Cauchy-Schwarz equality criterion holds if and only if $v$ and $w$ are linearly dependent with a non-negative scalar ($v = c w$ or $w = c v$ with $c \ge 0$).
-
-    \item In $\mathbb{R}^2$ with standard inner product, let $v_1 = e_1 = (1, 0)\transp$, $v_2 = e_2 = (0, 1)\transp$, and $v_3 = e_1 = (1, 0)\transp$.
-    Then $v_1 \perp v_2$ and $v_2 \perp v_3$, but $\langle v_1, v_3 \rangle = 1 \ne 0$, disproving the claim.
-
-    \item \begin{itemize}
-        \item $S \subseteq T^\perp \iff \forall s \in S, \forall t \in T, \langle s, t \rangle = 0 \iff T \subseteq S^\perp \iff S \perp T$.
-        \item In $\mathbb{R}^2$, let $S = \{(1, 0)\transp\}$ and $T = \{(1, 1)\transp\}$.
-        Then $\Sp(S) \cap \Sp(T) = \{0\}$, but $\langle (1, 0)\transp, (1, 1)\transp \rangle = 1 \ne 0$, so $S \not\perp T$.
-    \end{itemize}
-
-    \item \begin{itemize}
-        \item $A_1 = \left(\begin{smallmatrix} 2 & 0 \\ 0 & 2 \end{smallmatrix}\right)$: $A_1^* = A_1$ (Hermitian), but $A_1^* A_1 = 4I_2 \ne I_2$ (not unitary).
-        \item $A_2 = -i I_2$: $A_2^* = i I_2 \ne A_2$ (not Hermitian, skew-Hermitian), but $A_2^* A_2 = (i)(-i)I_2 = I_2$ (unitary).
-        \item $A_3 = \frac{1}{\sqrt{5}}\left(\begin{smallmatrix} i & -2 \\ 2 & -i \end{smallmatrix}\right)$: $A_3^* = \frac{1}{\sqrt{5}}\left(\begin{smallmatrix} -i & 2 \\ -2 & i \end{smallmatrix}\right) \ne A_3$ (not Hermitian, skew-Hermitian), and $A_3^* A_3 = \frac{1}{5}\left(\begin{smallmatrix} 1+4 & 2i - 2i \\ -2i + 2i & 4+1 \end{smallmatrix}\right) = I_2$ (unitary).
-        \item $A_4 = \left(\begin{smallmatrix} 0 & i \\ -i & 0 \end{smallmatrix}\right)$: $A_4^* = \left(\begin{smallmatrix} 0 & i \\ -i & 0 \end{smallmatrix}\right) = A_4$ (Hermitian), and $A_4^* A_4 = \left(\begin{smallmatrix} 1 & 0 \\ 0 & 1 \end{smallmatrix}\right) = I_2$ (unitary).
-    \end{itemize}
-
-    \item Let $U, V \in \Unit(n)$ and $\lambda = e^{2\pi i \theta}$.
-    \begin{itemize}
-        \item $(\lambda U)^* (\lambda U) = \overline{\lambda} U^* \lambda U = |\lambda|^2 U^* U = 1 \cdot I_n = I_n$, so $\lambda U \in \Unit(n)$.
-        \item $(U^{-1})^* U^{-1} = (U^*)^* U^* = U U^* = I_n$, so $U^{-1} \in \Unit(n)$.
-        \item $(UV)^* (UV) = V^* U^* U V = V^* I_n V = V^* V = I_n$, so $UV \in \Unit(n)$.
-        \item $U + V$ is not unitary in general: for $U = V = I_n$, $U + V = 2I_n$, which satisfies $(2I_n)^*(2I_n) = 4I_n \ne I_n$. \qedhere
-    \end{itemize}
+    \item We compare $\|v + w\|^2 = \|v\|^2 + 2 \langle v, w \rangle + \|w\|^2$ with $\left( \|v\| + \|w\| \right)^2 = \|v\|^2 + 2 \|v\| \cdot \|w\| + \|w\|^2$. Equality holds if and only if $\langle v, w \rangle = \|v\| \cdot \|w\|$. In particular, equality holds in the Cauchy-Schwarz inequality, so $v$ and $w$ are linearly dependent. If $v = 0$ or $w = 0$, then equality holds. Otherwise, $w = c v$ with $c \ne 0$, and the condition $c \|v\|^2 = |c| \cdot \|v\|^2$ says that $c > 0$. Hence, equality holds if and only if one of the two vectors is a non-negative multiple of the other one.
+    \item No. In $\mathbb{R}^2$, the vectors $v_1 = v_3 = e_1$ and $v_2 = e_2$ satisfy $v_1 \perp v_2$ and $v_2 \perp v_3$, but $\langle v_1, v_3 \rangle = 1$.
+    \item Both $S \subseteq T^\perp$ and $T \subseteq S^\perp$ mean that $\langle s, t \rangle = 0$ for all $s \in S$ and $t \in T$. The answer to the question is no. For $S = \{(1, 0)\}$ and $T = \{(1, 1)\}$ in $\mathbb{R}^2$, we have $\Sp(S) \cap \Sp(T) = \{0\}$, but $\langle (1, 0), (1, 1) \rangle = 1$.
+    \item We calculate the adjoint matrices. We have $A_1^* = A_1$ and $A_1^* A_1 = 4 I_2$, so $A_1$ is Hermitian and not unitary. The matrix $A_2 = -i \cdot I_2$ has the adjoint matrix $i \cdot I_2$, so it is unitary and not Hermitian. The adjoint matrix of $A_3$ is $\frac{1}{\sqrt{5}} \begin{pmatrix} -i & 2 \\ -2 & i \end{pmatrix} = -A_3$, so $A_3$ is not Hermitian. It is unitary, because
+    \[
+    A_3^* A_3 = \frac{1}{5} \begin{pmatrix} -i & 2 \\ -2 & i \end{pmatrix} \begin{pmatrix} i & -2 \\ 2 & -i \end{pmatrix} = \frac{1}{5} \begin{pmatrix} 1 + 4 & 2i - 2i \\ -2i + 2i & 4 + 1 \end{pmatrix} = I_2.
+    \]
+    Finally, $A_4^* = A_4$ and $A_4^* A_4 = A_4^2 = I_2$, so $A_4$ is Hermitian and unitary.
+    \item By \cref{lem:char_unitary_matrices}, it is enough to calculate
+    \begin{align*}
+    (\lambda A)^* (\lambda A) &= \overline{\lambda} \lambda \cdot A^* A = |\lambda|^2 \cdot I_n = I_n, \\
+    (A^{-1})^* A^{-1} &= (A^*)^* A^* = A A^* = I_n, \\
+    (AB)^* (AB) &= B^* A^* A B = B^* B = I_n.
+    \end{align*}
+    The sum is not always unitary. For example, $I_n + I_n = 2 I_n$ is not unitary. \qedhere
 \end{enumerate}
 \end{exercisesolution}
 
-% Official Solution (Problem Sheet 23, Exercise 3)
+\begin{exercisesolution}[Solution to \cref{exc:hermitian_trace_subspaces_sc}]
+\label{sol:hermitian_trace_subspaces_sc}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item We have
+    \[
+    \begin{pmatrix} \overline{x} & \overline{x} \\ -\overline{x} & \overline{x} \end{pmatrix} \begin{pmatrix} x & -x \\ x & x \end{pmatrix} = \begin{pmatrix} 2 |x|^2 & 0 \\ 0 & 2 |x|^2 \end{pmatrix}.
+    \]
+    Hence, the matrix is unitary if and only if $|x| = \frac{1}{\sqrt{2}}$.
+    \item Only the symmetric matrices form a linear subspace.
+    \begin{itemize}
+        \item If $A$ and $B$ are symmetric and $\alpha, \beta \in \mathbb{C}$, then $(\alpha A + \beta B)\transp = \alpha A\transp + \beta B\transp = \alpha A + \beta B$. Hence, the symmetric matrices form a linear subspace.
+        \item The zero matrix is not unitary.
+        \item The matrix $I_n$ is Hermitian, but its multiple $i \cdot I_n$ is not, because $(i \cdot I_n)^* = -i \cdot I_n$.
+        \item The sum of two normal matrices is not always normal. For $n = 2$, the matrices
+        \[
+        A = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \qquad \text{and} \qquad B = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}
+        \]
+        are real and orthogonal, so they are normal. Their sum $C = \begin{pmatrix} 0 & 2 \\ 0 & 0 \end{pmatrix}$ satisfies
+        \[
+        C^* C = \begin{pmatrix} 0 & 0 \\ 0 & 4 \end{pmatrix} \ne \begin{pmatrix} 4 & 0 \\ 0 & 0 \end{pmatrix} = C C^*.
+        \]
+        For $n > 2$, we fill up $A$ and $B$ with zeros to $n \times n$ matrices.
+    \end{itemize}
+    \item The trace and the determinant are calculated with sums and products, so they are compatible with conjugation. Since a matrix and its transpose have the same trace and the same determinant, we obtain
+    \begin{align*}
+    \overline{\Tr(A)} &= \Tr(\overline{A}) = \Tr(\overline{A}\transp) = \Tr(A^*) = \Tr(A), \\
+    \overline{\det(A)} &= \det(\overline{A}) = \det(\overline{A}\transp) = \det(A^*) = \det(A).
+    \end{align*}
+    Hence, both numbers are real. \qedhere
+\end{enumerate}
+\end{exercisesolution}
+
 \begin{exercisesolution*}[Solution to \cref{exc:qr_decomposition_computation}]
 \label{sol:qr_decomposition_computation}
-Let
-\[
-A = \begin{pmatrix} -1 & 1 & -1 \\ 2 & 0 & 1 \\ -2 & 1 & 0 \end{pmatrix}
-\]
-with column vectors $v_1, v_2, v_3$.
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item \textbf{Computation of $QR$-decomposition:}
-    Applying Gram-Schmidt to the columns of $A$:
+    \item Let $v_1, v_2, v_3$ be the columns of $A$. We apply the Gram-Schmidt process and normalize every vector immediately.
     \begin{itemize}
-        \item First column: $\|v_1\| = \sqrt{(-1)^2 + 2^2 + (-2)^2} = \sqrt{9} = 3$.
-        \[
-        e_1 = \frac{v_1}{3} = \frac{1}{3}\begin{pmatrix} -1 \\ 2 \\ -2 \end{pmatrix}, \qquad R_{11} = 3.
-        \]
-        \item Second column: $R_{12} = \langle v_2, e_1 \rangle = \frac{-1(1) + 2(0) - 2(1)}{3} = -1$.
-        \[
-        w_2 = v_2 - R_{12} e_1 = \begin{pmatrix} 1 \\ 0 \\ 1 \end{pmatrix} + \frac{1}{3}\begin{pmatrix} -1 \\ 2 \\ -2 \end{pmatrix} = \frac{1}{3}\begin{pmatrix} 2 \\ 2 \\ 1 \end{pmatrix}.
-        \]
-        \[
-        R_{22} = \|w_2\| = \frac{1}{3}\sqrt{4 + 4 + 1} = 1 \implies e_2 = \frac{1}{3}\begin{pmatrix} 2 \\ 2 \\ 1 \end{pmatrix}.
-        \]
-        \item Third column: $R_{13} = \langle v_3, e_1 \rangle = \frac{1 + 2 + 0}{3} = 1$, $R_{23} = \langle v_3, e_2 \rangle = \frac{-2 + 2 + 0}{3} = 0$.
-        \[
-        w_3 = v_3 - R_{13} e_1 - R_{23} e_2 = \begin{pmatrix} -1 \\ 1 \\ 0 \end{pmatrix} - \frac{1}{3}\begin{pmatrix} -1 \\ 2 \\ -2 \end{pmatrix} = \frac{1}{3}\begin{pmatrix} -2 \\ 1 \\ 2 \end{pmatrix}.
-        \]
-        \[
-        R_{33} = \|w_3\| = \frac{1}{3}\sqrt{4 + 1 + 4} = 1 \implies e_3 = \frac{1}{3}\begin{pmatrix} -2 \\ 1 \\ 2 \end{pmatrix}.
-        \]
+        \item We have $\|v_1\| = \sqrt{1 + 4 + 4} = 3$, so $e_1 = \frac{1}{3} (-1, 2, -2)$.
+        \item We have $\langle v_2, e_1 \rangle = \frac{1}{3} (-1 + 0 - 2) = -1$, so $w_2 = v_2 + e_1 = \frac{1}{3} (2, 2, 1)$. This is a unit vector, so $e_2 = w_2$.
+        \item We have $\langle v_3, e_1 \rangle = \frac{1}{3} (1 + 2 + 0) = 1$ and $\langle v_3, e_2 \rangle = \frac{1}{3} (-2 + 2 + 0) = 0$, so $w_3 = v_3 - e_1 = \frac{1}{3} (-2, 1, 2)$. This is a unit vector, so $e_3 = w_3$.
     \end{itemize}
-    Thus the $QR$-decomposition is:
+    Therefore,
     \[
-    Q = \frac{1}{3}\begin{pmatrix} -1 & 2 & -2 \\ 2 & 2 & 1 \\ -2 & 1 & 2 \end{pmatrix}, \qquad
-    R = \begin{pmatrix} 3 & -1 & 1 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}.
+    Q = \frac{1}{3} \begin{pmatrix} -1 & 2 & -2 \\ 2 & 2 & 1 \\ -2 & 1 & 2 \end{pmatrix} \qquad \text{and} \qquad R = \begin{pmatrix} 3 & -1 & 1 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}.
     \]
-
-    \item \textbf{Solving $Ax = b$ for $b = (0, 3, -3)\transp$:}
-    Since $Q$ is orthogonal, $Ax = b \iff QRx = b \iff Rx = Q\transp b$.
-    We compute $Q\transp b$:
+    \item The system $Ax = b$ is equivalent to $Rx = Q\transp b$. We calculate
     \[
-    Q\transp b = \frac{1}{3}\begin{pmatrix} -1 & 2 & -2 \\ 2 & 2 & 1 \\ -2 & 1 & 2 \end{pmatrix} \begin{pmatrix} 0 \\ 3 \\ -3 \end{pmatrix} = \begin{pmatrix} 4 \\ 1 \\ -1 \end{pmatrix}.
+    Q\transp b = \frac{1}{3} \begin{pmatrix} -1 & 2 & -2 \\ 2 & 2 & 1 \\ -2 & 1 & 2 \end{pmatrix} \begin{pmatrix} 0 \\ 3 \\ -3 \end{pmatrix} = \begin{pmatrix} 4 \\ 1 \\ -1 \end{pmatrix}.
     \]
-    We solve the upper triangular system
-    \[
-    Rx = \begin{pmatrix} 4 \\ 1 \\ -1 \end{pmatrix}:
-    \]
-    \begin{align*}
-    x_3 &= -1, \\
-    x_2 &= 1, \\
-    3x_1 - x_2 + x_3 &= 4 \implies 3x_1 - 1 - 1 = 4 \implies 3x_1 = 6 \implies x_1 = 2.
-    \end{align*}
-    Thus the unique solution is
-    \[
-    x = \begin{pmatrix} 2 \\ 1 \\ -1 \end{pmatrix}. \qedhere
-    \]
+    The last two rows of $Rx = Q\transp b$ yield $x_3 = -1$ and $x_2 = 1$. The first row is $3 x_1 - x_2 + x_3 = 4$, and so $x_1 = 2$. The solution is $x = (2, 1, -1)$. \qedhere
 \end{enumerate}
+\end{exercisesolution*}
+
+\begin{exercisesolution*}[Solution to \cref{exc:gram_schmidt_dependent}]
+\label{sol:gram_schmidt_dependent}
+Let $U := \Sp(v_1, \dots, v_{j-1}) = \Sp(w_1, \dots, w_{j-1})$. By \eqref{eq:projection_orthogonal_basis}, the process defines $w_j = v_j - P_U(v_j)$. Since $v_j \in U$, we have $P_U(v_j) = v_j$ and therefore $w_j = 0$. This makes sense: $v_j$ does not contribute a new direction, so nothing is left when we subtract the part that lies in $U$.
+
+For the next vector, we would have to divide by $\langle w_j, w_j \rangle = 0$, so the process stops working. We can repair it by leaving out every vector $v_j$ with $w_j = 0$. The other vectors yield an orthogonal basis of $\Sp(v_1, \dots, v_m)$. This is what we did in the proof of \cref{thm:qr_decomposition_all}.
 \end{exercisesolution*}

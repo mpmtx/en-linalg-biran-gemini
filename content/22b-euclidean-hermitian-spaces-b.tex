@@ -1,595 +1,436 @@
-% Source: 22.euclidean-hermitian-spaces.b, which numbers from 22.b.1.
+
 \renewcommand{\thetheorem}{22.b.\arabic{theorem}}
 \setcounter{theorem}{0}
-% This file continues chapter 22, which was opened in 22a. Do NOT reset the
-% chapter counter here -- that would rewind it to 21 and this section would be
-% numbered 21.b while sitting inside chapter 22.
-% ---------------------------------------------------------------------------
-% Provenance of the prose in this file.
-%   % Extractor: <model>   the block below was transcribed from Prof. Biran's
-%                          handwritten notes by that model
-%   % Creator:   <model>   the block below was written by that model and has no
-%                          counterpart in the notes
-% A tag holds until the next tag.
-% ---------------------------------------------------------------------------
 
-% Extractor: Gemini 3.1 Pro
-\section{The Orthogonal Complement}
+\section{Orthogonal Complements and Orthogonal Matrices}
+\label{sec:orthogonal_complements}
 
-Let $(V, \langle \cdot, \cdot \rangle)$ be an inner product space over $K$ (where $K = \mathbb{R}$ or $\mathbb{C}$).
+In space, we can drop a perpendicular from a point to a plane. The foot of the perpendicular is the point of the plane that is closest to the given point. In this section, we do the same in an arbitrary inner product space. We replace the plane by a finite-di\-men\-sional linear subspace. In the second half of the section, we study matrices with orthonormal columns.
 
-% Def. (22.b.1)
-\begin{definition}[The Orthogonal Complement]
+Throughout this section, $V$ is an inner product space over $K$, where $K$ is $\mathbb{R}$ or $\mathbb{C}$.
+
+\subsection{The Orthogonal Complement}
+
+% def:22.b.1
+\begin{definition}[Orthogonal Complement]
 \label{def:orthogonal_complement}
-Let $\emptyset \neq S \subseteq V$ be a subset. We define the \newterm{orthogonal complement} of $S$ as:
+Let $S \subseteq V$ be a non-empty subset. The set
 \[
-    S^\perp := \{v \in V \mid v \perp s \;\forall s \in S\} = \{v \in V \mid \langle v, s \rangle = 0 \;\forall s \in S\}.
+S^\perp := \{v \in V \mid \langle v, s \rangle = 0 \text{ for all } s \in S\}
 \]
-When $S = \{v\}$, we write $v^\perp := \{v\}^\perp$.
+is called the \newterm{orthogonal complement} of $S$. For a single vector $v \in V$, we write $v^\perp$ instead of $\{v\}^\perp$.
 \end{definition}
 
-\begin{importantremark}[Two meanings of $(\cdot)^\perp$]
+For example, the orthogonal complement of the vector $(1, 2, 3) \in \mathbb{R}^3$ is the plane
+\[
+\{(x_1, x_2, x_3) \in \mathbb{R}^3 \mid x_1 + 2x_2 + 3x_3 = 0\}.
+\]
+We know such sets from \cref{ch:linear_systems}. For a real matrix $A$, the equation $Ax = 0$ says that the product of every row of $A$ with $x$ is zero. Hence, the set of solutions of the homogeneous system $Ax = 0$ is the orthogonal complement of the set of rows of $A$.
+
+\begin{figure}[ht!]
+  \centering
+  \begin{tikzpicture}[scale=1.1, font=\small, >={Stealth[length=2.2mm]}, x={(0.85cm,0.22cm)}, y={(-0.62cm,0.36cm)}, z={(0cm,0.95cm)}]
+    \fill[ThemeSecondary!20] (-1.8,-1.6,0) -- (1.9,-1.6,0) -- (1.9,1.6,0) -- (-1.8,1.6,0) -- cycle;
+    \draw[ThemeSecondary!70] (-1.8,-1.6,0) -- (1.9,-1.6,0) -- (1.9,1.6,0) -- (-1.8,1.6,0) -- cycle;
+    \node[ThemeSecondary, right] at (1.9,-1.6,0) {$v^\perp$};
+    \draw[->, very thick, ThemeSecondary] (0,0,0) -- (1.3,0,0);
+    \draw[->, very thick, ThemeSecondary] (0,0,0) -- (-0.6,-1.2,0);
+    \draw[->, very thick, ThemeAccent] (0,0,0) -- (0,0,1.5) node[right] {$v$};
+    \draw (0.22,0,0) -- (0.22,0,0.22) -- (0,0,0.22);
+    \fill (0,0,0) circle (1.4pt);
+  \end{tikzpicture}
+  \caption{In space, the orthogonal complement of a vector $v \ne 0$ is a plane through the origin.}
+  \label{fig:orthogonal_complement}
+\end{figure}
+
+\begin{importantremark}[Two Meanings of $U^\perp$]
 \label{rem:perp_two_meanings}
-The superscript $\perp$ has already been used once in this book, in
-\cref{prop:annihilator_dual_quotient}, where $U^\perp = \{\ell \in V^* \mid \ell|_U = 0\}$
-is the \emph{annihilator} of $U$. That is a different object from the one just
-defined, and it lives in a different space: the annihilator is a subspace of the
-dual $V^*$ and needs no inner product, whereas the orthogonal complement above
-is a subspace of $V$ itself and is defined entirely in terms of
-$\langle \cdot, \cdot \rangle$. Both notations are standard, and which is meant
-is always fixed by the ambient space. The two are not unrelated: once an inner
-product is present, \cref{thm:dual_space_inner_product_isomorphism} of ch. 23a
-identifies $V$ with $V^*$, and under that identification the annihilator of $U$
-corresponds to its orthogonal complement.
+In \cref{prop:annihilator_dual_quotient}, we have used the same symbol $U^\perp$ for the annihilator of a linear subspace $U \subseteq V$. The annihilator is a linear subspace of the dual space $V^*$, and it exists in every vector space. The orthogonal complement is a linear subspace of $V$ itself, and it depends on the inner product. The two are closely related: in \cref{ch:dual_inner}, we will identify $V$ with $V^*$ by means of the inner product, and then the orthogonal complement of $U$ corresponds to the annihilator of $U$. In this chapter, $U^\perp$ always denotes the orthogonal complement.
 \end{importantremark}
 
-\begin{center}
-\begin{tikzpicture}[scale=1.2]
-    % The plane v^\perp
-    \fill[green!15] (-1.5, -0.5) -- (1.5, -0.5) -- (2.5, 1) -- (-0.5, 1) -- cycle;
-    \draw[thick] (-1.5, -0.5) -- (1.5, -0.5) -- (2.5, 1) -- (-0.5, 1) -- cycle;
-    \node[right] at (1.5, -0.2) {$v^\perp$};
-    
-    % The vector v
-    \coordinate (O) at (0.5, 0.25);
-    \draw[->, thick, black] (O) -- +(0, 1.5) node[right] {$v$};
-    
-    % Right angle marker
-    \draw[red, thick] (O) -- +(0.2, 0) -- +(0.2, 0.2) -- +(0, 0.2);
-\end{tikzpicture}
-\end{center}
-
-% Lemma. (22.b.2)
+% lem:22.b.2
 \begin{lemma}[Properties of the Orthogonal Complement]
 \label{lem:orthogonal_complement_properties}
-Let $\emptyset \neq S, T \subseteq V$. Then:
+Let $S, T \subseteq V$ be non-empty subsets.
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item $S^\perp \subseteq V$ is a linear subspace.
-    \item $0^\perp = V$, and $V^\perp = \{0\}$.
-    \item $S \cap S^\perp$ is either $\emptyset$ or equal to $\{0\}$.
-    \item If $S \subseteq T$, then $S^\perp \supseteq T^\perp$.
-    \item $(\Sp(S))^\perp = S^\perp$.
-    \item $S \subseteq (S^\perp)^\perp$.
+    \item The set $S^\perp$ is a linear subspace of $V$.
+    \item We have $\{0\}^\perp = V$ and $V^\perp = \{0\}$.
+    \item The intersection $S \cap S^\perp$ is either empty or equal to $\{0\}$.
+    \item If $S \subseteq T$, then $T^\perp \subseteq S^\perp$.
+    \item We have $\Sp(S)^\perp = S^\perp$.
+    \item We have $S \subseteq (S^\perp)^\perp$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item We have $0 \in S^\perp$ because $\langle 0, s \rangle = 0$ for all $s \in S$.
-    If $\alpha, \beta \in K$ and $v, w \in S^\perp$, then for all $s \in S$ we have:
-    \[
-        \langle \alpha v + \beta w, s \rangle = \alpha \langle v, s \rangle + \beta \langle w, s \rangle = 0.
-    \]
-    This implies that $\alpha v + \beta w \in S^\perp$. Thus, $S^\perp$ is a linear subspace.
-    
-    \item Showing $0^\perp = V$ is left as an exercise (see \cpageref{sol:orthogonal_complement_properties_b}). Let $v \in V^\perp$. Then $\langle v, w \rangle = 0$ for all $w \in V$. In particular, $\langle v, v \rangle = 0$, which implies $v = 0$. This shows $V^\perp \subseteq \{0\}$. Since it is clear that $\{0\} \subseteq V^\perp$, we conclude $V^\perp = \{0\}$.
-    
-    \item If $S \cap S^\perp = \emptyset$, we are done. Otherwise, assume that $s \in S \cap S^\perp$. This implies that $\langle s, s \rangle = 0$, which yields $s = 0$.
-    
-    \item (Exercise, see \cpageref{sol:orthogonal_complement_properties_d}).
-    
-    \item We have $S \subseteq \Sp(S)$. By statement \textbf{(d)}, this yields $(\Sp(S))^\perp \subseteq S^\perp$.
-    Next, we will show that $S^\perp \subseteq (\Sp(S))^\perp$. Indeed, let $v \in S^\perp$, and let $u \in \Sp(S)$. We can write $u = \sum_{i=1}^k \alpha_i u_i$ with $\alpha_i \in K$ and $u_i \in S$ for all $1 \leq i \leq k$. We compute:
-    \[
-        \langle v, u \rangle = \sum_{i=1}^k \overline{\alpha_i} \underbrace{\langle v, u_i \rangle}_{= 0} = 0,
-    \]
-    where we used the fact that $\langle v, u_i \rangle = 0$ because $v \in S^\perp$ and $u_i \in S$. Thus, $v \perp u$. This holds for all $u \in \Sp(S)$, and therefore $v \in (\Sp(S))^\perp$. This shows that $S^\perp \subseteq (\Sp(S))^\perp$.
-    
-    \item Let $s \in S$. Then for all $v \in S^\perp$ we have $\langle v, s \rangle = 0$, which implies $\langle s, v \rangle = 0$. Therefore, $s \perp v$ for all $v \in S^\perp$. Consequently, $s \in (S^\perp)^\perp$.
+    \item We have $0 \in S^\perp$, because $\langle 0, s \rangle = 0$ for all $s \in S$. If $v, w \in S^\perp$ and $\alpha, \beta \in K$, then $\langle \alpha v + \beta w, s \rangle = \alpha \langle v, s \rangle + \beta \langle w, s \rangle = 0$ for all $s \in S$, and so $\alpha v + \beta w \in S^\perp$.
+    \item Every $v \in V$ satisfies $\langle v, 0 \rangle = 0$, so $\{0\}^\perp = V$. If $v \in V^\perp$, then in particular $\langle v, v \rangle = 0$, and so $v = 0$.
+    \item If $s \in S \cap S^\perp$, then $\langle s, s \rangle = 0$, and so $s = 0$.
+    \item If $v$ is orthogonal to all vectors in $T$, then it is also orthogonal to all vectors in the smaller set $S$.
+    \item By \textbf{(d)}, $S \subseteq \Sp(S)$ implies $\Sp(S)^\perp \subseteq S^\perp$. Conversely, let $v \in S^\perp$. Every vector in $\Sp(S)$ has the form $u = \alpha_1 s_1 + \dots + \alpha_k s_k$ with $s_i \in S$ and $\alpha_i \in K$. We obtain $\langle v, u \rangle = \overline{\alpha_1} \langle v, s_1 \rangle + \dots + \overline{\alpha_k} \langle v, s_k \rangle = 0$. Hence, $v \in \Sp(S)^\perp$.
+    \item Let $s \in S$. For all $v \in S^\perp$, we have $\langle v, s \rangle = 0$ and therefore also $\langle s, v \rangle = 0$. This means that $s \in (S^\perp)^\perp$. \qedhere
 \end{enumerate}
 \end{proof}
 
-% Thm. (22.b.3)
-\begin{theorem}[Orthogonal Complement in Finite Dimensions]
+By \textbf{(e)}, we have to check only finitely many equations if we want to know whether a vector lies in $U^\perp$ for a finite-di\-men\-sional linear subspace $U$: it is enough that the vector is orthogonal to every vector of a basis of $U$.
+
+In \cref{ch:sums}, we have seen that a linear subspace usually has many complements, and that none of them is better than the others. The next theorem shows that an inner product singles out one of them. In the theorem, $V$ may have infinite dimension.
+
+% thm:22.b.3
+\begin{theorem}[The Orthogonal Complement Is a Complement]
 \label{thm:orthogonal_complement_finite_dim}
-Let $V$ be an inner product space (possibly of infinite dimension), and let $U \subseteq V$ be a finite-di\-men\-sional subspace. Then $U^\perp$ is a complement of $U$ in $V$ (i.e., $U + U^\perp = V$ and $U \cap U^\perp = \{0\}$).
+Let $U \subseteq V$ be a finite-di\-men\-sional linear subspace. Then $U^\perp$ is a complement of $U$ in $V$, that is, $U + U^\perp = V$ and $U \cap U^\perp = \{0\}$.
 \end{theorem}
 
 \begin{proof}
-By \cref{lem:orthogonal_complement_properties} \textbf{(c)}, the intersection $U \cap U^\perp$ is either empty or $\{0\}$; it is not empty, since $U$ is a subspace and so contains $0$, which lies in $U^\perp$ as well. Hence, $U \cap U^\perp = \{0\}$, and it is enough to show that $U + U^\perp = V$.
-Put $r := \dim U$ and pick an orthonormal basis $(e_1, \dots, e_r)$ for $U$, which exists by \cref{cor:orthonormal_basis_exists} because $U$ is finite-di\-men\-sional. (Note: this is not necessarily the standard basis or anything similar). Let $v \in V$.
-We introduce the temporary notation $\widetilde{P}_U(v) := \langle v, e_1 \rangle e_1 + \dots + \langle v, e_r \rangle e_r \in U$. (This is the orthogonal projection of $v$ onto $U$.)
-We have
-\begin{equation}
-\label{eq:v_decomposition_temp}
-    v = \underbrace{\widetilde{P}_U(v)}_{\in U} + (v - \widetilde{P}_U(v)).
-\end{equation}
-We claim that $v - \widetilde{P}_U(v) \in U^\perp$. Indeed, for any $1 \leq i \leq r$,
-\begin{align*}
-    \langle v - \widetilde{P}_U(v), e_i \rangle &= \langle v, e_i \rangle - \sum_{k=1}^r \langle v, e_k \rangle \langle e_k, e_i \rangle \\
-    &= \langle v, e_i \rangle - \langle v, e_i \rangle = 0.
-\end{align*}
-This holds for all $1 \leq i \leq r$, hence $(v - \widetilde{P}_U(v)) \perp \Sp(e_1, \dots, e_r) = U$, meaning $v - \widetilde{P}_U(v) \in U^\perp$.
-Going back to \eqref{eq:v_decomposition_temp}, we see that
+The vector $0$ lies in $U$ and in $U^\perp$. By \cref{lem:orthogonal_complement_properties} \textbf{(c)}, we have $U \cap U^\perp = \{0\}$.
+
+By \cref{cor:orthonormal_basis_exists}, $U$ has an orthonormal basis $e_1, \dots, e_r$. Let $v \in V$. We put
 \[
-    v = \underbrace{\widetilde{P}_U(v)}_{\in U} + \underbrace{(v - \widetilde{P}_U(v))}_{\in U^\perp}.
+u := \langle v, e_1 \rangle e_1 + \dots + \langle v, e_r \rangle e_r \in U
 \]
-This holds for all $v \in V$, which implies $V = U + U^\perp$.
+and show that $v - u \in U^\perp$. For all $1 \le i \le r$, we have
+\[
+\langle v - u, e_i \rangle = \langle v, e_i \rangle - \sum_{k=1}^r \langle v, e_k \rangle \langle e_k, e_i \rangle = \langle v, e_i \rangle - \langle v, e_i \rangle = 0.
+\]
+Hence, $v - u$ is orthogonal to $\Sp(e_1, \dots, e_r) = U$ by \cref{lem:orthogonal_complement_properties} \textbf{(e)}. Therefore, $v = u + (v - u)$ lies in $U + U^\perp$.
 \end{proof}
 
-\begin{remark}
-If $U \subseteq V$ is a finite-di\-men\-sional subspace, then since $U^\perp$ is a complement of $U$ in $V$, we have a canonical isomorphism $V \cong U \oplus U^\perp$.
-\end{remark}
+By the theorem, every vector $v \in V$ has a decomposition $v = u + w$ with $u \in U$ and $w \in U^\perp$. There is only one such decomposition: if $u + w = u' + w'$, then the vector $u - u' = w' - w$ lies in $U \cap U^\perp = \{0\}$. Hence, the following definition makes sense.
 
-% Def. (22.b.4)
+% def:22.b.4
 \begin{definition}[Orthogonal Projection]
 \label{def:orthogonal_projection}
-Let $V$ be an inner product space and $U \subseteq V$ a finite-di\-men\-sional subspace. We have seen that $U^\perp$ is a complement of $U$ in $V$ (which implies that for all $v \in V$, there exist unique vectors $u \in U$ and $w \in U^\perp$ such that $v = u + w$).
-Define a map $P_U \colon V \to U$ as follows: for all $v \in V$, write $v = u + w$ with $u \in U$ and $w \in U^\perp$ in a unique way. We define $P_U(v) := u$. The map $P_U$ is called the \newterm{orthogonal projection} on $U$.
+Let $U \subseteq V$ be a finite-di\-men\-sional linear subspace. The \newterm{orthogonal projection} onto $U$ is the map
+\[
+P_U \colon V \to U, \qquad v = u + w \mapsto u,
+\]
+where $v = u + w$ is the unique decomposition of $v$ with $u \in U$ and $w \in U^\perp$.
 \end{definition}
 
-% Prop. (22.b.5)
-\begin{proposition}[Properties of Orthogonal Projection]
+% prop:22.b.5
+\begin{proposition}[Properties of the Orthogonal Projection]
 \label{prop:orthogonal_projection_properties}
-The map $P_U$ has the following properties:
+Let $U \subseteq V$ be a finite-di\-men\-sional linear subspace.
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item $P_U$ is a linear map.
-    \item $\Img P_U = U$ and $\ker P_U = U^\perp$.
-    \item For all $v \in V$, $v - P_U(v) \in U^\perp$.
-    \item For all $u \in U$, $P_U(u) = u$.
-    \item If $(e_1, \dots, e_r)$ is any orthonormal basis for $U$, then $P_U(v) = \sum_{i=1}^r \langle v, e_i \rangle \cdot e_i$ (which exactly equals $\widetilde{P}_U(v)$ from the previous proof).
+    \item The map $P_U$ is linear.
+    \item We have $\Img(P_U) = U$ and $\ker(P_U) = U^\perp$.
+    \item For all $v \in V$, we have $v - P_U(v) \in U^\perp$.
+    \item For all $u \in U$, we have $P_U(u) = u$.
+    \item If $e_1, \dots, e_r$ is an orthonormal basis of $U$, then
+    \[
+    P_U(v) = \langle v, e_1 \rangle e_1 + \dots + \langle v, e_r \rangle e_r \qquad \text{for all } v \in V.
+    \]
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-Properties \textbf{(a)}--\textbf{(d)} follow from the general fact that if $W_1, W_2$ are vector subspaces of $W$ and $W_1 \oplus W_2 = W$, then the map $P_{W_1} \colon W \to W_1$, defined by $P_{W_1}(w) = w_1$, where we write $w = w_1 + w_2$ in a unique way with $w_1 \in W_1, w_2 \in W_2$, is a linear map. (That map is well defined precisely because the decomposition is unique, which is \cref{cor:trivial_intersection} \textbf{(d)}. It is linear because if $w = w_1 + w_2$ and $w' = w_1' + w_2'$ are the decompositions of $w$ and $w'$, then $\alpha w + \beta w' = (\alpha w_1 + \beta w_1') + (\alpha w_2 + \beta w_2')$ exhibits a decomposition of $\alpha w + \beta w'$ with the first summand in $W_1$ and the second in $W_2$; by uniqueness it \emph{is} the decomposition, so $P_{W_1}(\alpha w + \beta w') = \alpha w_1 + \beta w_1' = \alpha P_{W_1}(w) + \beta P_{W_1}(w')$.) Furthermore, $\Img P_{W_1} = W_1$, $\ker P_{W_1} = W_2$, and for all $w \in W$ we have $w - P_{W_1}(w) \in W_2$. (Thus, $w = P_{W_1}(w) + (w - P_{W_1}(w))$ is the unique decomposition of $w$ as $w = w_1 + w_2$). We also have $P_{W_1}(w) = w$ for all $w \in W_1$.
-
-For statement \textbf{(e)}, we can write
-\begin{equation}
-\label{eq:orthogonal_decomposition_v}
-    v = \underbrace{\left( \sum_{i=1}^r \langle v, e_i \rangle \cdot e_i \right)}_{\text{(I)}} + \underbrace{\left( v - \sum_{i=1}^r \langle v, e_i \rangle e_i \right)}_{\text{(II)}}.
-\end{equation}
-Now, part \textbf{(I)} is exactly $\widetilde{P}_U(v)$ from the previous proof, and we have also seen in that proof that part \textbf{(II)} belongs to $U^\perp$. This implies that \eqref{eq:orthogonal_decomposition_v} is the unique decomposition of $v$ with respect to $V \cong U \oplus U^\perp$. Hence, $P_U(v) = \text{(I)}$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Let $v = u + w$ and $v' = u' + w'$ be the decompositions of two vectors, and let $\alpha, \beta \in K$. Then $\alpha v + \beta v' = (\alpha u + \beta u') + (\alpha w + \beta w')$, where the first summand lies in $U$ and the second summand lies in $U^\perp$. Since there is only one such decomposition, we have $P_U(\alpha v + \beta v') = \alpha u + \beta u' = \alpha P_U(v) + \beta P_U(v')$.
+    \item The image is contained in $U$, and by \textbf{(d)}, it contains every vector of $U$. For $v = u + w$, we have $P_U(v) = 0$ if and only if $u = 0$, that is, if and only if $v = w \in U^\perp$.
+    \item For $v = u + w$, we have $v - P_U(v) = w \in U^\perp$.
+    \item The decomposition of $u \in U$ is $u = u + 0$.
+    \item In the proof of \cref{thm:orthogonal_complement_finite_dim}, we have seen that the right-hand side is a vector $u \in U$ with $v - u \in U^\perp$. Hence, it is $P_U(v)$. \qedhere
+\end{enumerate}
 \end{proof}
 
-\begin{exercise}[Orthogonal Projections and Complementary Subspaces]
-  \label{exc:orthogonal_projection_computation}
-  Let $U \subseteq \mathbb{R}^3$ (with the standard scalar product) be the subspace spanned by the vectors $v_1 = (1, 1, 1)\transp$ and $v_2 = (0, 2, 1)\transp$.
-  \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item Find an orthonormal basis for $U$ and an orthonormal basis for $U^\perp$.
-    \item Compute the representation matrices of the orthogonal projections $P_U \colon \mathbb{R}^3 \to U$ and $P_{U^\perp} \colon \mathbb{R}^3 \to U^\perp$ with respect to the standard basis of $\mathbb{R}^3$ and the respective bases obtained in part \textbf{(a)}.
-  \end{enumerate}
-  \exhint[Hint (Y. St\"aubli)]{(a) Apply Gram-Schmidt to $(v_1, v_2)$ to obtain an orthonormal basis $\mathcal{C}_U = (w_1, w_2)$ of $U$. Then find a non-zero vector $v_3 \in U^\perp$ (e.g., by solving the linear system $\langle x, v_1 \rangle = 0$ and $\langle x, v_2 \rangle = 0$, or via the cross product $v_1 \times v_2$) and normalize it to obtain an orthonormal basis $\mathcal{C}_{U^\perp} = (w_3)$ of $U^\perp$.
-  (b) The projection $P_U \colon \mathbb{R}^3 \to U$ acts by $P_U(v) = \langle v, w_1 \rangle w_1 + \langle v, w_2 \rangle w_2$. The representation matrix $[P_U]_{\mathcal{C}_U}^{\mathcal{E}_3}$ has column $j$ given by the coordinate vector of $P_U(e_j)$ with respect to $\mathcal{C}_U$, namely $\left(\begin{smallmatrix} \langle e_j, w_1 \rangle \\ \langle e_j, w_2 \rangle \end{smallmatrix}\right)$. Similarly, for $P_{U^\perp}$.}
-  \exinfo{Problem Sheet 23, Problem 4.}
+\Cref{fig:orthogonal_projection} shows the situation in space. For an orthogonal basis $w_1, \dots, w_r$ of $U$, we can insert the normalizations $e_i = \frac{w_i}{\|w_i\|}$ into \textbf{(e)} and obtain
+\begin{equation}
+\label{eq:projection_orthogonal_basis}
+P_U(v) = \sum_{i=1}^r \frac{\langle v, w_i \rangle}{\langle w_i, w_i \rangle} \cdot w_i.
+\end{equation}
+This is the sum that we subtract in the Gram-Schmidt process. So the process says that $w_j = v_j - P_{W_{j-1}}(v_j)$, where $W_{j-1}$ is the span of $w_1, \dots, w_{j-1}$.
+
+\begin{figure}[ht!]
+  \centering
+  \begin{tikzpicture}[scale=1.2, font=\small, >={Stealth[length=2.2mm]}, x={(0.85cm,0.22cm)}, y={(-0.62cm,0.36cm)}, z={(0cm,0.95cm)}]
+    \fill[ThemeSecondary!20] (-1.2,-1.9,0) -- (3,-1.9,0) -- (3,1.7,0) -- (-1.2,1.7,0) -- cycle;
+    \draw[ThemeSecondary!70] (-1.2,-1.9,0) -- (3,-1.9,0) -- (3,1.7,0) -- (-1.2,1.7,0) -- cycle;
+    \node[ThemeSecondary, right] at (3,-1.9,0) {$U$};
+    \draw[ThemeGreen] (0,0,0) -- (0,0,2.1) node[above] {$U^\perp$};
+    \draw[ThemeGreen, dashed] (0,0,0) -- (0,0,-0.6);
+    \draw[->, very thick, ThemeAccent] (0,0,0) -- (1.8,-0.3,1.6) node[above right] {$v$};
+    \draw[->, very thick, ThemeSecondary] (0,0,0) -- (1.8,-0.3,0) node[below right] {$P_U(v)$};
+    \draw[->, very thick, ThemeGreen] (0,0,0) -- (0,0,1.6) node[left] {$v - P_U(v)$};
+    \draw[dashed, gray] (0,0,1.6) -- (1.8,-0.3,1.6) -- (1.8,-0.3,0);
+    \draw (1.58,-0.263,0) -- (1.58,-0.263,0.22) -- (1.8,-0.3,0.22);
+    \fill (0,0,0) circle (1.4pt);
+  \end{tikzpicture}
+  \caption{The orthogonal projection onto a plane $U$. The vector $v$ is the sum of $P_U(v) \in U$ and $v - P_U(v) \in U^\perp$.}
+  \label{fig:orthogonal_projection}
+\end{figure}
+
+For example, let $U \subseteq \mathbb{R}^2$ be the line that is generated by $w_1 = (1, 1)$. For $v = (3, 1)$, equation \eqref{eq:projection_orthogonal_basis} yields $P_U(v) = \frac{4}{2} \cdot (1, 1) = (2, 2)$. The difference $v - P_U(v) = (1, -1)$ is orthogonal to $w_1$, as expected.
+
+\begin{exercise}[Projections onto a Plane and onto a Line]
+\label{exc:orthogonal_projection_computation}
+Let $U \subseteq \mathbb{R}^3$ be the plane that is generated by $v_1 = (1, 1, 1)$ and $v_2 = (0, 2, 1)$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Find an orthonormal basis of $U$ and an orthonormal basis of $U^\perp$.
+    \item Determine the representation matrices of $P_U \colon \mathbb{R}^3 \to U$ and $P_{U^\perp} \colon \mathbb{R}^3 \to U^\perp$ with respect to the standard basis of $\mathbb{R}^3$ and the bases from \textbf{(a)}.
+\end{enumerate}
+\exhint[Hint (Y. St\"aubli)]{Apply the Gram-Schmidt process to $v_1$ and $v_2$. For \textbf{(b)}, use \cref{prop:matrix_representation_orthonormal}.}
+\exinfo{Problem Sheet 23, Problem 4.}
 \exsol{sol:orthogonal_projection_computation}
 \end{exercise}
 
-\begin{exercise}[Best Approximation Theorem \faHeart]
-  \label{exc:best_approximation_subspace}
-  Let $V$ be an inner product space, let $U \subseteq V$ be a finite-di\-men\-sional subspace, and let $P_U \colon V \to U$ denote the orthogonal projection onto $U$. Let $v \in V$. Show that for every $u \in U$,
-  \[
-  \|v - P_U(v)\| \le \|v - u\|,
-  \]
-  with equality if and only if $u = P_U(v)$. Thus, $P_U(v)$ is the unique point in $U$ closest to $v$.
-  \exhint[Hint (Y. St\"aubli)]{Write $v - u = (v - P_U(v)) + (P_U(v) - u)$. Note that $P_U(v) - u \in U$, while $v - P_U(v) \in U^\perp$ by \cref{prop:orthogonal_projection_properties}(c). Since $(v - P_U(v)) \perp (P_U(v) - u)$, apply Pythagoras' theorem (\cref{thm:pythagoras}) to obtain $\|v - u\|^2 = \|v - P_U(v)\|^2 + \|P_U(v) - u\|^2 \ge \|v - P_U(v)\|^2$, with equality if and only if $\|P_U(v) - u\|^2 = 0 \iff u = P_U(v)$.}
-  \exinfo{Problem Sheet 24, Problem 3.}
+The orthogonal projection also answers a different question: which vector in $U$ is closest to $v$?
+
+\begin{exercise}[Best Approximation]
+\label{exc:best_approximation_subspace}
+Let $U \subseteq V$ be a finite-di\-men\-sional linear subspace, and let $v \in V$. Show that for all $u \in U$, we have
+\[
+\|v - P_U(v)\| \le \|v - u\|,
+\]
+and that equality holds if and only if $u = P_U(v)$. Hence, $P_U(v)$ is the unique vector in $U$ with the smallest distance to $v$.
+\exhint[Hint (Y. St\"aubli)]{Write $v - u$ as a sum of two orthogonal vectors, and use Pythagoras' theorem.}
+\exinfo{Problem Sheet 24, Problem 3.}
 \exsol{sol:best_approximation_subspace}
 \end{exercise}
 
-\begin{exercise}[Least-Squares Polynomial Approximation of \texorpdfstring{$\sin(x)$}{sin(x)}]
-  \label{exc:least_squares_polynomial_sine}
-  Find a polynomial $p \in \mathbb{R}[x]$ of degree at most $5$ that minimizes the mean squared error
-  \[
-  \int_{-\pi}^\pi |\sin(x) - p(x)|^2 \, dx.
-  \]
-  \exhint[Official Hint]{Equip $V = C[-\pi, \pi]$ with the scalar product $\langle f, g \rangle = \int_{-\pi}^\pi f(x) g(x) \, dx$. By the Best Approximation Theorem (\cref{exc:best_approximation_subspace}), the minimizing polynomial is precisely the orthogonal projection $p = P_U(\sin x)$ onto the subspace $U = \mathbb{R}_{\le 5}[x]$.
-  Since $\sin(x)$ is an odd function, $\langle \sin x, x^{2k} \rangle = 0$ for all $k \ge 0$, so $p(x)$ is an odd polynomial $p(x) = c_1 x + c_3 x^3 + c_5 x^5$. Apply Gram-Schmidt to the odd basis $(x, x^3, x^5)$ (or set up the $3 \times 3$ normal equations $\langle p, x^k \rangle = \langle \sin x, x^k \rangle$ for $k = 1, 3, 5$) to compute the coefficients $c_1, c_3, c_5$.}
-  \exinfo{Problem Sheet 24, Problem 4.}
+In spaces of functions, this result helps us to approximate a complicated function by a simple one.
+
+\begin{exercise}[Approximation of the Sine by a Polynomial]
+\label{exc:least_squares_polynomial_sine}
+Find the real polynomial $p$ of degree at most $5$ for which the integral
+\[
+\int_{-\pi}^{\pi} |\sin(x) - p(x)|^2 \, dx
+\]
+is as small as possible.
+\exhint[Official Hint]{Which scalar product on $C[-\pi, \pi]$ belongs to this problem? Use \cref{exc:best_approximation_subspace}, and explain why only the powers $x$, $x^3$ and $x^5$ occur in $p$.}
+\exinfo{Problem Sheet 24, Problem 4.}
 \exsol{sol:least_squares_polynomial_sine}
 \end{exercise}
 
-% Cor. (22.b.6)
-\begin{corollary}[Bidual Orthogonal Complement]
+If we take the orthogonal complement twice, then we return to the linear subspace from which we started.
+
+% cor:22.b.6
+\begin{corollary}[The Orthogonal Complement of the Orthogonal Complement]
 \label{cor:bidual_orthogonal_complement}
-Let $V$ be an inner product space and let $U \subseteq V$ be a finite-di\-men\-sional subspace. Then $(U^\perp)^\perp = U$.
+Let $U \subseteq V$ be a finite-di\-men\-sional linear subspace. Then $(U^\perp)^\perp = U$.
 \end{corollary}
 
 \begin{proof}
-By \cref{lem:orthogonal_complement_properties}, we have $U \subseteq (U^\perp)^\perp$. We will show that $(U^\perp)^\perp \subseteq U$ also holds. Indeed, let $v \in (U^\perp)^\perp$.
-Recall that $U^\perp$ is a complement of $U$ in $V$.
-Write $v = u + w$ with $u \in U$ and $w \in U^\perp$.
-Since $u \in U \subseteq (U^\perp)^\perp$ and also $v \in (U^\perp)^\perp$, we have that $w = v - u \in (U^\perp)^\perp$. But $w \in U^\perp$, hence $w \in U^\perp \cap (U^\perp)^\perp = \{0\}$.
-This shows that $w = 0$, and therefore, $v = u \in U$. We have proven that $(U^\perp)^\perp \subseteq U$.
+By \cref{lem:orthogonal_complement_properties} \textbf{(f)}, we have $U \subseteq (U^\perp)^\perp$. Conversely, let $v \in (U^\perp)^\perp$, and let $v = u + w$ with $u \in U$ and $w \in U^\perp$. Both $v$ and $u$ lie in $(U^\perp)^\perp$, and so does $w = v - u$. Hence, $w \in U^\perp \cap (U^\perp)^\perp$. By \cref{lem:orthogonal_complement_properties} \textbf{(c)}, this intersection contains only $0$. Therefore, $w = 0$ and $v = u \in U$.
 \end{proof}
 
-% Cor. (22.b.7)
-\begin{corollary}[Dimension Formula for the Orthogonal Complement]
+% cor:22.b.7
+\begin{corollary}[Dimension of the Orthogonal Complement]
 \label{cor:dim_orthogonal_complement}
-If $V$ is a finite-di\-men\-sional inner product space and $U \subseteq V$ is a subspace, then $\dim U + \dim U^\perp = \dim V$.
+Let $V$ be finite-di\-men\-sional, and let $U \subseteq V$ be a linear subspace. Then $\dim U + \dim U^\perp = \dim V$.
 \end{corollary}
 
-% Creator: Opus 5
 \begin{proof}
-Since $V$ is finite-di\-men\-sional, so is its subspace $U$, and \cref{thm:orthogonal_complement_finite_dim} applies: $U + U^\perp = V$ and $U \cap U^\perp = \{0\}$, so the sum $U + U^\perp$ is direct and equals $V$. Choosing a basis for $U$ and a basis for $U^\perp$, both of which exist because $U$ and $U^\perp$ are subspaces of the finite-di\-men\-sional $V$ (\cref{prop:subspace_dimension_constraints}), and concatenating them therefore produces a basis for $V$, by the basis criterion of \cref{ex:direct_sum_conditions}, whence
-\[
-    \dim U + \dim U^\perp = \dim \left( U \oplus U^\perp \right) = \dim V. \qedhere
-\]
+By \cref{thm:orthogonal_complement_finite_dim}, we have $U + U^\perp = V$ and $U \cap U^\perp = \{0\}$. By \cref{cor:trivial_intersection}, it follows that $\dim V = \dim U + \dim U^\perp$.
 \end{proof}
 
-\begin{exercise}[Orthogonal Complements in Infinite-Dimensional Spaces]
-  \label{exc:infinite_dim_orthogonal_complements}
-  For each of the following inner product spaces $(V, \langle \cdot, \cdot \rangle)$, determine the orthogonal complement $U^\perp$ of the given subset $U \subseteq V$:
-  \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item $V_1 = \left\{ (a_n)_{n=0}^\infty \subset \mathbb{R} \;\middle|\; \sum_{n=0}^\infty |a_n|^2 < \infty \right\}$ with $\langle (a_n), (b_n) \rangle = \sum_{n=0}^\infty a_n b_n$, and
+For example, let $U$ be the row space of a real matrix $A$ with $n$ columns. We have seen that $U^\perp$ is the set of solutions of $Ax = 0$. So the corollary says once more that this set has the dimension $n - \rank(A)$.
+
+For a linear subspace of infinite dimension, the last results can be false.
+
+\begin{exercise}[Orthogonal Complements in Infinite Dimension]
+\label{exc:infinite_dim_orthogonal_complements}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Let $V_1$ be the vector space of all real sequences $(a_0, a_1, a_2, \dots)$ for which the series $\sum_{n=0}^\infty a_n^2$ converges. It is an inner product space with $\langle a, b \rangle := \sum_{n=0}^\infty a_n b_n$. (This series converges, because $|a_n b_n| \le \frac{1}{2} (a_n^2 + b_n^2)$ for all $n$.) Let $U_1 \subseteq V_1$ be the linear subspace of all sequences with only finitely many non-zero terms. Determine $U_1^\perp$ and $(U_1^\perp)^\perp$.
+    \item Let $V_2 := C[0, 1]$ with the scalar product $\langle f, g \rangle := \int_0^1 f(x) g(x) \, dx$, and let
     \[
-    U_1 = \left\{ (a_n)_{n=0}^\infty \in V_1 \;\middle|\; \exists N \ge 0 \text{ such that } a_m = 0 \text{ for all } m \ge N \right\}.
+    U_2 := \left\{ f \in V_2 \;\middle|\; \int_0^{1/2} f(x) \, dx = 0 \right\}.
     \]
-    \item $V_2 = C[0, 1]$ with $\langle f, g \rangle = \int_0^1 f(x) g(x) \, dx$, and
-    \[
-    U_2 = \left\{ f \in V_2 \;\middle|\; \int_0^{1/2} f(x) \, dx = 0 \right\}.
-    \]
-  \end{enumerate}
-  \exhint[Hint (Y. St\"aubli)]{(a) The standard sequence basis vectors $e_k = (\delta_{kn})_{n=0}^\infty$ all lie in $U_1$. If $v = (v_n) \in U_1^\perp$, then $\langle v, e_k \rangle = v_k = 0$ for all $k \ge 0$, which forces $v = 0$. Hence, $U_1^\perp = \{0\}$ (note that $U_1 \neq V_1$, so $(U_1^\perp)^\perp \neq U_1$).
-  (b) Let $h \in U_2^\perp$. For any $x_0 \in (1/2, 1)$, test functions $f \in U_2$ supported near $x_0$ show by continuity that $h(x) = 0$ on $(1/2, 1]$. Similarly, testing against functions whose integral over $[0, 1/2]$ is zero shows that $h$ must be constant on $[0, 1/2)$. By continuity at $x = 1/2$, this constant must match $h(1/2) = 0$, so $h \equiv 0$ on $[0, 1]$. Thus, $U_2^\perp = \{0\}$.}
-  \exinfo{Problem Sheet 23, Problem 5.}
+    Determine $U_2^\perp$.
+\end{enumerate}
+\exhint[Hint (Y. St\"aubli)]{For \textbf{(a)}, use the sequences with one entry $1$ and all other entries $0$. For \textbf{(b)}, show that a function in $U_2^\perp$ is zero on $\left[ \frac{1}{2}, 1 \right]$ and constant on $\left[ 0, \frac{1}{2} \right]$.}
+\exinfo{Problem Sheet 23, Problem 5.}
 \exsol{sol:infinite_dim_orthogonal_complements}
 \end{exercise}
-% Extractor: Gemini 3.1 Pro
 
-\subsection*{Orthogonal and Unitary Matrices}
+\subsection{Orthogonal and Unitary Matrices}
 
-% Def. (22.b.8)
+Let $v_1, \dots, v_n$ be a basis of $K^n$, and let $A$ be the matrix with these columns. If we want to calculate coordinates with respect to this basis, we need the inverse matrix $A^{-1}$. For an orthonormal basis, we can write down the inverse matrix without any calculation. That is why these matrices have a name.
+
+% def:22.b.8
 \begin{definition}[Orthogonal and Unitary Matrices]
 \label{def:orthogonal_unitary_matrices}
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item A matrix $A \in \M_{n \times n}(\mathbb{R})$ is called \newterm{orthogonal} if its columns form an orthonormal system in $\mathbb{R}^n$, with respect to the standard scalar product of $\mathbb{R}^n$. That is, writing $A$ in terms of its columns,
-    \[
-        A = \begin{pmatrix} | & & | \\ v_1 & \dots & v_n \\ | & & | \end{pmatrix},
-    \]
-    the condition means that $\langle v_i, v_j \rangle = \delta_{ij}$ for all $1 \leq i, j \leq n$ (which in particular implies that the columns form an orthonormal basis for $\mathbb{R}^n$). We denote the set of orthogonal matrices of size $n \times n$ by $\Orth(n) \subseteq \M_{n \times n}(\mathbb{R})$.
-    \item A matrix $A \in \M_{n \times n}(\mathbb{C})$ is called \newterm{unitary} if its columns form an orthonormal system in $\mathbb{C}^n$, with respect to the standard Hermitian product on $\mathbb{C}^n$. We denote the set of all unitary matrices of size $n \times n$ by $\Unit(n) \subseteq \M_{n \times n}(\mathbb{C})$.
+    \item A matrix $A \in \M_{n \times n}(\mathbb{R})$ is called \newterm[orthogonal matrix]{orthogonal} if its columns form an orthonormal system with respect to the standard scalar product on $\mathbb{R}^n$. The set of all orthogonal $n \times n$ matrices is denoted by $\Orth(n)$.
+    \item A matrix $A \in \M_{n \times n}(\mathbb{C})$ is called \newterm[unitary matrix]{unitary} if its columns form an orthonormal system with respect to the standard Hermitian product on $\mathbb{C}^n$. The set of all unitary $n \times n$ matrices is denoted by $\Unit(n)$.
 \end{enumerate}
 \end{definition}
 
-\begin{remark}
-Why are they called \qt{orthogonal matrices} and not \qt{orthonormal matrices}? This is simply a historical convention in the terminology!
-\end{remark}
+An orthonormal system of $n$ vectors in $K^n$ is linearly independent, so it is automatically an orthonormal basis of $K^n$. The name \qt{orthonormal matrix} would describe the property better, but \qt{orthogonal matrix} has been the usual name for a long time.
 
-% Lemma. (22.b.9)
+\begin{example}[Orthogonal and Unitary Matrices]
+\label{ex:orthogonal_unitary_matrices}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item For every $\theta \in \mathbb{R}$, the rotation matrix $\begin{pmatrix} \cos \theta & -\sin \theta \\ \sin \theta & \cos \theta \end{pmatrix}$ is orthogonal.
+    \item Every matrix whose columns are $e_1, \dots, e_n$ in some order is orthogonal.
+    \item By \cref{ex:orthogonal_vectors} \textbf{(c)}, the vectors $(1, i)$ and $(1, -i)$ are orthogonal in $\mathbb{C}^2$. Both have the norm $\sqrt{2}$. Hence, the matrix $\frac{1}{\sqrt{2}} \begin{pmatrix} 1 & 1 \\ i & -i \end{pmatrix}$ is unitary.
+\end{enumerate}
+\end{example}
+
+% lem:22.b.9
 \begin{lemma}[Characterization of Orthogonal Matrices]
 \label{lem:char_orthogonal_matrices}
-For a matrix $A \in \M_{n \times n}(\mathbb{R})$, the following statements are equivalent:
+Let $A \in \M_{n \times n}(\mathbb{R})$. The following statements are equivalent.
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item $A$ is an orthogonal matrix.
+    \item The matrix $A$ is orthogonal.
     \item $A\transp A = I_n$.
     \item $A A\transp = I_n$.
-    \item $A^{-1} = A\transp$.
+    \item $A$ is invertible, and $A^{-1} = A\transp$.
 \end{enumerate}
 \end{lemma}
 
-% Lemma. (22.b.10)
+% lem:22.b.10
 \begin{lemma}[Characterization of Unitary Matrices]
 \label{lem:char_unitary_matrices}
-For a matrix $A \in \M_{n \times n}(\mathbb{C})$, the following statements are equivalent:
+Let $A \in \M_{n \times n}(\mathbb{C})$. The following statements are equivalent.
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item $A$ is a unitary matrix.
-    \item $A^* A = I_n$ (which is equivalent to $\overline{A}\transp A = I_n$).
-    \item $A A^* = I_n$ (which is equivalent to $A \overline{A}\transp = I_n$).
-    \item $A^{-1} = A^*$.
+    \item The matrix $A$ is unitary.
+    \item $A^* A = I_n$.
+    \item $A A^* = I_n$.
+    \item $A$ is invertible, and $A^{-1} = A^*$.
 \end{enumerate}
 \end{lemma}
 
-\begin{proof}[Proof of \cref{lem:char_unitary_matrices}]
-(The proof of \cref{lem:char_orthogonal_matrices} is extremely similar).
-Write
+\begin{proof}[Proof of both lemmas]
+For a real matrix, we have $A^* = A\transp$. Hence, we can prove both lemmas at the same time. Let $v_1, \dots, v_n$ be the columns of $A$. The $i$-th row of $A^* = \overline{A}\transp$ is $\overline{v_i}\transp$. Therefore, the entry of $A^* A$ in row $i$ and column $j$ is
 \[
-    A = \begin{pmatrix} | & & | \\ v_1 & \dots & v_n \\ | & & | \end{pmatrix},
+\overline{v_i}\transp \cdot v_j = v_j\transp \cdot \overline{v_i} = \langle v_j, v_i \rangle.
 \]
-where $v_k \in \mathbb{C}_{\text{col}}^n$ for $1 \leq k \leq n$. We compute the product:
-% \begin{equation}
-% \label{eq:unitary_matrix_product}
-%     A^* A = \begin{pmatrix} \text{---} & \overline{v_1}\transp & \text{---} \\ & \vdots & \\ \text{---} & \overline{v_n}\transp & \text{---} \end{pmatrix} \begin{pmatrix} | & & | \\ v_1 & \dots & v_n \\ | & & | \end{pmatrix} = \left( \overline{v_i}\transp \cdot v_j \right)_{1 \leq i \leq n, 1 \leq j \leq n} = \left( \langle v_j, v_i \rangle \right)_{1 \leq i \leq n, 1 \leq j \leq n}.
-% \end{equation}
-\begin{align}
-    A^* A &= \begin{pmatrix} \text{---} & \overline{v_1}\transp & \text{---} \\ & \vdots & \\ \text{---} & \overline{v_n}\transp & \text{---} \end{pmatrix} \begin{pmatrix} | & & | \\ v_1 & \dots & v_n \\ | & & | \end{pmatrix} \nonumber \\
-    &= \left( \overline{v_i}\transp \cdot v_j \right)_{1 \leq i, j \leq n} \nonumber \\
-    \label{eq:unitary_matrix_product}
-    &= \left( \langle v_j, v_i \rangle \right)_{1 \leq i, j \leq n}.
-\end{align}
-Now, $A$ is unitary if and only if $v_1, \dots, v_n$ form an orthonormal system, which is equivalent to saying that the resulting matrix in \eqref{eq:unitary_matrix_product} is exactly $I_n$. This proves \textbf{(a)} $\iff$ \textbf{(b)}.
-
-% Extractor: Opus 5
-For the remaining equivalences, suppose $A^* A = I_n$. Taking determinants and using $\det(A^*) = \det(\overline{A}\transp) = \det(\overline{A}) = \overline{\det(A)}$, we obtain $\left| \det(A) \right|^2 = 1$, so $\det(A) \ne 0$ and $A$ is invertible. Multiplying $A^* A = I_n$ on the right by $A^{-1}$ gives $A^* = A^{-1}$, which is \textbf{(d)}; and then $A A^* = A A^{-1} = I_n$, which is \textbf{(c)}. Conversely, \textbf{(c)} gives by the same argument $A^* = A^{-1}$ and hence \textbf{(b)}, so all four statements are equivalent.
-% Extractor: Gemini 3.1 Pro
+So $A^* A = I_n$ means that $\langle v_j, v_i \rangle = \delta_{ij}$ for all $i$ and $j$, that is, that the columns form an orthonormal system. This shows that \textbf{(a)} and \textbf{(b)} are equivalent. By \cref{exc:one_sided_inverse_finite_dim}, each of the equations $A^* A = I_n$ and $A A^* = I_n$ implies the other one, and it implies that $A^*$ is the inverse of $A$. Hence, \textbf{(b)}, \textbf{(c)} and \textbf{(d)} are equivalent as well.
 \end{proof}
 
-% Extractor: Opus 5
-\begin{exercise}[Characterization of Orthogonal Matrices (Real Case)]
-\label{exc:char_orthogonal_matrices_proof}
-Carry out the argument above for a real matrix $A \in \M_{n \times n}(\mathbb{R})$ and the standard scalar product on $\mathbb{R}^n$, thereby proving \cref{lem:char_orthogonal_matrices}. (Prof. Biran remarks that it is \qt{similar}; the point of writing it out is to see exactly where the complex conjugations of the Hermitian case disappear.)
-\exsol{sol:char_orthogonal_matrices_proof}
-\end{exercise}
-% Extractor: Gemini 3.1 Pro
+By definition, the columns of an orthogonal matrix form an orthonormal basis. The equation $A A\transp = I_n$ says the same about the rows.
 
-% Cor. (22.b.11)
+% cor:22.b.11
 \begin{corollary}[Rows of Orthogonal and Unitary Matrices]
 \label{cor:rows_orthogonal_unitary}
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item Let $A \in \M_{n \times n}(\mathbb{R})$. The matrix $A \in \Orth(n)$ if and only if $A\transp \in \Orth(n)$, which holds if and only if the rows of $A$ form an orthonormal basis for $\mathbb{R}^n$.
-    \item Let $A \in \M_{n \times n}(\mathbb{C})$. The matrix $A \in \Unit(n)$ if and only if $A^* \in \Unit(n)$, which holds if and only if the rows of $A$ form an orthonormal basis for $\mathbb{C}^n$.
+    \item Let $A \in \M_{n \times n}(\mathbb{R})$. Then $A \in \Orth(n)$ if and only if $A\transp \in \Orth(n)$. This is the case if and only if the rows of $A$ form an orthonormal basis of $\mathbb{R}^n$.
+    \item Let $A \in \M_{n \times n}(\mathbb{C})$. Then $A \in \Unit(n)$ if and only if $A^* \in \Unit(n)$. This is the case if and only if the rows of $A$ form an orthonormal basis of $\mathbb{C}^n$.
 \end{enumerate}
 \end{corollary}
 
-% Creator: Opus 5
 \begin{proof}
-\begin{enumerate}[label=\textbf{(\alph*)}]
-    \item By \cref{lem:char_orthogonal_matrices}, $A \in \Orth(n)$ if and only if $A\transp A = I_n$, and equally if and only if $A A\transp = I_n$. Applying the same characterization to the matrix $A\transp$, whose transpose is $A$, the condition $A\transp \in \Orth(n)$ reads $(A\transp)\transp A\transp = A A\transp = I_n$, the very same equation. Hence, $A \in \Orth(n) \iff A\transp \in \Orth(n)$. Finally, the columns of $A\transp$ are exactly the rows of $A$, so $A\transp \in \Orth(n)$ says precisely that the rows of $A$ form an orthonormal system, and an orthonormal system of $n$ vectors in $\mathbb{R}^n$ is a basis by \cref{thm:properties_orthogonal_systems} \textbf{(a)}.
-    \item Identical, with \cref{lem:char_unitary_matrices} in place of \cref{lem:char_orthogonal_matrices} and $A^*$ in place of $A\transp$: the condition $A^* \in \Unit(n)$ reads $(A^*)^* A^* = A A^* = I_n$, which is one of the equivalent forms of $A \in \Unit(n)$; and the columns of $A^*$ are the conjugates of the rows of $A$, which form an orthonormal system exactly when the rows do. \qedhere
-\end{enumerate}
+We only prove \textbf{(b)}, because \textbf{(a)} is the special case of a real matrix. By \cref{lem:char_unitary_matrices} \textbf{(b)}, the matrix $A^*$ is unitary if and only if $(A^*)^* A^* = A A^*$ is the identity matrix. By part \textbf{(c)} of the same lemma, this holds if and only if $A$ is unitary.
+
+Let $r_1, \dots, r_n \in \mathbb{C}^n$ be the rows of $A$, written as columns. The columns of $A^*$ are the vectors $\overline{r_1}, \dots, \overline{r_n}$. Since $\langle \overline{r_i}, \overline{r_j} \rangle = \overline{\langle r_i, r_j \rangle}$, these vectors form an orthonormal system if and only if $r_1, \dots, r_n$ do. Hence, $A^*$ is unitary if and only if the rows of $A$ form an orthonormal system, and then they form a basis of $\mathbb{C}^n$.
 \end{proof}
 
-\begin{exercise}[Properties of Orthogonality, Unitary Matrices, and Complements]
-  \label{exc:orthogonality_unitary_true_false}
-  \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item For which vectors $v, w \in \mathbb{R}^2$ does equality hold in the triangle inequality $\|v + w\| = \|v\| + \|w\|$?
-    \item Disprove the assertion: if $v_1, v_2, v_3 \in V$ satisfy $v_1 \perp v_2$ and $v_2 \perp v_3$, then $v_1 \perp v_3$.
-    \item Let $S, T \subseteq V$ be subsets of an inner product space. Show that $S \subseteq T^\perp \iff T \subseteq S^\perp \iff S \perp T$, and give an example showing that $\Sp(S) \cap \Sp(T) = \{0\}$ does not imply $S \perp T$.
-    \item Determine which of the following complex matrices are Hermitian and which are unitary:
+In \cref{ch:isometries}, we will see that the orthogonal and unitary matrices are the matrices that do not change lengths: they satisfy $\|Av\| = \|v\|$ for all $v \in K^n$.
+
+\begin{exercise}[Questions about Orthogonality and Unitary Matrices]
+\label{exc:orthogonality_unitary_true_false}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item For which vectors $v, w \in \mathbb{R}^2$ do we have $\|v + w\| = \|v\| + \|w\|$?
+    \item Let $v_1, v_2, v_3 \in V$ with $v_1 \perp v_2$ and $v_2 \perp v_3$. Does it follow that $v_1 \perp v_3$?
+    \item Let $S, T \subseteq V$ be non-empty subsets. Show that $S \subseteq T^\perp$ if and only if $T \subseteq S^\perp$. Are $S$ and $T$ orthogonal to each other whenever $\Sp(S) \cap \Sp(T) = \{0\}$?
+    \item Which of the following matrices are Hermitian, and which are unitary?
     \[
-    A_1 = \begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix}, \quad A_2 = \frac{1}{i}\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}, \quad A_3 = \frac{1}{\sqrt{5}}\begin{pmatrix} i & -2 \\ 2 & -i \end{pmatrix}, \quad A_4 = \begin{pmatrix} 0 & i \\ -i & 0 \end{pmatrix}.
+    A_1 = \begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix}, \quad A_2 = \frac{1}{i} \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}, \quad A_3 = \frac{1}{\sqrt{5}} \begin{pmatrix} i & -2 \\ 2 & -i \end{pmatrix}, \quad A_4 = \begin{pmatrix} 0 & i \\ -i & 0 \end{pmatrix}
     \]
-    \item If $U, V \in \Unit(n)$ and $\lambda = e^{2\pi i \theta}$ ($\theta \in \mathbb{R}$), prove that $\lambda U$, $U^{-1}$, and $UV$ are unitary, while $U + V$ is generally not unitary.
-  \end{enumerate}
-  % Who wrote this hint: unknown. It may be official, or not. It arrived
-  % unlabelled with the Problem Sheet 23 integration (f46bbd5), whose commit
-  % message says it brought in hints translated from Y. Staeubli's
-  % "Tipps Serie 23"; 052dfd3 then labelled it [Official Hint], and
-  % ce04d2f reset it to a bare [Hint] when it found 54 such labels fabricated
-  % and could not attribute this one. It reads like an answer key, so it may
-  % come from the official solutions, from Y. Staeubli's tip sheet, or from
-  % the transcribing model itself. Check the sheet and the tip sheet before
-  % giving it one of the three provenance labels.
-  \exhint[Hint]{(a) Equality holds if and only if $v$ and $w$ are linearly dependent with non-negative scaling factor: $v = c w$ or $w = c v$ with $c \ge 0$.
-  (b) In $\mathbb{R}^2$, take $v_1 = e_1$, $v_2 = e_2$, and $v_3 = e_1$; then $v_1 \perp v_2$ and $v_2 \perp v_3$, but $\langle v_1, v_3 \rangle = 1 \ne 0$.
-  (c) Any non-orthogonal linearly independent pair of lines in $\mathbb{R}^2$ intersects only at $\{0\}$ but are not orthogonal.
-  (d) Check $A^* = A$ for Hermitian and $A^* A = I_2$ for unitary. $A_1$ is Hermitian (not unitary); $A_2$ is unitary (skew-Hermitian); $A_3$ is unitary (skew-Hermitian); $A_4$ is both Hermitian and unitary.
-  (e) $(\lambda U)^* (\lambda U) = |\lambda|^2 U^* U = 1 \cdot I_n = I_n$; $(U^{-1})^* U^{-1} = (U^*)^* U^* = U U^* = I_n$; $(UV)^* UV = V^* U^* U V = V^* I_n V = I_n$. For the sum, $I_n + I_n = 2I_n$ is not unitary.}
-  \exinfo{Problem Sheet 23, Single Choice and Multiple Choice Questions.}
+    \item Let $A, B \in \Unit(n)$, and let $\lambda \in \mathbb{C}$ with $|\lambda| = 1$. Show that $\lambda A$, $A^{-1}$ and $AB$ are unitary. Is $A + B$ always unitary?
+\end{enumerate}
+\exinfo{Problem Sheet 23, Single Choice and Multiple Choice Questions.}
 \exsol{sol:orthogonality_unitary_true_false}
 \end{exercise}
-% Extractor: Gemini 3.1 Pro
 
-\subsection*{QR-Decomposition}
+\begin{exercise}[Questions about Special Complex Matrices]
+\label{exc:hermitian_trace_subspaces_sc}
+A matrix $A \in \M_{n \times n}(\mathbb{C})$ is called \emph{normal} if $A^* A = A A^*$. We will study such matrices in \cref{ch:spectral_theorems}.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item For which $x \in \mathbb{C}$ is the matrix $\begin{pmatrix} x & -x \\ x & x \end{pmatrix}$ unitary?
+    \item Let $n \ge 2$. Which of the following sets are linear subspaces of the vector space $\M_{n \times n}(\mathbb{C})$ over $\mathbb{C}$: the unitary matrices, the Hermitian matrices, the symmetric matrices, the normal matrices?
+    \item Let $A \in \M_{n \times n}(\mathbb{C})$ be a Hermitian matrix. Show that $\Tr(A)$ and $\det(A)$ are real numbers.
+\end{enumerate}
+\exinfo{Problem Sheet 24, Single Choice and Multiple Choice Questions.}
+\exsol{sol:hermitian_trace_subspaces_sc}
+\end{exercise}
 
-% Thm. (22.b.12)
-\begin{theorem}[QR-Decomposition for Invertible Matrices]
+\subsection{The QR-Decomposition}
+
+We apply the Gram-Schmidt process to the columns of an invertible matrix. If we write the result as an equation for matrices, we obtain a decomposition that is important for numerical calculations.
+
+% thm:22.b.12
+\begin{theorem}[QR-Decomposition of Invertible Matrices]
 \label{thm:qr_decomposition_invertible}
 \defterm{QR-decomposition}
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item Let $A \in \GL_n(\mathbb{R})$. Then there exists $Q \in \Orth(n)$ and an upper triangular matrix $R \in \M_{n \times n}(\mathbb{R})$ such that $A = Q \cdot R$.
-    \item Let $A \in \GL_n(\mathbb{C})$. Then there exists $Q \in \Unit(n)$ and an upper triangular matrix $R \in \M_{n \times n}(\mathbb{C})$ such that $A = Q \cdot R$.
+    \item Let $A \in \GL_n(\mathbb{R})$. Then there are a matrix $Q \in \Orth(n)$ and an upper triangular matrix $R \in \M_{n \times n}(\mathbb{R})$ with $A = Q \cdot R$.
+    \item Let $A \in \GL_n(\mathbb{C})$. Then there are a matrix $Q \in \Unit(n)$ and an upper triangular matrix $R \in \M_{n \times n}(\mathbb{C})$ with $A = Q \cdot R$.
 \end{enumerate}
 \end{theorem}
 
-\begin{proof}[Proof of \cref{thm:qr_decomposition_invertible}]
-We prove parts \textbf{(a)} and \textbf{(b)} together, writing $K = \mathbb{R}$ or $K = \mathbb{C}$ throughout; the only difference between the two cases is whether the resulting $Q$ is called orthogonal or unitary.
-
-Let $A \in \GL_n(K)$ and write
-\[
-    A := \begin{pmatrix} | & & | \\ v_1 & \dots & v_n \\ | & & | \end{pmatrix}
-\]
-with $v_k \in K_{\text{col}}^n$. Since $A \in \GL_n(K)$, the vectors $v_1, \dots, v_n$ form a basis for $K^n$. Apply the Gram-Schmidt orthogonalization process (\cref{thm:gram_schmidt}) to $v_1, \dots, v_n$ to obtain an orthonormal basis $e_1, \dots, e_n$ for $K^n$, and recall from part \textbf{(c)} of that theorem that
-\begin{equation} \label{eq:qr_nested_spans}
-    \Sp(v_1, \dots, v_j) = \Sp(e_1, \dots, e_j) \qquad \forall \; 1 \le j \le n.
-\end{equation}
-
-% Extractor: Opus 5
-Fix $1 \le j \le n$. By \eqref{eq:qr_nested_spans} the vector $v_j$ lies in $\Sp(e_1, \dots, e_j)$, and since $(e_1, \dots, e_j)$ is orthonormal, \cref{thm:properties_orthogonal_systems} \textbf{(b)} identifies its coefficients: they are $\langle v_j, e_i \rangle / \langle e_i, e_i \rangle = \langle v_j, e_i \rangle$. So, the whole list expands as
+\begin{proof}
+We prove both parts at the same time. The columns $v_1, \dots, v_n$ of $A$ form a basis of $K^n$. The Gram-Schmidt process turns it into an orthonormal basis $e_1, \dots, e_n$ of $K^n$ such that $\Sp(v_1, \dots, v_j) = \Sp(e_1, \dots, e_j)$ for all $1 \le j \le n$. Hence, $v_j$ is a linear combination of $e_1, \dots, e_j$. By \cref{thm:properties_orthogonal_systems} \textbf{(b)}, we have
 \begin{align*}
-    v_1 &= \langle v_1, e_1 \rangle e_1, \\
-    v_2 &= \langle v_2, e_1 \rangle e_1 + \langle v_2, e_2 \rangle e_2, \\
-        &\;\;\vdots \\
-    v_j &= \langle v_j, e_1 \rangle e_1 + \dots + \langle v_j, e_j \rangle e_j, \\
-        &\;\;\vdots \\
-    v_n &= \langle v_n, e_1 \rangle e_1 + \dots + \langle v_n, e_n \rangle e_n,
+v_1 &= \langle v_1, e_1 \rangle e_1, \\
+v_2 &= \langle v_2, e_1 \rangle e_1 + \langle v_2, e_2 \rangle e_2, \\
+&\;\;\vdots \\
+v_n &= \langle v_n, e_1 \rangle e_1 + \langle v_n, e_2 \rangle e_2 + \dots + \langle v_n, e_n \rangle e_n.
 \end{align*}
-with no $e_i$ of index $i > j$ ever appearing in $v_j$. Read column by column, these $n$ identities are exactly one matrix product:
+These $n$ equations describe the $n$ columns of a product of matrices:
 \[
-    \underbrace{\begin{pmatrix} | & & | \\ v_1 & \dots & v_n \\ | & & | \end{pmatrix}}_{A}
-    = \underbrace{\begin{pmatrix} | & & | \\ e_1 & \dots & e_n \\ | & & | \end{pmatrix}}_{Q}
-      \underbrace{\begin{pmatrix}
-        \langle v_1, e_1 \rangle & \langle v_2, e_1 \rangle & \dots & \langle v_n, e_1 \rangle \\
-        0 & \langle v_2, e_2 \rangle & \dots & \langle v_n, e_2 \rangle \\
-        \vdots & & \ddots & \vdots \\
-        0 & 0 & \dots & \langle v_n, e_n \rangle
-      \end{pmatrix}}_{R},
+A = \begin{pmatrix} | & & | \\ v_1 & \dots & v_n \\ | & & | \end{pmatrix}
+= \underbrace{\begin{pmatrix} | & & | \\ e_1 & \dots & e_n \\ | & & | \end{pmatrix}}_{=: \, Q} \cdot
+\underbrace{\begin{pmatrix}
+\langle v_1, e_1 \rangle & \langle v_2, e_1 \rangle & \dots & \langle v_n, e_1 \rangle \\
+0 & \langle v_2, e_2 \rangle & \dots & \langle v_n, e_2 \rangle \\
+\vdots & \ddots & \ddots & \vdots \\
+0 & \dots & 0 & \langle v_n, e_n \rangle
+\end{pmatrix}}_{=: \, R}.
 \]
-that is, $R_{ij} = \langle v_j, e_i \rangle$ for $i \le j$ and $R_{ij} = 0$ for $i > j$.
-
-The columns of $Q$ are $e_1, \dots, e_n$, an orthonormal basis of $K^n$, so $Q \in \Orth(n)$ when $K = \mathbb{R}$ and $Q \in \Unit(n)$ when $K = \mathbb{C}$ (\cref{def:orthogonal_unitary_matrices}); and $R$ is upper triangular by construction. Hence, $A = Q \cdot R$ as required.
-% Extractor: Gemini 3.7 Flash (High)
+The columns of $Q$ form an orthonormal basis of $K^n$, so $Q$ is orthogonal or unitary, and $R$ is upper triangular.
 \end{proof}
 
-\begin{exercise}[Computing a QR-Decomposition and Solving Linear Systems]
-  \label{exc:qr_decomposition_computation}
-  Consider the matrix
-  \[
-  A = \begin{pmatrix} -1 & 1 & -1 \\ 2 & 0 & 1 \\ -2 & 1 & 0 \end{pmatrix} \in \M_{3 \times 3}(\mathbb{R}).
-  \]
-  \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item Compute a decomposition $A = QR$ into an orthogonal matrix $Q \in \Orth(3)$ and an upper triangular matrix $R \in \M_{3 \times 3}(\mathbb{R})$ with positive diagonal entries.
-    \item Use this $QR$-decomposition to solve the linear system of equations $A x = b$ for $b = (0, 3, -3)\transp$.
-  \end{enumerate}
-  \exhint[Hint (Y. St\"aubli)]{Apply the Gram-Schmidt orthogonalization process to the columns $v_1, v_2, v_3$ of $A$ as in the proof of \cref{thm:qr_decomposition_invertible} to obtain an orthonormal basis $e_1, e_2, e_3$ of $\mathbb{R}^3$. These vectors form the columns of $Q$. The entries of $R$ are $R_{ij} = \langle v_j, e_i \rangle$ for $i \le j$ and $0$ for $i > j$.
-  To solve $Ax = b$, write $QRx = b \iff Rx = Q\transp b$, and solve this upper triangular system via back-substitution.}
-  \exinfo{Problem Sheet 23, Problem 3.}
+In this construction, the diagonal entries of $R$ are positive real numbers. Indeed, let $w_j$ be the $j$-th vector of the Gram-Schmidt process, so that $w_j = \|w_j\| \cdot e_j$. The difference $v_j - w_j$ is a linear combination of $e_1, \dots, e_{j-1}$. Hence, $\langle v_j, e_j \rangle = \langle w_j, e_j \rangle = \|w_j\| > 0$.
+
+If we know a QR-decomposition $A = QR$, then we can solve the system $Ax = b$ quickly for every vector $b$. Since $Q^{-1} = Q^*$, the system is equivalent to $Rx = Q^* b$. The matrix $R$ is upper triangular, so we find the unknowns one after the other, beginning with the last one.
+
+\begin{exercise}[A QR-Decomposition and a System of Linear Equations]
+\label{exc:qr_decomposition_computation}
+Let
+\[
+A := \begin{pmatrix} -1 & 1 & -1 \\ 2 & 0 & 1 \\ -2 & 1 & 0 \end{pmatrix} \in \M_{3 \times 3}(\mathbb{R}).
+\]
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Find a matrix $Q \in \Orth(3)$ and an upper triangular matrix $R$ with positive diagonal entries such that $A = Q \cdot R$.
+    \item Use this decomposition to solve the system $Ax = b$ for $b = (0, 3, -3)$.
+\end{enumerate}
+\exhint[Hint (Y. St\"aubli)]{Follow the proof of \cref{thm:qr_decomposition_invertible}.}
+\exinfo{Problem Sheet 23, Problem 3.}
 \exsol{sol:qr_decomposition_computation}
 \end{exercise}
 
-% The notes state this extension without a number -- it follows the numbered
-% Thm. 22.b.12 as unnumbered prose -- so it is a theorem*, not a theorem.
-\begin{theorem*}[Extension of QR-Decomposition for All Matrices]
+What happens if $A$ is not invertible? Then its columns are linearly dependent, and we have to leave out some of them before we apply the Gram-Schmidt process.
+
+\begin{aitheorem}[QR-Decomposition of Arbitrary Square Matrices]
 \label{thm:qr_decomposition_all}
-Let $A \in \M_{n \times n}(K)$, and let $r := \rank(A)$. Then there exist matrices $Q$ and $R$ with $Q \in \Orth(n)$ if $K = \mathbb{R}$ (and $Q \in \Unit(n)$ if $K = \mathbb{C}$), and $R = \left(\begin{array}{c|c} C & * \\ \hline 0 & 0 \end{array}\right) \in \M_{n \times n}(K)$, where $C \in \M_{r \times r}(K)$ is an upper triangular matrix, such that $A = Q \cdot R$.
-\end{theorem*}
+Let $A \in \M_{n \times n}(K)$, and let $r := \rank(A)$. Then there are a matrix $Q$ with $Q \in \Orth(n)$ if $K = \mathbb{R}$ and $Q \in \Unit(n)$ if $K = \mathbb{C}$, and a matrix
+\[
+R = \left( \begin{array}{c|c} C & * \\ \hline 0 & 0 \end{array} \right) \in \M_{n \times n}(K)
+\]
+with an upper triangular matrix $C \in \M_{r \times r}(K)$, such that $A = Q \cdot R$.
+\end{aitheorem}
 
 \begin{proof}
-Let
-\[
-    A := \begin{pmatrix} | & & | \\ v_1 & \dots & v_n \\ | & & | \end{pmatrix}.
-\]
-Note that $r = \dim \Sp(v_1, \dots, v_n)$.
-We may assume $r \geq 1$, because otherwise $r = 0$, meaning $A = 0$, in which case we can take $R = 0$ and $Q$ to be any arbitrary orthogonal/unitary matrix.
-Note that there exist indices $1 \leq i_1 < \dots < i_r \leq n$ such that:
-\begin{enumerate}[label=\textbf{(\alph*)}]
-    \item $v_{i_1}, \dots, v_{i_r}$ are linearly independent.
-    \item $v_{i_1}, \dots, v_{i_k}$ is a basis for $\Sp(v_1, v_2, \dots, v_{i_k})$ (and $k = \dim \Sp(v_1, v_2, \dots, v_{i_k}) \leq i_k$).
-\end{enumerate}
-To see this, let $1 \leq i_1$ be the minimal index $j$ such that $v_j \neq 0$. (Since $r \geq 1$, there exists such an index.) Clearly, $\Sp(v_1, \dots, v_{i_1}) = \Sp(v_{i_1})$. Suppose we have defined $1 \leq i_1 < \dots < i_k < n$ as above. Consider now the minimal index $\ell$, with $i_k < \ell \leq n$ and such that $v_\ell \notin \Sp(v_{i_1}, \dots, v_{i_k})$. If there is no such $\ell$, then $k = r$ and we are done. Otherwise, take $i_{k+1} := \ell$. Continue the construction by induction.
+Let $v_1, \dots, v_n$ be the columns of $A$.
 
-Now, apply the Gram-Schmidt process to the list of vectors $v_{i_1}, \dots, v_{i_r}$ and obtain an orthonormal system $e_1, \dots, e_r$ such that $(e_1, \dots, e_k)$ is a basis for $\Sp(v_{i_1}, \dots, v_{i_k}) = \Sp(v_1, v_2, \dots, v_{i_k})$.
-Extend $e_1, \dots, e_r$ to an orthonormal basis $(e_1, \dots, e_r, e_{r+1}, \dots, e_n)$ of $K^n$ (how? See \cref{exc:extend_orthonormal_system}). Take
-\[
-    Q := \begin{pmatrix} | & & | \\ e_1 & \dots & e_n \\ | & & | \end{pmatrix},
-\]
-and let $R$ be built exactly as in the previous proof, by $R_{ij} := \langle v_j, e_i \rangle$.
+\textbf{Choice of columns.} We go through the list $v_1, \dots, v_n$ and keep the vector $v_j$ if it does not lie in the span of the vectors before it. By \cref{lem:no_predecessor_span}, the vectors that we keep are linearly independent. For every $j$, the kept vectors among $v_1, \dots, v_j$ generate $\Sp(v_1, \dots, v_j)$, because a vector that we leave out does not enlarge the span. For $j = n$, we see that the kept vectors form a basis of the column space. Hence, there are exactly $r$ of them.
 
-% Creator: Gemini 3.1 Pro
-The block shape of $R$ is now forced. For each $1 \le j \le n$, the vector $v_j$ lies in $\Sp(v_1, \dots, v_j) = \Sp(e_1, \dots, e_{k(j)})$, where $k(j) \le r$ counts how many of the basis indices $i_1 < \dots < i_r$ do not exceed $j$. In particular, $k(j) \le j$ and $k(j) \le r$. By orthonormality of the basis, $R_{ij} = \langle v_j, e_i \rangle = 0$ whenever $i > k(j)$. Since $k(j) \le j$, this implies $R_{ij} = 0$ whenever $i > j$, so $R$ is upper triangular. In particular, its leading $r \times r$ block $C := (R_{ij})_{1 \le i, j \le r}$ is upper triangular. Furthermore, since $k(j) \le r$ for all $j \in \{1, \dots, n\}$, we have $R_{ij} = 0$ for all $i > r$, which means that the last $n-r$ rows of $R$ vanish. Hence, $R$ has the asserted block form $\left(\begin{array}{c|c} C & * \\ \hline 0 & 0 \end{array}\right)$ and $A = Q \cdot R$.
-% Extractor: Gemini 3.1 Pro
+\textbf{Construction of $Q$.} We apply the Gram-Schmidt process to the $r$ vectors that we have kept, and we obtain an orthonormal system $e_1, \dots, e_r$. By \cref{aicor:extension_orthonormal}, we can extend it to an orthonormal basis $e_1, \dots, e_n$ of $K^n$. Let $Q$ be the matrix with the columns $e_1, \dots, e_n$. It is orthogonal or unitary.
+
+\textbf{Construction of $R$.} We put $R := Q^* A$. Then $Q R = Q Q^* A = A$. The entry of $R$ in row $i$ and column $j$ is $\overline{e_i}\transp \cdot v_j = \langle v_j, e_i \rangle$. Let $k$ be the number of kept vectors among $v_1, \dots, v_j$. They generate $\Sp(v_1, \dots, v_j)$, so $v_j$ is a linear combination of $e_1, \dots, e_k$. Therefore, $\langle v_j, e_i \rangle = 0$ for all $i > k$. We have $k \le r$, so the last $n - r$ rows of $R$ are zero. We also have $k \le j$, so all entries below the diagonal of $R$ are zero. In particular, the block $C$ in the upper left corner is upper triangular.
 \end{proof}
 
-% Extractor: Opus 5
-\begin{exercise}[Extending an Orthonormal System in the QR-Decomposition]
-\label{exc:extend_orthonormal_system}
-Let $V$ be a finite-di\-men\-sional inner product space and let $(e_1, \dots, e_r)$ be an orthonormal system in $V$ with $r \le n := \dim V$. Show that it can be extended to an orthonormal basis $(e_1, \dots, e_r, e_{r+1}, \dots, e_n)$ of $V$. (This is the step marked \qt{how?} in the proof above.)
-\exsol{sol:extend_orthonormal_system}
-\end{exercise}
-% Extractor: Gemini 3.1 Pro
-
-\begin{exercise}[Gram-Schmidt on Linearly Dependent Vectors]
+\begin{exercise}[Gram-Schmidt for Linearly Dependent Vectors]
 \label{exc:gram_schmidt_dependent}
-Let $V$ be an inner product space. Suppose $v_1, \dots, v_m \in V$ are not necessarily linearly independent, but not all of them are $0$. What happens if we apply the Gram-Schmidt orthogonalization process?
-
-Suppose that at stage $j$ we already have an orthogonal system $e_1, \dots, e_k$ that spans $\Sp(v_1, \dots, v_{i_k})$ and we encounter a vector $v_{i_{k+1}} \in \Sp(v_1, v_2, \dots, v_{i_k})$. How will the next vector in the Gram-Schmidt process look like?
+Suppose that we apply the Gram-Schmidt process to vectors $v_1, \dots, v_m \in V$ that are linearly dependent, and that $v_1, \dots, v_{j-1}$ are linearly independent, but $v_j \in \Sp(v_1, \dots, v_{j-1})$. Which vector $w_j$ do we obtain? Why does the process stop working, and how can we repair it?
 \exsol{sol:gram_schmidt_dependent}
 \end{exercise}
-% Creator: Opus 5
-\subsection{Solutions to the Exercises}
-\label{sec:solutions_orthogonal_complement}
 
-\begin{exercisesolution}[Proof of \cref{lem:orthogonal_complement_properties} \textbf{(b)}, the identity $0^\perp = V$]
-\label{sol:orthogonal_complement_properties_b}
-  Here $0$ denotes the subset $\{0\} \subseteq V$, so by \cref{def:orthogonal_complement}
-  \[ 0^\perp = \{ v \in V \mid \langle v, 0 \rangle = 0 \}. \]
-  By \cref{lem:basic_properties_inner_prod} \textbf{(a)} we have $\langle v, 0 \rangle = 0$ for \emph{every} $v \in V$, so the defining condition is satisfied by every vector of $V$ and $0^\perp = V$.
-
-  The companion statement $V^\perp = \{0\}$, proved in the text, is the mirror image: the larger the set, the more orthogonality conditions, and the smaller its complement.
-\end{exercisesolution}
-
-\begin{exercisesolution}[Proof of \cref{lem:orthogonal_complement_properties} \textbf{(d)}]
-\label{sol:orthogonal_complement_properties_d}
-  Assume $S \subseteq T$ and let $v \in T^\perp$, so that $\langle v, t \rangle = 0$ for every $t \in T$. Every $s \in S$ is in particular an element of $T$, so $\langle v, s \rangle = 0$ for every $s \in S$, that is, $v \in S^\perp$. Hence, $T^\perp \subseteq S^\perp$, which is the assertion $S^\perp \supseteq T^\perp$.
-
-  Note that the inclusion reverses: passing to a larger set imposes more conditions on $v$, so fewer vectors survive.
-\end{exercisesolution}
-
-\begin{exercisesolution}[Proof of \cref{exc:char_orthogonal_matrices_proof}, that is, of \cref{lem:char_orthogonal_matrices}]
-\label{sol:char_orthogonal_matrices_proof}
-  Write
-  \[
-      A = \begin{pmatrix} | & & | \\ v_1 & \dots & v_n \\ | & & | \end{pmatrix}, \qquad v_k \in \mathbb{R}^n_{\text{col}},
-  \]
-  and recall that the standard scalar product on $\mathbb{R}^n$ is $\langle u, v \rangle = u\transp v$.
-
-  \textbf{(a)} $\iff$ \textbf{(b)}. The rows of $A\transp$ are the vectors $v_1\transp, \dots, v_n\transp$, so
-  \[
-      A\transp A = \begin{pmatrix} \text{---} & v_1\transp & \text{---} \\ & \vdots & \\ \text{---} & v_n\transp & \text{---} \end{pmatrix} \begin{pmatrix} | & & | \\ v_1 & \dots & v_n \\ | & & | \end{pmatrix} = \left( v_i\transp v_j \right)_{1 \le i, j \le n} = \left( \langle v_i, v_j \rangle \right)_{1 \le i, j \le n}.
-  \]
-  By \cref{def:orthogonal_unitary_matrices}, $A$ is orthogonal exactly when $\langle v_i, v_j \rangle = \delta_{ij}$ for all $i, j$, which says precisely that the matrix just computed is $I_n$.
-
-  This is where the conjugations of the Hermitian case have gone. There the left factor was $\overline{A}\transp$, so the $(i,j)$ entry came out as $\overline{v_i}\transp v_j = \langle v_j, v_i \rangle$, the arguments in the opposite order. Over $\mathbb{R}$ there is no conjugation, the scalar product is symmetric, and the entry is $\langle v_i, v_j \rangle$. Since the condition imposed is the symmetric one $\delta_{ij}$, the difference is invisible in the conclusion, but it is real in the computation.
-
-  \textbf{(b)} $\implies$ \textbf{(d)}. Suppose $A\transp A = I_n$. Taking determinants and using $\det(A\transp) = \det(A)$ gives $\det(A)^2 = 1$, so $\det(A) = \pm 1 \ne 0$ and $A$ is invertible. Multiplying $A\transp A = I_n$ on the right by $A^{-1}$ yields $A\transp = A^{-1}$.
-
-  \textbf{(d)} $\implies$ \textbf{(c)}. If $A\transp = A^{-1}$, then $A A\transp = A A^{-1} = I_n$.
-
-  \textbf{(c)} $\implies$ \textbf{(b)}. Suppose $A A\transp = I_n$. Determinants again give $\det(A)^2 = 1$, so $A$ is invertible; multiplying on the left by $A^{-1}$ gives $A\transp = A^{-1}$, and hence $A\transp A = A^{-1} A = I_n$.
-
-  The four statements are therefore equivalent.
-\end{exercisesolution}
-
-\begin{exercisesolution}[Proof of \cref{exc:extend_orthonormal_system}]
-\label{sol:extend_orthonormal_system}
-  (Problem Sheet~23 asks for the same statement; that solution is on \cpageref{sol:extend_orthonormal_system_sheet23}.)
-  An orthonormal system is in particular an orthogonal system, hence linearly independent by \cref{thm:properties_orthogonal_systems} \textbf{(a)}. So, $(e_1, \dots, e_r)$ can be extended to a basis $(e_1, \dots, e_r, u_{r+1}, \dots, u_n)$ of $V$.
-
-  Now apply the Gram-Schmidt process (\cref{thm:gram_schmidt}) to that basis, producing $w_1, \dots, w_n$. The point is that Gram-Schmidt does not disturb an initial segment that is already orthonormal. Indeed, $w_1 = e_1$, and if $2 \le j \le r$ and $w_i = e_i$ for all $i < j$, then
-  \[ w_j = e_j - \sum_{i=1}^{j-1} \frac{\langle e_j, w_i \rangle}{\langle w_i, w_i \rangle} w_i = e_j - \sum_{i=1}^{j-1} \frac{\langle e_j, e_i \rangle}{1} \, e_i = e_j, \]
-  because $\langle e_j, e_i \rangle = 0$ for $i \ne j$ and $\langle e_i, e_i \rangle = 1$. By induction, $w_i = e_i$ for all $1 \le i \le r$.
-
-  Therefore $(w_1, \dots, w_n) = (e_1, \dots, e_r, w_{r+1}, \dots, w_n)$ is an orthogonal basis of $V$, and normalizing only the tail (the first $r$ vectors already have norm $1$) gives the orthonormal basis
-  \[ \left( e_1, \dots, e_r, \frac{w_{r+1}}{\|w_{r+1}\|}, \dots, \frac{w_n}{\|w_n\|} \right) \]
-  extending the given system.
-
-  There is a second route, worth recording because it is the one the geometry suggests: put $U := \Sp(e_1, \dots, e_r)$. By \cref{cor:dim_orthogonal_complement}, $\dim U^\perp = n - r$; choose an orthonormal basis $(f_{r+1}, \dots, f_n)$ of $U^\perp$, which exists by \cref{cor:orthonormal_basis_exists}. Every $f_i$ is orthogonal to every $e_j$ by the definition of $U^\perp$, so the concatenation $(e_1, \dots, e_r, f_{r+1}, \dots, f_n)$ is an orthonormal system of $n$ vectors, hence linearly independent, hence a basis of $V$.
-\end{exercisesolution}
-
-\begin{exercisesolution*}[Solution of \cref{exc:gram_schmidt_dependent}]
-\label{sol:gram_schmidt_dependent}
-  \textbf{The next vector is $0$.} Suppose that after $k$ successful steps we have an orthogonal system $e_1, \dots, e_k$ with
-  \[ U := \Sp(e_1, \dots, e_k) = \Sp(v_1, \dots, v_{i_k}), \]
-  and that the next vector to be processed satisfies $v_{i_{k+1}} \in \Sp(v_1, \dots, v_{i_k}) = U$. The Gram-Schmidt formula prescribes
-  \[ w := v_{i_{k+1}} - \sum_{i=1}^{k} \frac{\langle v_{i_{k+1}}, e_i \rangle}{\langle e_i, e_i \rangle} \, e_i . \]
-  But $(e_1, \dots, e_k)$ is an orthogonal system spanning $U$, and $v_{i_{k+1}}$ lies in $U$, so \cref{thm:properties_orthogonal_systems} \textbf{(b)} tells us the coefficients of $v_{i_{k+1}}$ in that system exactly:
-  \[ v_{i_{k+1}} = \sum_{i=1}^{k} \frac{\langle v_{i_{k+1}}, e_i \rangle}{\langle e_i, e_i \rangle} \, e_i . \]
-  The subtracted sum is therefore $v_{i_{k+1}}$ itself; it is the orthogonal projection $P_U(v_{i_{k+1}})$, which fixes $U$ pointwise by \cref{prop:orthogonal_projection_properties} \textbf{(d)}, and consequently
-  \[ w = v_{i_{k+1}} - v_{i_{k+1}} = 0 . \]
-
-  \textbf{What this means for the process.} The construction then stalls: the next step would divide by $\langle w, w \rangle = 0$. Geometrically, this is exactly right, $v_{i_{k+1}}$ contributes no new direction, so there is nothing left after removing its component along $U$.
-
-  \textbf{The remedy.} Discard every vector that produces $0$ and carry on with the next one. The vectors that survive are precisely a maximal linearly independent sublist $v_{i_1}, \dots, v_{i_r}$ of $v_1, \dots, v_m$, where $r = \dim \Sp(v_1, \dots, v_m)$, and the output $e_1, \dots, e_r$ is an orthogonal basis of $\Sp(v_1, \dots, v_m)$ satisfying $\Sp(e_1, \dots, e_k) = \Sp(v_1, \dots, v_{i_k})$ for every $k$.
-
-  This is what the proof of the extension of the QR-decomposition on \cpageref{thm:qr_decomposition_all} arranges in advance: rather than letting the process stall, it selects the indices $i_1 < \dots < i_r$ first and applies Gram-Schmidt only to $v_{i_1}, \dots, v_{i_r}$, which are linearly independent by construction.
-\end{exercisesolution*}
+\begin{lookback}
+If $U$ is a finite-di\-men\-sional linear subspace, then every vector $v$ is the sum of a vector $P_U(v) \in U$ and a vector in $U^\perp$. The orthogonal projection $P_U(v)$ is the vector in $U$ with the smallest distance to $v$, and with an orthonormal basis of $U$, we can calculate it by $P_U(v) = \langle v, e_1 \rangle e_1 + \dots + \langle v, e_r \rangle e_r$. A square matrix with orthonormal columns has the inverse $A^* = \overline{A}\transp$. These matrices are called orthogonal over $\mathbb{R}$ and unitary over $\mathbb{C}$. In the next chapters, we will study linear maps on inner product spaces, and orthonormal bases will be the most important tool.
+\end{lookback}
 
 \input{content/22b-euclidean-hermitian-spaces-b-solutions.tex}
-
-\begin{ainote}
-The orthogonal projection is what this section is built to produce, and it rests
-on less than its five properties suggest. Once $U^\perp$ is known to be a
-complement of $U$ (\cref{thm:orthogonal_complement_finite_dim}), every $v \in V$
-has exactly one decomposition $v = u + w$ with $u \in U$ and $w \in U^\perp$,
-and $P_U(v) := u$ is well defined for that reason alone. Parts \textbf{(a)} to
-\textbf{(d)} of \cref{prop:orthogonal_projection_properties} are then nothing
-but the general facts about projecting along a direct sum, and both the
-well-definedness and the linearity come from the uniqueness in
-\cref{cor:trivial_intersection} \textbf{(d)}. Only part \textbf{(e)}, the
-formula $P_U(v) = \sum_{i} \langle v, e_i \rangle e_i$, touches the inner
-product at all, which is why it alone asks for an orthonormal basis.
-
-That division is worth carrying into \cref{exc:best_approximation_subspace}.
-The geometric content there, that $P_U(v)$ is the point of $U$ nearest to $v$,
-comes from part \textbf{(c)} and Pythagoras and never from the formula; the
-formula is only how one computes the point once it is known which point it is.
-
-One convention runs through the section. $U$ is assumed finite-di\-men\-sional
-while $V$ need not be, and that asymmetry is not idle:
-\cref{thm:orthogonal_complement_finite_dim} builds the decomposition out of a
-finite orthonormal basis of $U$, so the dimension count of
-\cref{cor:dim_orthogonal_complement}, which does need all of $V$ finite, is a
-strictly narrower statement than the theorem above it.
-\end{ainote}
-
-

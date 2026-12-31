@@ -1,573 +1,348 @@
-% Solution: Gemini / Official Hybrid (Problem Sheet 18, Exercise 7)
-\begin{exercisesolution}[Solution to \cref{exc:fibonacci_sequence_space_shift_eigenvalues}]
-\label{sol:fibonacci_sequence_space_shift_eigenvalues}
-\begin{enumerate}[label=\textbf{(\alph*)}]
-    \item \textbf{Isomorphism $F \colon \Fib \to \mathbb{R}^2$:}
-    The map $F((a_n)_{n=0}^\infty) := (a_0, a_1)$ is linear because sequence addition and scalar multiplication in $\Fib \subset \mathbb{R}^\infty$ are defined componentwise.
-    \begin{itemize}
-        \item \emph{Injectivity:} If $F((a_n)) = (0, 0)$, then $a_0 = a_1 = 0$. By induction, using the recurrence $a_n = a_{n-1} + a_{n-2}$, we have $a_n = 0$ for all $n \ge 0$. Hence, $\ker F = \{0\}$.
-        \item \emph{Surjectivity:} For any $(x_0, x_1) \in \mathbb{R}^2$, define the sequence $(a_n)$ by $a_0 := x_0$, $a_1 := x_1$, and $a_n := a_{n-1} + a_{n-2}$ for all $n \ge 2$. Then $(a_n) \in \Fib$ and $F((a_n)) = (x_0, x_1)$.
-    \end{itemize}
-    Thus $F$ is an isomorphism, which shows $\dim \Fib = 2$.
+\subsection{Solutions to the Exercises}\label{sec:solutions_eigenvalues}
 
-    \item \textbf{Eigenvalues and Eigenvectors of $T$ and $T|_{\Fib}$:}
-    Let $T(a) = \lambda a$ for $a = (a_n)_{n=0}^\infty \ne 0$ and $\lambda \in \mathbb{R}$. This requires $a_{n+1} = \lambda a_n$ for all $n \ge 0$, which yields the geometric sequence $a_n = a_0 \lambda^n$.
-    Every $\lambda \in \mathbb{R}$ is an eigenvalue of $T$ with $1$-dimensional eigenspace $\Eig_T(\lambda) = \Sp\big((1, \lambda, \lambda^2, \dots)\big)$.
+\begin{exercisesolution*}[Solution to \cref{exc:eigenfunctions_derivative_operator}]
+\label{sol:eigenfunctions_derivative_operator}
+Let $\lambda \in \mathbb{R}$ and $f \in C^\infty(\mathbb{R})$ with $f' = \lambda f$. For the function $g(x) := e^{-\lambda x} f(x)$, we have
+\[
+g'(x) = -\lambda e^{-\lambda x} f(x) + e^{-\lambda x} f'(x) = 0 \qquad \text{for all } x \in \mathbb{R}.
+\]
+Hence, $g$ is a constant $c \in \mathbb{R}$, and $f(x) = c \cdot e^{\lambda x}$. Conversely, all these functions satisfy $f' = \lambda f$. Therefore, every $\lambda \in \mathbb{R}$ is an eigenvalue of $D$, and the eigenvectors for $\lambda$ are the functions $x \mapsto c \cdot e^{\lambda x}$ with $c \ne 0$.
+\end{exercisesolution*}
 
-    For $(a_n) \in \Fib$, $T((a_n)) = (a_1, a_2, a_3, \dots)$. For $n \ge 2$, the $(n+1)$-th term satisfies $a_{n+1} = a_n + a_{n-1}$, so $T(\Fib) \subseteq \Fib$.
-    A geometric sequence $(c \lambda^n)_{n=0}^\infty$ with $c \ne 0$ belongs to $\Fib$ if and only if $\lambda^2 = \lambda + 1$, i.e., $\lambda^2 - \lambda - 1 = 0$.
-    This quadratic has two distinct real roots:
-    \[
-    \varphi = \frac{1+\sqrt{5}}{2} \quad \text{and} \quad \psi = \frac{1-\sqrt{5}}{2}.
-    \]
-    Thus $T|_{\Fib}$ has exactly two eigenvalues, $\varphi$ and $\psi$, with corresponding eigenvectors $v_\varphi = (1, \varphi, \varphi^2, \dots)$ and $v_\psi = (1, \psi, \psi^2, \dots)$.
+\begin{exercisesolution}[Solution to \cref{exc:volterra_integration_no_eigenvalues}]
+\label{sol:volterra_integration_no_eigenvalues}
+Suppose that there are a scalar $\lambda \in \mathbb{R}$ and a function $f \ne 0$ in $V$ with $Tf = \lambda f$. By the fundamental theorem of calculus, the function $Tf$ has the derivative $f$.
 
-    \item \textbf{Basis of $\Fib$:}
-    Since $\varphi \ne \psi$, the eigenvectors $v_\varphi$ and $v_\psi$ correspond to distinct eigenvalues and are therefore linearly independent (\cref{prop:lin_indep_eigen}).
-    Since $\dim \Fib = 2$, the set $\{v_\varphi, v_\psi\}$ forms a basis of $\Fib$. \qedhere
-\end{enumerate}
+If $\lambda = 0$, then $Tf = 0$, and the derivative of this function is $f = 0$. This is a contradiction.
+
+If $\lambda \ne 0$, then $f = \lambda^{-1} \cdot Tf$ has a derivative, and $f' = \lambda^{-1} f$. As in the solution to \cref{exc:eigenfunctions_derivative_operator}, it follows that $f(x) = c \cdot e^{x/\lambda}$ for some $c \in \mathbb{R}$. But we have $f(0) = \lambda^{-1} \cdot (Tf)(0) = 0$, because the integral from $0$ to $0$ is zero. So $c = 0$ and $f = 0$, which is a contradiction again.
 \end{exercisesolution}
 
-% Solution: Gemini / Official Hybrid (Problem Sheet 18, Exercise 4)
 \begin{exercisesolution*}[Solution to \cref{exc:eigenvalues_infinite_dimensional_sequences}]
 \label{sol:eigenvalues_infinite_dimensional_sequences}
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item \textbf{Eigenvalues of $T$ on $K^\infty$:}
-    $T(x) = \lambda x \iff x_{n+1} = \lambda x_n$ for all $n \ge 0 \iff x_n = x_0 \lambda^n$.
-    Every $\lambda \in K$ is an eigenvalue of $T$, with eigenspace $\Eig_T(\lambda) = \Sp\big((1, \lambda, \lambda^2, \dots)\big)$.
-
-    \item \textbf{Eigenvalues of $T|_{K_0^\infty}$:}
-    An eigenvector $(1, \lambda, \lambda^2, \dots)$ belongs to $K_0^\infty$ if and only if $\lambda^n = 0$ for all sufficiently large $n$, which holds if and only if $\lambda = 0$.
-    Thus $\lambda = 0$ is the unique eigenvalue of $T|_{K_0^\infty}$, with eigenspace $\Eig(0) = \Sp\big((1, 0, 0, \dots)\big)$.
-
-    \item \textbf{Endomorphism with eigenvalues $\mathbb{N}_0$:}
-    Let $(e_k)_{k \ge 0}$ be the standard basis of $K_0^\infty$, where $e_k = (\delta_{kn})_{n \ge 0}$. Define $S \in \End(K_0^\infty)$ by $S(e_k) := k e_k$ for each $k \in \mathbb{N}_0$.
-    Then every $k \in \mathbb{N}_0$ is an eigenvalue with eigenvector $e_k$. Conversely, if $S(x) = \lambda x$ for $x = \sum_{k=0}^N c_k e_k \ne 0$, then $\sum_{k=0}^N k c_k e_k = \sum_{k=0}^N \lambda c_k e_k$, which implies $(k - \lambda) c_k = 0$ for all $k$. Picking any index $k$ with $c_k \ne 0$ yields $\lambda = k \in \mathbb{N}_0$.
-
-    \item \textbf{Endomorphism with no eigenvalues:}
-    Consider the right shift operator $R \colon K_0^\infty \to K_0^\infty$ defined by $R((x_0, x_1, \dots)) := (0, x_0, x_1, \dots)$.
-    If $R(x) = \lambda x$, then $(0, x_0, x_1, \dots) = (\lambda x_0, \lambda x_1, \dots)$.
-    The first coordinate gives $\lambda x_0 = 0$. If $\lambda \ne 0$, then $x_0 = 0$, and inductively $x_n = \lambda^{-1} x_{n-1} = 0$ for all $n \ge 0$, so $x = 0$. If $\lambda = 0$, then $x_0 = 0, x_1 = 0, \dots$, so $x = 0$.
-    In either case there is no non-zero eigenvector, so $R$ has no eigenvalues. \qedhere
+    \item The equation $T(x) = \lambda x$ means that $x_{k+1} = \lambda x_k$ for all $k \ge 0$, that is, $x_k = x_0 \lambda^k$ for all $k \ge 0$. Hence, every $\lambda \in K$ is an eigenvalue of $T$, and the eigenvectors for $\lambda$ are the sequences $c \cdot (1, \lambda, \lambda^2, \dots)$ with $c \ne 0$.
+    \item The eigenvectors of the restriction are the eigenvectors of $T$ that lie in $K_0^\infty$. For $\lambda \ne 0$, all entries of $(1, \lambda, \lambda^2, \dots)$ are different from zero. For $\lambda = 0$, we have the sequence $(1, 0, 0, \dots)$. So $0$ is the only eigenvalue, and the eigenvectors are the sequences $c \cdot (1, 0, 0, \dots)$ with $c \ne 0$.
+    \item We define $S(x_0, x_1, x_2, x_3, \dots) := (0, x_1, 2x_2, 3x_3, \dots)$. Then $S(e_k) = k \cdot e_k$, so $0, 1, 2, 3, \dots$ are eigenvalues. Conversely, let $S(x) = \lambda x$ with $x \ne 0$. We choose a $k$ with $x_k \ne 0$. Then $k \cdot x_k = \lambda x_k$, and so $\lambda = k$.
+    \item We define $R(x_0, x_1, x_2, \dots) := (0, x_0, x_1, x_2, \dots)$. Suppose that $R(x) = \lambda x$ with $x \ne 0$. If $\lambda = 0$, then $R(x) = 0$, so $x = 0$, which is a contradiction. If $\lambda \ne 0$, let $x_k$ be the first non-zero entry of $x$. The entry of $R(x)$ at the same place is $0$ or $x_{k-1}$, so it is zero. Hence, $\lambda x_k = 0$, which is a contradiction as well. Therefore, $R$ has no eigenvalues. \qedhere
 \end{enumerate}
 \end{exercisesolution*}
 
-% Solution: Gemini / Official Hybrid (Problem Sheet 19, Exercise 4)
-\begin{exercisesolution}[Solution to \cref{exc:uncountable_dimension_sequence_space}]
-\label{sol:uncountable_dimension_sequence_space}
-For each $\lambda \in \mathbb{R}$, consider the vector $v_\lambda := (1, \lambda, \lambda^2, \lambda^3, \dots) \in \mathbb{R}^\infty$.
-As shown in \cref{exc:eigenvalues_infinite_dimensional_sequences}, $v_\lambda$ is an eigenvector of the shift operator $T \colon \mathbb{R}^\infty \to \mathbb{R}^\infty$ with eigenvalue $\lambda$.
-By \cref{prop:lin_indep_eigen}, eigenvectors corresponding to pairwise distinct eigenvalues are linearly independent.
-Since the set of real numbers $\mathbb{R}$ is uncountable, the family $\{v_\lambda\}_{\lambda \in \mathbb{R}}$ is an uncountable linearly independent subset of $\mathbb{R}^\infty$.
-If $\mathbb{R}^\infty$ had a countable basis $\mathcal{B}$, every element of $\mathbb{R}^\infty$ would be a finite linear combination of elements of $\mathcal{B}$, which would bound the cardinality of any linearly independent subset by $|\mathcal{B}| \le \aleph_0$.
-Since $\{v_\lambda\}_{\lambda \in \mathbb{R}}$ has cardinality $2^{\aleph_0} > \aleph_0$, $\mathbb{R}^\infty$ cannot have a countable basis.
+\begin{exercisesolution}[Solution to \cref{exc:fibonacci_sequence_space_shift_eigenvalues}]
+\label{sol:fibonacci_sequence_space_shift_eigenvalues}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item The map $S$ is the restriction of the shift map $T \colon \mathbb{R}^\infty \to \mathbb{R}^\infty$ to $\Fib$. By \cref{exc:eigenvalues_infinite_dimensional_sequences} \textbf{(a)}, the eigenvectors of $S$ for $\lambda$ are the multiples of $(1, \lambda, \lambda^2, \dots)$, if this sequence lies in $\Fib$. This is the case if and only if $\lambda^{k+2} = \lambda^{k+1} + \lambda^k$ for all $k \ge 0$. For $k = 0$, we obtain the condition $\lambda^2 = \lambda + 1$, and if we multiply it by $\lambda^k$, we obtain all the other conditions. The solutions are
+    \[
+    \varphi = \frac{1 + \sqrt{5}}{2} \qquad \text{and} \qquad \psi = \frac{1 - \sqrt{5}}{2}.
+    \]
+    So $S$ has the eigenvalues $\varphi$ and $\psi$, and the eigenvectors are $c \cdot (1, \varphi, \varphi^2, \dots)$ and $c \cdot (1, \psi, \psi^2, \dots)$ with $c \ne 0$.
+    \item Since $\varphi \ne \psi$, the vectors $(1, \varphi, \varphi^2, \dots)$ and $(1, \psi, \psi^2, \dots)$ are linearly independent by \cref{prop:lin_indep_eigen}. We have $\dim \Fib = 2$, so they form a basis of $\Fib$. \qedhere
+\end{enumerate}
 \end{exercisesolution}
 
-% Solution: Gemini / Official Hybrid (Problem Sheet 18, Exercise 6)
+\begin{exercisesolution}[Solution to \cref{exc:uncountable_dimension_sequence_space}]
+\label{sol:uncountable_dimension_sequence_space}
+Suppose that $b_1, b_2, b_3, \dots$ form a basis of $\mathbb{R}^\infty$. For $\lambda \in \mathbb{R}$, let $v_\lambda := (1, \lambda, \lambda^2, \dots)$. This is an eigenvector of the shift map for the eigenvalue $\lambda$. It is a linear combination of finitely many vectors of the basis, so it lies in one of the subspaces $U_m := \Sp(b_1, \dots, b_m)$. By \cref{prop:lin_indep_eigen}, the vectors $v_\lambda$ are linearly independent. Since $\dim U_m = m$, at most $m$ of them can lie in $U_m$. Hence, for every $m \ge 1$, the set
+\[
+M_m := \{\lambda \in \mathbb{R} \mid v_\lambda \in U_m\}
+\]
+is finite, and $\mathbb{R}$ is the union of the sets $M_1, M_2, M_3, \dots$. Therefore, we could write all real numbers in a sequence: first the elements of $M_1$, then the elements of $M_2$ and so on. But the set $\mathbb{R}$ is uncountable, so this is impossible.
+\end{exercisesolution}
+
 \begin{exercisesolution}[Solution to \cref{exc:eigenvalues_of_composed_endomorphisms}]
 \label{sol:eigenvalues_of_composed_endomorphisms}
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item Let $(F \circ G)(v) = \lambda v$ with $v \ne 0$ and $G(v) \ne 0$.
-    Applying $G$ to both sides yields:
+    \item We have
     \[
-    (G \circ F)(G(v)) = G\big((F \circ G)(v)\big) = G(\lambda v) = \lambda G(v).
+    (G \circ F)(G(v)) = G \left( (F \circ G)(v) \right) = G(\lambda v) = \lambda \cdot G(v).
     \]
-    Since $G(v) \ne 0$, $G(v)$ is an eigenvector of $G \circ F$ with eigenvalue $\lambda$.
-
-    \item Let $V$ be finite-di\-men\-sional.
-    \begin{itemize}
-        \item If $\lambda \ne 0$ is an eigenvalue of $F \circ G$ with eigenvector $v$, then $G(v) \ne 0$ (otherwise $(F \circ G)(v) = F(0) = 0 \ne \lambda v$), so by part \textbf{(a)}, $\lambda$ is an eigenvalue of $G \circ F$.
-        \item If $\lambda = 0$ is an eigenvalue of $F \circ G$, then $F \circ G$ is not injective, hence not invertible. In finite dimensions, $\det(F \circ G) = \det(F) \det(G) = 0$, so $\det(G \circ F) = \det(G) \det(F) = 0$, which implies $G \circ F$ is not invertible and therefore has $0$ as an eigenvalue.
-    \end{itemize}
-    By symmetry, $F \circ G$ and $G \circ F$ have exactly the same eigenvalues.
-
-    \item Let $V = \mathbb{R}^\infty$, let $F$ be the right shift $(x_0, x_1, \dots) \mapsto (0, x_0, x_1, \dots)$, and let $G$ be the left shift $(x_0, x_1, \dots) \mapsto (x_1, x_2, \dots)$.
-    Then $G \circ F = \id_V$, whose only eigenvalue is $1$.
-    On the other hand, $(F \circ G)(1, 0, 0, \dots) = F(0, 0, \dots) = (0, 0, \dots) = 0 \cdot (1, 0, 0, \dots)$, so $0$ is an eigenvalue of $F \circ G$, but not of $G \circ F$. \qedhere
+    Since $G(v) \ne 0$, this vector is an eigenvector of $G \circ F$ for $\lambda$.
+    \item By symmetry, it is enough to show that every eigenvalue $\lambda$ of $F \circ G$ is an eigenvalue of $G \circ F$. First, let $\lambda \ne 0$, and let $v$ be an eigenvector of $F \circ G$ for $\lambda$. Then $G(v) \ne 0$, because otherwise we would have $\lambda v = F(G(v)) = 0$. By \textbf{(a)}, $\lambda$ is an eigenvalue of $G \circ F$. Now, let $\lambda = 0$. By \eqref{eq:eigenvalue_determinant}, we have $\det(F \circ G) = 0$. Hence, $\det(G \circ F) = \det(G) \cdot \det(F) = \det(F \circ G) = 0$, and $0$ is an eigenvalue of $G \circ F$.
+    \item Let $V = K^\infty$, let $F$ be the map $(x_0, x_1, \dots) \mapsto (0, x_0, x_1, \dots)$, and let $G$ be the map $(x_0, x_1, x_2, \dots) \mapsto (x_1, x_2, \dots)$. Then $G \circ F = \id_V$, so $1$ is the only eigenvalue of $G \circ F$. But $F \circ G$ sends $(1, 0, 0, \dots)$ to zero, so $0$ is an eigenvalue of $F \circ G$. \qedhere
 \end{enumerate}
 \end{exercisesolution}
 
-% Solution: Gemini / Official Hybrid (Problem Sheet 20, Exercise 8)
 \begin{exercisesolution}[Solution to \cref{exc:resolvent_identity_matrix_products}]
 \label{sol:resolvent_identity_matrix_products}
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item Direct multiplication gives:
+    \item Let $C := (I_n - AB)^{-1}$. We multiply out and use $BAB = B(AB)$:
     \begin{align*}
-    (I_n - BA)\big(I_n + B(I_n - AB)^{-1}A\big) &= I_n + B(I_n - AB)^{-1}A - BA - BAB(I_n - AB)^{-1}A \\
-    &= I_n - BA + B\big(I_n - AB\big)(I_n - AB)^{-1}A \\
-    &= I_n - BA + BA = I_n.
+    (I_n - BA)(I_n + BCA) &= I_n - BA + BCA - BABCA \\
+    &= I_n - BA + B (I_n - AB) C A = I_n - BA + BA = I_n.
     \end{align*}
-    Similarly, $\big(I_n + B(I_n - AB)^{-1}A\big)(I_n - BA) = I_n$.
-    Thus $I_n - BA$ is invertible if and only if $I_n - AB$ is invertible, with the asserted inverse formula.
-
-    \item For any scalar $\lambda \in K^*$, notice that:
+    In the same way, $(I_n + BCA)(I_n - BA) = I_n - BA + BC(I_n - AB)A = I_n$. Therefore, $I_n - BA$ is invertible, and its inverse is $I_n + BCA$.
+    \item By \cref{aiprop:eigenvalue_iff_root}, a scalar $\lambda$ is an eigenvalue of a matrix $M \in \M_{n \times n}(K)$ if and only if $M - \lambda I_n$ is not invertible. First, let $\lambda \ne 0$. We have
     \[
-    \lambda I_n - AB = \lambda\left(I_n - A\left(\frac{1}{\lambda}B\right)\right) \quad \text{and} \quad \lambda I_n - BA = \lambda\left(I_n - \left(\frac{1}{\lambda}B\right)A\right).
+    AB - \lambda I_n = -\lambda \cdot \left( I_n - (\lambda^{-1} A) B \right) \qquad \text{and} \qquad BA - \lambda I_n = -\lambda \cdot \left( I_n - B (\lambda^{-1} A) \right).
     \]
-    By part \textbf{(a)}, $\lambda I_n - AB$ is invertible if and only if $\lambda I_n - BA$ is invertible.
-    Hence $\lambda \in K^*$ is an eigenvalue of $AB \iff \lambda I_n - AB$ is singular $\iff \lambda I_n - BA$ is singular $\iff \lambda$ is an eigenvalue of $BA$.
-    For $\lambda = 0$, $\det(AB) = \det(A)\det(B) = \det(B)\det(A) = \det(BA)$, so $0$ is an eigenvalue of $AB$ if and only if $0$ is an eigenvalue of $BA$. \qedhere
+    By \textbf{(a)}, applied to $\lambda^{-1} A$ and $B$ and also with the roles interchanged, one of these matrices is invertible if and only if the other one is. For $\lambda = 0$, the claim follows from $\det(AB) = \det(A) \cdot \det(B) = \det(BA)$. \qedhere
 \end{enumerate}
 \end{exercisesolution}
 
-% Solution: Gemini / Official Hybrid (Problem Sheet 19, Exercise 3)
-\begin{exercisesolution*}[Solution to \cref{exc:eigenfunctions_derivative_operator}]
-\label{sol:eigenfunctions_derivative_operator}
-An eigenfunction $f \in C^\infty(\mathbb{R})$ with eigenvalue $\lambda \in \mathbb{R}$ satisfies $f'(x) = \lambda f(x)$ for all $x \in \mathbb{R}$.
-Multiplying by the integrating factor $e^{-\lambda x}$ gives $(e^{-\lambda x} f(x))' = 0$, which implies $e^{-\lambda x} f(x) = C$ for some constant $C \in \mathbb{R}$.
-Thus, $f(x) = C e^{\lambda x}$.
-For every $\lambda \in \mathbb{R}$, the function $x \mapsto e^{\lambda x}$ is non-zero and infinitely differentiable, so every $\lambda \in \mathbb{R}$ is an eigenvalue of $T$, with $1$-dimensional eigenspace:
-\[
-\Eig_T(\lambda) = \Sp(x \mapsto e^{\lambda x}). \qedhere
-\]
-\end{exercisesolution*}
-
-% Solution: Gemini / Official Hybrid (Problem Sheet 20, Exercise 9)
-\begin{exercisesolution}[Solution to \cref{exc:volterra_integration_no_eigenvalues}]
-\label{sol:volterra_integration_no_eigenvalues}
-Suppose $T f = \lambda f$ for some $f \in C^0(\mathbb{R}) \setminus \{0\}$ and $\lambda \in \mathbb{R}$.
-\begin{itemize}
-    \item If $\lambda = 0$, then $(T f)(x) = \int_0^x f(t)\,dt = 0$ for all $x \in \mathbb{R}$.
-    By the Fundamental Theorem of Calculus, differentiating both sides gives $f(x) = 0$ for all $x$, contradicting $f \ne 0$.
-    \item If $\lambda \ne 0$, then $f(x) = \frac{1}{\lambda} \int_0^x f(t)\,dt$.
-    Since the integral of a continuous function is $C^1$, $f$ is continuously differentiable. Differentiating yields:
-    \[
-    f'(x) = \frac{1}{\lambda} f(x) \quad \text{with initial condition} \quad f(0) = \frac{1}{\lambda}\int_0^0 f(t)\,dt = 0.
-    \]
-    The unique solution to this initial value problem is $f(x) = f(0) e^{x/\lambda} = 0$, again contradicting $f \ne 0$.
-\end{itemize}
-Thus, the Volterra integration operator has no eigenvalues.
-\end{exercisesolution}
-
-% Solution: Gemini / Official Hybrid (Problem Sheet 19, Exercise 2)
 \begin{exercisesolution}[Solution to \cref{exc:eigenspaces_inverse_endomorphism}]
 \label{sol:eigenspaces_inverse_endomorphism}
-Let $T \in \End(V)$ be invertible and $\lambda \in K^*$.
-For any vector $v \in V$:
-\[
-T v = \lambda v \iff v = T^{-1}(\lambda v) = \lambda T^{-1} v \iff T^{-1} v = \lambda^{-1} v.
-\]
-Therefore:
-\[
-\Eig_T(\lambda) = \{v \in V \mid Tv = \lambda v\} = \{v \in V \mid T^{-1} v = (1/\lambda) v\} = \Eig_{T^{-1}}(1/\lambda). \qedhere
-\]
-\begin{ainote}
-The hypothesis that $V$ be finite-di\-men\-sional was never used: the chain of set equalities above only needs $T$ to be invertible, so the statement holds verbatim in infinite-di\-men\-sional spaces as well. What finite-dimensionality \emph{would} buy is the converse direction of invertibility, that an injective $T$ is automatically invertible, and that is not needed here because invertibility is assumed outright.
-\end{ainote}
+Let $v \in V$. Since $T^{-1}$ is bijective, the equation $Tv = \lambda v$ holds if and only if $v = T^{-1}(\lambda v) = \lambda \cdot T^{-1} v$, that is, if and only if $T^{-1} v = \lambda^{-1} v$. Hence, the two eigenspaces contain the same vectors.
 \end{exercisesolution}
 
-% Solution: Gemini / Official Hybrid (Problem Sheet 18, Exercise 3)
-\begin{exercisesolution}[Solution to \cref{exc:char_poly_inverse_matrix}]
+\begin{exercisesolution*}[Solution to \cref{exc:char_poly_inverse_matrix}]
 \label{sol:char_poly_inverse_matrix}
-Let $A \in \GL(n, K)$. We rewrite $A^{-1} - x I_n$ as:
+From $A^{-1} - x I_n = -x A^{-1} \cdot (A - x^{-1} I_n)$ and the product rule, we obtain
 \[
-A^{-1} - x I_n = -x A^{-1} (A - x^{-1} I_n).
+P_{A^{-1}}(x) = \det(-x A^{-1}) \cdot \det(A - x^{-1} I_n) = \frac{(-x)^n}{\det(A)} \cdot P_A(x^{-1}).
 \]
-Taking determinants and using multiplicativity (\cref{thm:det_multiplicative}):
-\begin{align*}
-P_{A^{-1}}(x) &= \det(A^{-1} - x I_n) = \det(-x A^{-1}) \cdot \det(A - x^{-1} I_n) \\
-&= (-x)^n \det(A^{-1}) P_A(x^{-1}) = \frac{(-x)^n}{\det A} P_A(x^{-1}). \qedhere
-\end{align*}
-\end{exercisesolution}
+Here, we have calculated with fractions of polynomials. They form a field, which is constructed from $K[x]$ in the same way as $\mathbb{Q}$ from $\mathbb{Z}$, so all rules for determinants hold for them. We insert $P_A(x^{-1}) = c_n x^{-n} + \dots + c_1 x^{-1} + c_0$ and multiply by $x^n$:
+\[
+P_{A^{-1}}(x) = \frac{(-1)^n}{\det(A)} \cdot \left( c_0 x^n + c_1 x^{n-1} + \dots + c_{n-1} x + c_n \right).
+\]
+So, apart from a common factor, the coefficients are the same as for $A$, but in the reversed order.
+\end{exercisesolution*}
 
-% Solution: Gemini / Official Hybrid (Problem Sheet 18, Exercise 5)
 \begin{exercisesolution}[Solution to \cref{exc:nilpotent_matrix_eigenvalues}]
 \label{sol:nilpotent_matrix_eigenvalues}
-Let $A \in \M_{n \times n}(K)$ with $A^m = 0$ for some $m \ge 1$.
-If $v \in K^n \setminus \{0\}$ satisfies $A v = \lambda v$, then by induction $A^k v = \lambda^k v$ for all $k \ge 1$.
-In particular, $0 = A^m v = \lambda^m v$, which implies $\lambda^m = 0$ since $v \ne 0$.
-In any field, $\lambda^m = 0 \implies \lambda = 0$. Thus, $0$ is the only possible eigenvalue of $A$.
-
-Furthermore, $0$ is an eigenvalue of $A$ if and only if $\ker A \ne \{0\} \iff \det A = 0$.
-Since $(\det A)^m = \det(A^m) = \det(0) = 0$, we have $\det A = 0$ whenever $n \ge 1$.
-Therefore, for every nilpotent matrix of dimension $n \ge 1$, $0$ is always an eigenvalue.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Let $v \ne 0$ with $Av = \lambda v$. We apply $A$ repeatedly and obtain $0 = A^m v = \lambda^m v$. Since $v \ne 0$, we have $\lambda^m = 0$, and so $\lambda = 0$.
+    \item Yes. We have $\det(A)^m = \det(A^m) = 0$, so $\det(A) = 0$. Since $P_A(0) = \det(A) = 0$, the scalar $0$ is an eigenvalue of $A$. \qedhere
+\end{enumerate}
 \end{exercisesolution}
 
-% Solution: Gemini / Official Hybrid (Problem Sheet 19, Exercise 1)
 \begin{exercisesolution*}[Solution to \cref{exc:eigenvalues_eigenspaces_R_vs_C}]
 \label{sol:eigenvalues_eigenspaces_R_vs_C}
-\begin{enumerate}[label=\textbf{(\alph*)}]
-    \item \textbf{Matrix $A_1 = \left(\begin{smallmatrix} 1 & 0 \\ 0 & 0 \end{smallmatrix}\right)$:}
-    $P_{A_1}(x) = (1-x)(-x) = x^2 - x = x(x-1)$.
-    Eigenvalues are $\lambda_1 = 0, \lambda_2 = 1$.
-    \begin{itemize}
-        \item Over $\mathbb{R}$: $\Eig_{T_1}(0) = \Sp\big(\left(\begin{smallmatrix} 0 \\ 1 \end{smallmatrix}\right)\big)$, $\Eig_{T_1}(1) = \Sp\big(\left(\begin{smallmatrix} 1 \\ 0 \end{smallmatrix}\right)\big)$.
-        \item Over $\mathbb{C}$: $\Eig_{U_1}(0) = \Sp_\mathbb{C}\big(\left(\begin{smallmatrix} 0 \\ 1 \end{smallmatrix}\right)\big)$, $\Eig_{U_1}(1) = \Sp_\mathbb{C}\big(\left(\begin{smallmatrix} 1 \\ 0 \end{smallmatrix}\right)\big)$.
-    \end{itemize}
+The characteristic polynomials are the same over both fields.
 
-    \item \textbf{Matrix $A_2 = \left(\begin{smallmatrix} 2 & 3 \\ -1 & 1 \end{smallmatrix}\right)$:}
-    $P_{A_2}(x) = (2-x)(1-x) - (-3) = x^2 - 3x + 5$.
-    The discriminant is $\Delta = 9 - 20 = -11 < 0$.
-    \begin{itemize}
-        \item Over $\mathbb{R}$: $P_{A_2}(x)$ has no real roots, so $T_2$ has no eigenvalues.
-        \item Over $\mathbb{C}$: Eigenvalues are $\lambda_{1,2} = \frac{3 \pm i\sqrt{11}}{2}$.
-        For $\lambda_1 = \frac{3+i\sqrt{11}}{2}$, solving $(A_2 - \lambda_1 I_2)v = 0$ gives $\Eig_{U_2}(\lambda_1) = \Sp_\mathbb{C}\big(\left(\begin{smallmatrix} -1-i\sqrt{11} \\ 2 \end{smallmatrix}\right)\big)$.
-        For $\lambda_2 = \frac{3-i\sqrt{11}}{2}$, $\Eig_{U_2}(\lambda_2) = \Sp_\mathbb{C}\big(\left(\begin{smallmatrix} -1+i\sqrt{11} \\ 2 \end{smallmatrix}\right)\big)$.
-    \end{itemize}
+\textbf{The matrix $A_1$.} We have $P_{A_1}(x) = (1 - x)(-x) = x(x - 1)$, so the eigenvalues are $0$ and $1$. The vector $(0, 1)$ is a basis of $\Eig_{A_1}(0)$, and $(1, 0)$ is a basis of $\Eig_{A_1}(1)$. This is true over $\mathbb{R}$ and over $\mathbb{C}$.
 
-    \item \textbf{Matrix $A_3 = \left(\begin{smallmatrix} 1 & 1 \\ 1 & 1 \end{smallmatrix}\right)$:}
-    $P_{A_3}(x) = (1-x)^2 - 1 = x^2 - 2x = x(x-2)$.
-    Eigenvalues are $\lambda_1 = 0, \lambda_2 = 2$.
-    \begin{itemize}
-        \item Over $\mathbb{R}$: $\Eig_{T_3}(0) = \Sp\big(\left(\begin{smallmatrix} 1 \\ -1 \end{smallmatrix}\right)\big)$, $\Eig_{T_3}(2) = \Sp\big(\left(\begin{smallmatrix} 1 \\ 1 \end{smallmatrix}\right)\big)$.
-        \item Over $\mathbb{C}$: $\Eig_{U_3}(0) = \Sp_\mathbb{C}\big(\left(\begin{smallmatrix} 1 \\ -1 \end{smallmatrix}\right)\big)$, $\Eig_{U_3}(2) = \Sp_\mathbb{C}\big(\left(\begin{smallmatrix} 1 \\ 1 \end{smallmatrix}\right)\big)$. \qedhere
-    \end{itemize}
-\end{enumerate}
+\textbf{The matrix $A_2$.} We have $P_{A_2}(x) = x^2 - 3x + 5$ by \eqref{eq:char_poly_2x2}. Since $3^2 - 4 \cdot 5 = -11 < 0$, there are no real zeros. Hence, there are no eigenvalues over $\mathbb{R}$. Over $\mathbb{C}$, the eigenvalues are
+\[
+\lambda_1 = \frac{3 + i \sqrt{11}}{2} \qquad \text{and} \qquad \lambda_2 = \frac{3 - i \sqrt{11}}{2}.
+\]
+Let $\lambda$ be one of them. The matrix $A_2 - \lambda \cdot I_2$ is not invertible, so its two rows are linearly dependent, and we only have to solve the equation of the second row: $-v_1 + (1 - \lambda) v_2 = 0$. Therefore, $(1 - \lambda, 1)$ is a basis of the eigenspace. For $\lambda_1$ and $\lambda_2$, these are the vectors
+\[
+\left( \frac{-1 - i \sqrt{11}}{2}, \, 1 \right) \qquad \text{and} \qquad \left( \frac{-1 + i \sqrt{11}}{2}, \, 1 \right).
+\]
+
+\textbf{The matrix $A_3$.} We have $P_{A_3}(x) = x^2 - 2x = x(x - 2)$, so the eigenvalues are $0$ and $2$. The vector $(1, -1)$ is a basis of $\Eig_{A_3}(0)$, and $(1, 1)$ is a basis of $\Eig_{A_3}(2)$, over $\mathbb{R}$ and over $\mathbb{C}$.
 \end{exercisesolution*}
 
-% Official Solution (Problem Sheet 18, Exercise 1)
 \begin{exercisesolution*}[Solution to \cref{exc:multiplicities_3x3_matrix}]
 \label{sol:multiplicities_3x3_matrix}
-Let
-\[
-A = \begin{pmatrix} 3 & 0 & -2 \\ 2 & 0 & -2 \\ 0 & 1 & 1 \end{pmatrix} \in \M_{3 \times 3}(\mathbb{R}).
-\]
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item \textbf{Characteristic polynomial:}
+    \item We expand along the first row:
     \begin{align*}
-    P_A(x) &= \det \begin{pmatrix} 3-x & 0 & -2 \\ 2 & -x & -2 \\ 0 & 1 & 1-x \end{pmatrix} = (3-x)\big(-x(1-x) + 2\big) - 2(2 - 0) \\
-    &= (3-x)(x^2 - x + 2) - 4 = -x^3 + 4x^2 - 5x + 2 = -(x-1)^2(x-2).
+    P_A(x) = \det \begin{pmatrix} 3 - x & 0 & -2 \\ 2 & -x & -2 \\ 0 & 1 & 1 - x \end{pmatrix} &= (3 - x) \left( -x(1 - x) + 2 \right) - 2 \cdot 2 \\
+    &= -x^3 + 4x^2 - 5x + 2.
     \end{align*}
-
-    \item \textbf{Eigenvalues:}
-    The roots of $P_A(x)$ are $\lambda_1 = 1$ and $\lambda_2 = 2$.
-
-    \item \textbf{Multiplicities:}
-    \begin{itemize}
-        \item For $\lambda_2 = 2$: $m_a(A; 2) = 1$, and since $1 \le m_g(A; 2) \le m_a(A; 2) = 1$, we have $m_g(A; 2) = 1$.
-        \item For $\lambda_1 = 1$: $m_a(A; 1) = 2$. We compute the eigenspace:
-        \[
-        A - I_3 = \begin{pmatrix} 2 & 0 & -2 \\ 2 & -1 & -2 \\ 0 & 1 & 0 \end{pmatrix} \xrightarrow{\text{RREF}} \begin{pmatrix} 1 & 0 & -1 \\ 0 & 1 & 0 \\ 0 & 0 & 0 \end{pmatrix}.
-        \]
-        Thus $\rank(A - I_3) = 2$, which gives $m_g(A; 1) = 3 - \rank(A - I_3) = 3 - 2 = 1$.
-    \end{itemize}
-    In summary: $m_a(A; 1) = 2, m_g(A; 1) = 1$ and $m_a(A; 2) = 1, m_g(A; 2) = 1$. \qedhere
+    \item We have divided $x^3 - 4x^2 + 5x - 2$ by $x - 1$ after \cref{aiprop:polynomial_division}, and the result was $x^2 - 3x + 2 = (x - 1)(x - 2)$. Hence, $P_A(x) = -(x - 1)^2 (x - 2)$, and the eigenvalues are $1$ and $2$.
+    \item The algebraic multiplicities are $m_a(A; 1) = 2$ and $m_a(A; 2) = 1$. By \cref{prop:mult_inequality}, it follows that $m_g(A; 2) = 1$. For the eigenvalue $1$, we compute the rank:
+    \[
+    A - I_3 = \begin{pmatrix} 2 & 0 & -2 \\ 2 & -1 & -2 \\ 0 & 1 & 0 \end{pmatrix}
+    \xrightarrow{\begin{subarray}{l} R_2 - R_1 \to R_2 \\ R_3 + R_2 \to R_3 \end{subarray}}
+    \begin{pmatrix} 2 & 0 & -2 \\ 0 & -1 & 0 \\ 0 & 0 & 0 \end{pmatrix}.
+    \]
+    The rank is $2$, so $m_g(A; 1) = 3 - 2 = 1$. \qedhere
 \end{enumerate}
 \end{exercisesolution*}
 
-% Official Solution (Problem Sheet 18, Exercise 2)
 \begin{exercisesolution*}[Solution to \cref{exc:diagonalizability_over_Q}]
 \label{sol:diagonalizability_over_Q}
-\begin{enumerate}[label=\textbf{(\alph*)}]
-    \item \textbf{Matrix $A = \left(\begin{smallmatrix} 1 & -1 \\ 2 & 4 \end{smallmatrix}\right)$:}
-    $P_A(x) = (1-x)(4-x) + 2 = x^2 - 5x + 6 = (x-2)(x-3)$.
-    The eigenvalues are $\lambda_1 = 2, \lambda_2 = 3 \in \mathbb{Q}$.
-    Since $A$ has $2$ distinct eigenvalues on a $2$-dimensional space, $A$ is \textbf{diagonalizable over $\mathbb{Q}$}.
-    Eigenspaces: $\Eig_A(2) = \Sp\big(\left(\begin{smallmatrix} 1 \\ -1 \end{smallmatrix}\right)\big)$, $\Eig_A(3) = \Sp\big(\left(\begin{smallmatrix} 1 \\ -2 \end{smallmatrix}\right)\big)$.
+\textbf{The matrix $A$.} We have $\Tr(A) = 5$ and $\det(A) = 6$, so $P_A(x) = x^2 - 5x + 6 = (x - 2)(x - 3)$. There are two different eigenvalues, so $A$ is diagonalizable over $\mathbb{Q}$. The eigenspaces are $\Eig_A(2) = \Sp(1, -1)$ and $\Eig_A(3) = \Sp(1, -2)$.
 
-    \item \textbf{Matrix $B$:}
-    \[
-    B = \begin{pmatrix} 2 & 2 & 3 \\ 1 & 2 & 1 \\ 2 & -2 & 1 \end{pmatrix}.
-    \]
-    Expanding $\det(B - x I_3)$ along the first row gives
-    \begin{align*}
-    P_B(x) &= (2-x)\bigl[(2-x)(1-x) + 2\bigr] - 2\bigl[(1-x) - 2\bigr] + 3\bigl[-2 - 2(2-x)\bigr] \\
-    &= (2-x)(x^2 - 3x + 4) + (2 + 2x) + (6x - 18) \\
-    &= -x^3 + 5x^2 - 2x - 8 = -(x-4)(x-2)(x+1).
-    \end{align*}
-    As a check, $P_B(0) = -8 = \det(B)$.
-    The eigenvalues are $\lambda_1 = 4, \lambda_2 = 2, \lambda_3 = -1 \in \mathbb{Q}$.
-    Since all $3$ eigenvalues are distinct and lie in $\mathbb{Q}$, $B$ is \textbf{diagonalizable over $\mathbb{Q}$} by \cref{cor:sufficient_diag}.
-    Solving $(B - \lambda I_3)v = 0$ for each eigenvalue gives the eigenspaces
-    \[
-    \Eig_B(4) = \Sp \begin{pmatrix} 8 \\ 5 \\ 2 \end{pmatrix}, \qquad
-    \Eig_B(2) = \Sp \begin{pmatrix} 2 \\ 3 \\ -2 \end{pmatrix}, \qquad
-    \Eig_B(-1) = \Sp \begin{pmatrix} 1 \\ 0 \\ -1 \end{pmatrix}.
-    \]
+\textbf{The matrix $B$.} We expand along the first row:
+\begin{align*}
+P_B(x) &= (2 - x) \left( (2 - x)(1 - x) + 2 \right) - 2 \left( (1 - x) - 2 \right) + 3 \left( -2 - 2(2 - x) \right) \\
+&= (2 - x)(x^2 - 3x + 4) + (2x + 2) + (6x - 18) \\
+&= -x^3 + 5x^2 - 2x - 8 = -(x + 1)(x - 2)(x - 4).
+\end{align*}
+There are three different eigenvalues, so $B$ is diagonalizable over $\mathbb{Q}$. The eigenspaces are
+\[
+\Eig_B(-1) = \Sp(1, 0, -1), \qquad \Eig_B(2) = \Sp(2, 3, -2) \qquad \text{and} \qquad \Eig_B(4) = \Sp(8, 5, 2).
+\]
 
-    \item \textbf{Matrix $C$:}
-    \[
-    C = \begin{pmatrix} -4 & -3 & -1 & -7 \\ -3 & -1 & -1 & -4 \\ 6 & 4 & 3 & 8 \\ 3 & 3 & 1 & 6 \end{pmatrix}.
-    \]
-    Here
-    \[
-    P_C(x) = \det(C - x I_4) = x^4 - 4x^3 + 3x^2 + 4x - 4 = (x-1)(x+1)(x-2)^2,
-    \]
-    which is consistent with $\Tr(C) = -4 - 1 + 3 + 6 = 4$, the sum of the roots, and with $P_C(0) = -4 = \det(C)$.
-    So the eigenvalues are $1$, $-1$ and $2$, with arithmetic multiplicities
-    \[
-    m_a(C; 1) = 1, \qquad m_a(C; -1) = 1, \qquad m_a(C; 2) = 2.
-    \]
-    The polynomial splits over $\mathbb{Q}$, so everything turns on the double eigenvalue $2$. Row reducing $C - 2 I_4$:
-    \[
-    C - 2 I_4 = \begin{pmatrix} -6 & -3 & -1 & -7 \\ -3 & -3 & -1 & -4 \\ 6 & 4 & 1 & 8 \\ 3 & 3 & 1 & 4 \end{pmatrix}
-    \xrightarrow{\text{RREF}}
-    \begin{pmatrix} 1 & 0 & 0 & 1 \\ 0 & 1 & 0 & 1 \\ 0 & 0 & 1 & -2 \\ 0 & 0 & 0 & 0 \end{pmatrix}.
-    \]
-    The fourth row of $C - 2I_4$ is $(-1)$ times the second, which is why the rank drops; and it drops only once, so $\rank(C - 2 I_4) = 3$ and
-    \[
-    m_g(C; 2) = 4 - \rank(C - 2 I_4) = 4 - 3 = 1 < 2 = m_a(C; 2).
-    \]
-    By \cref{thm:diag_equiv}, $C$ is therefore \textbf{not diagonalizable over $\mathbb{Q}$}. The three eigenspaces are all lines:
-    \[
-    \Eig_C(1) = \Sp \begin{pmatrix} -1 \\ -1 \\ 1 \\ 1 \end{pmatrix}, \qquad
-    \Eig_C(-1) = \Sp \begin{pmatrix} -2 \\ -1 \\ 2 \\ 1 \end{pmatrix}, \qquad
-    \Eig_C(2) = \Sp \begin{pmatrix} -1 \\ -1 \\ 2 \\ 1 \end{pmatrix},
-    \]
-    so $C$ has only $1 + 1 + 1 = 3 < 4$ independent eigenvectors. \qedhere
-\end{enumerate}
+\textbf{The matrix $C$.} We add the fourth row of $C - x I_4$ to the second row. This gives the row $(0, 2 - x, 0, 2 - x)$, and we take out the factor $2 - x$. Then we subtract the second column from the fourth column and expand along the second row:
+\[
+P_C(x) = (2 - x) \cdot \det \begin{pmatrix} -4 - x & -3 & -1 & -7 \\ 0 & 1 & 0 & 1 \\ 6 & 4 & 3 - x & 8 \\ 3 & 3 & 1 & 6 - x \end{pmatrix}
+= (2 - x) \cdot \det \begin{pmatrix} -4 - x & -1 & -4 \\ 6 & 3 - x & 4 \\ 3 & 1 & 3 - x \end{pmatrix}.
+\]
+We do the same with the $3 \times 3$ matrix. We add the third row to the first row and take out the factor $-1 - x$:
+\begin{align*}
+P_C(x) &= (2 - x)(-1 - x) \cdot \det \begin{pmatrix} 1 & 0 & 1 \\ 6 & 3 - x & 4 \\ 3 & 1 & 3 - x \end{pmatrix} \\
+&= (x - 2)(x + 1)(x^2 - 3x + 2) = (x + 1)(x - 1)(x - 2)^2.
+\end{align*}
+The eigenvalues are $-1$, $1$ and $2$, and $2$ has the algebraic multiplicity $2$. We compute the rank for this eigenvalue. In the first step, we use the second row to simplify the other rows, and we move it to the top. Then we add the third row to the second row and twice the new second row to the third row:
+\[
+C - 2 I_4 = \begin{pmatrix} -6 & -3 & -1 & -7 \\ -3 & -3 & -1 & -4 \\ 6 & 4 & 1 & 8 \\ 3 & 3 & 1 & 4 \end{pmatrix}
+\longrightarrow
+\begin{pmatrix} -3 & -3 & -1 & -4 \\ 0 & 3 & 1 & 1 \\ 0 & -2 & -1 & 0 \\ 0 & 0 & 0 & 0 \end{pmatrix}
+\longrightarrow
+\begin{pmatrix} -3 & -3 & -1 & -4 \\ 0 & 1 & 0 & 1 \\ 0 & 0 & -1 & 2 \\ 0 & 0 & 0 & 0 \end{pmatrix}.
+\]
+The rank is $3$, so $m_g(C; 2) = 4 - 3 = 1 < 2 = m_a(C; 2)$. By \cref{thm:diag_equiv}, $C$ is not diagonalizable over $\mathbb{Q}$. The eigenspaces are
+\[
+\Eig_C(-1) = \Sp(-2, -1, 2, 1), \quad \Eig_C(1) = \Sp(-1, -1, 1, 1) \quad \text{and} \quad \Eig_C(2) = \Sp(-1, -1, 2, 1). \qedhere
+\]
 \end{exercisesolution*}
 
-% Solution: Gemini / Official Hybrid (Problem Sheet 19, Exercise 5)
 \begin{exercisesolution}[Solution to \cref{exc:trace_determinant_char_poly_diagonalizable}]
 \label{sol:trace_determinant_char_poly_diagonalizable}
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item Let $\mathcal{B}$ be a basis of eigenvectors of $T$. Then $[T]_\mathcal{B}^\mathcal{B} = \diag(\lambda_1, \dots, \lambda_n)$.
-    By basis invariance of trace and determinant:
+    \item With respect to a basis of eigenvectors, $T$ has the matrix $\diag(\lambda_1, \dots, \lambda_n)$. Its trace is $\lambda_1 + \dots + \lambda_n$, and its determinant is $\lambda_1 \cdots \lambda_n$. To find $c_k$, we multiply out the product $(\lambda_1 - x) \cdots (\lambda_n - x)$. We obtain a term with $x^k$ if we choose $-x$ from $k$ of the factors and the scalar $\lambda_i$ from the other $n - k$ factors. Hence,
     \[
-    \Tr(T) = \Tr([T]_\mathcal{B}^\mathcal{B}) = \sum_{i=1}^n \lambda_i, \qquad \det(T) = \det([T]_\mathcal{B}^\mathcal{B}) = \prod_{i=1}^n \lambda_i.
+    c_k = (-1)^k \cdot \sum_{1 \le i_1 < \dots < i_{n-k} \le n} \lambda_{i_1} \cdots \lambda_{i_{n-k}}.
     \]
-    Expanding the factored characteristic polynomial:
-    \[
-    P_T(x) = \prod_{i=1}^n (\lambda_i - x) = \sum_{k=0}^n (-1)^k e_{n-k}(\lambda_1, \dots, \lambda_n) x^k,
-    \]
-    where $e_m(\lambda_1, \dots, \lambda_n) = \sum_{1 \le i_1 < \dots < i_m \le n} \lambda_{i_1} \cdots \lambda_{i_m}$ is the $m$-th elementary symmetric polynomial.
-    Thus $c_k = (-1)^k e_{n-k}(\lambda_1, \dots, \lambda_n)$ for each $0 \le k \le n$.
-
-    \item Since $B \in \M_{2 \times 2}(\mathbb{R})$ is diagonalizable over $\mathbb{R}$, it has two real eigenvalues $\lambda_1, \lambda_2 \in \mathbb{R}$.
-    We have $\lambda_1 + \lambda_2 = \Tr(B) = 0$, which gives $\lambda_2 = -\lambda_1$.
-    Therefore:
-    \[
-    \det(B) = \lambda_1 \lambda_2 = \lambda_1(-\lambda_1) = -\lambda_1^2 \le 0. \qedhere
-    \]
+    For $k = n - 1$, this is $(-1)^{n-1} (\lambda_1 + \dots + \lambda_n)$, and for $k = 0$, it is $\lambda_1 \cdots \lambda_n$, as in \cref{lem:char_poly_coeffs}.
+    \item Let $\lambda_1, \lambda_2 \in \mathbb{R}$ be the eigenvalues of $B$ as in \textbf{(a)}. Then $\lambda_1 + \lambda_2 = \Tr(B) = 0$, so $\lambda_2 = -\lambda_1$ and $\det(B) = \lambda_1 \lambda_2 = -\lambda_1^2 \le 0$. \qedhere
 \end{enumerate}
 \end{exercisesolution}
 
-% Solution: Gemini / Official Hybrid (Problem Sheet 20, Exercise 7)
 \begin{exercisesolution}[Solution to \cref{exc:direct_sum_multiplicities_and_simultaneous_diagonalizability}]
 \label{sol:direct_sum_multiplicities_and_simultaneous_diagonalizability}
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item For each $i$, choose a basis $\mathcal{B}_i$ for $V_i$. The concatenation $\mathcal{B} = (\mathcal{B}_1, \dots, \mathcal{B}_r)$ is a basis for $V = \bigoplus_{i=1}^r V_i$.
-    The matrix representation $[f]_\mathcal{B}^\mathcal{B}$ is block diagonal with diagonal blocks $[f|_{V_i}]_{\mathcal{B}_i}^{\mathcal{B}_i}$.
-    By \cref{prop:block_matrix}, $P_f(x) = \prod_{i=1}^r P_{f|_{V_i}}(x)$.
-    The multiplicity of $(x - \lambda)$ in a product of polynomials is the sum of its multiplicities in the individual factors, so $m_a(f; \lambda) = \sum_{i=1}^r m_a(f|_{V_i}; \lambda)$.
-    Furthermore, $\Eig_f(\lambda) = \bigoplus_{i=1}^r \Eig_{f|_{V_i}}(\lambda)$, so taking dimensions gives $m_g(f; \lambda) = \sum_{i=1}^r m_g(f|_{V_i}; \lambda)$.
+    \item We choose a basis $\mathcal{B}_i$ of every $V_i$. By \cref{prop:direct_sum_conditions}, these bases together form a basis $\mathcal{B}$ of $V$. Since every $V_i$ is $T$-invariant, $[T]_{\mathcal{B}}^{\mathcal{B}}$ is block diagonal with the blocks $[T_1]_{\mathcal{B}_1}^{\mathcal{B}_1}, \dots, [T_r]_{\mathcal{B}_r}^{\mathcal{B}_r}$. By \cref{lem:properties_char_poly} \textbf{(d)}, we have $P_T(x) = P_{T_1}(x) \cdots P_{T_r}(x)$, and \cref{aiprop:zeros_of_products} \textbf{(a)} gives the claim for the algebraic multiplicities.
 
-    \item By \cref{thm:diag_equiv}, $f$ is diagonalizable $\iff \sum_\lambda m_g(f; \lambda) = \dim V$.
-    Using part \textbf{(a)} and $\dim V = \sum_{i=1}^r \dim V_i$:
+    For the geometric multiplicities, we show that $\Eig_T(\lambda) = \Eig_{T_1}(\lambda) \oplus \dots \oplus \Eig_{T_r}(\lambda)$. Every $\Eig_{T_i}(\lambda)$ is a subset of $\Eig_T(\lambda)$, and the sum is direct, because the sum of the larger spaces $V_i$ is direct. Conversely, let $v \in \Eig_T(\lambda)$, and write $v = v_1 + \dots + v_r$ with $v_i \in V_i$. Then
     \[
-    \sum_{\lambda} m_g(f; \lambda) = \sum_{i=1}^r \sum_{\lambda} m_g(f|_{V_i}; \lambda) \le \sum_{i=1}^r \dim V_i = \dim V,
+    Tv_1 + \dots + Tv_r = Tv = \lambda v = \lambda v_1 + \dots + \lambda v_r \qquad \text{with } Tv_i, \lambda v_i \in V_i.
     \]
-    with equality if and only if $\sum_\lambda m_g(f|_{V_i}; \lambda) = \dim V_i$ for every $i \in \{1, \dots, r\}$, which means every $f|_{V_i}$ is diagonalizable.
+    Since the sum of the $V_i$ is direct, we have $Tv_i = \lambda v_i$ for all $i$, that is, $v_i \in \Eig_{T_i}(\lambda)$.
 
-    \item \textbf{Simultaneous diagonalizability:}
-    \begin{itemize}
-        \item \emph{($\Rightarrow$):} If $\mathcal{B}$ is a common eigenbasis, $[f]_\mathcal{B}^\mathcal{B}$ and $[g]_\mathcal{B}^\mathcal{B}$ are diagonal matrices, which commute, so $f \circ g = g \circ f$, and both maps are diagonalizable.
-        \item \emph{($\Leftarrow$):} Since $f$ is diagonalizable, $V = \bigoplus_{j=1}^k \Eig_f(\lambda_j)$.
-        For any $v \in \Eig_f(\lambda_j)$, we have $f(g(v)) = g(f(v)) = g(\lambda_j v) = \lambda_j g(v)$, so $g(v) \in \Eig_f(\lambda_j)$.
-        Thus each eigenspace $\Eig_f(\lambda_j)$ is $g$-invariant.
-        Since $g$ is diagonalizable on $V$, by part \textbf{(b)} the restriction $g|_{\Eig_f(\lambda_j)}$ is diagonalizable on $\Eig_f(\lambda_j)$.
-        Choosing an eigenbasis of $g|_{\Eig_f(\lambda_j)}$ for each $j$ yields a basis of $V$ whose vectors are simultaneous eigenvectors of both $f$ and $g$. \qedhere
-    \end{itemize}
+    \item For every $i$, let $s_i$ be the sum of the geometric multiplicities of all eigenvalues of $T_i$. By \cref{cor:diagonalizability_eigenspaces}, we have $s_i \le \dim V_i$, and $T_i$ is diagonalizable if and only if $s_i = \dim V_i$. By \textbf{(a)}, the sum of the geometric multiplicities of all eigenvalues of $T$ is
+    \[
+    s_1 + \dots + s_r \le \dim V_1 + \dots + \dim V_r = \dim V.
+    \]
+    Hence, $T$ is diagonalizable if and only if $s_i = \dim V_i$ for all $i$.
+
+    \item Suppose that (1) holds. The matrices $[S]_{\mathcal{B}}^{\mathcal{B}}$ and $[T]_{\mathcal{B}}^{\mathcal{B}}$ are diagonal. Two diagonal matrices commute, so $S \circ T = T \circ S$.
+
+    Conversely, suppose that (2) holds. Let $V_1, \dots, V_r$ be the eigenspaces of $S$ for its different eigenvalues $\mu_1, \dots, \mu_r$. Since $S$ is diagonalizable, we have $V = V_1 \oplus \dots \oplus V_r$ by \cref{thm:diag_equiv}. For $v \in V_i$, we have
+    \[
+    S(Tv) = T(Sv) = T(\mu_i v) = \mu_i \cdot Tv,
+    \]
+    so $Tv \in V_i$. Hence, every $V_i$ is $T$-invariant. Since $T$ is diagonalizable, \textbf{(b)} says that $T|_{V_i}$ is diagonalizable. So $V_i$ has a basis $\mathcal{B}_i$ of eigenvectors of $T$, and they are also eigenvectors of $S$, because they lie in $V_i$. Together, these bases form the basis $\mathcal{B}$ that we are looking for. \qedhere
 \end{enumerate}
 \end{exercisesolution}
 
-% Solution: Gemini / Official Hybrid (Problem Sheet 20, Exercise 3)
+\begin{exercisesolution*}[Solution to \cref{exc:trigonalization_3x3}]
+\label{sol:trigonalization_3x3}
+By \cref{exc:multiplicities_3x3_matrix}, the eigenvalues of $A$ are $1$ and $2$. We solve the systems $(A - I_3) v = 0$ and $(A - 2 I_3) v = 0$ and find the eigenvectors $v_1 := (1, 0, 1)$ and $v_2 := (2, 1, 1)$. We choose any third vector such that we obtain a basis, for example $v_3 := (0, 0, 1)$. By \eqref{eq:trigonal_basis}, the matrix with respect to $(v_1, v_2, v_3)$ is upper triangular: $Av_1$ is a multiple of $v_1$, $Av_2$ is a multiple of $v_2$, and for $Av_3$, there is no condition. We have
+\[
+A v_3 = (-2, -2, 1) = 2 v_1 - 2 v_2 + v_3.
+\]
+Therefore,
+\[
+P = \begin{pmatrix} 1 & 2 & 0 \\ 0 & 1 & 0 \\ 1 & 1 & 1 \end{pmatrix} \qquad \text{gives} \qquad P^{-1} A P = \begin{pmatrix} 1 & 0 & 2 \\ 0 & 2 & -2 \\ 0 & 0 & 1 \end{pmatrix}. \qedhere
+\]
+\end{exercisesolution*}
+
 \begin{exercisesolution}[Solution to \cref{exc:real_2x2_similarity_classification}]
 \label{sol:real_2x2_similarity_classification}
-Let $A \in \GL(2, \mathbb{R})$. The characteristic polynomial is $P_A(x) = x^2 - \Tr(A)x + \det(A)$, with discriminant $\Delta = \Tr(A)^2 - 4\det(A)$.
-\begin{itemize}
-    \item \textbf{Case 1: $\Delta > 0$.}
-    $P_A(x)$ has two distinct real roots $\lambda_1 \ne \lambda_2$. By \cref{cor:sufficient_diag}, $A$ is \textbf{diagonalizable over $\mathbb{R}$}.
+\textbf{At most one of the statements holds.} If \textbf{(b)} holds, then $A$ is not diagonalizable by \cref{thm:diag_equiv}, so \textbf{(a)} is false. If \textbf{(c)} holds, then $P_A(x) = (a - x)^2 + b^2$. This polynomial has no real zeros, because $b \ne 0$. So $A$ has no eigenvalue in $\mathbb{R}$, and \textbf{(a)} and \textbf{(b)} are false.
 
-    \item \textbf{Case 2: $\Delta = 0$.}
-    $P_A(x)$ has a unique real root $\lambda = \frac{\Tr(A)}{2}$ of algebraic multiplicity $m_a(A; \lambda) = 2$.
-    \begin{itemize}
-        \item If $m_g(A; \lambda) = 2$, then $\ker(A - \lambda I_2) = \mathbb{R}^2$, so $A = \lambda I_2$, which is \textbf{diagonalizable}.
-        \item If $m_g(A; \lambda) = 1$, $A$ is \textbf{trigonalizable} with algebraic multiplicity $2$ and geometric multiplicity $1$ (and not diagonalizable).
-    \end{itemize}
+\textbf{At least one of the statements holds.} The polynomial $P_A(x)$ has degree $2$. If it has two different real zeros, then $A$ is diagonalizable by \cref{aicor:number_of_eigenvalues}. If it has only one real zero $\lambda$, then $P_A(x) = (x - \lambda)^2$ and $m_a(A; \lambda) = 2$. For $m_g(A; \lambda) = 2$, statement \textbf{(a)} holds, and for $m_g(A; \lambda) = 1$, statement \textbf{(b)} holds by \cref{thm:trig_condition}.
 
-    \item \textbf{Case 3: $\Delta < 0$.}
-    $P_A(x)$ has complex conjugate roots $\lambda = a + ib$ and $\bar{\lambda} = a - ib$ with $b \ne 0$.
-    Let $v = u + iw \in \mathbb{C}^2 \setminus \{0\}$ be an eigenvector of $A$ for $\lambda = a + ib$.
-    Then $A(u + iw) = (a + ib)(u + iw) = (au - bw) + i(bu + aw)$, so equating real and imaginary parts gives:
-    \[
-    Au = au - bw \quad \text{and} \quad Aw = bu + aw.
-    \]
-    The vectors $u, w \in \mathbb{R}^2$ are linearly independent over $\mathbb{R}$ (if $u = c w$, then $v = (c+i)w$ would make $w$ a real eigenvector for the non-real eigenvalue $a+ib$, impossible).
-    Read the two displayed identities as coordinate expansions in the basis $\mathcal{B} = (u, w)$: the first says that the coordinate vector of $Au$ is $(a, -b)\transp$, the second that the coordinate vector of $Aw$ is $(b, a)\transp$. These are the two columns, so
-    \[
-    [T_A]_{\mathcal{B}}^{\mathcal{B}} = \begin{pmatrix} a & b \\ -b & a \end{pmatrix}, \qquad\text{that is,}\qquad P^{-1} A P = \begin{pmatrix} a & b \\ -b & a \end{pmatrix} \quad\text{with } P = (u \mid w) \in \GL(2, \mathbb{R}).
-    \]
-    (The order matters: taking $\mathcal{B} = (u, -w)$ instead produces the transpose $\left(\begin{smallmatrix} a & -b \\ b & a \end{smallmatrix}\right)$, which is the same normal form with $b$ replaced by $-b$, and $-b \ne 0$ too, so the classification is unaffected either way.)
-\end{itemize}
-Since $\Delta > 0$, $\Delta = 0$, and $\Delta < 0$ partition all real quadratic polynomials, precisely one condition holds.
+Now, suppose that $P_A(x)$ has no real zeros. It has a zero $\lambda = a + ib \in \mathbb{C}$ with $a, b \in \mathbb{R}$ and $b \ne 0$. Let $v \in \mathbb{C}^2$ be an eigenvector of $A$ for $\lambda$, and write $v = u + iw$ with $u, w \in \mathbb{R}^2$. Then
+\[
+Au + i \cdot Aw = A(u + iw) = (a + ib)(u + iw) = (au - bw) + i(bu + aw).
+\]
+The entries of $A$ are real, so $Au$ and $Aw$ are real vectors, and we have
+\[
+Au = au - bw \qquad \text{and} \qquad Aw = bu + aw.
+\]
+We show that $u$ and $w$ are linearly independent over $\mathbb{R}$. Otherwise, both would be real multiples of one vector $z \in \mathbb{R}^2$ with $z \ne 0$, and $v$ would be a complex multiple of $z$. Then $z$ would also be an eigenvector for $\lambda$, that is, $Az = \lambda z$. But $Az$ is a real vector, and $\lambda z$ is not, because $\lambda$ is not real. Hence, $(u, w)$ is a basis of $\mathbb{R}^2$. We write $u$ and $w$ as the columns of a matrix $P$ and read off from the two equations that $P^{-1} A P = \begin{pmatrix} a & b \\ -b & a \end{pmatrix}$.
 \end{exercisesolution}
 
-% Solution: Gemini / Official Hybrid (Problem Sheet 20, Exercise 4)
+\begin{exercisesolution}[Solution to \cref{exc:similarity_of_matrix_polynomials}]
+\label{sol:similarity_of_matrix_polynomials}
+In the product $(Q^{-1} A Q)^i = (Q^{-1} A Q) \cdots (Q^{-1} A Q)$, the factors $Q Q^{-1}$ cancel, so $(Q^{-1} A Q)^i = Q^{-1} A^i Q$ for all $i \ge 0$. Let $p(x) = \sum_{i=0}^d a_i x^i$. Then
+\[
+p(Q^{-1} A Q) = \sum_{i=0}^d a_i \cdot Q^{-1} A^i Q = Q^{-1} \left( \sum_{i=0}^d a_i A^i \right) Q = Q^{-1} \cdot p(A) \cdot Q. \qedhere
+\]
+\end{exercisesolution}
+
 \begin{exercisesolution}[Solution to \cref{exc:eigenvalues_are_roots_of_annihilating_polynomials}]
 \label{sol:eigenvalues_are_roots_of_annihilating_polynomials}
-Let $\lambda \in K$ be an eigenvalue of $A$ with eigenvector $v \in K^n \setminus \{0\}$.
-By induction, $A^k v = \lambda^k v$ for all $k \ge 0$.
-Writing $p(x) = \sum_{i=0}^d c_i x^i$, we have:
-\[
-p(A) v = \left(\sum_{i=0}^d c_i A^i\right) v = \sum_{i=0}^d c_i A^i v = \sum_{i=0}^d c_i \lambda^i v = p(\lambda) v.
-\]
-Since $p(A) = 0$ by assumption, $p(A) v = 0$, which yields $p(\lambda) v = 0$.
-Because $v \ne 0$, this forces $p(\lambda) = 0$, showing that $\lambda$ is a root of $p(x)$.
+Let $v$ be an eigenvector of $A$ for the eigenvalue $\lambda$. By \cref{ailem:polynomials_of_endomorphisms} \textbf{(b)}, we have $0 = p(A)v = p(\lambda) \cdot v$. Since $v \ne 0$, it follows that $p(\lambda) = 0$.
 \end{exercisesolution}
 
-% Solution: Gemini / Official Hybrid (Problem Sheet 20, Exercise 6)
-\begin{exercisesolution}[Solution to \cref{exc:annihilating_quadratic_even_dimension}]
+\begin{exercisesolution*}[Solution to \cref{exc:annihilating_quadratic_even_dimension}]
 \label{sol:annihilating_quadratic_even_dimension}
-The statement is \textbf{true}: such a matrix $A \in \M_{n \times n}(\mathbb{R})$ exists if and only if $n$ is even.
-\begin{itemize}
-    \item \textbf{($\Rightarrow$):} Suppose $A \in \M_{n \times n}(\mathbb{R})$ satisfies $A^2 + 2A + 5I_n = 0$.
-    If $n$ is odd, the characteristic polynomial $P_A(x) \in \mathbb{R}[x]$ has odd degree $n$, so by the Intermediate Value Theorem it must have at least one real root $\lambda \in \mathbb{R}$.
-    By \cref{exc:eigenvalues_are_roots_of_annihilating_polynomials}, $\lambda$ must satisfy $\lambda^2 + 2\lambda + 5 = 0 \iff (\lambda + 1)^2 = -4$.
-    Since $(\lambda + 1)^2 \ge 0$ for all $\lambda \in \mathbb{R}$, this equation has no real solutions, a contradiction. Thus, $n$ must be even.
+There is such a matrix if and only if $n$ is even.
 
-    \item \textbf{($\Leftarrow$):} Suppose $n = 2m$ is even. Consider the $2 \times 2$ block:
-    \[
-    J = \begin{pmatrix} -1 & -2 \\ 2 & -1 \end{pmatrix}.
-    \]
-    Direct computation shows $J^2 + 2J + 5I_2 = \left(\begin{smallmatrix} -3 & 4 \\ -4 & -3 \end{smallmatrix}\right) + \left(\begin{smallmatrix} -2 & -4 \\ 4 & -2 \end{smallmatrix}\right) + \left(\begin{smallmatrix} 5 & 0 \\ 0 & 5 \end{smallmatrix}\right) = 0$.
-    Defining the block diagonal matrix $A := \diag(J, \dots, J) \in \M_{2m \times 2m}(\mathbb{R})$ with $m$ copies of $J$ gives:
-    \[
-    A^2 + 2A + 5I_n = \diag(J^2 + 2J + 5I_2, \dots, J^2 + 2J + 5I_2) = 0. \qedhere
-    \]
-\end{itemize}
+Suppose that $n$ is odd and that $A$ is such a matrix. The polynomial $P_A(x)$ has odd degree, so it has a zero $\lambda \in \mathbb{R}$, and $\lambda$ is an eigenvalue of $A$. By \cref{exc:eigenvalues_are_roots_of_annihilating_polynomials}, we have $\lambda^2 + 2\lambda + 5 = 0$. But $\lambda^2 + 2\lambda + 5 = (\lambda + 1)^2 + 4 > 0$ for all $\lambda \in \mathbb{R}$. This is a contradiction.
+
+For $n = 2$, we choose a matrix with the trace $-2$ and the determinant $5$, for example
+\[
+J := \begin{pmatrix} 0 & -5 \\ 1 & -2 \end{pmatrix}, \qquad \text{and we have} \qquad
+J^2 + 2J + 5 \cdot I_2 = \begin{pmatrix} -5 & 10 \\ -2 & -1 \end{pmatrix} + \begin{pmatrix} 0 & -10 \\ 2 & -4 \end{pmatrix} + \begin{pmatrix} 5 & 0 \\ 0 & 5 \end{pmatrix} = 0.
+\]
+For $n = 2m$, we take the block diagonal matrix with $m$ blocks $J$. We can calculate with each block separately (\cref{exc:block_diagonal_upper_triangular_mult}), so this matrix also satisfies the equation.
+\end{exercisesolution*}
+
+\begin{exercisesolution}[Solution to \cref{ex:cayley_inverse}]
+\label{sol:cayley_inverse}
+Let $P_A(x) = c_n x^n + \dots + c_1 x + c_0$. We have $c_0 = \det(A) \ne 0$. By the Cayley-Hamilton theorem,
+\[
+c_n A^n + \dots + c_2 A^2 + c_1 A = -c_0 \cdot I_n.
+\]
+We divide by $-c_0$ and take out one factor $A$ on the left-hand side:
+\[
+A \cdot p(A) = I_n \qquad \text{for} \qquad p(x) := -\frac{1}{\det(A)} \left( c_n x^{n-1} + \dots + c_2 x + c_1 \right).
+\]
+We multiply by $A^{-1}$ from the left and obtain $p(A) = A^{-1}$. For $n = 2$, this gives the formula $A^{-1} = \frac{1}{\det(A)} \left( \Tr(A) \cdot I_2 - A \right)$, which we know from \cref{prop:inv_2x2}.
 \end{exercisesolution}
 
-% Solution: Gemini / Official Hybrid (Problem Sheet 20, Exercise 2)
-\begin{exercisesolution}[Solution to \cref{exc:degree_minimal_poly_bounded_by_rank}]
-\label{sol:degree_minimal_poly_bounded_by_rank}
-Let $W := \Img(T_A) \subseteq K^n$, so $\dim W = \rank(A) = r$.
-Since $T_A(W) \subseteq W$, the restriction $F := T_A|_W \in \End(W)$ is a well-defined endomorphism on the $r$-dimensional space $W$.
-By the Cayley-Hamilton theorem (\cref{thm:cayley_hamilton}) applied to $F$, the characteristic polynomial $P_F(x) \in K[x]$ is a monic polynomial of degree $r$ such that $P_F(F) = 0$.
-This means $P_F(T_A)(w) = 0$ for all $w \in W$.
-For any arbitrary vector $v \in K^n$, we have $T_A(v) \in W$, which implies:
-\[
-\big(P_F(T_A) \circ T_A\big)(v) = P_F(T_A)\big(T_A(v)\big) = 0.
-\]
-Therefore, the polynomial $p(x) := x P_F(x) \in K[x]$, which is monic of degree $r + 1$, satisfies $p(A) = 0$.
-By the definition of the minimal polynomial, $m_A(x)$ divides any annihilating polynomial, so:
-\[
-\deg(m_A) \le \deg(p) = r + 1. \qedhere
-\]
-\end{exercisesolution}
-
-% Solution: Gemini / Official Hybrid (Problem Sheet 20, Exercise 5)
 \begin{exercisesolution}[Solution to \cref{exc:subspace_matrix_powers_and_inverse}]
 \label{sol:subspace_matrix_powers_and_inverse}
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item By the Cayley-Hamilton theorem (\cref{thm:cayley_hamilton}), $P_A(A) = 0$, where $P_A(x) = (-1)^n x^n + c_{n-1} x^{n-1} + \dots + c_0$.
-    Rearranging gives $A^n = (-1)^{n-1}(c_{n-1} A^{n-1} + \dots + c_0 I_n) \in \Sp(I_n, A, \dots, A^{n-1})$.
-    By induction, multiplying by $A$ shows that $A^m \in \Sp(I_n, A, \dots, A^{n-1})$ for all $m \ge n$.
-    Therefore, $\Sp(I_n, A, A^2, A^3, \dots) = \Sp(I_n, A, \dots, A^{n-1})$, which has dimension at most $n$.
-
-    \item Let
+    \item Let $U := \Sp(I_n, A, \dots, A^{n-1})$. In the equation $P_A(A) = 0$, the matrix $A^n$ has the coefficient $(-1)^n \ne 0$. So $A^n$ is a linear combination of $I_n, A, \dots, A^{n-1}$, that is, $A^n \in U$. If we multiply an element of $U$ by $A$, we obtain a linear combination of $A, A^2, \dots, A^n$, and this is again an element of $U$. Hence, all powers of $A$ lie in $U$, and the given subspace is equal to $U$. It is generated by $n$ elements, so its dimension is at most $n$.
+    \item We compute $P_A(x) = -x^3 + 6x^2 + 3x - 18$. By the Cayley-Hamilton theorem, we have $-A^3 + 6A^2 + 3A = 18 \cdot I_3$. We multiply by $\frac{1}{18} A^{-1}$ and obtain
     \[
-    A = \begin{pmatrix} 1 & 2 & 3 \\ 2 & 3 & 1 \\ 3 & 1 & 2 \end{pmatrix}.
+    A^{-1} = \frac{1}{18} \left( -A^2 + 6A + 3 \cdot I_3 \right), \qquad \text{so} \qquad p(x) = \frac{1}{18} \left( -x^2 + 6x + 3 \right).
     \]
-    We compute $P_A(x) = \det(A - x I_3)$:
-    \[
-    P_A(x) = -x^3 + 6x^2 + 3x - 18.
-    \]
-    Two checks on the coefficients: the coefficient of $x^2$ is $\Tr(A) = 1 + 3 + 2 = 6$, and the constant term is $P_A(0) = \det(A) = 18 - 36 = -18$.
-    By Cayley-Hamilton, $-A^3 + 6A^2 + 3A - 18 I_3 = 0$, that is, $18 I_3 = -A^3 + 6A^2 + 3A$.
-    Multiplying by $A^{-1}$ and dividing by $18$ yields:
-    \[
-    18 A^{-1} = -A^2 + 6A + 3I_3 \implies A^{-1} = \frac{1}{18}\big({-A^2} + 6A + 3I_3\big).
-    \]
-    Thus $p(x) = \frac{1}{18}(-x^2 + 6x + 3)$ satisfies $p(A) = A^{-1}$. As a check,
-    \[
-    A^2 = \begin{pmatrix} 14 & 11 & 11 \\ 11 & 14 & 11 \\ 11 & 11 & 14 \end{pmatrix}, \qquad
-    -A^2 + 6A + 3I_3 = \begin{pmatrix} -5 & 1 & 7 \\ 1 & 7 & -5 \\ 7 & -5 & 1 \end{pmatrix},
-    \]
-    and multiplying this on the left by $A$ gives $18 I_3$. \qedhere
+    If we insert $A$, we find $A^{-1} = \dfrac{1}{18} \begin{pmatrix} -5 & 1 & 7 \\ 1 & 7 & -5 \\ 7 & -5 & 1 \end{pmatrix}$. \qedhere
 \end{enumerate}
 \end{exercisesolution}
 
-% Solution: Gemini / Official Hybrid (Problem Sheet 21, Exercise 1)
-\begin{exercisesolution}[Solution to \cref{exc:similarity_of_matrix_polynomials}]
-\label{sol:similarity_of_matrix_polynomials}
-We first prove by induction that $(Q^{-1} A Q)^i = Q^{-1} A^i Q$ for all $i \ge 0$.
-For $i = 0$, $(Q^{-1} A Q)^0 = I_n = Q^{-1} I_n Q$. If the formula holds for $i$, then:
+\begin{exercisesolution}[Solution to \cref{exc:degree_minimal_poly_bounded_by_rank}]
+\label{sol:degree_minimal_poly_bounded_by_rank}
+If $r = 0$, then $A = 0$ and $m_A = x$, so the claim holds. Let $r \ge 1$. The image $W := \Img(T_A)$ has dimension $r$, and it is $T_A$-invariant. Let $F := T_A|_W \in \End(W)$. The characteristic polynomial $q := P_F$ has degree $r$, and by the Cayley-Hamilton theorem, we have $q(F) = 0$, that is, $q(T_A)w = 0$ for all $w \in W$. For every $v \in K^n$, the vector $T_A v$ lies in $W$, so
 \[
-(Q^{-1} A Q)^{i+1} = (Q^{-1} A Q)^i (Q^{-1} A Q) = (Q^{-1} A^i Q)(Q^{-1} A Q) = Q^{-1} A^i (Q Q^{-1}) A Q = Q^{-1} A^{i+1} Q.
+q(T_A)(T_A v) = 0.
 \]
-Now let $p(x) = \sum_{i=0}^d c_i x^i \in K[x]$. By linearity:
-\[
-p(Q^{-1} A Q) = \sum_{i=0}^d c_i (Q^{-1} A Q)^i = \sum_{i=0}^d c_i Q^{-1} A^i Q = Q^{-1} \left( \sum_{i=0}^d c_i A^i \right) Q = Q^{-1} p(A) Q. \qedhere
-\]
+Hence, the polynomial $x \cdot q$ annihilates $A$. It has degree $r + 1$, and $m_A$ divides it by \cref{aiprop:properties_minimal_poly} \textbf{(b)}. Therefore, $\deg(m_A) \le r + 1$.
 \end{exercisesolution}
 
-% Solution: Gemini / Official Hybrid (Problem Sheet 21, Exercise 3)
 \begin{exercisesolution}[Solution to \cref{exc:density_of_diagonalizable_matrices}]
 \label{sol:density_of_diagonalizable_matrices}
-Let $A \in \M_{n \times n}(\mathbb{C})$ and $\varepsilon > 0$.
-By \cref{cor:complex_trigonalizable}, $A$ is similar to an upper triangular matrix: $A = P T P^{-1}$ with $T = (\lambda_i \delta_{ij} + t_{ij})_{i \le j}$.
-Choose numbers $\delta_1, \dots, \delta_n \in \mathbb{C}$ such that:
-\begin{enumerate}[label=\textbf{(\roman*)}]
-    \item $\lambda_1 + \delta_1, \dots, \lambda_n + \delta_n$ are pairwise distinct;
-    \item $|\delta_i| < \delta$ for all $i$, where $\delta := \frac{\varepsilon}{n^2 \|P\| \|P^{-1}\| + 1}$ (using the Frobenius norm).
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item By \cref{lemma:sequence_diagonalizable}, there is a sequence of diagonalizable matrices $A_k$ with $A_k \to A$. For every pair $(i, j)$, we have $\lvert A_k(i, j) - A(i, j) \rvert < \varepsilon$ if $k$ is large enough. There are only finitely many pairs, so we can choose a $k$ that is large enough for all of them, and we take $B := A_k$.
+
+    For $J_{0,2} = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$, we can take $B := \begin{pmatrix} 0 & 1 \\ 0 & \delta \end{pmatrix}$ with $0 < \delta < \varepsilon$. This matrix has the two different eigenvalues $0$ and $\delta$, so it is diagonalizable.
+    \item Let $B \in \M_{2 \times 2}(\mathbb{R})$ be diagonalizable. Then the polynomial $P_B(x) = x^2 - \Tr(B) x + \det(B)$ has real zeros, so $\Tr(B)^2 - 4 \det(B) \ge 0$. The trace and the determinant are sums of products of the entries. Hence, if a sequence of diagonalizable matrices in $\M_{2 \times 2}(\mathbb{R})$ converges to a matrix $C$, then $\Tr(C)^2 - 4 \det(C) \ge 0$ as well. For the given matrix, however, this number is $0 - 4 \cdot 1 = -4$. \qedhere
 \end{enumerate}
-Define $T' := T + \diag(\delta_1, \dots, \delta_n)$ and $B := P T' P^{-1}$.
-The diagonal entries of $T'$ are the distinct numbers $\lambda_i + \delta_i$, so $T'$ (and hence $B$) has $n$ distinct eigenvalues and is therefore diagonalizable.
-Moreover:
-\[
-|B_{ij} - A_{ij}| \le \|B - A\| = \|P (T' - T) P^{-1}\| \le \|P\| \|\diag(\delta_1, \dots, \delta_n)\| \|P^{-1}\| < \varepsilon
-\]
-for all $1 \le i, j \le n$.
 \end{exercisesolution}
 
-% Solution: Gemini / Official Hybrid (Problem Sheet 21, Exercise 2)
 \begin{exercisesolution}[Solution to \cref{exc:convergence_of_matrix_polynomials}]
 \label{sol:convergence_of_matrix_polynomials}
-Since $A_k \to A$ entrywise, by continuity of matrix multiplication we have $A_k^i \to A^i$ entrywise for each fixed power $0 \le i \le d$.
-Since also $c_i^{(k)} \to c_i$ in $\mathbb{C}$, the scalar-matrix product converges: $\lim_{k \to \infty} c_i^{(k)} A_k^i = c_i A^i$.
-Summing over the finitely many terms $i = 0, 1, \dots, d$:
-\[
-\lim_{k \to \infty} p_k(A_k) = \lim_{k \to \infty} \sum_{i=0}^d c_i^{(k)} A_k^i = \sum_{i=0}^d \lim_{k \to \infty} c_i^{(k)} A_k^i = \sum_{i=0}^d c_i A^i = p(A). \qedhere
-\]
+We use \eqref{eq:limits_of_matrices} several times. From $A_k \to A$, we obtain $A_k^2 = A_k \cdot A_k \to A^2$, then $A_k^3 \to A^3$ and so on. Hence, $A_k^i \to A^i$ for all $i \ge 0$. Every entry of $c_{i,k} \cdot A_k^i$ is a product of two sequences that converge, so $c_{i,k} \cdot A_k^i \to c_i \cdot A^i$. Finally, we add these results for $i = 0, 1, \dots, d$ and obtain $p_k(A_k) \to p(A)$.
 \end{exercisesolution}
 
-% Solution: Gemini / Official Hybrid (Problem Sheet 21, Exercise 4)
-\begin{exercisesolution}[Solution to \cref{exc:cayley_hamilton_via_density}]
-\label{sol:cayley_hamilton_via_density}
-\begin{enumerate}
-    \item \textbf{Diagonal matrices:} If $D = \diag(\lambda_1, \dots, \lambda_n)$, then $P_D(x) = \prod_{i=1}^n (\lambda_i - x)$, and evaluating at $D$ yields $P_D(D) = \diag(P_D(\lambda_1), \dots, P_D(\lambda_n)) = 0$.
-    \item \textbf{Diagonalizable matrices:} If $M = Q D Q^{-1}$ with $D$ diagonal, then $P_M(x) = P_D(x)$, and by \cref{exc:similarity_of_matrix_polynomials}:
-    \[
-    P_M(M) = P_M(Q D Q^{-1}) = Q P_M(D) Q^{-1} = Q P_D(D) Q^{-1} = Q \cdot 0 \cdot Q^{-1} = 0.
-    \]
-    \item \textbf{General complex matrices:} Let $A \in \M_{n \times n}(\mathbb{C})$. By \cref{exc:density_of_diagonalizable_matrices}, there exists a sequence of diagonalizable matrices $A_k \to A$.
-    The characteristic polynomials $P_{A_k}(x)$ converge coefficient-wise to $P_A(x)$ by continuity of the determinant.
-    Applying \cref{exc:convergence_of_matrix_polynomials}:
-    \[
-    P_A(A) = \lim_{k \to \infty} P_{A_k}(A_k) = \lim_{k \to \infty} 0 = 0. \qedhere
-    \]
-\end{enumerate}
-\end{exercisesolution}
-
-% Solution: Gemini / Official Hybrid (Problem Sheet 20, Exercise 1)
 \begin{exercisesolution}[Solution to \cref{exc:char_poly_companion_matrix}]
 \label{sol:char_poly_companion_matrix}
-We proceed by induction on $n \ge 2$.
-\begin{itemize}
-    \item \textbf{Base case $n = 2$:}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item We take the companion matrix with $-c_0, \dots, -c_{n-1}$ in the last column:
     \[
-    P_A(x) = \det \begin{pmatrix} -x & -c_0 \\ 1 & -c_1 - x \end{pmatrix} = (-x)(-c_1 - x) - (-c_0) = x^2 + c_1 x + c_0 = (-1)^2(x^2 + c_1 x + c_0).
+    A := \begin{pmatrix}
+    0 & 0 & \cdots & 0 & -c_0 \\
+    1 & 0 & \cdots & 0 & -c_1 \\
+    0 & 1 & \cdots & 0 & -c_2 \\
+    \vdots & \vdots & \ddots & \vdots & \vdots \\
+    0 & 0 & \cdots & 1 & -c_{n-1}
+    \end{pmatrix}.
     \]
-    \item \textbf{Induction step:} Assume the formula holds for matrices of size $n - 1$.
-    Computing $\det(A - x I_n)$ by Laplace expansion along the first row:
+    By \cref{lemma:companion_char_poly}, applied to $T_A$, $v := e_1$ and $d := n$, we have $P_A(x) = (-1)^n \left( x^n + c_{n-1} x^{n-1} + \dots + c_0 \right)$.
+    \item By the Cayley-Hamilton theorem, we have $p(A) = (-1)^n \cdot P_A(A) = 0$. We show that no polynomial $q \ne 0$ of a smaller degree annihilates $A$. Let $q(x) = b_0 + b_1 x + \dots + b_{n-1} x^{n-1}$ with $q(A) = 0$. We have $A e_1 = e_2$, $A^2 e_1 = e_3$ and so on, up to $A^{n-1} e_1 = e_n$. Therefore,
     \[
-    P_A(x) = \begin{vmatrix}
-      -x & 0 & \dots & 0 & -c_0 \\
-      1 & -x & \dots & 0 & -c_1 \\
-      0 & 1 & \dots & 0 & -c_2 \\
-      \vdots & \vdots & \ddots & \vdots & \vdots \\
-      0 & 0 & \dots & 1 & -c_{n-1} - x
-    \end{vmatrix}
-    = (-x) \det(M_{11}) + (-1)^{1+n}(-c_0) \det(M_{1n}),
+    0 = q(A) e_1 = b_0 e_1 + b_1 e_2 + \dots + b_{n-1} e_n,
     \]
-    where $M_{11}$ is the companion matrix of size $n-1$ for $(c_1, \dots, c_{n-1})$, and $M_{1n}$ is upper triangular with $1$s on the diagonal and $-x$ on the superdiagonal (so $\det M_{1n} = 1$).
-    By the induction hypothesis, $\det(M_{11}) = (-1)^{n-1}(x^{n-1} + c_{n-1}x^{n-2} + \dots + c_1)$.
-    Substituting this into the expansion gives:
-    \begin{align*}
-    P_A(x) &= (-x)(-1)^{n-1}(x^{n-1} + c_{n-1}x^{n-2} + \dots + c_1) + (-1)^n c_0 \\
-    &= (-1)^n (x^n + c_{n-1}x^{n-1} + \dots + c_1 x + c_0). \qedhere
-    \end{align*}
-\end{itemize}
+    and it follows that $b_0 = \dots = b_{n-1} = 0$. Hence, $p$ is the monic polynomial of the smallest degree that annihilates $A$. \qedhere
+\end{enumerate}
 \end{exercisesolution}
