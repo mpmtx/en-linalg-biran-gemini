@@ -24,7 +24,7 @@ For matrices with two rows and two columns, there is a simple criterion.
 % prop:20.a.1
 \begin{proposition}[Inverse of a $2 \times 2$ Matrix]
 \label{prop:inv_2x2}
-Let $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \M_{2 \times 2}(K)$. The matrix $A$ is invertible if and only if $ad - bc \ne 0$. In this case, we have
+Let $A = \left( \begin{smallmatrix} a & b \\ c & d \end{smallmatrix} \right) \in \M_{2 \times 2}(K)$. The matrix $A$ is invertible if and only if $ad - bc \ne 0$. In this case, we have
 \[
 A^{-1} = \frac{1}{ad - bc} \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}.
 \]
@@ -32,7 +32,7 @@ The number $\det(A) := ad - bc$ is called the \newterm{determinant} of $A$.
 \end{proposition}
 
 \begin{proof}
-Let $B := \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$. We calculate
+Let $B := \left( \begin{smallmatrix} d & -b \\ -c & a \end{smallmatrix} \right)$. We calculate
 \[
 A \cdot B = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \begin{pmatrix} d & -b \\ -c & a \end{pmatrix} = \begin{pmatrix} ad - bc & 0 \\ 0 & ad - bc \end{pmatrix},
 \]
@@ -41,17 +41,17 @@ and we obtain the same result for $B \cdot A$. If $ad - bc \ne 0$, then we can d
 Now, suppose that $ad - bc = 0$. Then $A \cdot B = 0$. If $A$ were invertible, then $B = A^{-1} \cdot (A \cdot B) = 0$. Then all four numbers $a, b, c, d$ would be zero, and we would have $A = 0$. But the zero matrix is not invertible. Hence, $A$ is not invertible.
 \end{proof}
 
-For example, the matrix $\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix} \in \M_{2 \times 2}(\mathbb{Q})$ has the determinant $1 \cdot 4 - 2 \cdot 3 = -2$. Hence, it is invertible, and its inverse is $-\frac{1}{2} \begin{pmatrix} 4 & -2 \\ -3 & 1 \end{pmatrix}$.
+For example, the matrix $\left( \begin{smallmatrix} 1 & 2 \\ 3 & 4 \end{smallmatrix} \right) \in \M_{2 \times 2}(\mathbb{Q})$ has the determinant $1 \cdot 4 - 2 \cdot 3 = -2$. Hence, it is invertible, and its inverse is $-\frac{1}{2} \left( \begin{smallmatrix} 4 & -2 \\ -3 & 1 \end{smallmatrix} \right)$.
 
 \begin{exercise}[Dependence of Two Columns]
 \label{exc:lin_dep_2x2}
-Let $a, b, c, d \in K$. Show directly, without \cref{prop:inv_2x2}, that the two columns of $\begin{pmatrix} a & b \\ c & d \end{pmatrix}$ are linearly dependent if and only if $ad - bc = 0$.
+Let $a, b, c, d \in K$. Show directly, without \cref{prop:inv_2x2}, that the two columns of $\left( \begin{smallmatrix} a & b \\ c & d \end{smallmatrix} \right)$ are linearly dependent if and only if $ad - bc = 0$.
 \exsol{sol:lin_dep_2x2}
 \end{exercise}
 
 \begin{exercise}[Matrices with $A^2 = 0$]
 \label{exc:invertibility_nilpotency_2x2}
-Let $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \M_{2 \times 2}(K)$. For a variable $t$, we consider the polynomial
+Let $A = \left( \begin{smallmatrix} a & b \\ c & d \end{smallmatrix} \right) \in \M_{2 \times 2}(K)$. For a variable $t$, we consider the polynomial
 \[
 \det(t I_2 - A) = \det \begin{pmatrix} t - a & -b \\ -c & t - d \end{pmatrix} = (t - a)(t - d) - bc \in K[t].
 \]
@@ -272,7 +272,10 @@ Is there a determinant function for every $n$, and is it always the only one? We
 Let $n \ge 2$, $A \in \M_{n \times n}(K)$ and $1 \le i, j \le n$. We denote by $A(i|j) \in \M_{(n-1) \times (n-1)}(K)$ the matrix that we obtain from $A$ by deleting row $i$ and column $j$.
 \end{definition}
 
-For example, for $A = \begin{pmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \\ 7 & 8 & 9 \end{pmatrix}$, we have $A(1|2) = \begin{pmatrix} 4 & 6 \\ 7 & 9 \end{pmatrix}$ and $A(3|3) = \begin{pmatrix} 1 & 2 \\ 4 & 5 \end{pmatrix}$.
+For example, if
+\[
+A = \begin{pmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \\ 7 & 8 & 9 \end{pmatrix}, \qquad \text{then} \qquad A(1|2) = \begin{pmatrix} 4 & 6 \\ 7 & 9 \end{pmatrix} \qquad \text{and} \qquad A(3|3) = \begin{pmatrix} 1 & 2 \\ 4 & 5 \end{pmatrix}.
+\]
 
 % thm:20.a.8
 \begin{theorem}[Recursive Construction]
@@ -651,7 +654,7 @@ With this theorem, we can compute determinants by Gaussian elimination. We only 
 
 \begin{exercise}[Four Determinants]
 \label{exc:row_transformations_2x2_mc}
-Suppose that $\det \begin{pmatrix} a & b \\ c & d \end{pmatrix} = 4$. Compute the determinants of the following matrices.
+Suppose that $\det \left( \begin{smallmatrix} a & b \\ c & d \end{smallmatrix} \right) = 4$. Compute the determinants of the following matrices.
 \begin{enumerate}[label=\textbf{(\alph*)}]
     \item $\begin{pmatrix} 2a & 2b \\ 2c & 2d \end{pmatrix}$
     \item $\begin{pmatrix} a & b \\ c - a & d - b \end{pmatrix}$
@@ -763,7 +766,7 @@ Let $A, B, C, D \in \M_{n \times n}(K)$ with $AC = CA$ and $\det(A) \ne 0$. Show
 \[
 \det \begin{pmatrix} A & B \\ C & D \end{pmatrix} = \det(AD - CB).
 \]
-\exhint[Official Hint]{Multiply the matrix from the left by $\begin{pmatrix} I_n & 0 \\ -C & A \end{pmatrix}$.}
+\exhint[Official Hint]{Multiply the matrix from the left by $\left( \begin{smallmatrix} I_n & 0 \\ -C & A \end{smallmatrix} \right)$.}
 \exinfo{Problem Sheet 17, Problem 9.}
 \exsol{sol:block_matrix_commuting_blocks}
 \end{exercise}
@@ -938,7 +941,7 @@ Parts \textbf{(a)} and \textbf{(b)} are equivalent by \cref{thm:inverse_adjoint}
 
 \begin{exercise}[The Adjugate of a $2 \times 2$ Matrix]
 \label{exc:properties_2x2_adjugate}
-For $A \in \M_{2 \times 2}(K)$, let $\adj A = \begin{pmatrix} A_{22} & -A_{12} \\ -A_{21} & A_{11} \end{pmatrix}$. Show the following statements by direct calculation.
+For $A \in \M_{2 \times 2}(K)$, let $\adj A = \left( \begin{smallmatrix} A_{22} & -A_{12} \\ -A_{21} & A_{11} \end{smallmatrix} \right)$. Show the following statements by direct calculation.
 \begin{enumerate}[label=\textbf{(\alph*)}]
     \item $(\adj A) \cdot A = A \cdot (\adj A) = \det(A) \cdot I_2$
     \item $\det(\adj A) = \det(A)$

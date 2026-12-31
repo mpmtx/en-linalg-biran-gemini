@@ -15,14 +15,14 @@ Suppose that there are a scalar $\lambda \in \mathbb{R}$ and a function $f \ne 0
 
 If $\lambda = 0$, then $Tf = 0$, and the derivative of this function is $f = 0$. This is a contradiction.
 
-If $\lambda \ne 0$, then $f = \lambda^{-1} \cdot Tf$ has a derivative, and $f' = \lambda^{-1} f$. As in the solution to \cref{exc:eigenfunctions_derivative_operator}, it follows that $f(x) = c \cdot e^{x/\lambda}$ for some $c \in \mathbb{R}$. But we have $f(0) = \lambda^{-1} \cdot (Tf)(0) = 0$, because the integral from $0$ to $0$ is zero. So $c = 0$ and $f = 0$, which is a contradiction again.
+If $\lambda \ne 0$, then $f = \lambda^{-1} \cdot Tf$ has a derivative, and $f' = \lambda^{-1} f$. As in the solution to \cref{exc:eigenfunctions_derivative_operator}, it follows that $f(x) = c \cdot e^{x/\lambda}$ for some $c \in \mathbb{R}$. But we have $f(0) = \lambda^{-1} \cdot (Tf)(0) = 0$, because the integral from $0$ to $0$ is zero. Hence, $c = 0$ and $f = 0$, which is a contradiction again.
 \end{exercisesolution}
 
 \begin{exercisesolution*}[Solution to \cref{exc:eigenvalues_infinite_dimensional_sequences}]
 \label{sol:eigenvalues_infinite_dimensional_sequences}
 \begin{enumerate}[label=\textbf{(\alph*)}]
     \item The equation $T(x) = \lambda x$ means that $x_{k+1} = \lambda x_k$ for all $k \ge 0$, that is, $x_k = x_0 \lambda^k$ for all $k \ge 0$. Hence, every $\lambda \in K$ is an eigenvalue of $T$, and the eigenvectors for $\lambda$ are the sequences $c \cdot (1, \lambda, \lambda^2, \dots)$ with $c \ne 0$.
-    \item The eigenvectors of the restriction are the eigenvectors of $T$ that lie in $K_0^\infty$. For $\lambda \ne 0$, all entries of $(1, \lambda, \lambda^2, \dots)$ are different from zero. For $\lambda = 0$, we have the sequence $(1, 0, 0, \dots)$. So $0$ is the only eigenvalue, and the eigenvectors are the sequences $c \cdot (1, 0, 0, \dots)$ with $c \ne 0$.
+    \item The eigenvectors of the restriction are the eigenvectors of $T$ that lie in $K_0^\infty$. For $\lambda \ne 0$, all entries of $(1, \lambda, \lambda^2, \dots)$ are different from zero. For $\lambda = 0$, we have the sequence $(1, 0, 0, \dots)$. Hence, $0$ is the only eigenvalue, and the eigenvectors are the sequences $c \cdot (1, 0, 0, \dots)$ with $c \ne 0$.
     \item We define $S(x_0, x_1, x_2, x_3, \dots) := (0, x_1, 2x_2, 3x_3, \dots)$. Then $S(e_k) = k \cdot e_k$, so $0, 1, 2, 3, \dots$ are eigenvalues. Conversely, let $S(x) = \lambda x$ with $x \ne 0$. We choose a $k$ with $x_k \ne 0$. Then $k \cdot x_k = \lambda x_k$, and so $\lambda = k$.
     \item We define $R(x_0, x_1, x_2, \dots) := (0, x_0, x_1, x_2, \dots)$. Suppose that $R(x) = \lambda x$ with $x \ne 0$. If $\lambda = 0$, then $R(x) = 0$, so $x = 0$, which is a contradiction. If $\lambda \ne 0$, let $x_k$ be the first non-zero entry of $x$. The entry of $R(x)$ at the same place is $0$ or $x_{k-1}$, so it is zero. Hence, $\lambda x_k = 0$, which is a contradiction as well. Therefore, $R$ has no eigenvalues. \qedhere
 \end{enumerate}
@@ -35,7 +35,7 @@ If $\lambda \ne 0$, then $f = \lambda^{-1} \cdot Tf$ has a derivative, and $f' =
     \[
     \varphi = \frac{1 + \sqrt{5}}{2} \qquad \text{and} \qquad \psi = \frac{1 - \sqrt{5}}{2}.
     \]
-    So $S$ has the eigenvalues $\varphi$ and $\psi$, and the eigenvectors are $c \cdot (1, \varphi, \varphi^2, \dots)$ and $c \cdot (1, \psi, \psi^2, \dots)$ with $c \ne 0$.
+    Hence, $S$ has the eigenvalues $\varphi$ and $\psi$, and the eigenvectors are $c \cdot (1, \varphi, \varphi^2, \dots)$ and $c \cdot (1, \psi, \psi^2, \dots)$ with $c \ne 0$.
     \item Since $\varphi \ne \psi$, the vectors $(1, \varphi, \varphi^2, \dots)$ and $(1, \psi, \psi^2, \dots)$ are linearly independent by \cref{prop:lin_indep_eigen}. We have $\dim \Fib = 2$, so they form a basis of $\Fib$. \qedhere
 \end{enumerate}
 \end{exercisesolution}
@@ -216,7 +216,7 @@ The rank is $3$, so $m_g(C; 2) = 4 - 3 = 1 < 2 = m_a(C; 2)$. By \cref{thm:diag_e
     \[
     S(Tv) = T(Sv) = T(\mu_i v) = \mu_i \cdot Tv,
     \]
-    so $Tv \in V_i$. Hence, every $V_i$ is $T$-invariant. Since $T$ is diagonalizable, \textbf{(b)} says that $T|_{V_i}$ is diagonalizable. So $V_i$ has a basis $\mathcal{B}_i$ of eigenvectors of $T$, and they are also eigenvectors of $S$, because they lie in $V_i$. Together, these bases form the basis $\mathcal{B}$ that we are looking for. \qedhere
+    so $Tv \in V_i$. Hence, every $V_i$ is $T$-invariant. Since $T$ is diagonalizable, \textbf{(b)} says that $T|_{V_i}$ is diagonalizable. Therefore, $V_i$ has a basis $\mathcal{B}_i$ of eigenvectors of $T$, and they are also eigenvectors of $S$, because they lie in $V_i$. Together, these bases form the basis $\mathcal{B}$ that we are looking for. \qedhere
 \end{enumerate}
 \end{exercisesolution}
 
@@ -234,7 +234,7 @@ P = \begin{pmatrix} 1 & 2 & 0 \\ 0 & 1 & 0 \\ 1 & 1 & 1 \end{pmatrix} \qquad \te
 
 \begin{exercisesolution}[Solution to \cref{exc:real_2x2_similarity_classification}]
 \label{sol:real_2x2_similarity_classification}
-\textbf{At most one of the statements holds.} If \textbf{(b)} holds, then $A$ is not diagonalizable by \cref{thm:diag_equiv}, so \textbf{(a)} is false. If \textbf{(c)} holds, then $P_A(x) = (a - x)^2 + b^2$. This polynomial has no real zeros, because $b \ne 0$. So $A$ has no eigenvalue in $\mathbb{R}$, and \textbf{(a)} and \textbf{(b)} are false.
+\textbf{At most one of the statements holds.} If \textbf{(b)} holds, then $A$ is not diagonalizable by \cref{thm:diag_equiv}, so \textbf{(a)} is false. If \textbf{(c)} holds, then $P_A(x) = (a - x)^2 + b^2$. This polynomial has no real zeros, because $b \ne 0$. Hence, $A$ has no eigenvalue in $\mathbb{R}$, and \textbf{(a)} and \textbf{(b)} are false.
 
 \textbf{At least one of the statements holds.} The polynomial $P_A(x)$ has degree $2$. If it has two different real zeros, then $A$ is diagonalizable by \cref{aicor:number_of_eigenvalues}. If it has only one real zero $\lambda$, then $P_A(x) = (x - \lambda)^2$ and $m_a(A; \lambda) = 2$. For $m_g(A; \lambda) = 2$, statement \textbf{(a)} holds, and for $m_g(A; \lambda) = 1$, statement \textbf{(b)} holds by \cref{thm:trig_condition}.
 
@@ -246,7 +246,7 @@ The entries of $A$ are real, so $Au$ and $Aw$ are real vectors, and we have
 \[
 Au = au - bw \qquad \text{and} \qquad Aw = bu + aw.
 \]
-We show that $u$ and $w$ are linearly independent over $\mathbb{R}$. Otherwise, both would be real multiples of one vector $z \in \mathbb{R}^2$ with $z \ne 0$, and $v$ would be a complex multiple of $z$. Then $z$ would also be an eigenvector for $\lambda$, that is, $Az = \lambda z$. But $Az$ is a real vector, and $\lambda z$ is not, because $\lambda$ is not real. Hence, $(u, w)$ is a basis of $\mathbb{R}^2$. We write $u$ and $w$ as the columns of a matrix $P$ and read off from the two equations that $P^{-1} A P = \begin{pmatrix} a & b \\ -b & a \end{pmatrix}$.
+We show that $u$ and $w$ are linearly independent over $\mathbb{R}$. Otherwise, both would be real multiples of one vector $z \in \mathbb{R}^2$ with $z \ne 0$, and $v$ would be a complex multiple of $z$. Then $z$ would also be an eigenvector for $\lambda$, that is, $Az = \lambda z$. But $Az$ is a real vector, and $\lambda z$ is not, because $\lambda$ is not real. Hence, $(u, w)$ is a basis of $\mathbb{R}^2$. We write $u$ and $w$ as the columns of a matrix $P$ and read off from the two equations that $P^{-1} A P = \left( \begin{smallmatrix} a & b \\ -b & a \end{smallmatrix} \right)$.
 \end{exercisesolution}
 
 \begin{exercisesolution}[Solution to \cref{exc:similarity_of_matrix_polynomials}]
@@ -292,12 +292,15 @@ We multiply by $A^{-1}$ from the left and obtain $p(A) = A^{-1}$. For $n = 2$, t
 \begin{exercisesolution}[Solution to \cref{exc:subspace_matrix_powers_and_inverse}]
 \label{sol:subspace_matrix_powers_and_inverse}
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item Let $U := \Sp(I_n, A, \dots, A^{n-1})$. In the equation $P_A(A) = 0$, the matrix $A^n$ has the coefficient $(-1)^n \ne 0$. So $A^n$ is a linear combination of $I_n, A, \dots, A^{n-1}$, that is, $A^n \in U$. If we multiply an element of $U$ by $A$, we obtain a linear combination of $A, A^2, \dots, A^n$, and this is again an element of $U$. Hence, all powers of $A$ lie in $U$, and the given subspace is equal to $U$. It is generated by $n$ elements, so its dimension is at most $n$.
+    \item Let $U := \Sp(I_n, A, \dots, A^{n-1})$. In the equation $P_A(A) = 0$, the matrix $A^n$ has the coefficient $(-1)^n \ne 0$. Therefore, $A^n$ is a linear combination of $I_n, A, \dots, A^{n-1}$, that is, $A^n \in U$. If we multiply an element of $U$ by $A$, we obtain a linear combination of $A, A^2, \dots, A^n$, and this is again an element of $U$. Hence, all powers of $A$ lie in $U$, and the given subspace is equal to $U$. It is generated by $n$ elements, so its dimension is at most $n$.
     \item We compute $P_A(x) = -x^3 + 6x^2 + 3x - 18$. By the Cayley-Hamilton theorem, we have $-A^3 + 6A^2 + 3A = 18 \cdot I_3$. We multiply by $\frac{1}{18} A^{-1}$ and obtain
     \[
     A^{-1} = \frac{1}{18} \left( -A^2 + 6A + 3 \cdot I_3 \right), \qquad \text{so} \qquad p(x) = \frac{1}{18} \left( -x^2 + 6x + 3 \right).
     \]
-    If we insert $A$, we find $A^{-1} = \dfrac{1}{18} \begin{pmatrix} -5 & 1 & 7 \\ 1 & 7 & -5 \\ 7 & -5 & 1 \end{pmatrix}$. \qedhere
+    If we insert $A$, we find
+    \[
+    A^{-1} = \frac{1}{18} \begin{pmatrix} -5 & 1 & 7 \\ 1 & 7 & -5 \\ 7 & -5 & 1 \end{pmatrix}. \qedhere
+    \]
 \end{enumerate}
 \end{exercisesolution}
 
@@ -315,7 +318,7 @@ Hence, the polynomial $x \cdot q$ annihilates $A$. It has degree $r + 1$, and $m
 \begin{enumerate}[label=\textbf{(\alph*)}]
     \item By \cref{lemma:sequence_diagonalizable}, there is a sequence of diagonalizable matrices $A_k$ with $A_k \to A$. For every pair $(i, j)$, we have $\lvert A_k(i, j) - A(i, j) \rvert < \varepsilon$ if $k$ is large enough. There are only finitely many pairs, so we can choose a $k$ that is large enough for all of them, and we take $B := A_k$.
 
-    For $J_{0,2} = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$, we can take $B := \begin{pmatrix} 0 & 1 \\ 0 & \delta \end{pmatrix}$ with $0 < \delta < \varepsilon$. This matrix has the two different eigenvalues $0$ and $\delta$, so it is diagonalizable.
+    For $J_{0,2} = \left( \begin{smallmatrix} 0 & 1 \\ 0 & 0 \end{smallmatrix} \right)$, we can take $B := \left( \begin{smallmatrix} 0 & 1 \\ 0 & \delta \end{smallmatrix} \right)$ with $0 < \delta < \varepsilon$. This matrix has the two different eigenvalues $0$ and $\delta$, so it is diagonalizable.
     \item Let $B \in \M_{2 \times 2}(\mathbb{R})$ be diagonalizable. Then the polynomial $P_B(x) = x^2 - \Tr(B) x + \det(B)$ has real zeros, so $\Tr(B)^2 - 4 \det(B) \ge 0$. The trace and the determinant are sums of products of the entries. Hence, if a sequence of diagonalizable matrices in $\M_{2 \times 2}(\mathbb{R})$ converges to a matrix $C$, then $\Tr(C)^2 - 4 \det(C) \ge 0$ as well. For the given matrix, however, this number is $0 - 4 \cdot 1 = -4$. \qedhere
 \end{enumerate}
 \end{exercisesolution}

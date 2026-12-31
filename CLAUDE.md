@@ -14,32 +14,15 @@ yardstick any more and need not be checked (user, 2026-12-31).
 | `en-linalg-2.pdf` | The book, rebuilt with every change |
 | `source/`, `exercises/` | Scans of the lecture notes and the problem sheets; only on this machine (gitignored) |
 
-## State of the revision (2026-12-31)
+## State of the book (2026-12-31)
 
-The title page, the contents, the source lines of the exercises and Chapters 1 to 22 follow `gemini.md`. Still
-in the old style: Chapters 23 to 28 and `content/00-about-this-book.tex`. For each of these chapters, text and
-solutions: read everything, check every proof, rewrite, build, look at the pages. Chapters 5 to 22 are the model.
+All chapters, their solutions and the page "About This Book" follow `gemini.md`. New text is written in the same
+way: read everything around it, check every proof, build, look at the pages.
 
-The page size (A4), the spacing, the heading *Proof*, and the marks Q.E.D. and Solved are those of the Algebra
-book (`algebra-1-book-fall-2026/preamble`). The headings keep their hanging indents.
-
-- **Boxes.** The `ainote` boxes become a `lookback` box before the solutions, or ordinary explanation where they
-  stand inside the text. `question`, `answer`, `conclusion`, `goals`, `warmup` and `\inlinemetanote` go too. Then
-  remove the temporary environment `ainote` from `en-linalg-2.tex`.
-- **Solutions** all belong in the `-solutions.tex` file, which starts with the heading and its label.
-- **References.** Every chapter has a label `ch:...`; use it instead of "ch. 21". Write "Gaussian elimination" and
-  "elementary row operations".
-- **Statements without a number** in the lecture (`definition*`, `proposition*`, ...) become lettered ones, see
-  section 2 of `gemini.md`. Done in Chapters 1 to 22. The titles of new statements end in ", beyond the lecture".
-- **Notation.** `\subseteq` instead of `\subset`, "codomain" instead of "target", `\chr` for the characteristic,
-  no `\operatorname`, no `\germanterm`; `linsys` for systems of equations, `augmatrix` for augmented matrices.
-- **Chapter 25:** the last steps of the solution to Problem Sheet 27 can be shorter (the inverse of A is J A^T J).
-- **Missing exercises:** Problem Sheet 28 for Chapter 28 (text in `exercises/`), and exercises for Chapter 26,
-  among them a worked singular value decomposition.
-- **`00-about-this-book.tex`:** what the book is and where it comes from, the two parts, what the reader should
-  know before, the marks ", beyond the lecture" and *Looking back*, why the numbers 10.a and 11.b look like that.
-- **At the end:** remove the header comments ("Provenance of the prose", `% Extractor`, `% Creator`) from the
-  content files and the last paragraph of `gemini.md`.
+The page (A4, 11pt, margins of 1 inch, header and footer), the spacing, the heading *Proof*, and the marks
+Q.E.D. and Solved are those of the Algebra book (`algebra-1-book-fall-2026/preamble`). All headings begin at the
+left margin of the text. Every vertical gap is a multiple of the line distance (see "Vertical rhythm" in
+`en-linalg-2.tex`), so a different line spacing scales all of them.
 
 ## `main` is the only branch
 

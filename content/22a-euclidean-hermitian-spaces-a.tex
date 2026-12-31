@@ -218,7 +218,7 @@ Let $K$ be an arbitrary field. A matrix $A = (a_{ij}) \in \M_{n \times n}(K)$ is
 
 For a real matrix $A$, we have $A^* = A\transp$, so a real matrix is Hermitian if and only if it is symmetric. The diagonal entries of a Hermitian matrix are real, because $a_{ii} = \overline{a_{ii}}$. In spite of the name, the adjoint matrix $A^*$ has nothing to do with the classical adjoint $\adj(A)$ from \cref{def:classical_adjoint}.
 
-For example, the matrix $\begin{pmatrix} 2 & 1 + i \\ 1 - i & 3 \end{pmatrix}$ is Hermitian. The matrix $\begin{pmatrix} 1 & i \\ i & 1 \end{pmatrix}$ is symmetric, but it is not Hermitian, because its adjoint matrix is $\begin{pmatrix} 1 & -i \\ -i & 1 \end{pmatrix}$.
+For example, the matrix $\left( \begin{smallmatrix} 2 & 1 + i \\ 1 - i & 3 \end{smallmatrix} \right)$ is Hermitian. The matrix $\left( \begin{smallmatrix} 1 & i \\ i & 1 \end{smallmatrix} \right)$ is symmetric, but it is not Hermitian, because its adjoint matrix is $\left( \begin{smallmatrix} 1 & -i \\ -i & 1 \end{smallmatrix} \right)$.
 
 The adjoint matrix obeys almost the same rules as the transpose.
 
@@ -282,15 +282,15 @@ In the same way, an inner product on a space with a basis $v_1, \dots, v_n$ is d
 \begin{enumerate}[label=\textbf{(\alph*)}]
     \item Let $d_1, \dots, d_n$ be positive real numbers. The diagonal matrix $D := \diag(d_1, \dots, d_n)$ is positive definite, because $v\transp D \overline{v} = d_1 |v_1|^2 + \dots + d_n |v_n|^2$ is positive for all $v \ne 0$.
     \item The symmetric matrix $-I_2$ is not positive definite. For example, for $v = (0, 1)$, we have $v\transp \cdot (-I_2) \cdot v = -1$.
-    \item The symmetric matrix $A := \begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}$ is not positive definite, although all its entries are positive. For $v = (1, -1)$, we have $v\transp A v = 1 - 2 - 2 + 1 = -2$.
+    \item The symmetric matrix $A := \left( \begin{smallmatrix} 1 & 2 \\ 2 & 1 \end{smallmatrix} \right)$ is not positive definite, although all its entries are positive. For $v = (1, -1)$, we have $v\transp A v = 1 - 2 - 2 + 1 = -2$.
 \end{enumerate}
 \end{example}
 
-For $2 \times 2$ matrices, we can decide with two numbers whether a matrix is positive definite. A Hermitian matrix has the form $A = \begin{pmatrix} a & b \\ \overline{b} & d \end{pmatrix}$ with $a, d \in \mathbb{R}$, and its determinant $\det A = ad - |b|^2$ is a real number.
+For $2 \times 2$ matrices, we can decide with two numbers whether a matrix is positive definite. A Hermitian matrix has the form $A = \left( \begin{smallmatrix} a & b \\ \overline{b} & d \end{smallmatrix} \right)$ with $a, d \in \mathbb{R}$, and its determinant $\det A = ad - |b|^2$ is a real number.
 
 \begin{aiproposition}[Positive Definite $2 \times 2$ Matrices]
 \label{aiprop:positive_definite_2x2}
-Let $A = \begin{pmatrix} a & b \\ \overline{b} & d \end{pmatrix} \in \M_{2 \times 2}(K)$ with $a, d \in \mathbb{R}$. The matrix $A$ is positive definite if and only if $a > 0$ and $\det A > 0$.
+Let $A = \left( \begin{smallmatrix} a & b \\ \overline{b} & d \end{smallmatrix} \right) \in \M_{2 \times 2}(K)$ with $a, d \in \mathbb{R}$. The matrix $A$ is positive definite if and only if $a > 0$ and $\det A > 0$.
 \end{aiproposition}
 
 \begin{proof}
@@ -390,7 +390,7 @@ On the same vector space, there are many different inner products, and each of t
 
 For positive real numbers $a_1$ and $a_2$, we consider the scalar product $\langle v, w \rangle' := a_1 v_1 w_1 + a_2 v_2 w_2$. It belongs to the diagonal matrix $\diag(a_1, a_2)$. For the standard scalar product, the unit vectors form the circle $v_1^2 + v_2^2 = 1$. For the new scalar product, they form the ellipse $a_1 v_1^2 + a_2 v_2^2 = 1$.
 
-Next, we consider the matrix $A := \begin{pmatrix} 1 & -1 \\ -1 & 2 \end{pmatrix}$. It is positive definite by \cref{aiprop:positive_definite_2x2}, because $1 > 0$ and $\det A = 1 > 0$. For the vectors $(1, 0)$ and $(1, 1)$, we calculate
+Next, we consider the matrix $A := \left( \begin{smallmatrix} 1 & -1 \\ -1 & 2 \end{smallmatrix} \right)$. It is positive definite by \cref{aiprop:positive_definite_2x2}, because $1 > 0$ and $\det A = 1 > 0$. For the vectors $(1, 0)$ and $(1, 1)$, we calculate
 \[
 \begin{pmatrix} 1 & 0 \end{pmatrix} \cdot A \cdot \begin{pmatrix} 1 \\ 1 \end{pmatrix} = \begin{pmatrix} 1 & -1 \end{pmatrix} \cdot \begin{pmatrix} 1 \\ 1 \end{pmatrix} = 0.
 \]
@@ -472,7 +472,7 @@ Equality holds if and only if $u$ and $v$ are linearly dependent.
 \end{theorem}
 
 \begin{proof}
-If $u = 0$, then both sides are $0$, and $u$ and $v$ are linearly dependent. So let $u \ne 0$. The idea is to write $v$ as a sum of a multiple of $u$ and a vector that is orthogonal to $u$. We put
+If $u = 0$, then both sides are $0$, and $u$ and $v$ are linearly dependent. Now, let $u \ne 0$. The idea is to write $v$ as a sum of a multiple of $u$ and a vector that is orthogonal to $u$. We put
 \[
 \lambda := \frac{\langle v, u \rangle}{\|u\|^2} \qquad \text{and} \qquad w := v - \lambda u.
 \]

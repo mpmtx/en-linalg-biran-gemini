@@ -1,0 +1,73 @@
+\subsection{Solutions to the Exercises}\label{sec:solutions_jordan_b}
+
+\begin{exercisesolution}[Solution to \cref{exc:nilpotent_properties}]
+\label{sol:nilpotent_properties}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Let $k$ be the nilpotency index of $N$. Then $N^{k-1} \ne 0$, where $N^0 = \id_V$. Hence, there is a $v \in V$ with $w := N^{k-1} v \ne 0$. Since $Nw = N^k v = 0$, the vector $w$ is an eigenvector for the eigenvalue $0$. Conversely, let $N w = \mu w$ with $w \ne 0$. Then $0 = N^k w = \mu^k w$, and so $\mu = 0$.
+    \item Since a power of $N$ is zero, the generalized eigenspace of $N$ for the eigenvalue $0$ is $V$. By \cref{lem:generalized_eigenspace} \textbf{(a)}, it is equal to $\ker(N^n)$. Hence, $N^n = 0$.
+    \item The polynomial $P_N(x)$ is a product of $n$ factors $\lambda_i - x$, where all $\lambda_i$ are eigenvalues of $N$. By \textbf{(a)}, all of them are $0$. Hence, $P_N(x) = (-x)^n$.
+    \item Let $A$ be the matrix of $T$ with respect to some basis. Then $A - \eta I_n$ is the matrix of $S$, and
+    \[
+    P_S(x) = \det(A - \eta I_n - x I_n) = \det(A - (x + \eta) I_n) = P_T(x + \eta).
+    \]
+    If $P_T(x) = (\lambda_1 - x) \cdots (\lambda_n - x)$, then $P_S(x) = (\lambda_1 - \eta - x) \cdots (\lambda_n - \eta - x)$.
+    \item Here, we have $P_T(x) = (\lambda - x)^n$. By \textbf{(d)}, it follows that $P_N(x) = P_T(x + \lambda) = (-x)^n$. By \cref{prop:decomposition_generalized_eigenspaces}, $V$ is equal to $\gEig_T(\lambda) = \ker(N^n)$. Hence, $N^n = 0$. \qedhere
+\end{enumerate}
+\end{exercisesolution}
+
+\begin{exercisesolution*}[Solution to \cref{exc:jordan_two_fields}]
+\label{sol:jordan_two_fields}
+All entries of the matrix $A - I_3$ are $1$. The characteristic polynomial is
+\[
+P_A(x) = -x^3 + 6x^2 - 9x + 4 = (1 - x)^2 (4 - x),
+\]
+and this holds over both fields.
+
+\textbf{Over $\mathbb{R}$.} The eigenvalue $4$ has the algebraic multiplicity $1$. For the eigenvalue $1$, the rank of $A - I_3$ is $1$, so the geometric multiplicity is $2$. It is equal to the algebraic multiplicity. Hence, $A$ is diagonalizable, and its Jordan normal form is $\diag(4, 1, 1)$.
+
+\textbf{Over $\mathbb{F}_3$.} Here, we have $4 = 1$, so $P_A(x) = (1 - x)^3$, and $1$ is the only eigenvalue. The rank of $A - I_3$ is still $1$, so $d_1 = 2$. All entries of $(A - I_3)^2$ are $3 = 0$, so $d_2 = 3$. Hence, there are two blocks, and one of them has the size $2$. The Jordan normal form is
+\[
+\begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}. \qedhere
+\]
+\end{exercisesolution*}
+
+\begin{exercisesolution*}[Solution to \cref{exc:jordan_basis_4x4}]
+\label{sol:jordan_basis_4x4}
+The matrix is upper triangular, so $P_A(x) = (2 - x)(3 - x)^3$. For the eigenvalue $2$, there is one block $J_{2, 1}$, and $e_1$ is an eigenvector.
+
+For the eigenvalue $3$, we calculate
+\[
+B := A - 3 I_4 = \begin{pmatrix} -1 & 2 & 2 & 2 \\ 0 & 0 & 0 & 2 \\ 0 & 0 & 0 & 2 \\ 0 & 0 & 0 & 0 \end{pmatrix} \qquad \text{and} \qquad
+B^2 = \begin{pmatrix} 1 & -2 & -2 & 6 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \end{pmatrix}.
+\]
+Hence, $d_1 = 4 - 2 = 2$ and $d_2 = 4 - 1 = 3$, which is the algebraic multiplicity. There are two blocks, and one of them has the size $2$ or larger. Therefore, the blocks for the eigenvalue $3$ are $J_{3, 2}$ and $J_{3, 1}$.
+
+For the longer chain, we need a vector $v$ with $B^2 v = 0$ and $B v \ne 0$. We choose $v := (-6, 0, 0, 1)$ and obtain $Bv = (8, 2, 2, 0)$. For the shorter chain, we need an eigenvector for the eigenvalue $3$ that is not a multiple of $Bv$. We choose $w := (2, 1, 0, 0)$. We write the vectors $e_1, Bv, v, w$ as the columns of a matrix:
+\[
+P := \begin{pmatrix} 1 & 8 & -6 & 2 \\ 0 & 2 & 0 & 1 \\ 0 & 2 & 0 & 0 \\ 0 & 0 & 1 & 0 \end{pmatrix}, \qquad
+P^{-1} A P = \begin{pmatrix} 2 & 0 & 0 & 0 \\ 0 & 3 & 1 & 0 \\ 0 & 0 & 3 & 0 \\ 0 & 0 & 0 & 3 \end{pmatrix}. \qedhere
+\]
+\end{exercisesolution*}
+
+\begin{exercisesolution*}[Solution to \cref{exc:generalized_eigenspaces_sc}]
+\label{sol:generalized_eigenspaces_sc}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item No. For the Jordan block $J_{\lambda, 2}$, the generalized eigenspace is $K^2$, but the eigenspace is only $\Sp(e_1)$.
+    \item Only the last equation always holds, by \cref{lem:generalized_eigenspace} \textbf{(a)}. The first two equations are false for $J_{\lambda, 2}$, and the third one is false for $\diag(0, 1)$.
+    \item The matrix is upper triangular, and so $P_A(x) = (2 - x)^3 (3 - x)$. By \cref{cor:nilpotency_on_generalized_eigenspace}, the dimension of the generalized eigenspace is the algebraic multiplicity of $2$, which is $3$. We do not have to look at the entries above the diagonal.
+    \item Since $A$ is nilpotent, the only eigenvalue is $0$, and the characteristic polynomial splits into linear factors. The largest block has the size $2$, because $A \ne 0$ and $A^2 = 0$. The sizes of the blocks have the sum $3$. Hence, the sizes are $2$ and $1$, and there are two blocks. \qedhere
+\end{enumerate}
+\end{exercisesolution*}
+
+\begin{exercisesolution}[Solution to \cref{exc:similar_to_transpose}]
+\label{sol:similar_to_transpose}
+By \cref{lem:properties_char_poly} \textbf{(b)}, $A$ and $A\transp$ have the same characteristic polynomial, and so they have the same eigenvalues. For every eigenvalue $\lambda$ and every $r \ge 1$, we have $(A\transp - \lambda I_n)^r = \left( (A - \lambda I_n)^r \right)\transp$. A matrix and its transpose have the same rank. Hence, the kernels of $(A - \lambda I_n)^r$ and $(A\transp - \lambda I_n)^r$ have the same dimension $d_r$. By \cref{aicor:number_of_jordan_blocks}, the two matrices have the same Jordan normal form, and so they are similar.
+\end{exercisesolution}
+
+\begin{exercisesolution}[Solution to \cref{exc:polynomials_and_similarity}]
+\label{sol:polynomials_and_similarity}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Similar matrices describe the same endomorphism, so they have the same two polynomials. Conversely, by \cref{cor:multiplicities_min_poly_jnf}, the two polynomials tell us for every eigenvalue the sum $m \le 3$ of the sizes of its blocks and the size $s$ of the largest block. For $m \le 3$, this determines the sizes: if $s = m$, there is one block. If $s = 1$, all blocks have the size $1$. The only other case is $m = 3$ and $s = 2$, and then the sizes are $2$ and $1$. Hence, the two matrices have the same Jordan normal form, and so they are similar.
+    \item We choose two matrices in Jordan normal form with the eigenvalue $0$, one with blocks of the sizes $2, 2$ and one with blocks of the sizes $2, 1, 1$. Both have the characteristic polynomial $x^4$ and the minimal polynomial $x^2$, but they are not similar. \qedhere
+\end{enumerate}
+\end{exercisesolution}

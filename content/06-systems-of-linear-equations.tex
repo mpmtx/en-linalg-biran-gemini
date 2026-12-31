@@ -441,7 +441,7 @@ R_i - a_{ik} \cdot R_s \to R_i \qquad \text{for all } i \ne s,
 \]
 where $a_{ik}$ denotes the entry of row $i$ in column $k$ at this moment. After that, all entries of column $k$ except the $1$ in row $s$ are $0$. So, row $s$ has the property ($\ast$).
 
-\textbf{Why the earlier rows keep the property.} Let row $i$ be a non-zero row that we have treated before, with its first non-zero entry $1$ in column $k_i$. All other entries of column $k_i$ are $0$, so row $s$ has a $0$ in this column. Therefore $k \ne k_i$, and adding multiples of row $s$ to other rows does not change column $k_i$. It remains to check that row $i$ still begins in column $k_i$.
+\textbf{Why the earlier rows keep the property.} Let row $i$ be a non-zero row that we have treated before, with its first non-zero entry $1$ in column $k_i$. All other entries of column $k_i$ are $0$, so row $s$ has a $0$ in this column. Therefore, $k \ne k_i$, and adding multiples of row $s$ to other rows does not change column $k_i$. It remains to check that row $i$ still begins in column $k_i$.
 \begin{itemize}
     \item If $k > k_i$, then the first $k - 1$ entries of row $s$ are $0$, so the first $k_i$ entries of row $i$ do not change.
     \item If $k < k_i$, then $a_{ik} = 0$, because the first non-zero entry of row $i$ stands further to the right. So, row $i$ does not change at all.

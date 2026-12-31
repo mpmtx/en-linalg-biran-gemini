@@ -1,6 +1,5 @@
 \subsection{Solutions to the Exercises}\label{sec:solutions_linear_equations}
 
-% Solution: Gemini / Official Hybrid (Problem Sheet 4, Exercise 4)
 
 \begin{exercisesolution}[Solution to \cref{exc:converse_ero_solution_set}]
 \label{sol:converse_ero_solution_set}
@@ -23,11 +22,11 @@ The second equation says $0 = 1$ in both systems, so $L(S_1) = \emptyset = L(S_2
 (A_1 \mid b_1) = \begin{augmatrix}{2}{1} 1 & 0 & 0 \\ 0 & 0 & 1 \end{augmatrix} \qquad\text{and}\qquad (A_2 \mid b_2) = \begin{augmatrix}{2}{1} 0 & 1 & 0 \\ 0 & 0 & 1 \end{augmatrix}.
 \]
 The second column of the first matrix is zero. Elementary row operations turn a zero column into a zero column. Hence, every matrix that is row equivalent to the first matrix has a zero column in second place. The second matrix does not, so the two matrices are not row equivalent.
+\end{exercisesolution}
 
 \begin{remark}
 Counterexamples of this kind only exist for systems without solutions. Suppose that two systems have the same number of equations and the same set of solutions $L \ne \emptyset$. We reduce them to $(R \mid c)$ and $(R' \mid c')$, where $R$ and $R'$ are row-reduced echelon matrices. The solutions of $R x = 0$ are exactly the differences of two elements of $L$, and the same holds for $R' x = 0$. By \cref{aiprop:rref_unique}, it follows that $R = R'$. Now consider the element of $L$ for which all free variables are $0$. Its other entries are the first entries of $c$, and also those of $c'$, one for each pivot. The remaining entries of $c$ and $c'$ are $0$, because there are solutions. Hence, $c = c'$. So, both augmented matrices are row equivalent to the same matrix, and therefore to each other.
 \end{remark}
-\end{exercisesolution}
 
 \begin{exercisesolution*}[Solution to \cref{exc:gauss_elimination_4vars}]
 \label{sol:gauss_elimination_4vars}

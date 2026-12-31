@@ -1,162 +1,97 @@
-% Solution: Gemini / Official Hybrid (Problem Sheet 23, Exercise 6)
-\begin{exercisesolution}[Solution to \cref{exc:dual_space_inner_product_isometry}]
-\label{sol:dual_space_inner_product_isometry}
-Let $(V, \langle \cdot, \cdot \rangle)$ be a finite-di\-men\-sional Euclidean vector space, and $\delta \colon V \to V^*$, $v \mapsto \langle v, \cdot \rangle$.
-\begin{enumerate}[label=\textbf{(\alph*)}]
-    \item \textbf{Existence and uniqueness of dual scalar product:}
-    Since $\dim V < \infty$, the Riesz representation map $\delta \colon V \to V^*$ is a linear isomorphism by \cref{thm:dual_space_inner_product_isomorphism}.
-    For $\delta$ to be an isometry, any such scalar product $\langle \cdot, \cdot \rangle^*$ on $V^*$ must satisfy:
-    \[
-    \langle \varphi, \psi \rangle^* = \langle \delta(\delta^{-1}(\varphi)), \delta(\delta^{-1}(\psi)) \rangle^* = \langle \delta^{-1}(\varphi), \delta^{-1}(\psi) \rangle \qquad \forall \varphi, \psi \in V^*.
-    \]
-    This proves uniqueness. We check that $\langle \varphi, \psi \rangle^* := \langle \delta^{-1}(\varphi), \delta^{-1}(\psi) \rangle$ satisfies the scalar product axioms:
-    \begin{itemize}
-        \item \emph{Bilinearity:} For $\varphi_1, \varphi_2, \psi \in V^*$ and $\alpha \in \mathbb{R}$:
-        \begin{align*}
-        \langle \varphi_1 + \alpha \varphi_2, \psi \rangle^* &= \langle \delta^{-1}(\varphi_1 + \alpha \varphi_2), \delta^{-1}(\psi) \rangle = \langle \delta^{-1}(\varphi_1) + \alpha \delta^{-1}(\varphi_2), \delta^{-1}(\psi) \rangle \\
-        &= \langle \delta^{-1}(\varphi_1), \delta^{-1}(\psi) \rangle + \alpha \langle \delta^{-1}(\varphi_2), \delta^{-1}(\psi) \rangle = \langle \varphi_1, \psi \rangle^* + \alpha \langle \varphi_2, \psi \rangle^*.
-        \end{align*}
-        \item \emph{Symmetry:} $\langle \varphi, \psi \rangle^* = \langle \delta^{-1}(\varphi), \delta^{-1}(\psi) \rangle = \langle \delta^{-1}(\psi), \delta^{-1}(\varphi) \rangle = \langle \psi, \varphi \rangle^*$.
-        \item \emph{Positivity:} $\langle \varphi, \varphi \rangle^* = \langle \delta^{-1}(\varphi), \delta^{-1}(\varphi) \rangle \ge 0$, with equality if and only if $\delta^{-1}(\varphi) = 0 \iff \varphi = 0$.
-    \end{itemize}
+\subsection{Solutions to the Exercises}\label{sec:solutions_dual_spaces_inner_products}
 
-    \item \textbf{Matrix representation in the dual basis:}
-    Let $\mathcal{B} = (v_1, \dots, v_n)$ with Gram matrix $G = (\langle v_i, v_j \rangle)_{i,j=1}^n$.
-    For the dual basis $\mathcal{B}^* = (v_1^*, \dots, v_n^*)$, let $u_i := \delta^{-1}(v_i^*) \in V$, so $\langle u_i, v_j \rangle = v_i^*(v_j) = \delta_{ij}$.
-    Expanding $u_i = \sum_{k=1}^n c_{ik} v_k$, the relation becomes $\sum_{k=1}^n c_{ik} \langle v_k, v_j \rangle = \delta_{ij}$, which in matrix form reads $C G = I_n$, so $C = G^{-1}$.
-    Then:
-    \[
-    \langle v_i^*, v_j^* \rangle^* = \langle u_i, u_j \rangle = \left\langle \sum_{k=1}^n (G^{-1})_{ik} v_k, \sum_{\ell=1}^n (G^{-1})_{j\ell} v_\ell \right\rangle = \sum_{k,\ell=1}^n (G^{-1})_{ik} G_{k\ell} (G^{-1})_{j\ell} = (G^{-1})_{ij}.
-    \]
-    Thus $[\langle \cdot, \cdot \rangle^*]_{\mathcal{B}^*} = G^{-1}$. \qedhere
-\end{enumerate}
-\end{exercisesolution}
-
-% Solution: Gemini / Official Hybrid (Problem Sheet 24, Exercise 5)
 \begin{exercisesolution}[Solution to \cref{exc:riesz_failure_infinite_dimensions}]
 \label{sol:riesz_failure_infinite_dimensions}
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item Suppose there exists a continuous function $g \in C[-1, 1]$ such that $\varphi(f) = \int_{-1}^1 f(x) g(x) \, dx = f(0)$ for all $f \in C[-1, 1]$.
-    Since $g$ is continuous on the compact interval $[-1, 1]$, it is bounded: $|g(x)| \le M$ for all $x \in [-1, 1]$ for some constant $M > 0$.
-    For each $n \in \mathbb{N}$, consider the continuous function:
+    \item Suppose that there is a function $g \in V$ with $f(0) = \langle f, g \rangle$ for all $f \in V$. Since $g$ is continuous on the interval $[-1, 1]$, there is a real number $M$ with $|g(x)| \le M$ for all $x \in [-1, 1]$. For $n \in \mathbb{N}$, let $f_n(x) := \max \left\{ 0, 1 - n|x| \right\}$. This is a continuous function with $f_n(0) = 1$. It has values between $0$ and $1$, and it is zero outside the interval $\left[ -\frac{1}{n}, \frac{1}{n} \right]$. Hence,
     \[
-    f_n(x) := \max\{0, 1 - n|x|\} \in C[-1, 1].
+    1 = f_n(0) = \langle f_n, g \rangle = \int_{-1/n}^{1/n} f_n(x) g(x) \, dx \le \frac{2}{n} \cdot M \qquad \text{for all } n \in \mathbb{N}.
     \]
-    We have $\varphi(f_n) = f_n(0) = 1$.
-    On the other hand, the support of $f_n$ is $[-1/n, 1/n]$, and $0 \le f_n(x) \le 1$, so:
-    \[
-    |\langle f_n, g \rangle| = \left| \int_{-1/n}^{1/n} f_n(x) g(x) \, dx \right| \le \int_{-1/n}^{1/n} |f_n(x)| \cdot |g(x)| \, dx \le M \int_{-1/n}^{1/n} 1 \, dx = \frac{2M}{n}.
-    \]
-    Taking the limit as $n \to \infty$:
-    \[
-    1 = \lim_{n \to \infty} \varphi(f_n) = \lim_{n \to \infty} \langle f_n, g \rangle = 0,
-    \]
-    which is a contradiction. Hence, no such $g \in C[-1, 1]$ exists.
-
-    \item This does not contradict \cref{thm:dual_space_inner_product_isomorphism} because that theorem requires the vector space $V$ to be finite-di\-men\-sional, whereas $C[-1, 1]$ is infinite-di\-men\-sional. \qedhere
+    For $n > 2M$, this is a contradiction.
+    \item In Riesz' theorem, the vector space has to be finite-di\-men\-sional. The space $C[-1, 1]$ is not, because it contains all polynomials. \qedhere
 \end{enumerate}
 \end{exercisesolution}
 
-% Solution: Gemini / Official Hybrid (Problem Sheet 25, Exercise 5)
+\begin{exercisesolution}[Solution to \cref{exc:dual_space_inner_product_isometry}]
+\label{sol:dual_space_inner_product_isometry}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item The map $\Phi$ is bijective. Therefore, the condition is equivalent to
+    \[
+    \langle \varphi, \psi \rangle_* = \langle \Phi^{-1}(\varphi), \Phi^{-1}(\psi) \rangle \qquad \text{for all } \varphi, \psi \in V^*.
+    \]
+    Hence, there is at most one such scalar product, and we only have to show that this formula defines a scalar product on $V^*$. It is linear in both variables, because $\Phi^{-1}$ is linear, and it is symmetric. If $\varphi \ne 0$, then $\Phi^{-1}(\varphi) \ne 0$, and so $\langle \varphi, \varphi \rangle_* > 0$.
+    \item Let $G = (g_{ij})$ with $g_{ij} = \langle v_i, v_j \rangle$, and let $H = (h_{ij})$ with $h_{ij} := \langle v_i^*, v_j^* \rangle_*$. The linear functional $\Phi(v_j)$ has the value $\langle v_i, v_j \rangle = g_{ij}$ at $v_i$. Hence,
+    \[
+    \Phi(v_j) = g_{1j} \cdot v_1^* + \dots + g_{nj} \cdot v_n^*.
+    \]
+    This means that $G$ is the representation matrix of $\Phi$ with respect to $\mathcal{B}$ and $\mathcal{B}^*$. Since $\Phi$ is an isomorphism, $G$ is invertible. For all $j$ and $k$, we obtain
+    \[
+    g_{jk} = \langle v_j, v_k \rangle = \langle \Phi(v_j), \Phi(v_k) \rangle_* = \sum_{i=1}^n \sum_{\ell=1}^n g_{ij} \, h_{i\ell} \, g_{\ell k}.
+    \]
+    The right-hand side is an entry of a product of three matrices, so $G = G\transp H G$. Since $G$ is symmetric and invertible, it follows that $H = G^{-1}$. \qedhere
+\end{enumerate}
+\end{exercisesolution}
+
 \begin{exercisesolution}[Solution to \cref{exc:adjoint_existence_finite_dim}]
 \label{sol:adjoint_existence_finite_dim}
-\begin{enumerate}[label=\textbf{(\alph*)}]
-    \item \textbf{Existence and uniqueness of $f^*$ when $\dim V < \infty$:}
-    For each fixed $w \in W$, define the functional $\psi_w \colon V \to \mathbb{R}$ by $\psi_w(v) := \langle f(v), w \rangle_W$.
-    Since $f$ and $\langle \cdot, w \rangle_W$ are linear, $\psi_w \in V^*$.
-    Because $\dim V < \infty$, the Riesz representation theorem (\cref{thm:dual_space_inner_product_isomorphism}) guarantees that there is a unique vector in $V$, which we denote by $f^*(w)$, such that:
-    \[
-    \psi_w(v) = \langle v, f^*(w) \rangle_V \qquad \forall v \in V.
-    \]
-    This defines the mapping $f^* \colon W \to V$.
-    To prove linearity of $f^*$, let $w_1, w_2 \in W$ and $\alpha \in \mathbb{R}$. For all $v \in V$:
-    \begin{align*}
-    \langle v, f^*(w_1 + \alpha w_2) \rangle_V &= \langle f(v), w_1 + \alpha w_2 \rangle_W = \langle f(v), w_1 \rangle_W + \alpha \langle f(v), w_2 \rangle_W \\
-    &= \langle v, f^*(w_1) \rangle_V + \alpha \langle v, f^*(w_2) \rangle_V = \langle v, f^*(w_1) + \alpha f^*(w_2) \rangle_V.
-    \end{align*}
-    By non-degeneracy of the scalar product on $V$, $f^*(w_1 + \alpha w_2) = f^*(w_1) + \alpha f^*(w_2)$, so $f^*$ is linear.
+No. Let $V$ be the vector space of all real sequences $a = (a_1, a_2, \dots)$ with only finitely many non-zero terms, with the scalar product $\langle a, b \rangle := \sum_{i=1}^\infty a_i b_i$. Let $W := \mathbb{R}$, and let $T \colon V \to \mathbb{R}$ be the linear map $T(a) := \sum_{i=1}^\infty a_i$. All these sums have only finitely many non-zero terms.
 
-    \item \textbf{Counterexample when $\dim W < \infty$ and $\dim V = \infty$:}
-    Let $V = \mathbb{R}^{(\mathbb{N})}$ be the space of real sequences $(a_i)_{i=1}^\infty$ with only finitely many non-zero terms, equipped with $\langle a, b \rangle = \sum_{i=1}^\infty a_i b_i$, and let $W = \mathbb{R}$ with standard multiplication as inner product.
-    Define $f \colon V \to \mathbb{R}$ by $f(a) := \sum_{i=1}^\infty a_i$.
-    If $f^*$ existed, $f^*(1)$ would be a sequence $c = (c_i)_{i=1}^\infty \in V$ satisfying:
-    \[
-    \langle a, c \rangle = f(a) \cdot 1 = \sum_{i=1}^\infty a_i \qquad \forall a \in V.
-    \]
-    Testing with the standard basis vectors $a = e_k = (\delta_{ki})_{i=1}^\infty \in V$ gives $c_k = \langle e_k, c \rangle = f(e_k) = 1$ for all $k \in \mathbb{N}$.
-    Thus $c = (1, 1, 1, \dots)$, which has infinitely many non-zero entries and hence does not belong to $V$. Thus, no adjoint $f^*$ exists. \qedhere
-\end{enumerate}
+Suppose that there is a map $T^* \colon \mathbb{R} \to V$ with \eqref{eq:adjoint_property}. We consider the sequence $c := T^*(1) \in V$. For $k \in \mathbb{N}$, let $e_k \in V$ be the sequence whose $k$-th term is $1$ and whose other terms are $0$. Then
+\[
+c_k = \langle e_k, c \rangle = \langle e_k, T^*(1) \rangle = \langle T(e_k), 1 \rangle = T(e_k) \cdot 1 = 1 \qquad \text{for all } k \in \mathbb{N}.
+\]
+Hence, all terms of $c$ are different from zero. This is a contradiction to $c \in V$.
 \end{exercisesolution}
 
-% Official Solution (Problem Sheet 24, Exercise 6)
+\begin{exercisesolution}[Solution to \cref{exc:cancellation_adjoint_composite}]
+\label{sol:cancellation_adjoint_composite}
+For $h := g_1 - g_2$, the condition says that $f^* \circ f \circ h = 0$. For all $v \in V$, we obtain
+\[
+\|f(h(v))\|^2 = \langle f(h(v)), f(h(v)) \rangle = \langle h(v), f^*(f(h(v))) \rangle = \langle h(v), 0 \rangle = 0.
+\]
+Hence, $f(h(v)) = 0$ for all $v \in V$. This means that $f(g_1(v)) = f(g_2(v))$ for all $v \in V$.
+\end{exercisesolution}
+
+\begin{exercisesolution}[Solution to \cref{exc:invariant_subspaces_adjoint}]
+\label{sol:invariant_subspaces_adjoint}
+Suppose that $U$ is $T$-invariant, and let $w \in U^\perp$. For all $u \in U$, we have $T(u) \in U$ and therefore
+\[
+\langle u, T^*(w) \rangle = \langle T(u), w \rangle = 0.
+\]
+Hence, $T^*(w) \in U^\perp$. This shows that $U^\perp$ is $T^*$-invariant.
+
+Conversely, suppose that $U^\perp$ is $T^*$-invariant. We apply the first part to the endomorphism $T^*$ and the linear subspace $U^\perp$. It says that $(U^\perp)^\perp$ is $(T^*)^*$-invariant. By \cref{cor:bidual_orthogonal_complement} and \cref{lem:properties_adjoint_map} \textbf{(d)}, this means that $U$ is $T$-invariant.
+\end{exercisesolution}
+
 \begin{exercisesolution}[Solution to \cref{exc:graph_laplacian_adjoint}]
 \label{sol:graph_laplacian_adjoint}
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item \textbf{Adjoint computation $T^* = S$ and Laplacian:}
-    Let $f \in \mathbb{R}^V$ and $\varphi \in \mathbb{R}^E$. We compute:
-    \begin{align*}
-    \langle Tf, \varphi \rangle_E &= \sum_{e \in E} (Tf)(e) \varphi(e) = \sum_{(v_{\text{init}}, v_{\text{term}}) \in E} \big(f(v_{\text{term}}) - f(v_{\text{init}})\big) \varphi(v_{\text{init}}, v_{\text{term}}) \\
-    &= \sum_{(v_{\text{init}}, v) \in E} f(v) \varphi(v_{\text{init}}, v) - \sum_{(v, v_{\text{term}}) \in E} f(v) \varphi(v, v_{\text{term}}) \\
-    &= \sum_{v \in V} f(v) \left( \sum_{(v_{\text{init}}, v) \in E} \varphi(v_{\text{init}}, v) - \sum_{(v, v_{\text{term}}) \in E} \varphi(v, v_{\text{term}}) \right) \\
-    &= \sum_{v \in V} f(v) (S\varphi)(v) = \langle f, S\varphi \rangle_V.
-    \end{align*}
-    Thus $T^* = S$, so $\Delta = T^* \circ T = S \circ T$.
-    Evaluating on $f \in \mathbb{R}^V$ at $v \in V$:
-    \begin{align*}
-    (\Delta f)(v) &= \sum_{(v_{\text{init}}, v) \in E} (f(v) - f(v_{\text{init}})) - \sum_{(v, v_{\text{term}}) \in E} (f(v_{\text{term}}) - f(v)) \\
-    &= \operatorname{deg}_{\text{in}}(v) f(v) + \operatorname{deg}_{\text{out}}(v) f(v) - \sum_{(u, v) \in E} f(u) - \sum_{(v, w) \in E} f(w).
-    \end{align*}
-    \item \textbf{Kernel and connected components:}
-    Since $\Delta = T^* T$, for any $f \in \mathbb{R}^V$:
+    \item For $f \in \mathbb{R}^X$ and $\varphi \in \mathbb{R}^E$, we have
     \[
-    \langle \Delta f, f \rangle_V = \langle T^* T f, f \rangle_V = \langle Tf, Tf \rangle_E = \|Tf\|_E^2.
+    \langle Tf, \varphi \rangle = \sum_{(x, y) \in E} \left( f(y) - f(x) \right) \cdot \varphi(x, y) = \sum_{(x, y) \in E} f(y) \cdot \varphi(x, y) - \sum_{(x, y) \in E} f(x) \cdot \varphi(x, y).
     \]
-    Thus $\Delta f = 0 \iff \|Tf\|_E = 0 \iff Tf = 0 \iff f(v_{\text{term}}) = f(v_{\text{init}})$ for all $(v_{\text{init}}, v_{\text{term}}) \in E$.
-    This means that $f \in \ker(\Delta)$ if and only if $f$ is constant on every connected component of $G$.
-    If $G$ has $k$ connected components $C_1, \dots, C_k$, a basis of $\ker(\Delta)$ is given by the indicator functions $(\mathbf{1}_{C_1}, \dots, \mathbf{1}_{C_k})$.
-    Therefore, $\dim\ker(\Delta) = m_g(\Delta; 0) = k$, the number of connected components. \qedhere
+    In the first sum, we collect all edges that end at the same vertex. In the second sum, we collect all edges that begin at the same vertex. The value of $f$ at a vertex $x$ occurs with the factor
+    \[
+    \sum_{(w, x) \in E} \varphi(w, x) - \sum_{(x, y) \in E} \varphi(x, y) = (S \varphi)(x).
+    \]
+    Hence, $\langle Tf, \varphi \rangle = \sum_{x \in X} f(x) \cdot (S \varphi)(x) = \langle f, S \varphi \rangle$, and so $T^* = S$. For $\Delta = S \circ T$, we obtain
+    \begin{align*}
+    (\Delta f)(x) &= \sum_{(w, x) \in E} \left( f(x) - f(w) \right) - \sum_{(x, y) \in E} \left( f(y) - f(x) \right) \\
+    &= m(x) \cdot f(x) - \sum_{(w, x) \in E} f(w) - \sum_{(x, y) \in E} f(y),
+    \end{align*}
+    where $m(x)$ is the number of edges that begin or end at $x$.
+    \item The constant function $f = 1$ satisfies $Tf = 0$ and therefore $\Delta f = 0$. Hence, $0$ is an eigenvalue of $\Delta$.
+
+    The eigenspace for the eigenvalue $0$ is $\ker(\Delta)$. For every $f \in \mathbb{R}^X$, we have
+    \[
+    \langle \Delta f, f \rangle = \langle T^*(Tf), f \rangle = \langle Tf, Tf \rangle = \|Tf\|^2.
+    \]
+    Hence, $\Delta f = 0$ if and only if $Tf = 0$, that is, if and only if $f(x) = f(y)$ for every edge $(x, y)$. We say that two vertices lie in the same connected component of the graph if we can go from one to the other along edges. Then $\Delta f = 0$ if and only if $f$ is constant on every connected component. Let $X_1, \dots, X_k$ be the connected components, and let $f_i$ be the function that is $1$ on $X_i$ and $0$ on all other vertices. Then $f_1, \dots, f_k$ form a basis of $\ker(\Delta)$. Therefore, the geometric multiplicity of $0$ is the number of connected components of the graph.
+
+    In this solution, we have not used the additional conditions on the graph. If they hold, then the formula in \textbf{(a)} becomes simpler: we have
+    \[
+    (\Delta f)(x) = 2d \cdot f(x) - 2 \cdot \sum_{(x, y) \in E} f(y),
+    \]
+    because $x$ has $d$ neighbors and because there are two edges between any two neighbors. \qedhere
 \end{enumerate}
-\end{exercisesolution}
-
-% Solution: Gemini / Official Hybrid (Problem Sheet 25, Exercise 1)
-\begin{exercisesolution}[Solution to \cref{exc:invariant_subspaces_adjoint}]
-\label{sol:invariant_subspaces_adjoint}
-Let $V$ be a finite-di\-men\-sional inner product space, $T \in \End(V)$, and $U \subseteq V$ a subspace.
-\begin{itemize}
-    \item \emph{($\Rightarrow$):} Suppose $U$ is $T$-invariant, meaning $T(U) \subseteq U$.
-    Let $w \in U^\perp$. We must show that $T^*(w) \in U^\perp$, i.e., $\langle u, T^*(w) \rangle = 0$ for all $u \in U$.
-    By the definition of the adjoint map:
-    \[
-    \langle u, T^*(w) \rangle = \langle T(u), w \rangle.
-    \]
-    Since $u \in U$ and $U$ is $T$-invariant, $T(u) \in U$.
-    Since $w \in U^\perp$, we have $\langle T(u), w \rangle = 0$.
-    Thus $\langle u, T^*(w) \rangle = 0$ for all $u \in U$, which proves $T^*(w) \in U^\perp$. Hence, $U^\perp$ is $T^*$-invariant.
-
-    \item \emph{($\Leftarrow$):} Suppose $U^\perp$ is $T^*$-invariant.
-    Applying the forward implication to the endomorphism $T^*$ and the subspace $U^\perp$, we deduce that $(U^\perp)^\perp$ is $(T^*)^*$-invariant.
-    Since $\dim V < \infty$, \cref{cor:bidual_orthogonal_complement} gives $(U^\perp)^\perp = U$, and by \cref{lem:properties_adjoint_map} \textbf{(d)}, $(T^*)^* = T$.
-    Hence $U$ is $T$-invariant. \qedhere
-\end{itemize}
-\end{exercisesolution}
-
-% Solution: Gemini / Official Hybrid (Problem Sheet 25, Exercise 2)
-\begin{exercisesolution}[Solution to \cref{exc:cancellation_adjoint_composite}]
-\label{sol:cancellation_adjoint_composite}
-Let $h := g_1 - g_2 \in \End(V)$.
-The given condition $f^* \circ f \circ g_1 = f^* \circ f \circ g_2$ can be rewritten as:
-\[
-f^* \circ f \circ (g_1 - g_2) = (f^* \circ f \circ h) = 0.
-\]
-For every vector $v \in V$, we therefore have $(f^* \circ f)(h(v)) = 0$.
-Taking the inner product with $h(v)$:
-\[
-0 = \langle h(v), (f^* \circ f)(h(v)) \rangle = \langle f(h(v)), f(h(v)) \rangle = \|f(h(v))\|^2.
-\]
-By the positivity axiom of the inner product, $\|f(h(v))\| = 0$ implies $f(h(v)) = 0$.
-Since this holds for every $v \in V$, we conclude that $f \circ h = 0$.
-Expanding $h = g_1 - g_2$:
-\[
-f \circ (g_1 - g_2) = 0 \implies f \circ g_1 = f \circ g_2. \qedhere
-\]
 \end{exercisesolution}

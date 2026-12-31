@@ -29,7 +29,7 @@ The condition $v \ne 0$ is important. The equation $T0 = \lambda 0$ holds for ev
 
 \begin{example}[Two Directions in the Plane]
 \label{ex:eigenvalue_R2_stretch}
-Let $A := \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$, and consider the map $T_A \colon \mathbb{R}^2 \to \mathbb{R}^2$ with $T_A(v) = Av$. For $v_1 := (1, 1)$ and $v_2 := (1, -1)$, we have
+Let $A := \left( \begin{smallmatrix} 2 & 1 \\ 1 & 2 \end{smallmatrix} \right)$, and consider the map $T_A \colon \mathbb{R}^2 \to \mathbb{R}^2$ with $T_A(v) = Av$. For $v_1 := (1, 1)$ and $v_2 := (1, -1)$, we have
 \[
 A v_1 = \begin{pmatrix} 3 \\ 3 \end{pmatrix} = 3 \cdot v_1 \qquad \text{and} \qquad A v_2 = \begin{pmatrix} 1 \\ -1 \end{pmatrix} = 1 \cdot v_2.
 \]
@@ -67,7 +67,7 @@ Hence, $v_1$ is an eigenvector for the eigenvalue $3$, and $v_2$ is an eigenvect
   \label{fig:eigenvectors}
 \end{figure}
 
-If $v$ is an eigenvector of $T$ for $\lambda$, then $T(\alpha v) = \alpha \lambda v$ for all $\alpha \in K$. So $T$ maps the line $\Sp(v)$ into itself. Subspaces with this property will be useful in this chapter, so we give them a name.
+If $v$ is an eigenvector of $T$ for $\lambda$, then $T(\alpha v) = \alpha \lambda v$ for all $\alpha \in K$. Hence, $T$ maps the line $\Sp(v)$ into itself. Subspaces with this property will be useful in this chapter, so we give them a name.
 
 \begin{aidefinition}[Invariant Subspace]
 \label{aidef:invariant_subspace}
@@ -399,7 +399,7 @@ We can now find all eigenvalues and eigenvectors of a matrix $A$ in two steps. F
 
 \begin{example}[Eigenvalues and Eigenspaces of a Matrix]
 \label{ex:eigenspaces_2x2}
-Let $A := \begin{pmatrix} 4 & -2 \\ 1 & 1 \end{pmatrix} \in \M_{2 \times 2}(\mathbb{R})$. The characteristic polynomial is
+Let $A := \left( \begin{smallmatrix} 4 & -2 \\ 1 & 1 \end{smallmatrix} \right) \in \M_{2 \times 2}(\mathbb{R})$. The characteristic polynomial is
 \[
 P_A(x) = \det \begin{pmatrix} 4 - x & -2 \\ 1 & 1 - x \end{pmatrix} = (4 - x)(1 - x) + 2 = x^2 - 5x + 6 = (x - 2)(x - 3),
 \]
@@ -441,7 +441,7 @@ Let $A \in \M_{n \times n}(K)$.
     \[
     P_A(x) = (\lambda_1 - x) \cdots (\lambda_n - x).
     \]
-    \item If $A = \begin{pmatrix} B & C \\ 0 & D \end{pmatrix}$ with square blocks $B$ and $D$, then $P_A(x) = P_B(x) \cdot P_D(x)$.
+    \item If $A = \left( \begin{smallmatrix} B & C \\ 0 & D \end{smallmatrix} \right)$ with square blocks $B$ and $D$, then $P_A(x) = P_B(x) \cdot P_D(x)$.
     \item If $A$ and $B$ are similar matrices, then $P_A(x) = P_B(x)$.
 \end{enumerate}
 \end{lemma}
@@ -713,7 +713,7 @@ Hence, if $T$ is diagonalizable, then $P_T(x)$ splits into linear factors. The e
 
 \begin{example}[A Rotation without Eigenvalues]
 \label{ex:no_real_eigenvalues}
-Let $A := \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$. The map $T_A \colon \mathbb{R}^2 \to \mathbb{R}^2$ sends $(1, 0)$ to $(0, 1)$ and $(0, 1)$ to $(-1, 0)$. This is the counterclockwise rotation by $90^\circ$. No line through the origin is mapped into itself, so there are no eigenvectors. The characteristic polynomial confirms this: $P_A(x) = x^2 + 1$ has no zero in $\mathbb{R}$.
+Let $A := \left( \begin{smallmatrix} 0 & -1 \\ 1 & 0 \end{smallmatrix} \right)$. The map $T_A \colon \mathbb{R}^2 \to \mathbb{R}^2$ sends $(1, 0)$ to $(0, 1)$ and $(0, 1)$ to $(-1, 0)$. This is the counterclockwise rotation by $90^\circ$. No line through the origin is mapped into itself, so there are no eigenvectors. The characteristic polynomial confirms this: $P_A(x) = x^2 + 1$ has no zero in $\mathbb{R}$.
 
 We can also regard $A$ as a matrix in $\M_{2 \times 2}(\mathbb{C})$. Over $\mathbb{C}$, the characteristic polynomial splits into linear factors, namely $x^2 + 1 = (x - i)(x + i)$. Now, $A$ has the two eigenvalues $i$ and $-i$, so it is diagonalizable over $\mathbb{C}$. Two eigenvectors are $(i, 1)$ and $(-i, 1)$.
 \end{example}
@@ -815,7 +815,7 @@ As long as there is a zero, we split off a linear factor. This stops after at mo
 \[
 p(x) = (x - a_1) \cdots (x - a_d) \cdot g(x),
 \]
-where $g$ has no zeros in $K$. If we substitute $c \in K$ for $x$, then the right-hand side is zero if and only if $c$ is one of the scalars $a_1, \dots, a_d$. So these are all zeros of $p$. We collect equal factors and obtain the formula in \textbf{(a)} with certain exponents $m_1, \dots, m_k$. The product of all factors except $(x - \lambda_i)^{m_i}$ is not zero at $\lambda_i$. Hence, $m_i$ is the multiplicity of $\lambda_i$.
+where $g$ has no zeros in $K$. If we substitute $c \in K$ for $x$, then the right-hand side is zero if and only if $c$ is one of the scalars $a_1, \dots, a_d$. Hence, these are all zeros of $p$. We collect equal factors and obtain the formula in \textbf{(a)} with certain exponents $m_1, \dots, m_k$. The product of all factors except $(x - \lambda_i)^{m_i}$ is not zero at $\lambda_i$. Hence, $m_i$ is the multiplicity of $\lambda_i$.
 
 The degrees in \textbf{(a)} satisfy $\deg(p) = m_1 + \dots + m_k + \deg(g)$. This shows \textbf{(b)}. If the sum of the multiplicities is equal to $\deg(p)$, then $g$ is a constant, and $p$ splits into linear factors. Conversely, if $p(x) = c \cdot (x - a_1) \cdots (x - a_d)$, then we can choose $g := c$ in \textbf{(a)}, and $m_1 + \dots + m_k = d = \deg(p)$.
 \end{proof}
@@ -901,7 +901,7 @@ For the Jordan block $J := J_{\lambda, n}$, we have $P_J(x) = (\lambda - x)^n$ a
 \[
 m_a(J; \lambda) = n \qquad \text{and} \qquad m_g(J; \lambda) = 1.
 \]
-So the difference between the two multiplicities can be arbitrarily large.
+This shows that the difference between the two multiplicities can be arbitrarily large.
 \end{example}
 
 \begin{exercise}[Multiplicities for a \texorpdfstring{$3 \times 3$}{3x3} Matrix]
@@ -961,7 +961,7 @@ Let $V$ be finite-di\-men\-sional, and let $T \in \End(V)$. If $P_T(x)$ splits i
 \end{corollary}
 
 \begin{proof}
-If $m_a(T; \lambda) = 1$, then \cref{prop:mult_inequality} gives $1 \le m_g(T; \lambda) \le 1$. So condition \textbf{(c)} of \cref{thm:diag_equiv} holds.
+If $m_a(T; \lambda) = 1$, then \cref{prop:mult_inequality} gives $1 \le m_g(T; \lambda) \le 1$. Hence, condition \textbf{(c)} of \cref{thm:diag_equiv} holds.
 \end{proof}
 
 In this case, $T$ has $n$ different eigenvalues, so this is \cref{aicor:number_of_eigenvalues} \textbf{(b)} once more.
@@ -975,7 +975,11 @@ We can now decide for every matrix $A \in \M_{n \times n}(K)$ whether it is diag
 
 \begin{example}[Diagonalization of a \texorpdfstring{$3 \times 3$}{3x3} Matrix]
 \label{ex:diagonalization_3x3}
-Let $A := \begin{pmatrix} 0 & 1 & 1 \\ 1 & 0 & 1 \\ 1 & 1 & 0 \end{pmatrix} \in \M_{3 \times 3}(\mathbb{R})$. The characteristic polynomial is
+We consider the matrix
+\[
+A := \begin{pmatrix} 0 & 1 & 1 \\ 1 & 0 & 1 \\ 1 & 1 & 0 \end{pmatrix} \in \M_{3 \times 3}(\mathbb{R}).
+\]
+Its characteristic polynomial is
 \[
 P_A(x) = \det \begin{pmatrix} -x & 1 & 1 \\ 1 & -x & 1 \\ 1 & 1 & -x \end{pmatrix} = -x^3 + 3x + 2 = -(x + 1)^2 (x - 2).
 \]
@@ -1041,7 +1045,7 @@ Let $V$ be finite-di\-men\-sional.
 
 \subsection{Trigonalizable Endomorphisms}
 
-The matrix $B = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ is not diagonalizable, but it is still simple, because it is triangular. If we cannot find a diagonal matrix for an endomorphism, we look for a triangular one.
+The matrix $B = \left( \begin{smallmatrix} 1 & 1 \\ 0 & 1 \end{smallmatrix} \right)$ is not diagonalizable, but it is still simple, because it is triangular. If we cannot find a diagonal matrix for an endomorphism, we look for a triangular one.
 
 % def:21.c.3
 \begin{definition}[Trigonalizable Endomorphism]
@@ -1131,7 +1135,7 @@ We extend $v_1$ to a basis $(v_1, w_2, \dots, w_n)$ of $V$. By \cref{aicor:basis
 \[
 Tw_j = b_j v_1 + \sum_{i=2}^n a_{ij} w_i, \qquad \text{then} \qquad \overline{T}([w_j]) = \sum_{i=2}^n a_{ij} [w_i].
 \]
-So the matrix of $T$ with respect to $(v_1, w_2, \dots, w_n)$ has the diagonal blocks $(\lambda_1)$ and $A' = (a_{ij})$, there are zeros below $\lambda_1$, and $A'$ is the matrix of $\overline{T}$. By \cref{lem:properties_char_poly}, we have $P_T(x) = (\lambda_1 - x) \cdot P_{\overline{T}}(x)$. Therefore, $P_{\overline{T}}(x)$ splits into linear factors as well.
+Hence, the matrix of $T$ with respect to $(v_1, w_2, \dots, w_n)$ has the diagonal blocks $(\lambda_1)$ and $A' = (a_{ij})$, there are zeros below $\lambda_1$, and $A'$ is the matrix of $\overline{T}$. By \cref{lem:properties_char_poly}, we have $P_T(x) = (\lambda_1 - x) \cdot P_{\overline{T}}(x)$. Therefore, $P_{\overline{T}}(x)$ splits into linear factors as well.
 
 \textbf{We go back to $V$.} We have $\dim(V/U) = n - 1$. By the induction hypothesis, $V/U$ has a basis $[v_2], \dots, [v_n]$ with
 \[
@@ -1142,7 +1146,7 @@ By \cref{aicor:basis_of_quotient}, the vectors $v_1, v_2, \dots, v_n$ form a bas
 
 \begin{example}[Trigonalization of a \texorpdfstring{$2 \times 2$}{2x2} Matrix]
 \label{ex:trigonalization_2x2}
-Let $A := \begin{pmatrix} 3 & 1 \\ -1 & 1 \end{pmatrix} \in \M_{2 \times 2}(\mathbb{R})$. We have $\Tr(A) = 4$ and $\det(A) = 4$, so $P_A(x) = x^2 - 4x + 4 = (x - 2)^2$ by \eqref{eq:char_poly_2x2}. The only eigenvalue is $2$, and
+Let $A := \left( \begin{smallmatrix} 3 & 1 \\ -1 & 1 \end{smallmatrix} \right) \in \M_{2 \times 2}(\mathbb{R})$. We have $\Tr(A) = 4$ and $\det(A) = 4$, so $P_A(x) = x^2 - 4x + 4 = (x - 2)^2$ by \eqref{eq:char_poly_2x2}. The only eigenvalue is $2$, and
 \[
 \Eig_A(2) = \ker \begin{pmatrix} 1 & 1 \\ -1 & -1 \end{pmatrix} = \Sp(1, -1).
 \]
@@ -1168,7 +1172,7 @@ Let $A \in \M_{2 \times 2}(\mathbb{R})$. Show that exactly one of the following 
 \begin{enumerate}[label=\textbf{(\alph*)}]
     \item The matrix $A$ is diagonalizable over $\mathbb{R}$.
     \item The matrix $A$ is trigonalizable over $\mathbb{R}$, and it has only one eigenvalue $\lambda$, with $m_a(A; \lambda) = 2$ and $m_g(A; \lambda) = 1$.
-    \item There are $a, b \in \mathbb{R}$ with $b \ne 0$ such that $A$ is similar to the matrix $\begin{pmatrix} a & b \\ -b & a \end{pmatrix}$ over $\mathbb{R}$.
+    \item There are $a, b \in \mathbb{R}$ with $b \ne 0$ such that $A$ is similar to the matrix $\left( \begin{smallmatrix} a & b \\ -b & a \end{smallmatrix} \right)$ over $\mathbb{R}$.
 \end{enumerate}
 \exhint[Hint (Y. St\"aubli)]{How many real zeros does $P_A(x) = x^2 - \Tr(A) x + \det(A)$ have? If there are none, take an eigenvector $u + iw \in \mathbb{C}^2$ of $A$ with $u, w \in \mathbb{R}^2$, and consider the basis $(u, w)$.}
 \exinfo{Problem Sheet 20, Problem 3.}
@@ -1195,7 +1199,7 @@ p(T) &:= a_0 \cdot \id_V + a_1 T + \dots + a_d T^d \in \End(V).
 \end{align*}
 \end{aidefinition}
 
-Note that the constant term $a_0$ becomes $a_0 \cdot I_n$ or $a_0 \cdot \id_V$. For example, let $p(x) = x^2 - 4x + 3$ and $A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$. Then
+Note that the constant term $a_0$ becomes $a_0 \cdot I_n$ or $a_0 \cdot \id_V$. For example, let $p(x) = x^2 - 4x + 3$ and $A = \left( \begin{smallmatrix} 2 & 1 \\ 1 & 2 \end{smallmatrix} \right)$. Then
 \begin{equation}
 \label{eq:first_annihilating_polynomial}
 p(A) = \begin{pmatrix} 5 & 4 \\ 4 & 5 \end{pmatrix} - 4 \cdot \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix} + 3 \cdot \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}.
@@ -1343,7 +1347,7 @@ The two parts say the same: if $A = [T]_{\mathcal{B}}^{\mathcal{B}}$, then $P_T(
 
 \begin{example}[The Theorem for \texorpdfstring{$n = 2$}{n = 2}]
 \label{ex:cayley_2x2}
-For a $2 \times 2$ matrix, we can check the theorem by a calculation. Let $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$. The characteristic polynomial is $P_A(x) = x^2 - (a + d) x + (ad - bc)$, and we have
+For a $2 \times 2$ matrix, we can check the theorem by a calculation. Let $A = \left( \begin{smallmatrix} a & b \\ c & d \end{smallmatrix} \right)$. The characteristic polynomial is $P_A(x) = x^2 - (a + d) x + (ad - bc)$, and we have
 \begin{align*}
 A^2 - (a + d) \cdot A &= \begin{pmatrix} a^2 + bc & ab + bd \\ ac + cd & bc + d^2 \end{pmatrix} - \begin{pmatrix} a^2 + ad & ab + bd \\ ac + cd & ad + d^2 \end{pmatrix} \\
 &= \begin{pmatrix} bc - ad & 0 \\ 0 & bc - ad \end{pmatrix} = -(ad - bc) \cdot I_2.
@@ -1397,7 +1401,7 @@ Let $A \in \GL_n(K)$. Show that there is a polynomial $p \in K[x]$ of degree at 
 \begin{exercise}[Minimal Polynomial and Rank]
 \label{exc:degree_minimal_poly_bounded_by_rank}
 Let $A \in \M_{n \times n}(K)$ be a matrix of rank $r$. Show that $\deg(m_A) \le r + 1$.
-\exhint[Hint (Y. St\"aubli)]{Restrict $T_A$ to its image $W := \Img(T_A)$, and apply the Cayley-Hamilton theorem to this restriction. What happens if you multiply the polynomial by $x$?}
+\exhint[Hint (Y. St\"aubli)]{Restrict $T_A$ to its image $W := \Img(T_A)$, and apply the Cayley-Hamilton theorem to this restriction. What happens if we multiply the polynomial by $x$?}
 \exinfo{Problem Sheet 20, Problem 2.}
 \exsol{sol:degree_minimal_poly_bounded_by_rank}
 \end{exercise}
@@ -1417,7 +1421,7 @@ Let $v_1, \dots, v_n$ be a basis of $K^n$ that consists of eigenvectors of $A$, 
 \[
 P_A(A) \cdot v_j = P_A(\lambda_j) \cdot v_j = 0 \qquad \text{for all } 1 \le j \le n,
 \]
-because the eigenvalue $\lambda_j$ is a zero of $P_A(x)$. So the linear map $v \mapsto P_A(A) \cdot v$ sends every vector of a basis to zero. Hence, it is the zero map, and $P_A(A) = 0$.
+because the eigenvalue $\lambda_j$ is a zero of $P_A(x)$. Therefore, the linear map $v \mapsto P_A(A) \cdot v$ sends every vector of a basis to zero. Hence, it is the zero map, and $P_A(A) = 0$.
 \end{proof}
 
 Next, we need limits of matrices. We say that a sequence $(A_k)_{k \ge 1}$ of matrices in $\M_{n \times n}(\mathbb{C})$ \newterm[convergence of matrices]{converges} to a matrix $A \in \M_{n \times n}(\mathbb{C})$, and we write $A_k \to A$, if every entry converges:
@@ -1450,7 +1454,7 @@ The matrix $R_k$ is an upper triangular matrix with the diagonal entries $\lambd
 \label{exc:density_of_diagonalizable_matrices}
 \begin{enumerate}[label=\textbf{(\alph*)}]
     \item Let $\varepsilon > 0$ and $A \in \M_{n \times n}(\mathbb{C})$. Show that there is a diagonalizable matrix $B \in \M_{n \times n}(\mathbb{C})$ with $\lvert B_{ij} - A_{ij} \rvert < \varepsilon$ for all $1 \le i, j \le n$. Find such a matrix for the Jordan block $A = J_{0,2}$.
-    \item Show that there is no sequence of diagonalizable matrices in $\M_{2 \times 2}(\mathbb{R})$ that converges to $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$.
+    \item Show that there is no sequence of diagonalizable matrices in $\M_{2 \times 2}(\mathbb{R})$ that converges to $\left( \begin{smallmatrix} 0 & -1 \\ 1 & 0 \end{smallmatrix} \right)$.
 \end{enumerate}
 \exhint[Hint]{For \textbf{(b)}, look at the number $\Tr(B)^2 - 4 \det(B)$ for a diagonalizable matrix $B \in \M_{2 \times 2}(\mathbb{R})$.}
 \exinfo{Problem Sheet 21, Problem 3, with an additional part \textbf{(b)}.}

@@ -1,0 +1,20 @@
+\subsection{Solutions to the Exercises}\label{sec:solutions_jordan_a}
+
+\begin{exercisesolution}[Solution to \cref{exc:rotation_complex_eigenvalues}]
+\label{sol:rotation_complex_eigenvalues}
+Since $\cos^2\theta + \sin^2\theta = 1$, the characteristic polynomial is
+\[
+P_{R_\theta}(x) = (\cos\theta - x)^2 + \sin^2\theta = x^2 - 2 \cos\theta \cdot x + 1.
+\]
+By Euler's formula, we have $e^{i\theta} + e^{-i\theta} = 2 \cos\theta$ and $e^{i\theta} \cdot e^{-i\theta} = 1$. Hence, $P_{R_\theta}(x) = (x - e^{i\theta})(x - e^{-i\theta})$, and the eigenvalues are $e^{i\theta}$ and $e^{-i\theta}$. Their imaginary parts are $\pm \sin\theta$. Therefore, they are real if and only if $\sin\theta = 0$, that is, if $\theta$ is a multiple of $\pi$. In this case, $R_\theta$ is $I_2$ or $-I_2$.
+\end{exercisesolution}
+
+\begin{exercisesolution}[Solution to \cref{exc:matrices_with_given_polynomials}]
+\label{sol:matrices_with_given_polynomials}
+The answer is yes in all three cases.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item By \cref{exc:char_poly_companion_matrix} \textbf{(a)}, for every monic polynomial $p$ of degree $n$, there is a matrix with the characteristic polynomial $(-1)^n \cdot p(x)$. We apply this to $p(x) = x^n + x^m$.
+    \item We take the matrix in Jordan normal form with one block $J_{0, m}$ and $n - m$ blocks $J_{0, 1}$. Its characteristic polynomial is $(-x)^n$. The largest block has the size $m$, so the minimal polynomial is $x^m$ by \cref{cor:multiplicities_min_poly_jnf} \textbf{(c)}.
+    \item By \cref{exc:char_poly_companion_matrix} \textbf{(b)}, every monic polynomial of degree at least $1$ is the minimal polynomial of some matrix. \qedhere
+\end{enumerate}
+\end{exercisesolution}

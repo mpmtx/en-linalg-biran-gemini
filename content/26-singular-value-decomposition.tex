@@ -1,197 +1,273 @@
-% Source: 26.singular value decomposition.v01, a two-page section in which
-% Prof. Biran numbers nothing: the single theorem below carries no number in
-% the notes. We deliberately print it as 26.a.1 anyway -- the chapter holds
-% exactly one result, so numbering it shifts nothing, and it keeps the
-% Singular Value Decomposition citable by \cref from later chapters.
 \renewcommand{\thetheorem}{26.a.\arabic{theorem}}
 \setcounter{theorem}{0}
 \setcounter{chapter}{25}
-% ---------------------------------------------------------------------------
-% Provenance of the prose in this file.
-%   % Extractor: <model>   the block below was transcribed from Prof. Biran's
-%                          handwritten notes by that model
-%   % Creator:   <model>   the block below was written by that model and has no
-%                          counterpart in the notes
-% A tag holds until the next tag.
-% ---------------------------------------------------------------------------
-
-% Extractor: Gemini 3.1 Pro
 \chapter{Singular Value Decomposition}\label{ch:svd}
 
-% Thm. (26.a.1)
+The Spectral Theorem is a powerful result, but it only holds for special matrices. A matrix that is not normal does not have an orthonormal basis of eigenvectors, and a matrix that is not square does not have any eigenvectors at all. Is there a substitute for arbitrary matrices?
+
+There is one if we allow two different orthonormal bases: one basis for the domain and another one for the codomain. In \cref{cor:matrix_equivalence_normal_form}, we have already followed a similar idea with arbitrary bases. There, every matrix became a diagonal matrix with ones and zeros on the diagonal, but the bases were distorted, and so all information about lengths and angles was lost. With orthonormal bases, this information is preserved. It appears as positive numbers on the diagonal, the singular values.
+
+Throughout this chapter, $K$ is one of the two fields $\mathbb{R}$ and $\mathbb{C}$, and the spaces $K^n$ carry their standard products. In order to treat both fields together, we use the word \qt{unitary} for the matrices in $\Orth(n)$ as well. A \emph{unitary matrix over $K$} is a square matrix with entries in $K$ whose columns form an orthonormal basis of $K^n$.
+
+\section{Orthonormal Bases in Domain and Codomain}\label{sec:orthonormal_bases_domain_codomain}
+
+\subsection{A Matrix without Eigenvectors}
+
+\begin{example}[Orthogonal Vectors with Orthogonal Images]
+\label{ex:svd_first}
+Let $A := \left( \begin{smallmatrix} 2 & 2 \\ -1 & 1 \end{smallmatrix} \right)$. The characteristic polynomial $x^2 - 3x + 4$ has no zeros in $\mathbb{R}$. Hence, $A$ has no eigenvectors in $\mathbb{R}^2$. But let us look at the two orthogonal vectors $(1, 1)$ and $(-1, 1)$. We have
+\[
+A \begin{pmatrix} 1 \\ 1 \end{pmatrix} = \begin{pmatrix} 4 \\ 0 \end{pmatrix} \qquad \text{and} \qquad A \begin{pmatrix} -1 \\ 1 \end{pmatrix} = \begin{pmatrix} 0 \\ 2 \end{pmatrix}.
+\]
+The images are orthogonal again. We normalize the two vectors and obtain an orthonormal basis $q_1, q_2$ of $\mathbb{R}^2$ with
+\[
+A q_1 = 2\sqrt{2} \cdot e_1 \qquad \text{and} \qquad A q_2 = \sqrt{2} \cdot e_2.
+\]
+With respect to the basis $(q_1, q_2)$ of the domain and the basis $(e_1, e_2)$ of the codomain, $T_A$ has the diagonal matrix $\diag(2\sqrt{2}, \sqrt{2})$. The map $T_A$ sends the unit circle to an ellipse, and the two numbers are the lengths of its semi-axes (\cref{fig:svd_ellipse}).
+\end{example}
+
+\begin{figure}[ht!]
+    \centering
+    \begin{subfigure}[b]{0.46\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.8, >={Stealth[length=2.2mm]}, font=\small]
+            \draw[->, gray] (-1.9,0) -- (2.1,0);
+            \draw[->, gray] (0,-1.8) -- (0,2.0);
+            \draw[ThemeSecondary, thick] (0,0) circle (1);
+            \draw[->, ThemeAccent, very thick] (0,0) -- (0.707,0.707) node[above right] {$q_1$};
+            \draw[->, ThemeGreen, very thick] (0,0) -- (-0.707,0.707) node[above left] {$q_2$};
+            \fill (0,0) circle (1.4pt);
+        \end{tikzpicture}
+        \caption{The unit circle}
+        \label{fig:svd_ellipse_circle}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.46\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.8, >={Stealth[length=2.2mm]}, font=\small]
+            \draw[->, gray] (-3.2,0) -- (3.7,0);
+            \draw[->, gray] (0,-1.8) -- (0,2.0);
+            \draw[ThemeSecondary, thick] (0,0) ellipse (2.828 and 1.414);
+            \draw[->, ThemeAccent, very thick] (0,0) -- (2.828,0) node[below right] {$A q_1$};
+            \draw[->, ThemeGreen, very thick] (0,0) -- (0,1.414) node[above right] {$A q_2$};
+            \fill (0,0) circle (1.4pt);
+        \end{tikzpicture}
+        \caption{Its image}
+        \label{fig:svd_ellipse_image}
+    \end{subfigure}
+    \caption{The matrix $A$ from \cref{ex:svd_first} maps the unit circle to an ellipse. The orthogonal vectors $q_1$ and $q_2$ are mapped to the semi-axes.}
+    \label{fig:svd_ellipse}
+\end{figure}
+
+\subsection{The Theorem}
+
+The following theorem says that this is always possible.
+
+% Thm. 26.a.1 (without a number in the lecture)
 \begin{theorem}[Singular Value Decomposition]
 \label{thm:singular_value_decomposition}
 \defterm{singular value decomposition}
-Let $K = \mathbb{R}$ or $\mathbb{C}$, and let $A \in \M_{m \times n}(K)$. Then there exist $P \in \Orth(m)$ (if $K = \mathbb{R}$) or $P \in \Unit(m)$ (if $K = \mathbb{C}$), and $Q \in \Orth(n)$ (if $K = \mathbb{R}$) or $Q \in \Unit(n)$ (if $K = \mathbb{C}$), and a \qt{diagonal} matrix
-% Creator: Opus 5.5
-% The notes draw D with the diagonal block over a row of zeros only, which has
-% k columns rather than n; for k < n it lacks the zero block on the right. The
-% zero column block is added here, and the parenthetical after the display says
-% which blocks may be empty. For k = n, the only case the proof treats, the
-% picture is unchanged.
+Let $A \in \M_{m \times n}(K)$, and let $k := \rank(A)$. Then there are unitary matrices $P \in \M_{m \times m}(K)$ and $Q \in \M_{n \times n}(K)$ and real numbers $\lambda_1 \ge \dots \ge \lambda_k > 0$ such that
 \[
-D = \left(
-\begin{array}{ccc|c}
-\lambda_1 & & 0 & \\
+A = P D Q^{-1} \qquad \text{with} \qquad
+D := \left( \begin{array}{ccc|c}
+\lambda_1 & & & \\
 & \ddots & & 0 \\
-0 & & \lambda_k & \\
+& & \lambda_k & \\
 \hline
-\multicolumn{3}{c|}{0} & 0
-\end{array}
-\right) \in \M_{m \times n}(\mathbb{R})
+& 0 & & 0
+\end{array} \right) \in \M_{m \times n}(\mathbb{R}).
 \]
-% Extractor: Gemini 3.1 Pro
-with $\lambda_1, \dots, \lambda_k > 0$, where $k = \rank A$, such that $A = P D Q^{-1}$.
-% Creator: Opus 5.5
-(The upper left block is $k \times k$; the zero blocks fill $D$ out to $m \times n$, so the one on the right has $n - k$ columns and the one below has $m - k$ rows, and either is absent when $k = n$, resp. $k = m$.)
-% Extractor: Gemini 3.1 Pro
 \end{theorem}
 
-\begin{remark}
-Recall that we previously defined the equivalence of matrices. Here, the factorization $A = P D Q^{-1}$ demonstrates that we have an orthogonal (or unitary) equivalence.
-% Creator: Opus 5
-The definition in question is \cref{def:equivalence_and_similarity} \textbf{(a)}: two matrices $A, B \in \M_{m \times n}(K)$ are equivalent when $B = PAQ$ for some $P \in \GL_m(K)$ and $Q \in \GL_n(K)$. The theorem sharpens this considerably, because the two invertible matrices may be taken to be orthogonal (resp. unitary) rather than merely invertible.
-% Extractor: Gemini 3.1 Pro
-\end{remark}
+The upper left block of $D$ has $k$ rows and $k$ columns. The zero blocks on the right are missing if $k = n$, and the zero blocks below are missing if $k = m$.
+
+We can read this theorem in three ways.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item \textbf{Bases.} Let $p_1, \dots, p_m$ be the columns of $P$, and let $q_1, \dots, q_n$ be the columns of $Q$. They form orthonormal bases of $K^m$ and $K^n$. The equation $AQ = PD$ says that
+    \begin{equation}
+    \label{eq:svd_bases}
+    A q_j = \lambda_j p_j \quad \text{for } 1 \le j \le k \qquad \text{and} \qquad A q_j = 0 \quad \text{for } k < j \le n.
+    \end{equation}
+    In other words, $D$ is the matrix of $T_A$ with respect to these two bases.
+    \item \textbf{Equivalence of matrices.} We have $D = P^{-1} A Q$. Hence, $A$ and $D$ are equivalent in the sense of \cref{def:equivalence_and_similarity}. The theorem says that we can choose unitary matrices for this equivalence.
+    \item \textbf{Three steps.} We can apply $A$ to a vector in three steps: first the isometry $Q^{-1}$, then the matrix $D$, which stretches or compresses the space along the coordinate axes, and finally the isometry $P$ (\cref{fig:svd_three_steps}).
+\end{enumerate}
+
+\begin{figure}[ht!]
+    \centering
+    \begin{tikzpicture}[scale=0.72, >={Stealth[length=2mm]}, font=\small]
+        \begin{scope}
+            \draw[ThemeSecondary, thick] (0,0) circle (1);
+            \draw[->, ThemeAccent, very thick] (0,0) -- (65:1) node[above right, inner sep=1pt] {$q_1$};
+            \draw[->, ThemeGreen, very thick] (0,0) -- (155:1) node[left] {$q_2$};
+        \end{scope}
+        \draw[->, thick] (1.75,0) -- node[above] {$Q^{-1}$} (2.95,0);
+        \begin{scope}[shift={(4.4,0)}]
+            \draw[ThemeSecondary, thick] (0,0) circle (1);
+            \draw[->, ThemeAccent, very thick] (0,0) -- (0:1) node[right] {$e_1$};
+            \draw[->, ThemeGreen, very thick] (0,0) -- (90:1) node[above] {$e_2$};
+        \end{scope}
+        \draw[->, thick] (6.35,0) -- node[above] {$D$} (7.35,0);
+        \begin{scope}[shift={(9.5,0)}]
+            \draw[ThemeSecondary, thick] (0,0) ellipse (1.8 and 0.7);
+            \draw[->, ThemeAccent, very thick] (0,0) -- (0:1.8) node[right] {$\lambda_1 e_1$};
+            \draw[->, ThemeGreen, very thick] (0,0) -- (90:0.7) node[above] {$\lambda_2 e_2$};
+        \end{scope}
+        \draw[->, thick] (12.75,0) -- node[above] {$P$} (13.75,0);
+        \begin{scope}[shift={(15.8,0)}]
+            \draw[ThemeSecondary, thick, rotate=50] (0,0) ellipse (1.8 and 0.7);
+            \draw[->, ThemeAccent, very thick] (0,0) -- (50:1.8) node[above] {$\lambda_1 p_1$};
+            \draw[->, ThemeGreen, very thick] (0,0) -- (140:0.7) node[above left, inner sep=1pt] {$\lambda_2 p_2$};
+        \end{scope}
+    \end{tikzpicture}
+    \caption{The three steps of the decomposition $A = P D Q^{-1}$. Only the second step changes lengths and angles.}
+    \label{fig:svd_three_steps}
+\end{figure}
+
+Before we prove the theorem, we ask how the matrices must look if the decomposition exists. Then we have $A^* = (Q^{-1})^* D^* P^* = Q D\transp P^{-1}$, and hence
+\begin{equation}
+\label{eq:svd_gram}
+A^* A = Q D\transp P^{-1} \cdot P D Q^{-1} = Q \cdot D\transp D \cdot Q^{-1}, \qquad D\transp D = \diag(\lambda_1^2, \dots, \lambda_k^2, 0, \dots, 0).
+\end{equation}
+This tells us where to look: the columns of $Q$ must be eigenvectors of the square matrix $A^* A$, and the numbers $\lambda_j^2$ must be eigenvalues of this matrix. The matrix $A^* A$ is self-adjoint, and so the Spectral Theorem yields such eigenvectors.
 
 \begin{proof}
-We will prove only a special case: we assume $\rank A = n$ (which is true if and only if $T_A$ is injective. Hence, we also assume $n \le m$). Both of these follow from \cref{thm:rank_nullity}: $\rank A = n$ says $\dim \ker T_A = 0$, and the image of the injective $T_A$ is then an $n$-di\-men\-sional subspace of $K^m$, so $n \le m$ by \cref{prop:subspace_dimension_constraints}.
-
-Define $B := A^* \cdot A \in \M_{n \times n}(K)$. We claim that the linear map $T_B \colon K^n \to K^n$ is injective.
-Indeed, for all $0 \neq v \in K^n$, we have:
+\textbf{The matrix $A^* A$.} Let $B := A^* A \in \M_{n \times n}(K)$. We have $B^* = A^* (A^*)^* = B$, so $B$ is self-adjoint. By \eqref{eq:adjoint_matrix_property}, we have
 \begin{equation}
-\label{eq:svd_pos_def}
-\langle T_B v, v \rangle = \langle Bv, v \rangle = \langle A^* A v, v \rangle = \langle A v, A v \rangle > 0.
+\label{eq:svd_norm}
+\langle Bv, w \rangle = \langle A^* (Av), w \rangle = \langle Av, Aw \rangle \qquad \text{for all } v, w \in K^n.
 \end{equation}
-This implies that $T_B v \neq 0$. Therefore, $\ker T_B = \{0\}$, hence $T_B$ is injective.
+If $Bv = 0$, then $\|Av\|^2 = \langle Bv, v \rangle = 0$, and so $Av = 0$. Conversely, $Av = 0$ implies $Bv = 0$. Hence, $T_A$ and $T_B$ have the same kernel. By the rank-nullity theorem (\cref{thm:rank_nullity}), we obtain $\rank(B) = \rank(A) = k$.
 
-% Creator: Opus 5
-Two steps in the chain \eqref{eq:svd_pos_def} deserve a word. The third equality is the defining property \eqref{eq:adjoint_property} of the adjoint, which is available for $T_A$ because the standard basis of $K^n$ is orthonormal, so that $(T_A)^* = T_{A^*}$ by \cref{prop:matrix_representation_adjoint}. The final inequality is strict precisely because of the standing assumption: $\rank A = n$ says that $T_A$ is injective by \cref{thm:rank_nullity}, so $v \neq 0$ forces $Av \neq 0$, and positive definiteness of the inner product then yields $\langle Av, Av \rangle > 0$.
-% Extractor: Gemini 3.1 Pro
+\textbf{The basis of the domain.} By \cref{thm:spectral_thm_matrices}, $K^n$ has an orthonormal basis $q_1, \dots, q_n$ that consists of eigenvectors of $B$. Let $\eta_j$ be the eigenvalue of $q_j$. Then
+\[
+\eta_j = \langle \eta_j q_j, q_j \rangle = \langle B q_j, q_j \rangle = \|A q_j\|^2 \ge 0.
+\]
+The matrix $B$ is similar to $\diag(\eta_1, \dots, \eta_n)$ and has the rank $k$. Hence, exactly $k$ of the numbers $\eta_1, \dots, \eta_n$ are not zero. We order the basis in such a way that $\eta_1 \ge \dots \ge \eta_k > 0$ and $\eta_{k+1} = \dots = \eta_n = 0$.
 
-Note also that if $\eta \in K$ is an eigenvalue of $B$, then $\eta \in \mathbb{R}$ (even if $K = \mathbb{C}$) and $\eta > 0$.
-Indeed, $B$ is self adjoint ($B^* = (A^* A)^* = A^* (A^*)^* = A^* A = B$, by \cref{prop:properties_adjoint_matrix} \textbf{(e)} and \textbf{(c)}), hence $\eta \in \mathbb{R}$. (This last step is \cref{lem:self_adj_properties} \textbf{(a)}, applied to the self-adjoint endomorphism $T_B$ of $K^n$, which is self adjoint because $(T_B)^* = T_{B^*} = T_B$ by \cref{cor:adjoint_matrix_map}). To see that $\eta > 0$, let $v$ be an eigenvector for $\eta$, so that $v \neq 0$ and $Bv = \eta v$. Substituting this into \eqref{eq:svd_pos_def} gives
+\textbf{The basis of the codomain.} For $1 \le j \le k$, let
 \[
-0 < \langle Bv, v \rangle = \langle \eta v, v \rangle = \eta \cdot \langle v, v \rangle,
+\lambda_j := \sqrt{\eta_j} > 0 \qquad \text{and} \qquad p_j := \frac{1}{\lambda_j} \cdot A q_j \in K^m.
 \]
-where the last step uses linearity in the first variable together with $\eta \in \mathbb{R}$. Since $v \neq 0$, positivity of the inner product gives $\langle v, v \rangle > 0$, and therefore, $\eta > 0$.
+By \eqref{eq:svd_norm}, we have
+\[
+\langle p_i, p_j \rangle = \frac{1}{\lambda_i \lambda_j} \cdot \langle A q_i, A q_j \rangle = \frac{1}{\lambda_i \lambda_j} \cdot \langle B q_i, q_j \rangle = \frac{\eta_i}{\lambda_i \lambda_j} \cdot \langle q_i, q_j \rangle = \delta_{ij}
+\]
+for all $1 \le i, j \le k$. Hence, $p_1, \dots, p_k$ is an orthonormal system in $K^m$. By \cref{aicor:extension_orthonormal}, we can extend it to an orthonormal basis $p_1, \dots, p_m$ of $K^m$.
 
-By the Spectral Theorems for matrices (\cref{thm:spectral_thm_matrices}), $B$ is orthogonally diagonalizable, hence there exists $Q \in \Orth(n)$ (or $\Unit(n)$) such that
-\[
-Q^{-1} A^* A Q = \begin{pmatrix} \eta_1 & & 0 \\ & \ddots & \\ 0 & & \eta_n \end{pmatrix},
-\]
-where $\eta_j \in \mathbb{R}$, and $\eta_j > 0$ for all $j$.
-% Creator: Opus 5
-(For $K = \mathbb{R}$ this is part \textbf{(b)} of that theorem, because $B = A\transp A$ is then a real symmetric matrix; for $K = \mathbb{C}$ it is part \textbf{(a)}, because a self-adjoint matrix is in particular normal, $B B^* = B B = B^* B$. That the $\eta_j$ are positive reals is the previous paragraph applied to them, which is legitimate because they are eigenvalues of $B$: the diagonal matrix $Q^{-1} B Q$ is similar to $B$, so the two have the same characteristic polynomial by \cref{lem:properties_char_poly} \textbf{(e)}, and the roots of that polynomial are the eigenvalues by \cref{aiprop:eigenvalue_iff_root}).
-% Extractor: Gemini 3.1 Pro
-
-Let $\lambda_j := +\sqrt{\eta_j} > 0$ for $j = 1, \dots, n$.
-Define
-\[
-C := A Q \cdot \begin{pmatrix} \lambda_1^{-1} & & 0 \\ & \ddots & \\ 0 & & \lambda_n^{-1} \end{pmatrix} \in \M_{m \times n}(K).
-\]
-We have:
-\begin{align*}
-C^* C &= \begin{pmatrix} \lambda_1^{-1} & & 0 \\ & \ddots & \\ 0 & & \lambda_n^{-1} \end{pmatrix} \underbrace{Q^{-1} A^* A Q}_{=\begin{pmatrix} \eta_1 & & 0 \\ & \ddots & \\ 0 & & \eta_n \end{pmatrix}} \begin{pmatrix} \lambda_1^{-1} & & 0 \\ & \ddots & \\ 0 & & \lambda_n^{-1} \end{pmatrix} \\
-&= I_n.
-\end{align*}
-% Creator: Opus 5
-(Two adjoints are taken silently here. By \cref{prop:properties_adjoint_matrix} \textbf{(e)}, $C^* = \left(\diag(\lambda_j^{-1})\right)^* Q^* A^*$, and the two factors on the left simplify: the diagonal matrix has real entries, so it is its own adjoint, while $Q^* = Q^{-1}$ because $Q$ is orthogonal, resp. unitary, by \cref{lem:char_orthogonal_matrices} \textbf{(d)}, resp. \cref{lem:char_unitary_matrices} \textbf{(d)}. The final equality is then entry by entry: the product of the three diagonal matrices is $\diag(\eta_j / \lambda_j^2) = I_n$, since $\lambda_j^2 = \eta_j$).
-% Extractor: Gemini 3.1 Pro
-
-It follows that the columns of $C$ form an orthonormal system of vectors in $K^m$. To see this explicitly, let $c_1, \dots, c_n$ be the columns of $C$. The identity $C^* C = I_n$ means:
-\[
-C^* C = 
-\begin{pmatrix}
-- & \overline{c_1}\transp & - \\
-& \vdots & \\
-- & \overline{c_n}\transp & -
-\end{pmatrix}
-\begin{pmatrix}
-| & & | \\
-c_1 & \dots & c_n \\
-| & & |
-\end{pmatrix}
-= I_n.
-\]
-% Creator: Opus 5
-Reading off the entries of this product, the identity $C^* C = I_n$ says precisely that $\langle c_j, c_i \rangle = \overline{c_i}\transp c_j = \delta_{ij}$ for all $1 \leq i, j \leq n$, which is the assertion that $c_1, \dots, c_n$ is an orthonormal system.
-% Extractor: Gemini 3.1 Pro
-Extend $c_1, \dots, c_n$ to an orthonormal basis $c_1, \dots, c_n, f_{n+1}, \dots, f_m$ of $K^m$ and define:
-\[
-P := \begin{pmatrix} | & & | & | & & | \\ c_1 & \dots & c_n & f_{n+1} & \dots & f_m \\ | & & | & | & & | \end{pmatrix} \in \M_{m \times m}(K).
-\]
-Clearly, $P \in \Orth(m)$ (or $\Unit(m)$).
-% Creator: Opus 5
-(The extension is possible by \cref{aicor:extension_orthonormal}, and $P$ is orthogonal, resp. unitary, directly by \cref{def:orthogonal_unitary_matrices}, since its columns are by construction an orthonormal basis of $K^m$).
-% Extractor: Gemini 3.1 Pro
-
-We have:
-\[
-A Q \begin{pmatrix} \lambda_1^{-1} & & 0 \\ & \ddots & \\ 0 & & \lambda_n^{-1} \end{pmatrix} = C = P \cdot 
-\left(
-\begin{array}{ccc}
-1 & & 0 \\
-& \ddots & \\
-0 & & 1 \\
-\hline
-\multicolumn{3}{c}{0}
-\end{array}
-\right)
-\begin{array}{l}
-\left. \vphantom{\begin{matrix} 1 \\ \ddots \\ 1 \end{matrix}} \right\} n \\
-\left. \vphantom{\begin{matrix} 0 \end{matrix}} \right\} m-n
-\end{array}
-\]
-% Creator: Opus 5
-(The right-hand equality is the definition of $P$ read column by column: multiplying $P$ by the $m \times n$ block $\left(\begin{smallmatrix} I_n \\ 0 \end{smallmatrix}\right)$ selects its first $n$ columns, which are $c_1, \dots, c_n$, that is, exactly $C$).
-% Extractor: Gemini 3.1 Pro
-Multiplying from the right by the diagonal matrix of $\lambda_j$'s and then by $Q^{-1}$, we obtain:
-\[
-A = P \cdot \left(
-\begin{array}{ccc}
-\lambda_1 & & 0 \\
-& \ddots & \\
-0 & & \lambda_n \\
-\hline
-\multicolumn{3}{c}{0}
-\end{array}
-\right) \cdot Q^{-1}.
-\]
-This proves the theorem (under the assumption that $\rank A = n$).
-
-For the general case, see the script, chapter 7.5.
+\textbf{The decomposition.} Let $P$ be the matrix with the columns $p_1, \dots, p_m$, and let $Q$ be the matrix with the columns $q_1, \dots, q_n$. Both matrices are unitary. By construction, we have $A q_j = \lambda_j p_j$ for $j \le k$. For $j > k$, we have $\|A q_j\|^2 = \eta_j = 0$, and so $A q_j = 0$. This is \eqref{eq:svd_bases}, which means that $AQ = PD$. Therefore, $A = P D Q^{-1}$.
 \end{proof}
 
-% Creator: Opus 5.5
-\begin{ainote}[The Proof for Arbitrary Rank]
-The argument above extends to every $A \in \M_{m \times n}(K)$, of any rank $k := \rank A$, once the kernel of $T_A$ is handled separately. Put $B := A^* A \in \M_{n \times n}(K)$ as before. Then $B^* = B$, and for every $v \in K^n$,
+\subsection{Singular Values}
+
+The matrices $P$ and $Q$ are not uniquely determined. For example, for $A = I_n$, we can choose any unitary matrix $P$ and $Q := P$. But the numbers $\lambda_1, \dots, \lambda_k$ only depend on $A$.
+
+\begin{aiproposition}[Uniqueness of the Diagonal Entries, beyond the lecture]
+\label{aiprop:singular_values_unique}
+Let $A = P D Q^{-1}$ be a decomposition as in \cref{thm:singular_value_decomposition}. Then $\lambda_1^2, \dots, \lambda_k^2$ are the non-zero eigenvalues of $A^* A$, and each eigenvalue occurs as often as its algebraic multiplicity says. In particular, the numbers $\lambda_1 \ge \dots \ge \lambda_k$ are uniquely determined by $A$.
+\end{aiproposition}
+
+\begin{proof}
+By \eqref{eq:svd_gram}, $A^* A$ is similar to the diagonal matrix $\diag(\lambda_1^2, \dots, \lambda_k^2, 0, \dots, 0)$. Similar matrices have the same characteristic polynomial.
+\end{proof}
+
+\begin{aidefinition}[Singular Values, beyond the lecture]
+\label{aidef:singular_values}
+The numbers $\lambda_1 \ge \dots \ge \lambda_k > 0$ in \cref{thm:singular_value_decomposition} are called the \newterm{singular values} of $A$.
+\end{aidefinition}
+
+The proof of the theorem shows how we can find a singular value decomposition.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item We calculate the eigenvalues of $A^* A$. The square roots of the positive eigenvalues are the singular values $\lambda_1 \ge \dots \ge \lambda_k$.
+    \item We find an orthonormal basis $q_1, \dots, q_n$ of eigenvectors of $A^* A$ in the same order. The eigenvectors for the eigenvalue $0$ come last. They are the columns of $Q$.
+    \item We calculate $p_j := \frac{1}{\lambda_j} \cdot A q_j$ for $1 \le j \le k$ and extend this list to an orthonormal basis of $K^m$. These vectors are the columns of $P$.
+\end{enumerate}
+
+\begin{example}[Calculating a Decomposition]
+\label{ex:svd_calculation}
+Let $A := \left( \begin{smallmatrix} 3 & 0 \\ 4 & 5 \end{smallmatrix} \right)$. We have
 \[
-\langle Bv, v \rangle = \langle A^* A v, v \rangle = \langle Av, Av \rangle = \|Av\|^2 \ge 0.
+A\transp A = \begin{pmatrix} 25 & 20 \\ 20 & 25 \end{pmatrix} \qquad \text{and} \qquad P_{A\transp A}(x) = x^2 - 50x + 225 = (x - 45)(x - 5).
 \]
-In particular, $Bv = 0$ implies $\|Av\|^2 = 0$, that is, $Av = 0$, while $Av = 0$ implies $Bv = A^*(Av) = 0$. Hence, $\ker T_B = \ker T_A$, and \cref{thm:rank_nullity} gives $\rank B = n - \dim \ker T_B = n - \dim \ker T_A = k$.
-By \cref{thm:spectral_thm_matrices}, there is $Q \in \Orth(n)$ (resp.\ $\Unit(n)$), with columns $q_1, \dots, q_n$, such that $Q^{-1} B Q = \diag(\eta_1, \dots, \eta_n)$. Each $\eta_j = \langle B q_j, q_j \rangle = \|A q_j\|^2$ is real and non-negative, and exactly $k$ of them are non-zero, since this diagonal matrix is similar to $B$ and so has rank $\rank B = k$. Reordering the columns of $Q$, we may assume $\eta_1, \dots, \eta_k > 0$ and $\eta_{k+1} = \dots = \eta_n = 0$.
-For $1 \le j \le k$, put $\lambda_j := +\sqrt{\eta_j} > 0$ and $c_j := \frac{1}{\lambda_j} A q_j \in K^m$. For $1 \le i, j \le k$,
+Hence, the singular values are $\lambda_1 = \sqrt{45} = 3\sqrt{5}$ and $\lambda_2 = \sqrt{5}$. The eigenspaces of $A\transp A$ are generated by $(1, 1)$ and $(-1, 1)$, so we choose $q_1 := \frac{1}{\sqrt{2}} (1, 1)$ and $q_2 := \frac{1}{\sqrt{2}} (-1, 1)$. This yields
 \[
-\langle c_j, c_i \rangle = \frac{1}{\lambda_i \lambda_j} \langle A q_j, A q_i \rangle = \frac{1}{\lambda_i \lambda_j} \langle B q_j, q_i \rangle = \frac{\eta_j}{\lambda_i \lambda_j} \delta_{ij} = \delta_{ij},
+p_1 = \frac{1}{3\sqrt{5}} \cdot A q_1 = \frac{1}{3\sqrt{10}} \begin{pmatrix} 3 \\ 9 \end{pmatrix} = \frac{1}{\sqrt{10}} \begin{pmatrix} 1 \\ 3 \end{pmatrix}, \qquad
+p_2 = \frac{1}{\sqrt{5}} \cdot A q_2 = \frac{1}{\sqrt{10}} \begin{pmatrix} -3 \\ 1 \end{pmatrix}.
 \]
-so $c_1, \dots, c_k$ is an orthonormal system in $K^m$. Extend it to an orthonormal basis $c_1, \dots, c_m$ of $K^m$ (\cref{aicor:extension_orthonormal}), and let $P \in \Orth(m)$ (resp.\ $\Unit(m)$) be the matrix with these columns. Now $A q_j = \lambda_j c_j$ for $1 \le j \le k$, and $A q_j = 0$ for $k < j \le n$ because $\|A q_j\|^2 = \eta_j = 0$. Comparing columns, $AQ = PD$, where $D$ is the matrix of \cref{thm:singular_value_decomposition} built from $\lambda_1, \dots, \lambda_k$, and therefore, $A = P D Q^{-1}$.
-\end{ainote}
+Together, we obtain
+\[
+\begin{pmatrix} 3 & 0 \\ 4 & 5 \end{pmatrix} = \frac{1}{\sqrt{10}} \begin{pmatrix} 1 & -3 \\ 3 & 1 \end{pmatrix} \cdot \begin{pmatrix} 3\sqrt{5} & 0 \\ 0 & \sqrt{5} \end{pmatrix} \cdot \frac{1}{\sqrt{2}} \begin{pmatrix} 1 & 1 \\ -1 & 1 \end{pmatrix}.
+\]
+The singular values are different from the eigenvalues of $A$, which are $3$ and $5$. But the products agree: both are equal to $\det(A) = 15$, because $P$ and $Q$ have the determinant $1$.
+\end{example}
 
+If $A = P D Q^{-1}$ is a singular value decomposition of $A$, then $A^* = Q D\transp P^{-1}$ is one of $A^*$. Hence, $A$ and $A^*$ have the same singular values. This can save work: if $A$ has fewer rows than columns, then $A A^*$ is smaller than $A^* A$, and we can calculate with this matrix instead.
 
-% Creator: Opus 5
-\begin{ainote}
-This section is two pages and a single theorem, and the whole of it turns on one
-step that is easy to read past. The proof calls the diagonal entries $\eta_j$ of
-$Q^{-1} B Q$ positive reals, on the strength of a paragraph above it that speaks
-about the \emph{eigenvalues} of $B$. Those two lists agree because $Q^{-1} B Q$
-and $B$ are similar and therefore share a characteristic polynomial
-(\cref{lem:properties_char_poly} \textbf{(e)}), whose roots are exactly the
-eigenvalues (\cref{aiprop:eigenvalue_iff_root}). Without that identification
-$\lambda_j := +\sqrt{\eta_j}$ is not yet known to be defined at all, and with it
-the singular values come for free.
+\begin{exercise}[Decomposition of a $2 \times 3$ Matrix, beyond the lecture]
+\label{exc:svd_2x3}
+Find a singular value decomposition of the matrix
+\[
+A := \begin{pmatrix} 3 & 2 & 2 \\ 2 & 3 & -2 \end{pmatrix} \in \M_{2 \times 3}(\mathbb{R}).
+\]
+\exhint[Hint]{Begin with the matrix $A A\transp$. It yields the basis $p_1, p_2$, and then $q_j = \frac{1}{\lambda_j} \cdot A\transp p_j$.}
+\exsol{sol:svd_2x3}
+\end{exercise}
 
-Prof. Biran numbers nothing in this section. The single theorem is printed as
-26.a.1 regardless, which shifts nothing elsewhere and keeps the result citable;
-the header of the file records that decision.
-\end{ainote}
+\begin{exercise}[The Golden Ratio Once More, beyond the lecture]
+\label{exc:svd_golden_ratio}
+The matrix $A := \left( \begin{smallmatrix} 1 & 1 \\ 0 & 1 \end{smallmatrix} \right)$ is not diagonalizable. Show that its singular values are the golden ratio $\varphi$ and its inverse $\frac{1}{\varphi}$.
+\exhint[Hint]{Compare $A\transp A$ with the square of the matrix in \eqref{eq:shift_in_coordinates}.}
+\exsol{sol:svd_golden_ratio}
+\end{exercise}
+
+\begin{exercise}[Singular Values of Normal Matrices, beyond the lecture]
+\label{exc:svd_normal}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Let $A \in \M_{n \times n}(\mathbb{C})$ be a normal matrix with the eigenvalues $\mu_1, \dots, \mu_n$, listed with their multiplicities. Show that the singular values of $A$ are the numbers $|\mu_j|$ with $\mu_j \ne 0$.
+    \item Find a matrix for which this is false.
+\end{enumerate}
+\exsol{sol:svd_normal}
+\end{exercise}
+
+\subsection{What the Decomposition Is Good For}
+
+The two orthonormal bases contain the four linear subspaces from \cref{fig:four_subspaces}. By \eqref{eq:svd_bases}, the vectors $p_1, \dots, p_k$ lie in the image of $T_A$, and the vectors $q_{k+1}, \dots, q_n$ lie in its kernel. We compare the dimensions and see that they form orthonormal bases of these two subspaces. Therefore, $q_1, \dots, q_k$ is an orthonormal basis of $\left( \ker(T_A) \right)^\perp$, and $p_{k+1}, \dots, p_m$ is an orthonormal basis of $\left( \Img(T_A) \right)^\perp$. The map $T_A$ sends the first of these bases to $\lambda_1 p_1, \dots, \lambda_k p_k$, and it forgets the rest.
+
+We can also write $A$ as a sum of very simple matrices. For $v \in K^n$, we have $v = \langle v, q_1 \rangle q_1 + \dots + \langle v, q_n \rangle q_n$, and $\langle v, q_j \rangle = q_j^* \cdot v$. By \eqref{eq:svd_bases}, we obtain $Av = \lambda_1 p_1 (q_1^* v) + \dots + \lambda_k p_k (q_k^* v)$ for all $v \in K^n$. Hence,
+\begin{equation}
+\label{eq:svd_sum}
+A = \lambda_1 \cdot p_1 q_1^* + \dots + \lambda_k \cdot p_k q_k^*.
+\end{equation}
+Each of the matrices $p_j q_j^* \in \M_{m \times n}(K)$ is the product of a column and a row, so it has the rank $1$. The summands with a large singular value are the most important ones. If we omit the others, we obtain a good approximation of $A$, as the next exercise shows.
+
+\begin{exercise}[The Largest Singular Value, beyond the lecture]
+\label{exc:svd_largest}
+Let $A \in \M_{m \times n}(K)$ with $A \ne 0$, and let $A = P D Q^{-1}$ be a singular value decomposition with the singular values $\lambda_1 \ge \dots \ge \lambda_k$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Show that $\|Av\| \le \lambda_1 \cdot \|v\|$ for all $v \in K^n$, with equality for $v = q_1$. Hence, $\lambda_1$ is the largest factor by which $A$ stretches a vector.
+    \item For $1 \le r < k$, let $A_r := \lambda_1 \cdot p_1 q_1^* + \dots + \lambda_r \cdot p_r q_r^*$. Show that
+    \[
+    \|(A - A_r) v\| \le \lambda_{r+1} \cdot \|v\| \qquad \text{for all } v \in K^n.
+    \]
+\end{enumerate}
+\exsol{sol:svd_largest}
+\end{exercise}
+
+This has a practical application. A black-and-white picture with $1000 \times 1000$ pixels is a matrix with one million entries, namely the brightness of each pixel. For most pictures, the singular values become small very quickly. If we only store the first $50$ summands of \eqref{eq:svd_sum}, then we need $50 \cdot (1 + 1000 + 1000) = 100\,050$ numbers instead of one million, and the picture still looks almost the same.
+
+Finally, the singular value decomposition yields a \qt{polar form} for square matrices. Every complex number $z$ has the form $z = u \cdot r$ with $|u| = 1$ and a real number $r \ge 0$. The analog for matrices is the following statement.
+
+\begin{exercise}[The Polar Decomposition, beyond the lecture]
+\label{exc:polar_decomposition}
+\defterm{polar decomposition}
+Let $A \in \M_{n \times n}(K)$. Show that there are a unitary matrix $U$ over $K$ and a self-adjoint matrix $H \in \M_{n \times n}(K)$ whose eigenvalues are all non-negative such that $A = U \cdot H$.
+\exhint[Hint]{Insert $Q^{-1} Q$ between $P$ and $D$.}
+\exsol{sol:polar_decomposition}
+\end{exercise}
+
+\begin{lookback}
+Every matrix $A$ of rank $k$ maps a suitable orthonormal basis $q_1, \dots, q_n$ of the domain to pairwise orthogonal vectors, namely to $\lambda_1 p_1, \dots, \lambda_k p_k$ and to zero vectors. The numbers $\lambda_1 \ge \dots \ge \lambda_k > 0$ are the singular values of $A$. We find them with the Spectral Theorem, applied to the self-adjoint matrix $A^* A$. Written with matrices, the result is $A = P D Q^{-1}$ with unitary matrices $P$ and $Q$: every linear map between the spaces $K^n$ and $K^m$ is an isometry, followed by a stretching along the coordinate axes, followed by another isometry.
+\end{lookback}
+
+\input{content/26-singular-value-decomposition-solutions.tex}

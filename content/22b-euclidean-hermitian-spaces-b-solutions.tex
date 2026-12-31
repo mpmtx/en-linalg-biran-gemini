@@ -73,7 +73,7 @@ These numbers are close to the coefficients $1$, $-\frac{1}{6} \approx -0.16667$
 \begin{exercisesolution*}[Solution to \cref{exc:infinite_dim_orthogonal_complements}]
 \label{sol:infinite_dim_orthogonal_complements}
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item For $k \ge 0$, let $e_k \in U_1$ be the sequence whose term with the index $k$ is $1$ and whose other terms are $0$. Let $a = (a_0, a_1, a_2, \dots) \in U_1^\perp$. Then $a_k = \langle a, e_k \rangle = 0$ for all $k \ge 0$, and so $a = 0$. Hence, $U_1^\perp = \{0\}$ and $(U_1^\perp)^\perp = \{0\}^\perp = V_1$. This is different from $U_1$, because $V_1$ also contains sequences with infinitely many non-zero terms, for example $\left( 1, \frac{1}{2}, \frac{1}{4}, \frac{1}{8}, \dots \right)$. So \cref{thm:orthogonal_complement_finite_dim,cor:bidual_orthogonal_complement} do not hold for $U_1$.
+    \item For $k \ge 0$, let $e_k \in U_1$ be the sequence whose term with the index $k$ is $1$ and whose other terms are $0$. Let $a = (a_0, a_1, a_2, \dots) \in U_1^\perp$. Then $a_k = \langle a, e_k \rangle = 0$ for all $k \ge 0$, and so $a = 0$. Hence, $U_1^\perp = \{0\}$ and $(U_1^\perp)^\perp = \{0\}^\perp = V_1$. This is different from $U_1$, because $V_1$ also contains sequences with infinitely many non-zero terms, for example $\left( 1, \frac{1}{2}, \frac{1}{4}, \frac{1}{8}, \dots \right)$. Therefore, \cref{thm:orthogonal_complement_finite_dim,cor:bidual_orthogonal_complement} do not hold for $U_1$.
 
     \item We show that $U_2^\perp = \{0\}$. Let $h \in U_2^\perp$. As test functions, we use tents. For a point $c$ and a number $\delta > 0$, let $t_{c, \delta}(x) := \max \left\{ 0, \; 1 - \frac{|x - c|}{\delta} \right\}$. This is a continuous function that is positive for $|x - c| < \delta$ and zero for all other $x$. For $\delta \le c \le 1 - \delta$, its integral over $[0, 1]$ is $\delta$.
 
@@ -95,7 +95,7 @@ These numbers are close to the coefficients $1$, $-\frac{1}{6} \approx -0.16667$
     \item We compare $\|v + w\|^2 = \|v\|^2 + 2 \langle v, w \rangle + \|w\|^2$ with $\left( \|v\| + \|w\| \right)^2 = \|v\|^2 + 2 \|v\| \cdot \|w\| + \|w\|^2$. Equality holds if and only if $\langle v, w \rangle = \|v\| \cdot \|w\|$. In particular, equality holds in the Cauchy-Schwarz inequality, so $v$ and $w$ are linearly dependent. If $v = 0$ or $w = 0$, then equality holds. Otherwise, $w = c v$ with $c \ne 0$, and the condition $c \|v\|^2 = |c| \cdot \|v\|^2$ says that $c > 0$. Hence, equality holds if and only if one of the two vectors is a non-negative multiple of the other one.
     \item No. In $\mathbb{R}^2$, the vectors $v_1 = v_3 = e_1$ and $v_2 = e_2$ satisfy $v_1 \perp v_2$ and $v_2 \perp v_3$, but $\langle v_1, v_3 \rangle = 1$.
     \item Both $S \subseteq T^\perp$ and $T \subseteq S^\perp$ mean that $\langle s, t \rangle = 0$ for all $s \in S$ and $t \in T$. The answer to the question is no. For $S = \{(1, 0)\}$ and $T = \{(1, 1)\}$ in $\mathbb{R}^2$, we have $\Sp(S) \cap \Sp(T) = \{0\}$, but $\langle (1, 0), (1, 1) \rangle = 1$.
-    \item We calculate the adjoint matrices. We have $A_1^* = A_1$ and $A_1^* A_1 = 4 I_2$, so $A_1$ is Hermitian and not unitary. The matrix $A_2 = -i \cdot I_2$ has the adjoint matrix $i \cdot I_2$, so it is unitary and not Hermitian. The adjoint matrix of $A_3$ is $\frac{1}{\sqrt{5}} \begin{pmatrix} -i & 2 \\ -2 & i \end{pmatrix} = -A_3$, so $A_3$ is not Hermitian. It is unitary, because
+    \item We calculate the adjoint matrices. We have $A_1^* = A_1$ and $A_1^* A_1 = 4 I_2$, so $A_1$ is Hermitian and not unitary. The matrix $A_2 = -i \cdot I_2$ has the adjoint matrix $i \cdot I_2$, so it is unitary and not Hermitian. The adjoint matrix of $A_3$ is $\frac{1}{\sqrt{5}} \left( \begin{smallmatrix} -i & 2 \\ -2 & i \end{smallmatrix} \right) = -A_3$, so $A_3$ is not Hermitian. It is unitary, because
     \[
     A_3^* A_3 = \frac{1}{5} \begin{pmatrix} -i & 2 \\ -2 & i \end{pmatrix} \begin{pmatrix} i & -2 \\ 2 & -i \end{pmatrix} = \frac{1}{5} \begin{pmatrix} 1 + 4 & 2i - 2i \\ -2i + 2i & 4 + 1 \end{pmatrix} = I_2.
     \]
@@ -127,7 +127,7 @@ These numbers are close to the coefficients $1$, $-\frac{1}{6} \approx -0.16667$
         \[
         A = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \qquad \text{and} \qquad B = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}
         \]
-        are real and orthogonal, so they are normal. Their sum $C = \begin{pmatrix} 0 & 2 \\ 0 & 0 \end{pmatrix}$ satisfies
+        are real and orthogonal, so they are normal. Their sum $C = \left( \begin{smallmatrix} 0 & 2 \\ 0 & 0 \end{smallmatrix} \right)$ satisfies
         \[
         C^* C = \begin{pmatrix} 0 & 0 \\ 0 & 4 \end{pmatrix} \ne \begin{pmatrix} 4 & 0 \\ 0 & 0 \end{pmatrix} = C C^*.
         \]

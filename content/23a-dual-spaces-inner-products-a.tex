@@ -1,512 +1,446 @@
-% Source: 23.dual-spaces-inner-products.a, which numbers from 23.a.1.
 \renewcommand{\thetheorem}{23.a.\arabic{theorem}}
 \setcounter{theorem}{0}
 \setcounter{chapter}{22}
-% ---------------------------------------------------------------------------
-% Provenance of the prose in this file.
-%   % Extractor: <model>   the block below was transcribed from Prof. Biran's
-%                          handwritten notes by that model
-%   % Creator:   <model>   the block below was written by that model and has no
-%                          counterpart in the notes
-% A tag holds until the next tag.
-% ---------------------------------------------------------------------------
-
-% Extractor: Gemini 3.1 Pro
 \chapter{Dual Spaces and Inner Products}\label{ch:dual_inner}
 
-\section{Dual spaces and inner products}
+In \cref{ch:new_vector_spaces}, we introduced the dual space $V^* = \Hom(V, K)$ of a vector space $V$. If $V$ is finite-di\-men\-sional, then $V$ and $V^*$ have the same dimension, so they are isomorphic. But to write down an isomorphism, we had to choose a basis of $V$, and different bases give different isomorphisms. In this chapter, we show that an inner product makes the choice for us: every linear functional on $V$ is the inner product with a fixed vector of $V$. This is Riesz' representation theorem.
 
-Let $V$ be a vector space over $K$ (any field). Recall that we have the dual space $V^* := \Hom(V, K)$, which is the space of linear maps $\varphi \colon V \to K$ (also called \newterm[linear functional]{functionals}). The dual space $V^*$ is also a vector space over $K$.
-
-\begin{warmup}[Linear Functionals on $K^n$ as Row Matrices]
-Assume $V = K^n$ and let $\varphi \colon K^n \to K$ be a functional. Then there exists a unique matrix $A = (a_1, \dots, a_n) \in \M_{1 \times n}(K)$ such that $\varphi(v) = A \cdot v$ for all $v \in K^n$.
-
-Indeed, let $e_1, \dots, e_n$ be the standard basis for $K^n$, and define $a_1 := \varphi(e_1), \dots, a_n := \varphi(e_n)$. Let $v = (v_1, \dots, v_n)\transp \in K^n$. Then
+The main application concerns linear maps. The dual map of $T \colon V \to W$ goes from $W^*$ to $V^*$. With Riesz' theorem, we can turn it into a map $T^* \colon W \to V$ between the spaces themselves. It is called the adjoint map of $T$, and it is characterized by the equation
 \[
-    \varphi(v) = \varphi(v_1 e_1 + \dots + v_n e_n) = v_1 \varphi(e_1) + \dots + v_n \varphi(e_n) = v_1 a_1 + \dots + v_n a_n = A \cdot v.
+\langle T(v), w \rangle = \langle v, T^*(w) \rangle.
 \]
-% Creator: Opus 5
-This also settles the uniqueness of $A$: any row matrix $A' = (a_1', \dots, a_n')$ with $\varphi(v) = A' \cdot v$ for all $v \in K^n$ satisfies $a_i' = A' \cdot e_i = \varphi(e_i) = a_i$, so its entries are already forced by $\varphi$.
-% Extractor: Gemini 3.1 Pro
-\end{warmup}
+It allows us to move a linear map from one side of an inner product to the other. With respect to orthonormal bases, the matrix of $T^*$ is the adjoint matrix of the matrix of $T$. Adjoint maps will be the most important tool in the next chapters. In \cref{ch:spectral_theorems}, we study the endomorphisms that commute with their adjoint maps, and in \cref{ch:isometries} those whose adjoint map is the inverse map.
 
-Consider now an inner product space $(V, \langle \cdot, \cdot \rangle)$ over $K$ (where $K = \mathbb{R}$ or $\mathbb{C}$). Let $u \in V$. We define a map $\varphi_u \colon V \to K$ by mapping $v \mapsto \langle v, u \rangle \in K$.
+Throughout this chapter, $K$ is one of the two fields $\mathbb{R}$ and $\mathbb{C}$, and all vector spaces are inner product spaces over $K$. We write $\langle \cdot, \cdot \rangle$ for the inner products of all these spaces. It is always clear from the vectors which inner product is meant.
 
-\begin{claim*}
-\label{claim:linearity_phi_u}
-The map $\varphi_u$ is linear.
-\end{claim*}
-(This is left as an exercise, see \cpageref{sol:linearity_phi_u}).
+\section{Riesz' Theorem and Adjoint Maps}\label{sec:riesz_and_adjoint_maps}
+
+\subsection{Linear Functionals and Vectors}
+
+By \cref{ex:rows_are_functionals}, every linear functional $\varphi$ on $K^n$ has the form
+\[
+\varphi(v) = a_1 v_1 + \dots + a_n v_n
+\]
+with $a_1, \dots, a_n \in K$. If we put $u := (\overline{a_1}, \dots, \overline{a_n})$, then $\varphi(v) = \langle v, u \rangle$ for the standard product. For example, the linear functional $\varphi(v) = i v_1 + 2 v_2$ on $\mathbb{C}^2$ is the inner product with the vector $u = (-i, 2)$. We will see that every finite-di\-men\-sional inner product space has this property.
+
+Let $u$ be a vector of an inner product space $V$. An inner product is linear in the first variable. Hence, the map
+\[
+\varphi_u \colon V \to K, \qquad \varphi_u(v) := \langle v, u \rangle,
+\]
+is a linear functional, that is, $\varphi_u \in V^*$. For the complex case, we need one more word. A map $f \colon V \to W$ between complex vector spaces is called \newterm[antilinear map]{antilinear} if $f(v + v') = f(v) + f(v')$ and $f(\alpha v) = \overline{\alpha} f(v)$ for all $v, v' \in V$ and $\alpha \in \mathbb{C}$.
 
 % Thm 23.a.1
-\begin{theorem}[Riesz Representation Theorem for Inner Product Spaces]
+\begin{theorem}[Riesz' Representation Theorem]
 \label{thm:dual_space_inner_product_isomorphism}
-Let $(V, \langle \cdot, \cdot \rangle)$ be a finite-di\-men\-sional inner product space over $K$ (where $K = \mathbb{R}$ or $\mathbb{C}$). Let $\varphi \in V^*$. Then there exists a unique vector $u \in V$ such that $\varphi = \varphi_u$, that is, $\varphi(v) = \langle v, u \rangle$ for all $v \in V$.
-
-In fact, for $K = \mathbb{R}$, the map $\Phi \colon V \to V^*$, given by $\Phi(u) := \varphi_u$, is an isomorphism. For $K = \mathbb{C}$, this map is injective and surjective, but it is only $\mathbb{C}$-antilinear, meaning that $\Phi(u_1+u_2) = \Phi(u_1)+\Phi(u_2)$ and $\Phi(c \cdot u) = \overline{c} \cdot \Phi(u)$ for all $c \in \mathbb{C}$ and $u \in V$.
-
-So, at least for $K = \mathbb{R}$, a scalar product on $V$ gives us a canonical isomorphism $V \cong V^*$. (However, this isomorphism depends on the scalar product!)
+\defterm{Riesz' representation theorem}
+Let $V$ be a finite-di\-men\-sional inner product space.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item For every $\varphi \in V^*$, there is exactly one vector $u \in V$ with $\varphi = \varphi_u$, that is, with
+    \[
+    \varphi(v) = \langle v, u \rangle \qquad \text{for all } v \in V.
+    \]
+    \item The map $\Phi \colon V \to V^*$, $\Phi(u) := \varphi_u$, is bijective. For $K = \mathbb{R}$, it is an isomorphism. For $K = \mathbb{C}$, it is antilinear.
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
-First, we prove that for all $\varphi \in V^*$ there exists a unique $u \in V$ such that $\varphi = \varphi_u$.
-Fix an orthonormal basis $\mathcal{B} := (e_1, \dots, e_n)$ for $V$, where $n = \dim V$; one exists by \cref{cor:orthonormal_basis_exists}.
-Let $\varphi \in V^*$, and let $v \in V$. We have $v = \sum_{i=1}^n \langle v, e_i \rangle \cdot e_i$, the coefficients of a vector in an orthonormal system being given by \cref{thm:properties_orthogonal_systems} \textbf{(b)}, with $\langle e_i, e_i \rangle = 1$. This implies:
-\[
-    \varphi(v) = \varphi\left( \sum_{i=1}^n \langle v, e_i \rangle \cdot e_i \right) = \sum_{i=1}^n \langle v, e_i \rangle \cdot \varphi(e_i) = \left\langle v, \sum_{i=1}^n \overline{\varphi(e_i)} \cdot e_i \right\rangle.
-\]
-(Note that the conjugation is needed here only if $K = \mathbb{C}$).
-Define $u := \sum_{i=1}^n \overline{\varphi(e_i)} \cdot e_i$. It follows that $\varphi(v) = \langle v, u \rangle$, so $\varphi = \varphi_u$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item \textbf{Existence.} By \cref{cor:orthonormal_basis_exists}, $V$ has an orthonormal basis $e_1, \dots, e_n$. By \cref{thm:properties_orthogonal_systems} \textbf{(b)}, every $v \in V$ satisfies $v = \langle v, e_1 \rangle e_1 + \dots + \langle v, e_n \rangle e_n$. We apply $\varphi$ to this equation and obtain
+    \[
+    \varphi(v) = \sum_{i=1}^n \langle v, e_i \rangle \cdot \varphi(e_i) = \left\langle v, \; \sum_{i=1}^n \overline{\varphi(e_i)} \cdot e_i \right\rangle.
+    \]
+    Hence, we can choose
+    \begin{equation}
+    \label{eq:riesz_vector}
+    u := \overline{\varphi(e_1)} \cdot e_1 + \dots + \overline{\varphi(e_n)} \cdot e_n.
+    \end{equation}
 
-\textbf{Uniqueness of $u$:} Suppose that $\varphi_{u_1} = \varphi_{u_2}$ for $u_1, u_2 \in V$. This implies that $\langle v, u_1 \rangle = \langle v, u_2 \rangle$ for all $v \in V$. By a previous result (\cref{lem:basic_properties_inner_prod} \textbf{(c)}), this implies that $u_1 = u_2$.
-
-The statements about the linearity of $\Phi$ are left as an exercise (see \cpageref{sol:dual_space_inner_product_isomorphism}).
+    \textbf{Uniqueness.} If $\varphi_{u_1} = \varphi_{u_2}$, then $\langle v, u_1 \rangle = \langle v, u_2 \rangle$ for all $v \in V$. By \cref{lem:basic_properties_inner_prod} \textbf{(c)}, it follows that $u_1 = u_2$.
+    \item Statement \textbf{(a)} says that $\Phi$ is bijective. For all $u, u', v \in V$ and $\alpha \in K$, we have
+    \[
+    \langle v, u + u' \rangle = \langle v, u \rangle + \langle v, u' \rangle \qquad \text{and} \qquad \langle v, \alpha u \rangle = \overline{\alpha} \langle v, u \rangle.
+    \]
+    This means that $\Phi(u + u') = \Phi(u) + \Phi(u')$ and $\Phi(\alpha u) = \overline{\alpha} \, \Phi(u)$. Hence, $\Phi$ is antilinear for $K = \mathbb{C}$. For $K = \mathbb{R}$, we have $\overline{\alpha} = \alpha$, so $\Phi$ is linear. \qedhere
+\end{enumerate}
 \end{proof}
 
-\begin{exercise}[Dual Inner Product and Isometry via Riesz Map]
-  \label{exc:dual_space_inner_product_isometry}
-  Let $(V, \langle \cdot, \cdot \rangle)$ be a finite-di\-men\-sional Euclidean vector space, and consider the isomorphism
-  \[
-  \delta \colon V \longrightarrow V^* := \Hom(V, \mathbb{R}), \qquad v \longmapsto \delta(v) := \langle v, \cdot \rangle.
-  \]
-  \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item Show that there exists a unique scalar product $\langle \cdot, \cdot \rangle^*$ on $V^*$ such that $\delta$ is an isometry, i.e., $\langle \delta(v), \delta(w) \rangle^* = \langle v, w \rangle$ for all $v, w \in V$.
-    \item Let $\mathcal{B} = (v_1, \dots, v_n)$ be an ordered basis of $V$, and let $\mathcal{B}^* = (v_1^*, \dots, v_n^*)$ be the corresponding dual basis of $V^*$. Express the representation matrix of $\langle \cdot, \cdot \rangle^*$ with respect to $\mathcal{B}^*$ in terms of the representation matrix $G = [\langle \cdot, \cdot \rangle]_{\mathcal{B}} = (\langle v_i, v_j \rangle)_{i,j=1}^n$.
-  \end{enumerate}
-  \exhint[Hint (Y. St\"aubli)]{(a) Since $\delta$ is a vector space isomorphism, the isometry requirement forces $\langle \varphi, \psi \rangle^* := \langle \delta^{-1}(\varphi), \delta^{-1}(\psi) \rangle$ for all $\varphi, \psi \in V^*$. Check that this formula indeed satisfies all axioms of a scalar product (bilinearity, symmetry, and positivity) using the linearity and injectivity of $\delta^{-1}$.
-  (b) The basis change from the dual basis $\mathcal{B}^*$ to the basis $\delta(\mathcal{B}) = (\delta(v_1), \dots, \delta(v_n))$ of $V^*$ is given by the Gram matrix $G$: since $v_i^* = \sum_{k=1}^n (G^{-1})_{ik} \delta(v_k)$, it follows that the representation matrix of $\langle \cdot, \cdot \rangle^*$ with respect to $\mathcal{B}^*$ is $[\langle \cdot, \cdot \rangle^*]_{\mathcal{B}^*} = G^{-1}$.}
-  \exinfo{Problem Sheet 23, Problem 6.}
-\exsol{sol:dual_space_inner_product_isometry}
-\end{exercise}
+For a Euclidean space, $\Phi$ is an isomorphism from $V$ to $V^*$ that does not depend on the choice of a basis. Therefore, it is a canonical isomorphism of Euclidean spaces. But it does depend on the scalar product: another scalar product on the same vector space gives another isomorphism.
 
-\begin{exercise}[Failure of Riesz Representation in Infinite Dimensions]
-  \label{exc:riesz_failure_infinite_dimensions}
-  Let $V = C[-1, 1]$ be the vector space of real continuous functions equipped with the inner product $\langle f, g \rangle := \int_{-1}^1 f(x) g(x) \, dx$. Consider the linear functional
-  \[
-  \varphi \colon V \longrightarrow \mathbb{R}, \qquad f \longmapsto f(0).
-  \]
-  \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item Show that there does not exist any function $g \in V$ such that $\varphi(f) = \langle f, g \rangle$ for all $f \in V$.
-    \item Explain why this does not contradict \cref{thm:dual_space_inner_product_isomorphism}.
-  \end{enumerate}
-  \exhint[Hint (Y. St\"aubli)]{(a) Suppose such a continuous $g \in C[-1, 1]$ exists. For each $n \in \mathbb{N}$, consider the continuous tent functions $f_n(x) = \max\{0, 1 - n|x|\}$. Then $\varphi(f_n) = f_n(0) = 1$, but $\langle f_n, g \rangle = \int_{-1/n}^{1/n} f_n(x) g(x) \, dx \to 0$ as $n \to \infty$ because $|g(x)| \le M$ is bounded. This yields $1 = 0$, a contradiction.
-  (b) \Cref{thm:dual_space_inner_product_isomorphism} assumes that $\dim V < \infty$, whereas $C[-1, 1]$ is infinite-di\-men\-sional.}
-  \exinfo{Problem Sheet 24, Problem 5.}
+The vector $u$ has a geometric meaning. The kernel of $\varphi_u$ consists of all $v$ with $\langle v, u \rangle = 0$, so it is the orthogonal complement $u^\perp$. Hence, $u$ is orthogonal to the kernel of its linear functional. \Cref{fig:riesz} shows an example.
+
+\begin{figure}[ht!]
+    \centering
+    \begin{tikzpicture}[scale=0.8, >={Stealth[length=2.2mm]}, font=\small]
+        \draw[->, gray] (-3.7,0) -- (4.1,0) node[right] {$v_1$};
+        \draw[->, gray] (0,-2.6) -- (0,3.1) node[above] {$v_2$};
+        \draw[ThemeSecondary, thick] (-3.2,1.4) -- (-1.3,-2.4) node[below] {$\varphi_u(v) = -5$};
+        \draw[ThemeSecondary, very thick] (-1.2,2.4) -- (1.2,-2.4) node[below] {$\varphi_u(v) = 0$};
+        \draw[ThemeSecondary, thick] (1.1,2.8) -- (3.7,-2.4) node[below] {$\varphi_u(v) = 5$};
+        \draw[black] (0.268,0.134) -- (0.134,0.402) -- (-0.134,0.268);
+        \draw[->, ThemeAccent, very thick] (0,0) -- (2,1) node[above right] {$u$};
+        \fill (0,0) circle (1.6pt);
+    \end{tikzpicture}
+    \caption{The linear functional $\varphi_u(v) = \langle v, u \rangle = 2 v_1 + v_2$ on $\mathbb{R}^2$ for $u = (2, 1)$. The vector $u$ is orthogonal to the kernel, which is the line in the middle. The linear functional is constant on every line that is parallel to its kernel.}
+    \label{fig:riesz}
+\end{figure}
+
+\begin{remark}[The Gradient]
+In Analysis, the derivative of a differentiable function $f \colon \mathbb{R}^n \to \mathbb{R}$ at a point $p$ is a linear functional on $\mathbb{R}^n$. The vector that belongs to it by Riesz' theorem is called the gradient of $f$ at $p$. As in \cref{fig:riesz}, the gradient is orthogonal to the directions in which the function does not change.
+\end{remark}
+
+The theorem is more surprising for spaces of functions.
+
+\begin{example}[The Value at a Point Is an Integral]
+\label{ex:point_evaluation}
+Let $V := \mathbb{R}[x]_2$ with the scalar product $\langle p, q \rangle := \int_0^1 p(x) q(x) \, dx$, and consider the linear functional $\varphi \colon V \to \mathbb{R}$, $\varphi(p) := p(0)$. By \cref{exc:gram_schmidt_polynomials_derivative}, the polynomials
+\[
+u_1 = 1, \qquad u_2 = \sqrt{3} \, (2x - 1), \qquad u_3 = \sqrt{5} \, (6x^2 - 6x + 1)
+\]
+form an orthonormal basis of $V$. Their values at $0$ are $1$, $-\sqrt{3}$ and $\sqrt{5}$. By \eqref{eq:riesz_vector}, the polynomial that belongs to $\varphi$ is
+\[
+u = 1 \cdot u_1 - \sqrt{3} \cdot u_2 + \sqrt{5} \cdot u_3 = 1 - 3 (2x - 1) + 5 (6x^2 - 6x + 1) = 30x^2 - 36x + 9.
+\]
+Therefore, all real polynomials $p$ of degree at most $2$ satisfy
+\[
+p(0) = \int_0^1 p(x) \left( 30x^2 - 36x + 9 \right) dx.
+\]
+\end{example}
+
+If we allow all continuous functions instead of polynomials of degree at most $2$, then there is no such formula any more. The following exercise shows this for the interval $[-1, 1]$.
+
+\begin{exercise}[A Linear Functional without a Vector]
+\label{exc:riesz_failure_infinite_dimensions}
+Let $V := C[-1, 1]$ with the scalar product $\langle f, g \rangle := \int_{-1}^1 f(x) g(x) \, dx$, and consider the linear functional $\varphi \colon V \to \mathbb{R}$, $\varphi(f) := f(0)$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Show that there is no $g \in V$ with $\varphi(f) = \langle f, g \rangle$ for all $f \in V$.
+    \item Why does this not contradict Riesz' theorem?
+\end{enumerate}
+\exhint[Hint (Y. St\"aubli)]{Suppose that there is such a function $g$. Insert the functions $f_n(x) := \max \left\{ 0, 1 - n|x| \right\}$, and let $n$ tend to infinity.}
+\exinfo{Problem Sheet 24, Problem 5.}
 \exsol{sol:riesz_failure_infinite_dimensions}
 \end{exercise}
 
-\begin{exercise}[Existence of the Adjoint for Euclidean Homomorphisms]
-  \label{exc:adjoint_existence_finite_dim}
-  Let $f \colon V \to W$ be a linear map between Euclidean vector spaces.
-  \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item Assume $\dim V < \infty$. Show that there exists a unique linear map $f^* \colon W \to V$ such that
+\begin{exercise}[A Scalar Product on the Dual Space]
+\label{exc:dual_space_inner_product_isometry}
+Let $V$ be a finite-di\-men\-sional Euclidean space, and let $\Phi \colon V \to V^*$ be the isomorphism from \cref{thm:dual_space_inner_product_isomorphism}.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Show that there is exactly one scalar product $\langle \cdot, \cdot \rangle_*$ on $V^*$ such that $\langle \Phi(v), \Phi(w) \rangle_* = \langle v, w \rangle$ for all $v, w \in V$.
+    \item Let $\mathcal{B} = (v_1, \dots, v_n)$ be a basis of $V$ with the Gram matrix $G$, and let $\mathcal{B}^* = (v_1^*, \dots, v_n^*)$ be the dual basis of $V^*$. Express the Gram matrix of $\mathcal{B}^*$ with respect to $\langle \cdot, \cdot \rangle_*$ by the matrix $G$.
+\end{enumerate}
+\exhint[Hint]{For \textbf{(b)}, write $\Phi(v_j)$ as a linear combination of $v_1^*, \dots, v_n^*$.}
+\exinfo{Problem Sheet 23, Problem 6.}
+\exsol{sol:dual_space_inner_product_isometry}
+\end{exercise}
+
+\subsection{The Adjoint Map}
+
+Let $T \colon V \to W$ be a linear map. For a fixed $w \in W$, the map $v \mapsto \langle T(v), w \rangle$ is a linear functional on $V$. If $V$ is finite-di\-men\-sional, then, by Riesz' theorem, this linear functional is the inner product with a vector of $V$. The vector depends on $w$, and we call it $T^*(w)$.
+
+\begin{aiproposition}[Existence of the Adjoint Map]
+\label{aiprop:adjoint_map}
+Let $V$ be a finite-di\-men\-sional inner product space, let $W$ be an arbitrary inner product space, and let $T \colon V \to W$ be a linear map. Then there is exactly one map $T^* \colon W \to V$ with
+\begin{equation}
+\label{eq:adjoint_property}
+\langle T(v), w \rangle = \langle v, T^*(w) \rangle \qquad \text{for all } v \in V \text{ and } w \in W.
+\end{equation}
+This map is linear.
+\end{aiproposition}
+
+\begin{proof}
+Let $w \in W$. The map $V \to K$, $v \mapsto \langle T(v), w \rangle$ is linear, because $T$ is linear and the inner product is linear in the first variable. By \cref{thm:dual_space_inner_product_isomorphism} \textbf{(a)}, there is exactly one vector $T^*(w) \in V$ with $\langle T(v), w \rangle = \langle v, T^*(w) \rangle$ for all $v \in V$. This shows that the map $T^*$ exists and that it is unique.
+
+It remains to show that $T^*$ is linear. Let $w_1, w_2 \in W$ and $\alpha, \beta \in K$. For all $v \in V$, we have
+\begin{align*}
+\langle v, T^*(\alpha w_1 + \beta w_2) \rangle &= \langle T(v), \alpha w_1 + \beta w_2 \rangle \\
+&= \overline{\alpha} \langle T(v), w_1 \rangle + \overline{\beta} \langle T(v), w_2 \rangle \\
+&= \overline{\alpha} \langle v, T^*(w_1) \rangle + \overline{\beta} \langle v, T^*(w_2) \rangle \\
+&= \langle v, \alpha T^*(w_1) + \beta T^*(w_2) \rangle.
+\end{align*}
+By \cref{lem:basic_properties_inner_prod} \textbf{(c)}, it follows that $T^*(\alpha w_1 + \beta w_2) = \alpha T^*(w_1) + \beta T^*(w_2)$.
+\end{proof}
+
+\begin{aidefinition}[Adjoint Map]
+\label{aidef:adjoint_map}
+Let $V$ be a finite-di\-men\-sional inner product space, and let $T \colon V \to W$ be a linear map to an inner product space $W$. The linear map $T^* \colon W \to V$ from \cref{aiprop:adjoint_map} is called the \newterm{adjoint map} of $T$.
+\end{aidefinition}
+
+The uniqueness is very useful. If we have a candidate $S \colon W \to V$ for the adjoint map and if we can show that $\langle T(v), w \rangle = \langle v, S(w) \rangle$ for all $v$ and $w$, then we know that $T^* = S$.
+
+\begin{example}[Adjoint Maps]
+\label{ex:adjoint_maps}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Let $R \colon \mathbb{R}^2 \to \mathbb{R}^2$ be a rotation around the origin. In the solution to \cref{exc:rotation_invariance_angle}, we have seen that rotations do not change the scalar product. The inverse map $R^{-1}$ is also a rotation. Hence,
     \[
-    \langle f(v), w \rangle_W = \langle v, f^*(w) \rangle_V \qquad \text{for all } v \in V, \, w \in W.
+    \langle R(v), w \rangle = \langle R^{-1}(R(v)), R^{-1}(w) \rangle = \langle v, R^{-1}(w) \rangle \qquad \text{for all } v, w \in \mathbb{R}^2.
     \]
-    \item Does the statement in \textbf{(a)} always hold if we instead assume $\dim W < \infty$ while $\dim V = \infty$?
-  \end{enumerate}
-  \exhint[Hint (Y. St\"aubli)]{(a) For each fixed $w \in W$, the map $\varphi_w \colon V \to \mathbb{R}$ given by $\varphi_w(v) = \langle f(v), w \rangle_W$ is a linear functional on $V$. Since $\dim V < \infty$, the Riesz representation theorem (\cref{thm:dual_space_inner_product_isomorphism}) guarantees a unique vector $v_w \in V$ such that $\varphi_w(v) = \langle v, v_w \rangle_V$. Defining $f^*(w) := v_w$ gives the required map. Show that $f^*$ is linear and unique.
-  (b) No. Consider $V = \mathbb{R}^{(\mathbb{N})}$ (the space of real sequences $(a_i)_{i=1}^\infty$ with only finitely many non-zero terms) equipped with the standard $\ell^2$-scalar product $\langle a, b \rangle = \sum_{i=1}^\infty a_i b_i$, and let $W = \mathbb{R}$. Define $f \colon V \to \mathbb{R}$ by $f(a) = \sum_{i=1}^\infty a_i$. If $f^*$ existed, $f^*(1)$ would be a vector $c \in V$ such that $f(a) = \langle a, c \rangle = \sum a_i c_i$. Taking $a = e_k$ gives $c_k = f(e_k) = 1$ for all $k \in \mathbb{N}$, which has infinitely many non-zero entries and thus does not belong to $V$.}
-  \exinfo{Problem Sheet 25, Problem 5.}
+    Therefore, $R^* = R^{-1}$.
+    \item Let $V$ be finite-di\-men\-sional, let $U \subseteq V$ be a linear subspace, and regard the orthogonal projection onto $U$ as an endomorphism $P \colon V \to V$. For all $v, w \in V$, the vectors $v - P(v)$ and $w - P(w)$ are orthogonal to all vectors in $U$. In particular, they are orthogonal to $P(w)$ and $P(v)$. Hence,
+    \[
+    \langle P(v), w \rangle = \langle P(v), P(w) \rangle = \langle v, P(w) \rangle.
+    \]
+    Therefore, $P^* = P$.
+\end{enumerate}
+\end{example}
+
+These are the two most important types of endomorphisms in the next chapters. We will study endomorphisms with $T^* = T$ in \cref{ch:spectral_theorems} and endomorphisms with $T^* = T^{-1}$ in \cref{ch:isometries}.
+
+\begin{remark}[The Adjoint Map and the Dual Map]
+\label{rem:adjoint_and_dual_map}
+In \cref{sec:dual_space}, we used the symbol $T^*$ for the dual map $W^* \to V^*$, $\ell \mapsto \ell \circ T$. This is not a coincidence. Let $\Phi_V \colon V \to V^*$ and $\Phi_W \colon W \to W^*$ be the maps that send a vector $u$ to the linear functional $\langle \cdot, u \rangle$. For $w \in W$, the dual map sends $\Phi_W(w) = \langle \cdot, w \rangle$ to the linear functional
+\[
+v \mapsto \langle T(v), w \rangle = \langle v, T^*(w) \rangle,
+\]
+and this is $\Phi_V(T^*(w))$. Hence, the following diagram is commutative.
+\begin{center}
+\begin{tikzcd}[row sep=large, column sep=huge]
+W^* \arrow[r, "\ell \, \mapsto \, \ell \circ T"] & V^* \\
+W \arrow[u, "\Phi_W"] \arrow[r, "T^*"'] & V \arrow[u, "\Phi_V"']
+\end{tikzcd}
+\end{center}
+In other words, if we identify every vector with its linear functional, then the dual map becomes the adjoint map. We could also have defined the adjoint map as the composition of $\Phi_W$, the dual map and $\Phi_V^{-1}$. For $K = \mathbb{C}$, the maps $\Phi_W$ and $\Phi_V^{-1}$ are antilinear. Every scalar is conjugated twice, and that is why the composition is linear. From now on, $T^*$ always denotes the adjoint map.
+\end{remark}
+
+For the existence of the adjoint map, the domain $V$ has to be finite-di\-men\-sional.
+
+\begin{exercise}[The Adjoint Map in Infinite Dimension]
+\label{exc:adjoint_existence_finite_dim}
+Let $T \colon V \to W$ be a linear map between Euclidean spaces. Is there always a map $T^* \colon W \to V$ with the property \eqref{eq:adjoint_property} if we assume that $W$ is finite-di\-men\-sional, but $V$ is not?
+\exhint[Hint (Y. St\"aubli)]{Let $V$ be the space of all real sequences with only finitely many non-zero terms, and consider the map $V \to \mathbb{R}$ that sends a sequence to the sum of its terms.}
+\exinfo{Problem Sheet 25, Problem 5. Its first part is \cref{aiprop:adjoint_map}.}
 \exsol{sol:adjoint_existence_finite_dim}
 \end{exercise}
 
-% The notes give \qt{The adjoint map} a heading of its own, but they go on
-% numbering the results under it 23.a.2, 23.a.3, ..., and the source folder has
-% no 23.b at all: this is not a new lettered part of the chapter. Hence a
-% subsection. As a \section it printed as \qt{Section 23.b}, contradicting every
-% theorem number inside it.
-\subsection*{The adjoint map}
-
-Let $V, W$ be vector spaces over $K$. Let $T \colon V \to W$ be a linear map. We have seen in Linear Algebra I that $T$ induces a linear map $T^* \colon W^* \to V^*$ defined by $T^*(\varphi) := \varphi \circ T$.
-
-\begin{center}
-\begin{tikzcd}
-V \arrow[r, "T"] \arrow[dr, "T^*(\varphi) = \varphi \circ T"'] & W \arrow[d, "\varphi"] \\
-& K
-\end{tikzcd}
-\end{center}
-
-Assume now that $(V, \langle \cdot, \cdot \rangle_V)$ and $(W, \langle \cdot, \cdot \rangle_W)$ are inner product spaces over $K$ (where $K = \mathbb{R}$ or $K = \mathbb{C}$). Assume that $\dim V < \infty$.
-Given $T$ as above, we can define a map $T' \colon W \to V$ using our \qt{canonical} identifications $W \cong W^*$ and $V \cong V^*$. (This is straightforward for $K = \mathbb{R}$, but we have to be careful with $K = \mathbb{C}$.)
-
-% The notes draw two parallel arrows between $V$ and $V^*$: $\Phi_V$ pointing up
-% and $\Phi_V^{-1}$ pointing down. Both variants of the transcription drew
-% $\Phi_V^{-1}$ from $V$ to $V^*$, which is the wrong direction for the inverse.
-\begin{center}
-\begin{tikzcd}[row sep=large, column sep=large]
-W^* \arrow[r, "T^*"] & V^* \arrow[d, shift left=1.1ex, "\Phi_V^{-1}"] \\
-W \arrow[u, "\Phi_W"] \arrow[r, dashed, "T'"'] & V \arrow[u, shift left=1.1ex, "\Phi_V"]
-\end{tikzcd}
-\end{center}
-
-Here, we define $T' := \Phi_V^{-1} \circ T^* \circ \Phi_W$. (Note that here we are using the fact that $\dim V < \infty$ so that $\Phi_V^{-1}$ exists).
-
-What properties does $T'$ have? Note that $T'$ is uniquely defined by $\Phi_V \circ T' = T^* \circ \Phi_W$. We can unpack this relation as follows:
-\begin{align*}
-    \Phi_V \circ T' &= T^* \circ \Phi_W \\
-    &\iff \forall w \in W, \quad (\Phi_V \circ T')(w) = (T^* \circ \Phi_W)(w) \\
-    &\iff \varphi_{T'(w)} = T^*(\varphi_w) \quad (\text{in } V^*) \\
-    &\iff \forall v \in V, \quad \varphi_{T'(w)}(v) = (T^*(\varphi_w))(v) \\
-    &\iff \langle v, T'(w) \rangle_V = \varphi_w(T(v)) = \langle T(v), w \rangle_W.
-\end{align*}
-In other words,
-\begin{equation}
-\label{eq:adjoint_property}
-    \langle T(v), w \rangle_W = \langle v, T'(w) \rangle_V \quad \forall v \in V, \forall w \in W.
-\end{equation}
-
-\begin{claim*}
-The map $T'$ is a linear map.
-\end{claim*}
-
-\begin{proof}
-For $K = \mathbb{R}$, the maps $\Phi_W$, $\Phi_V$, and $T^*$ are linear, and therefore $T'$ is also linear.
-For $K = \mathbb{C}$, the maps $\Phi_W$ and $\Phi_V$ are additive but only $\mathbb{C}$-antilinear. This implies that $\Phi_V^{-1}$ is also additive and $\mathbb{C}$-antilinear (this is an exercise to check!).
-The map $T^*$ remains linear.
-Consequently, $T'(w_1 + w_2) = T'(w_1) + T'(w_2)$ (exercise, see \cpageref{sol:additivity_T_prime}).\label{exc:additivity_T_prime}
-Now, let $c \in \mathbb{C}$ and $w \in W$. We compute:
-\begin{align*}
-    T'(cw) &= (\Phi_V^{-1} \circ T^* \circ \Phi_W)(cw) \\
-    &= \Phi_V^{-1}(T^*(\overline{c} \cdot \Phi_W(w))) \\
-    &= \Phi_V^{-1}(\overline{c} \cdot T^*(\Phi_W(w))) \\
-    &= c \cdot \Phi_V^{-1}(T^*(\Phi_W(w))) \\
-    &= c \cdot T'(w).
-\end{align*}
-This proves that $T'$ is linear.
-\end{proof}
-
-\begin{notation}
-The linear map $T' \colon W \to V$ is denoted many times by $T^* \colon W \to V$. This makes sense because of the \qt{canonical} identifications:
-\begin{center}
-\begin{tikzcd}[row sep=large, column sep=large]
-T \colon V \to W \quad \rightsquigarrow \quad & W^* \arrow[r, "T^*"] & V^* \\
-& W \arrow[u, "\cong" sloped, draw=none] \arrow[r, "T'"'] & V \arrow[u, "\cong" sloped, draw=none]
-\end{tikzcd}
-\end{center}
-(Here we also assume $\dim W < \infty$ to have the canonical identification on the left). The map $T^* \colon W \to V$ is called the \newterm{adjoint} of $T$.
-\end{notation}
-
-\subsection*{Basic properties of adjoint maps}
+The next lemma shows how we can calculate with adjoint maps.
 
 % Lemma 23.a.2
-\begin{lemma}[Properties of the Adjoint Map]
+\begin{lemma}[Rules for Adjoint Maps]
 \label{lem:properties_adjoint_map}
-Let $V, W, U$ be inner product spaces over $K$ (where $K = \mathbb{R}$ or $\mathbb{C}$), all finite-di\-men\-sional. Let $S, T \colon V \to W$ and $R \colon W \to U$ be linear maps. Then:
+Let $U$, $V$ and $W$ be finite-di\-men\-sional inner product spaces. Let $S, T \colon V \to W$ and $R \colon W \to U$ be linear maps.
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item $T^*$ is a linear map.
-    \item $(S+T)^* = S^* + T^*$.
-    \item $(\lambda T)^* = \overline{\lambda} T^*$ for all $\lambda \in K$.
-    \item $(T^*)^* = T$.
-    \item $(\id_V)^* = \id_V$.
-    \item $(R \circ T)^* = T^* \circ R^*$.
+    \item The map $T^*$ is linear.
+    \item We have $(S + T)^* = S^* + T^*$.
+    \item We have $(\lambda T)^* = \overline{\lambda} \, T^*$ for all $\lambda \in K$.
+    \item We have $(T^*)^* = T$.
+    \item We have $(\id_V)^* = \id_V$.
+    \item We have $(R \circ T)^* = T^* \circ R^*$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
+We have already shown \textbf{(a)} in \cref{aiprop:adjoint_map}. For the other parts, it is enough to show that the map on the right-hand side has the property \eqref{eq:adjoint_property} that characterizes the adjoint map on the left-hand side. Let $u \in U$, $v \in V$ and $w \in W$.
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item This was proved already. (We will use repeatedly that if $\langle x, y_1 \rangle = \langle x, y_2 \rangle$ for all $x$, then $y_1 = y_2$; this is \cref{lem:basic_properties_inner_prod} \textbf{(c)}).
-    \item Let $w \in W$ and $v \in V$. We have:
-    \begin{align*}
-        \langle v, (S+T)^*(w) \rangle &= \langle (S+T)(v), w \rangle \\
-        &= \langle S(v), w \rangle + \langle T(v), w \rangle \\
-        &= \langle v, S^*(w) \rangle + \langle v, T^*(w) \rangle \\
-        &= \langle v, (S^*+T^*)(w) \rangle.
-    \end{align*}
-    This holds for all $v \in V$, which implies $(S+T)^*(w) = (S^*+T^*)(w)$. Since this holds for all $w \in W$, we conclude that $(S+T)^* = S^* + T^*$.
-    \item This is left as an exercise (see \cpageref{sol:properties_adjoint_map_c}).
-    \item Let $v \in V$ and $w \in W$. We have:
-    \begin{align*}
-        \langle w, (T^*)^*(v) \rangle &= \langle T^*(w), v \rangle \\
-        &= \overline{\langle v, T^*(w) \rangle} \\
-        &= \overline{\langle T(v), w \rangle} \\
-        &= \langle w, T(v) \rangle.
-    \end{align*}
-    This holds for all $w \in W$, which implies $(T^*)^*(v) = T(v)$. Since this holds for all $v \in V$, we conclude that $(T^*)^* = T$.
-    \item This is left as an exercise (see \cpageref{sol:properties_adjoint_map_e}).
-    \item Let $v \in V$ and $u \in U$. We have:
-    \begin{align*}
-        \langle v, (R \circ T)^*(u) \rangle &= \langle (R \circ T)(v), u \rangle \\
-        &= \langle R(T(v)), u \rangle \\
-        &= \langle T(v), R^*(u) \rangle \\
-        &= \langle v, T^*(R^*(u)) \rangle \\
-        &= \langle v, (T^* \circ R^*)(u) \rangle.
-    \end{align*}
-    This holds for all $v \in V$, which implies $(R \circ T)^*(u) = (T^* \circ R^*)(u)$. Since this holds for all $u \in U$, we conclude that $(R \circ T)^* = T^* \circ R^*$.
+    \setcounter{enumi}{1}
+    \item We have
+    \[
+    \langle (S + T)(v), w \rangle = \langle S(v), w \rangle + \langle T(v), w \rangle = \langle v, S^*(w) \rangle + \langle v, T^*(w) \rangle = \langle v, (S^* + T^*)(w) \rangle.
+    \]
+    \item We have $\langle (\lambda T)(v), w \rangle = \lambda \langle T(v), w \rangle = \lambda \langle v, T^*(w) \rangle = \langle v, \overline{\lambda} \, T^*(w) \rangle$.
+    \item We have $\langle T^*(w), v \rangle = \overline{\langle v, T^*(w) \rangle} = \overline{\langle T(v), w \rangle} = \langle w, T(v) \rangle$. Hence, $T$ is the adjoint map of $T^*$.
+    \item For all $v, v' \in V$, we have $\langle \id_V(v), v' \rangle = \langle v, v' \rangle = \langle v, \id_V(v') \rangle$.
+    \item We have $\langle R(T(v)), u \rangle = \langle T(v), R^*(u) \rangle = \langle v, T^*(R^*(u)) \rangle$. \qedhere
 \end{enumerate}
 \end{proof}
 
-% Lemma 23.a.3
-\begin{lemma}[Orthogonal Relations of Adjoint Maps]
-\label{lem:orthogonal_relations_adjoint_maps}
-Let $V, W$ be finite-di\-men\-sional inner product spaces. Let $T \colon V \to W$ and let $T^* \colon W \to V$ be the adjoint of $T$. Then:
-\begin{enumerate}[label=\textbf{(\alph*)}]
-    \item $\ker(T^*) = (\Img T)^\perp$.
-    \item $\Img T^* = (\ker T)^\perp$.
-    \item $\ker T = (\Img T^*)^\perp$.
-    \item $\Img T = (\ker T^*)^\perp$.
-\end{enumerate}
-\end{lemma}
-
-% Extractor: Opus 5
-\begin{proof}
-Only \textbf{(a)} is established from scratch; the notes then deduce the other three from it in the order \textbf{(d)}, \textbf{(b)}, \textbf{(c)}, each step relying only on the ones already obtained. The forward references below are therefore not circular. The passages from a subspace to its double orthogonal complement all invoke \cref{cor:bidual_orthogonal_complement}, which requires the subspace in question to be finite-di\-men\-sional; we point out each time why it is.
-% Extractor: Gemini 3.1 Pro
-\begin{enumerate}[label=\textbf{(\alph*)}]
-    \item Let $w \in W$. Then:
-    \begin{align*}
-        w \in \ker(T^*) &\iff T^*(w) = 0 \\
-        &\iff \forall v \in V, \quad \langle v, T^*(w) \rangle = 0 \\
-        &\iff \forall v \in V, \quad \langle T(v), w \rangle = 0 \\
-        &\iff w \perp T(v) \quad \forall v \in V \\
-        &\iff w \perp \Img(T) \\
-        &\iff w \in (\Img T)^\perp.
-    \end{align*}
-
-    \item Use statement \textbf{(d)} with $T^*$ instead of $T$:
-    \[
-        \Img T^* = (\ker (T^*)^*)^\perp = (\ker T)^\perp.
-    \]
-
-    \item Apply the orthogonal complement $(-)^\perp$ to statement \textbf{(b)}:
-    \[
-        (\Img T^*)^\perp = ((\ker T)^\perp)^\perp = \ker T.
-    \]
-% Extractor: Opus 5
-    The second equality is \cref{cor:bidual_orthogonal_complement} applied to the subspace $\ker T \subseteq V$, which is finite-di\-men\-sional because $V$ is.
-% Extractor: Gemini 3.1 Pro
-
-    \item Apply the orthogonal complement $(-)^\perp$ to both sides of \textbf{(a)}:
-    \[
-        (\ker T^*)^\perp = ((\Img T)^\perp)^\perp = \Img T.
-    \]
-% Extractor: Opus 5
-    Here the second equality is \cref{cor:bidual_orthogonal_complement} applied to $\Img T \subseteq W$; recall that $\Img T$ is finite-di\-men\-sional, being the image of the finite-di\-men\-sional space $V$.
-% Extractor: Gemini 3.7 Flash (High)
-\end{enumerate}
-\end{proof}
-
-\begin{exercise}[Combinatorial Gradient, Adjoint Divergence, and Graph Laplacian]
-  \label{exc:graph_laplacian_adjoint}
-  Let $G = (V, E)$ be a finite directed graph with vertices $V$ and directed edges $E \subseteq \{(v_{\text{init}}, v_{\text{term}}) \in V \times V \mid v_{\text{init}} \neq v_{\text{term}}\}$. Consider the real function spaces $\mathbb{R}^V = \{f \colon V \to \mathbb{R}\}$ and $\mathbb{R}^E = \{\varphi \colon E \to \mathbb{R}\}$ equipped with the standard inner products
-  \[
-  \langle f_1, f_2 \rangle_V := \sum_{v \in V} f_1(v) f_2(v), \qquad \langle \varphi_1, \varphi_2 \rangle_E := \sum_{e \in E} \varphi_1(e) \varphi_2(e).
-  \]
-  Define the \newterm{combinatorial derivative} (gradient) $T \colon \mathbb{R}^V \to \mathbb{R}^E$ by $(Tf)(e) := f(v_{\text{term}}) - f(v_{\text{init}})$ for $e = (v_{\text{init}}, v_{\text{term}})$, and define $S \colon \mathbb{R}^E \to \mathbb{R}^V$ by
-  \[
-  (S\varphi)(v) := \sum_{\substack{v_{\text{init}} \in V \\ (v_{\text{init}}, v) \in E}} \varphi(v_{\text{init}}, v) - \sum_{\substack{v_{\text{term}} \in V \\ (v, v_{\text{term}}) \in E}} \varphi(v, v_{\text{term}}).
-  \]
-  \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item Show that $T^* = S$, and compute the composite $\Delta := T^* \circ T = S \circ T \colon \mathbb{R}^V \to \mathbb{R}^V$ (the \newterm{combinatorial Laplace operator} of $G$).
-    \item Assume that $G$ is undirected (i.e., $(v, w) \in E \iff (w, v) \in E$) and $d$-regular (each vertex has degree $d$). Show that $\Delta = T^* T$ has eigenvalue $0$, and explain why the geometric multiplicity $m_g(0)$ equals the number of connected components of $G$.
-  \end{enumerate}
-  \exhint[Hint (Y. St\"aubli)]{(a) By definition of the adjoint, show $\langle Tf, \varphi \rangle_E = \langle f, S\varphi \rangle_V$. Expanding both sums over $e = (v_{\text{init}}, v_{\text{term}}) \in E$ yields $\sum_{e \in E} (f(v_{\text{term}}) - f(v_{\text{init}})) \varphi(e)$, which matches $\sum_{v \in V} f(v) (S\varphi)(v)$.
-  (b) Note that $\Delta f = 0 \iff \langle \Delta f, f \rangle_V = \|Tf\|_E^2 = 0 \iff Tf = 0 \iff f(v_{\text{term}}) = f(v_{\text{init}})$ for all $(v_{\text{init}}, v_{\text{term}}) \in E$. Thus, $f \in \ker(\Delta)$ if and only if $f$ is constant on every connected component of $G$. The dimension of $\ker(\Delta) = \Eig_\Delta(0)$ (the geometric multiplicity) is therefore exactly the number of connected components.}
-  \exinfo{Problem Sheet 24, Problem 6.}
-\exsol{sol:graph_laplacian_adjoint}
-\end{exercise}
-
-\begin{exercise}[Invariant Subspaces and the Adjoint Map \faHeart]
-  \label{exc:invariant_subspaces_adjoint}
-  Let $V$ be a finite-di\-men\-sional inner product space over $K \in \{\mathbb{R}, \mathbb{C}\}$, let $T \in \End(V)$, and let $U \subseteq V$ be a subspace. Prove that $U$ is $T$-invariant if and only if $U^\perp$ is $T^*$-invariant.
-  \exhint[Hint (Y. St\"aubli)]{Suppose $T(U) \subseteq U$. Let $w \in U^\perp$. We must show $T^*(w) \in U^\perp$, meaning $\langle u, T^*(w) \rangle = 0$ for all $u \in U$. By definition of the adjoint, $\langle u, T^*(w) \rangle = \langle T(u), w \rangle$. Since $T(u) \in U$ and $w \in U^\perp$, this inner product is zero, so $T^*(w) \in U^\perp$.
-  Conversely, if $U^\perp$ is $T^*$-invariant, applying the forward direction to $T^*$ and $U^\perp$ gives that $(U^\perp)^\perp$ is $(T^*)^*$-invariant. Since $(U^\perp)^\perp = U$ (using $\dim V < \infty$, \cref{cor:bidual_orthogonal_complement}) and $(T^*)^* = T$, this shows $T(U) \subseteq U$.}
-  \exinfo{Problem Sheet 25, Problem 1.}
-\exsol{sol:invariant_subspaces_adjoint}
-\end{exercise}
-
-\begin{exercise}[Cancellation Property of \texorpdfstring{$f^* \circ f$}{f* f} \faHeart]
-  \label{exc:cancellation_adjoint_composite}
-  Let $V$ be a finite-di\-men\-sional Euclidean vector space, and let $f, g_1, g_2 \in \End(V)$ be endomorphisms satisfying
-  \[
-  f^* \circ f \circ g_1 = f^* \circ f \circ g_2.
-  \]
-  Prove that $f \circ g_1 = f \circ g_2$.
-  \exhint[Hint (Y. St\"aubli)]{Let $h := g_1 - g_2 \in \End(V)$. The hypothesis implies $(f^* \circ f \circ h)(v) = 0$ for all $v \in V$. Taking the inner product with $h(v)$ gives $0 = \langle h(v), (f^* \circ f)(h(v)) \rangle = \langle f(h(v)), f(h(v)) \rangle = \|f(h(v))\|^2$. By positive definiteness, $\|f(h(v))\| = 0 \implies f(h(v)) = 0$ for all $v \in V$. Hence, $f \circ h = 0$, which proves $f \circ g_1 = f \circ g_2$.}
-  \exinfo{Problem Sheet 25, Problem 2.}
+\begin{exercise}[A Cancellation Rule]
+\label{exc:cancellation_adjoint_composite}
+Let $V$ be a finite-di\-men\-sional Euclidean space, and let $f, g_1, g_2 \in \End(V)$ with
+\[
+f^* \circ f \circ g_1 = f^* \circ f \circ g_2.
+\]
+Show that $f \circ g_1 = f \circ g_2$.
+\exhint[Hint (Y. St\"aubli)]{Let $h := g_1 - g_2$. What is the norm of $f(h(v))$?}
+\exinfo{Problem Sheet 25, Problem 2.}
 \exsol{sol:cancellation_adjoint_composite}
 \end{exercise}
 
-\subsection*{Matrix representation of adjoint maps}
+\begin{exercise}[Invariant Subspaces and the Adjoint Map]
+\label{exc:invariant_subspaces_adjoint}
+Let $V$ be a finite-di\-men\-sional inner product space, let $T \in \End(V)$, and let $U \subseteq V$ be a linear subspace. Show that $U$ is $T$-invariant if and only if $U^\perp$ is $T^*$-invariant.
+\exhint[Hint (Y. St\"aubli)]{For the second direction, apply the first direction to $T^*$ and $U^\perp$.}
+\exinfo{Problem Sheet 25, Problem 1.}
+\exsol{sol:invariant_subspaces_adjoint}
+\end{exercise}
+
+\subsection{Kernel and Image of the Adjoint Map}
+
+The kernels and images of $T$ and $T^*$ determine each other.
+
+% Lemma 23.a.3
+\begin{lemma}[Kernel and Image of the Adjoint Map]
+\label{lem:orthogonal_relations_adjoint_maps}
+Let $V$ and $W$ be finite-di\-men\-sional inner product spaces, and let $T \colon V \to W$ be a linear map.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item We have $\ker(T^*) = \left( \Img(T) \right)^\perp$.
+    \item We have $\Img(T^*) = \left( \ker(T) \right)^\perp$.
+    \item We have $\ker(T) = \left( \Img(T^*) \right)^\perp$.
+    \item We have $\Img(T) = \left( \ker(T^*) \right)^\perp$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We prove \textbf{(a)} first. A vector $w \in W$ lies in $\left( \Img(T) \right)^\perp$ if and only if $\langle T(v), w \rangle = 0$ for all $v \in V$. Since $\langle T(v), w \rangle = \langle v, T^*(w) \rangle$, this means that $T^*(w)$ is orthogonal to all vectors in $V$. Only the zero vector has this property. Hence, the condition says that $T^*(w) = 0$, that is, $w \in \ker(T^*)$.
+
+If we apply \textbf{(a)} to the map $T^*$ and use $(T^*)^* = T$, then we obtain \textbf{(c)}. Finally, we take the orthogonal complements of both sides of \textbf{(a)} and of \textbf{(c)}. By \cref{cor:bidual_orthogonal_complement}, we obtain
+\[
+\left( \ker(T^*) \right)^\perp = \Img(T) \qquad \text{and} \qquad \left( \ker(T) \right)^\perp = \Img(T^*).
+\]
+These are the statements \textbf{(d)} and \textbf{(b)}.
+\end{proof}
+
+From \textbf{(b)}, we can also read off the rank of the adjoint map. By \cref{cor:dim_orthogonal_complement} and the rank-nullity theorem, we have
+\[
+\rank(T^*) = \dim V - \dim \ker(T) = \rank(T).
+\]
+
+The following exercise applies adjoint maps to graphs. A \newterm[graph!directed]{directed graph} consists of a finite non-empty set $X$ of vertices and a set $E \subseteq X \times X$ of edges with $(x, x) \notin E$ for all $x \in X$. We draw an edge $(x, y)$ as an arrow from $x$ to $y$. Let $\mathbb{R}^X$ be the vector space of all functions $f \colon X \to \mathbb{R}$ with the scalar product $\langle f, g \rangle := \sum_{x \in X} f(x) g(x)$, and let $\mathbb{R}^E$ be the vector space of all functions $\varphi \colon E \to \mathbb{R}$ with the scalar product $\langle \varphi, \psi \rangle := \sum_{e \in E} \varphi(e) \psi(e)$. A function on the vertices has a derivative, which is a function on the edges: it is the difference between the values at the end and at the beginning of the edge, see \cref{fig:graph_derivative}.
+
+\begin{figure}[ht!]
+    \centering
+    \begin{tikzpicture}[scale=1.0, >={Stealth[length=2.2mm]}, font=\small,
+        vertex/.style={circle, draw=ThemeSecondary, thick, minimum size=7mm, inner sep=0pt, text=ThemeSecondary}]
+        \node[vertex] (a) at (0,0) {$0$};
+        \node[vertex] (b) at (2.4,1.5) {$2$};
+        \node[vertex] (c) at (4.8,0) {$5$};
+        \node[vertex] (d) at (7.4,0) {$4$};
+        \draw[->, thick, ThemeAccent] (a) -- node[above left] {$2$} (b);
+        \draw[->, thick, ThemeAccent] (b) -- node[above right] {$3$} (c);
+        \draw[->, thick, ThemeAccent] (a) -- node[below] {$5$} (c);
+        \draw[->, thick, ThemeAccent] (c) -- node[above] {$-1$} (d);
+    \end{tikzpicture}
+    \caption{A function $f$ on the vertices (blue) and its derivative $Tf$ on the edges (red).}
+    \label{fig:graph_derivative}
+\end{figure}
+
+\begin{exercise}[The Combinatorial Laplacian]
+\label{exc:graph_laplacian_adjoint}
+Let $T \colon \mathbb{R}^X \to \mathbb{R}^E$ be the linear map with $(Tf)(x, y) := f(y) - f(x)$ for all $(x, y) \in E$. For $\varphi \in \mathbb{R}^E$ and $x \in X$, let
+\[
+(S \varphi)(x) := \sum_{(w, x) \in E} \varphi(w, x) - \sum_{(x, y) \in E} \varphi(x, y).
+\]
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Show that $T^* = S$, and find a formula for $(\Delta f)(x)$, where $\Delta := T^* \circ T$. The map $\Delta \colon \mathbb{R}^X \to \mathbb{R}^X$ is called the \newterm[Laplacian!combinatorial]{combinatorial Laplacian} of the graph.
+    \item Suppose that the graph is undirected, that is, that $(x, y) \in E$ implies $(y, x) \in E$, and that every vertex has exactly $d$ neighbors. Show that $0$ is an eigenvalue of $\Delta$. What does its geometric multiplicity tell us about the graph?
+\end{enumerate}
+\exhint[Hint]{For \textbf{(b)}, calculate $\langle \Delta f, f \rangle$.}
+\exinfo{Problem Sheet 24, Problem 6.}
+\exsol{sol:graph_laplacian_adjoint}
+\end{exercise}
+
+\subsection{The Matrix of the Adjoint Map}
+
+Now, we connect the adjoint map with the adjoint matrix $A^* = \overline{A}\transp$ from \cref{def:adjoint_hermitian_matrices}.
 
 % Prop 23.a.4
-\begin{proposition}[Matrix Representation of the Adjoint]
+\begin{proposition}[Representation Matrix of the Adjoint Map]
 \label{prop:matrix_representation_adjoint}
-Let $V, W$ be finite-di\-men\-sional inner product spaces and $T \colon V \to W$ a linear map. Let $\mathcal{B} := (e_1, \dots, e_n)$ be an orthonormal basis for $V$, and $\mathcal{C} := (f_1, \dots, f_m)$ an orthonormal basis for $W$. Then:
+Let $V$ and $W$ be finite-di\-men\-sional inner product spaces with \textbf{orthonormal} bases $\mathcal{B} = (e_1, \dots, e_n)$ and $\mathcal{C} = (f_1, \dots, f_m)$, and let $T \colon V \to W$ be a linear map. Then
 \[
-    [T^*]_{\mathcal{B}}^{\mathcal{C}} = \left( \overline{[T]_{\mathcal{C}}^{\mathcal{B}}} \right)\transp = \left([T]_{\mathcal{C}}^{\mathcal{B}}\right)^* \quad \text{(\newterm{adjoint matrix})}
+[T^*]_{\mathcal{B}}^{\mathcal{C}} = \left( [T]_{\mathcal{C}}^{\mathcal{B}} \right)^*.
 \]
 \end{proposition}
 
 \begin{proof}
-Write $A := (a_{ij})_{\substack{1 \leq i \leq m \\ 1 \leq j \leq n}} := [T]_{\mathcal{C}}^{\mathcal{B}}$ and $B := (b_{ij})_{\substack{1 \leq i \leq n \\ 1 \leq j \leq m}} := [T^*]_{\mathcal{B}}^{\mathcal{C}}$.
-Both bases being orthonormal, \cref{prop:matrix_representation_orthonormal} reads the entries of a representation matrix off the inner product: $b_{ij} = \langle T^*(f_j), e_i \rangle$ and $a_{ji} = \langle T(e_i), f_j \rangle$. Hence
+Let $A = (a_{ij}) := [T]_{\mathcal{C}}^{\mathcal{B}}$ and $B = (b_{ij}) := [T^*]_{\mathcal{B}}^{\mathcal{C}}$. Both bases are orthonormal. Hence, \cref{prop:matrix_representation_orthonormal} yields $a_{ij} = \langle T(e_j), f_i \rangle$ and $b_{ij} = \langle T^*(f_j), e_i \rangle$. Therefore,
 \[
-    b_{ij} = \langle T^*(f_j), e_i \rangle = \overline{\langle e_i, T^*(f_j) \rangle} = \overline{\langle T(e_i), f_j \rangle} = \overline{a_{ji}},
+b_{ij} = \overline{\langle e_i, T^*(f_j) \rangle} = \overline{\langle T(e_i), f_j \rangle} = \overline{a_{ji}},
 \]
-the middle step by the Hermitian axiom and the next by the defining property \eqref{eq:adjoint_property} of the adjoint.
-Therefore, $B = (\overline{A})\transp = A^*$.
+that is, $B = A^*$.
 \end{proof}
+
+It is important that both bases are orthonormal. For other bases, the formula can be wrong.
+
+\begin{example}[A Basis That Is Not Orthonormal]
+\label{ex:adjoint_needs_orthonormal}
+Let $P \colon \mathbb{R}^2 \to \mathbb{R}^2$, $P(x, y) := (x, 0)$, be the orthogonal projection onto the first axis. By \cref{ex:adjoint_maps} \textbf{(b)}, we have $P^* = P$. With respect to the standard basis, the matrix of $P$ is $\left( \begin{smallmatrix} 1 & 0 \\ 0 & 0 \end{smallmatrix} \right)$. It is symmetric, as the proposition says.
+
+Now, we choose the basis $\mathcal{B} := \left( (1, 0), (1, 1) \right)$. The projection sends both basis vectors to $(1, 0)$. Hence,
+\[
+[P^*]_{\mathcal{B}}^{\mathcal{B}} = [P]_{\mathcal{B}}^{\mathcal{B}} = \begin{pmatrix} 1 & 1 \\ 0 & 0 \end{pmatrix},
+\]
+and this matrix is not equal to its transpose.
+\end{example}
 
 % Cor 23.a.5
-\begin{corollary}[Adjoint of a Matrix Map]
+\begin{corollary}[The Adjoint Map of $T_A$]
 \label{cor:adjoint_matrix_map}
-Let $A \in \M_{m \times n}(K)$ (where $K = \mathbb{R}$ or $\mathbb{C}$), and let $T_A \colon K^n \to K^m$ be the linear map defined by $T_A(v) = A \cdot v$. Endow $K^n$ and $K^m$ with their standard inner products. Then $(T_A)^* = T_{A^*}$.
+Let $A \in \M_{m \times n}(K)$. With respect to the standard products on $K^n$ and $K^m$, we have $(T_A)^* = T_{A^*}$. In other words,
+\begin{equation}
+\label{eq:adjoint_matrix_property}
+\langle Av, w \rangle = \langle v, A^* w \rangle \qquad \text{for all } v \in K^n \text{ and } w \in K^m.
+\end{equation}
 \end{corollary}
 
-% Creator: Opus 5
 \begin{proof}
-Let $\mathcal{E} := (e_1, \dots, e_n)$ and $\mathcal{F} := (f_1, \dots, f_m)$ be the standard bases of $K^n$ and of $K^m$. With respect to the standard inner products both are orthonormal, so \cref{prop:matrix_representation_adjoint} applies to them. The $j$-th column of $[T_A]_{\mathcal{F}}^{\mathcal{E}}$ is $T_A(e_j) = A \cdot e_j$, the $j$-th column of $A$, and therefore $[T_A]_{\mathcal{F}}^{\mathcal{E}} = A$. Consequently,
-\[
-    [(T_A)^*]_{\mathcal{E}}^{\mathcal{F}} = \left( [T_A]_{\mathcal{F}}^{\mathcal{E}} \right)^* = A^*.
-\]
-The same computation applied to $A^*$ gives $[T_{A^*}]_{\mathcal{E}}^{\mathcal{F}} = A^*$. Two linear maps $K^m \to K^n$ with the same representation matrix with respect to the same pair of bases are equal, and hence $(T_A)^* = T_{A^*}$.
+The standard bases of $K^n$ and $K^m$ are orthonormal, and $A$ is the representation matrix of $T_A$ with respect to these bases. By \cref{prop:matrix_representation_adjoint}, $A^*$ is the representation matrix of $(T_A)^*$. Hence, $(T_A)^*(w) = A^* w$ for all $w \in K^m$.
 \end{proof}
 
-% The notes open a new titled block here, \qt{Properties of the adjoint matrix};
-% the transcription dropped the heading and left Prop. 23.a.6 hanging under the
-% previous one.
-% Extractor: Opus 5
-\subsection*{Properties of the adjoint matrix}
-% Extractor: Gemini 3.1 Pro
+We can also check \eqref{eq:adjoint_matrix_property} directly: we have $(Av)\transp \cdot \overline{w} = v\transp A\transp \overline{w} = v\transp \cdot \overline{A^* w}$.
+
+\begin{example}[When Does a System of Linear Equations Have a Solution?]
+\label{ex:solvability_adjoint}
+Let $A \in \M_{m \times n}(K)$ and $b \in K^m$. The system $Ax = b$ has a solution if and only if $b$ lies in the image of $T_A$. By \cref{lem:orthogonal_relations_adjoint_maps} \textbf{(d)}, this image is the orthogonal complement of $\ker(T_{A^*})$. Hence, the system $Ax = b$ has a solution if and only if
+\[
+\langle b, y \rangle = 0 \qquad \text{for all } y \in K^m \text{ with } A^* y = 0.
+\]
+For example, let $A := \left( \begin{smallmatrix} 1 & 1 \\ 2 & 2 \end{smallmatrix} \right) \in \M_{2 \times 2}(\mathbb{R})$. The solutions of $A\transp y = 0$ are the multiples of $(2, -1)$. Therefore, the system $Ax = b$ has a solution if and only if $2 b_1 - b_2 = 0$. \Cref{fig:four_subspaces} shows the kernels and the images of $T_A$ and $(T_A)^*$.
+\end{example}
+
+\begin{figure}[ht!]
+    \centering
+    \begin{subfigure}[b]{0.46\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.8, >={Stealth[length=2.2mm]}, font=\small]
+            \draw[->, gray] (-2.4,0) -- (2.6,0);
+            \draw[->, gray] (0,-2.4) -- (0,2.6);
+            \draw[ThemeSecondary, very thick] (-2,-2) -- (2,2) node[right] {$\Img(T_A^*)$};
+            \draw[ThemeAccent, very thick] (-2,2) -- (2,-2) node[right] {$\ker(T_A)$};
+            \draw[black] (0.212,0.212) -- (0.424,0) -- (0.212,-0.212);
+            \fill (0,0) circle (1.6pt);
+        \end{tikzpicture}
+        \caption{The domain}
+        \label{fig:four_subspaces_domain}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.46\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.8, >={Stealth[length=2.2mm]}, font=\small]
+            \draw[->, gray] (-2.4,0) -- (2.6,0);
+            \draw[->, gray] (0,-2.4) -- (0,2.6);
+            \draw[ThemeSecondary, very thick] (-1.1,-2.2) -- (1.1,2.2) node[right] {$\Img(T_A)$};
+            \draw[ThemeAccent, very thick] (-2.2,1.1) -- (2.2,-1.1) node[right] {$\ker(T_A^*)$};
+            \draw[black] (0.134,0.268) -- (0.402,0.134) -- (0.268,-0.134);
+            \fill (0,0) circle (1.6pt);
+        \end{tikzpicture}
+        \caption{The codomain}
+        \label{fig:four_subspaces_codomain}
+    \end{subfigure}
+    \caption{The four linear subspaces that belong to the matrix $A$ from \cref{ex:solvability_adjoint}. In the domain and in the codomain, the two linear subspaces are orthogonal complements of each other.}
+    \label{fig:four_subspaces}
+\end{figure}
 
 % Prop 23.a.6
-\begin{proposition}[Properties of the Adjoint Matrix]
+\begin{proposition}[Rules for Adjoint Matrices]
 \label{prop:properties_adjoint_matrix}
-Let $K = \mathbb{R}, \mathbb{C}$, and let $A, B \in \M_{m \times n}(K)$ and $C \in \M_{n \times p}(K)$. Then:
+Let $A, B \in \M_{m \times n}(K)$ and $C \in \M_{n \times p}(K)$.
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item $\overline{(A+B)}\transp = \overline{A}\transp + \overline{B}\transp$.
-    \item $\overline{(\lambda A)}\transp = \overline{\lambda} \overline{A}\transp$ for all $\lambda \in K$.
-    \item $\overline{(\overline{A}\transp)}\transp = A$.
-    \item $\overline{I_n}\transp = I_n$.
-    \item $\overline{(A \cdot C)}\transp = \overline{C}\transp \cdot \overline{A}\transp$.
+    \item We have $(A + B)^* = A^* + B^*$.
+    \item We have $(\lambda A)^* = \overline{\lambda} \, A^*$ for all $\lambda \in K$.
+    \item We have $(A^*)^* = A$.
+    \item We have $(I_n)^* = I_n$.
+    \item We have $(A \cdot C)^* = C^* \cdot A^*$.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-This is left as an exercise. (The verification is carried out in the solutions at the end of this section, on \cpageref{sol:properties_adjoint_matrix}.)
+We have already calculated these rules in \cref{exc:properties_adjoint_matrix_rules}. Now, we can also deduce them from the rules for adjoint maps in \cref{lem:properties_adjoint_map}. For \textbf{(e)}, we have
+\[
+T_{(A \cdot C)^*} = (T_{A \cdot C})^* = (T_A \circ T_C)^* = (T_C)^* \circ (T_A)^* = T_{C^*} \circ T_{A^*} = T_{C^* \cdot A^*}.
+\]
+Here, we have used \cref{cor:adjoint_matrix_map} for the first and the fourth equation. Since a matrix is determined by its linear map, it follows that $(A \cdot C)^* = C^* \cdot A^*$. In the same way, the rules \textbf{(a)} to \textbf{(d)} follow from the rules \textbf{(b)} to \textbf{(e)} for adjoint maps.
 \end{proof}
 
-
-% Creator: Gemini 3.1 Pro
-\subsection{Solutions to the Exercises}
-\label{sec:solutions_dual_spaces_inner_products}
-
-\begin{exercisesolution}[Proof of Linearity of $\varphi_u$ (on \cpageref{claim:linearity_phi_u})]
-\label{sol:linearity_phi_u}
-Let $v_1, v_2 \in V$ and $c \in K$. We have:
-\[
-    \varphi_u(v_1 + v_2) = \langle v_1 + v_2, u \rangle = \langle v_1, u \rangle + \langle v_2, u \rangle = \varphi_u(v_1) + \varphi_u(v_2),
-\]
-and
-\[
-    \varphi_u(c v_1) = \langle c v_1, u \rangle = c \langle v_1, u \rangle = c \varphi_u(v_1).
-\]
-Thus, $\varphi_u$ is a linear map.
-\end{exercisesolution}
-
-\begin{exercisesolution}[Proof of \cref{thm:dual_space_inner_product_isomorphism}]
-\label{sol:dual_space_inner_product_isomorphism}
-For $K = \mathbb{R}$, we have $\Phi(u) = \varphi_u$. Then:
-\[
-    \Phi(u_1+u_2)(v) = \langle v, u_1+u_2 \rangle = \langle v, u_1 \rangle + \langle v, u_2 \rangle = \Phi(u_1)(v) + \Phi(u_2)(v),
-\]
-and
-\[
-    \Phi(c u)(v) = \langle v, c u \rangle = c \langle v, u \rangle = c \Phi(u)(v).
-\]
-(Here we used the fact that for $K = \mathbb{R}$, $c = \overline{c}$). Thus, $\Phi$ is linear.
-
-For $K = \mathbb{C}$, the additivity follows identically. For scalar multiplication:
-\[
-    \Phi(c u)(v) = \langle v, c u \rangle = \overline{c} \langle v, u \rangle = \overline{c} \Phi(u)(v).
-\]
-Thus, $\Phi(c u) = \overline{c} \Phi(u)$, making it $\mathbb{C}$-antilinear.
-
-For the inverse $\Phi^{-1}$: since $\Phi$ is additive, taking $\varphi_1 = \Phi(u_1)$ and $\varphi_2 = \Phi(u_2)$ gives $\Phi^{-1}(\varphi_1 + \varphi_2) = \Phi^{-1}(\varphi_1) + \Phi^{-1}(\varphi_2)$, so $\Phi^{-1}$ is additive.
-For scalar multiplication, let $\varphi = \Phi(u)$ and $\lambda \in \mathbb{C}$. Then $\overline{\lambda} \varphi = \overline{\lambda} \Phi(u) = \Phi(\lambda u)$. Applying $\Phi^{-1}$ to both sides gives $\Phi^{-1}(\overline{\lambda} \varphi) = \lambda u = \lambda \Phi^{-1}(\varphi)$. Setting $c = \overline{\lambda}$ (so $\lambda = \overline{c}$) gives $\Phi^{-1}(c \varphi) = \overline{c} \Phi^{-1}(\varphi)$, proving $\Phi^{-1}$ is $\mathbb{C}$-antilinear.
-
-% Creator: Opus 5
-This last paragraph is also the verification Prof. Biran marks with \qt{check!} in the proof that $T'$ is linear: it is exactly the assertion that $\Phi_V^{-1}$ is additive and $\mathbb{C}$-antilinear.
-% Creator: Gemini 3.1 Pro
-\end{exercisesolution}
-
-\begin{exercisesolution}[Proof of Additivity of $T'$ (on \cpageref{exc:additivity_T_prime})]
-\label{sol:additivity_T_prime}
-We have:
-\begin{align*}
-    T'(w_1 + w_2) &= (\Phi_V^{-1} \circ T^* \circ \Phi_W)(w_1 + w_2) \\
-    &= (\Phi_V^{-1} \circ T^*)(\Phi_W(w_1) + \Phi_W(w_2)) && \text{(since $\Phi_W$ is additive)} \\
-    &= \Phi_V^{-1}(T^*(\Phi_W(w_1)) + T^*(\Phi_W(w_2))) && \text{(since $T^*$ is linear)} \\
-    &= \Phi_V^{-1}(T^*(\Phi_W(w_1))) + \Phi_V^{-1}(T^*(\Phi_W(w_2))) && \text{(since $\Phi_V^{-1}$ is additive)} \\
-    &= T'(w_1) + T'(w_2).
-\end{align*}
-\end{exercisesolution}
-
-\begin{exercisesolution}[Proof of \cref{lem:properties_adjoint_map} \textbf{(c)}]
-\label{sol:properties_adjoint_map_c}
-Let $v \in V$ and $w \in W$. We have:
-\[
-    \langle v, (\lambda T)^*(w) \rangle = \langle (\lambda T)(v), w \rangle = \langle \lambda T(v), w \rangle = \lambda \langle T(v), w \rangle = \lambda \langle v, T^*(w) \rangle = \langle v, \overline{\lambda} T^*(w) \rangle.
-\]
-This holds for all $v \in V$, so $(\lambda T)^*(w) = \overline{\lambda} T^*(w)$. Thus, $(\lambda T)^* = \overline{\lambda} T^*$.
-\end{exercisesolution}
-
-\begin{exercisesolution}[Proof of \cref{lem:properties_adjoint_map} \textbf{(e)}]
-\label{sol:properties_adjoint_map_e}
-Let $v, w \in V$. We have:
-\[
-    \langle v, (\id_V)^*(w) \rangle = \langle \id_V(v), w \rangle = \langle v, w \rangle.
-\]
-This holds for all $v \in V$, so $(\id_V)^*(w) = w = \id_V(w)$. Thus, $(\id_V)^* = \id_V$.
-\end{exercisesolution}
-
-\begin{exercisesolution}[Proof of \cref{prop:properties_adjoint_matrix}]
-\label{sol:properties_adjoint_matrix}
-These statements follow directly from the properties of matrix transpose and complex conjugation. (They are also Problem~1 of Problem Sheet~24, worked out in full on \cpageref{sol:properties_adjoint_matrix_rules}.)
-\begin{enumerate}[label=\textbf{(\alph*)}]
-    \item $\overline{(A+B)}\transp = (\overline{A} + \overline{B})\transp = \overline{A}\transp + \overline{B}\transp$.
-    \item $\overline{(\lambda A)}\transp = (\overline{\lambda} \overline{A})\transp = \overline{\lambda} \overline{A}\transp$.
-    \item $\overline{(\overline{A}\transp)}\transp = (\overline{\overline{A}}\transp)\transp = (A\transp)\transp = A$.
-    \item $\overline{I_n}\transp = I_n\transp = I_n$ (since $I_n$ is a real matrix).
-    \item $\overline{(A \cdot C)}\transp = (\overline{A} \cdot \overline{C})\transp = \overline{C}\transp \cdot \overline{A}\transp$.
-\end{enumerate}
-\end{exercisesolution}
+\begin{lookback}
+In a finite-di\-men\-sional inner product space, every linear functional is the inner product with exactly one vector. This allows us to define the adjoint map $T^*$, which satisfies $\langle T(v), w \rangle = \langle v, T^*(w) \rangle$. Its kernel is the orthogonal complement of the image of $T$, and its image is the orthogonal complement of the kernel of $T$. With respect to orthonormal bases, its matrix is the adjoint matrix $A^* = \overline{A}\transp$, and over $\mathbb{R}$, this is the transpose. In the next chapter, we compare an endomorphism $T$ with its adjoint map. We will see that this comparison tells us whether $V$ has an orthonormal basis of eigenvectors of $T$.
+\end{lookback}
 
 \input{content/23a-dual-spaces-inner-products-a-solutions.tex}
-\begin{ainote}
-The construction of the adjoint is the one place in the book where antilinearity
-does something useful rather than merely being a nuisance, and the step is easy
-to read past. Over $\mathbb{C}$ the Riesz map $\Phi_V$ of
-\cref{thm:dual_space_inner_product_isomorphism} is bijective but only
-antilinear, hence so is $\Phi_V^{-1}$; yet $T'$ is built as
-$\Phi_V^{-1} \circ T^* \circ \Phi_W$, a composite in which the scalar is
-conjugated on the way up and conjugated again on the way down. The two
-conjugations cancel and $T'$ comes out $\mathbb{C}$-linear. Nothing about $T$ is
-used for this: it is the shape of the sandwich alone, which is why the
-antilinearity of $\Phi_V^{-1}$ has to be checked rather than assumed, and why
-\cref{lem:properties_adjoint_map} \textbf{(c)} then reads
-$(\lambda T)^* = \overline{\lambda} T^*$ instead of the linear formula one would
-expect.
-
-Finite-dimensionality is invoked three times over and is not a convenience in
-any of them. It is what makes $\Phi_V$ invertible in the first place, and
-\cref{exc:riesz_failure_infinite_dimensions} exhibits the failure concretely: on
-$C[-1,1]$ the evaluation functional $f \mapsto f(0)$ is represented by no
-function at all. It is what gives $(U^\perp)^\perp = U$ through
-\cref{cor:bidual_orthogonal_complement}, on which every part of
-\cref{lem:orthogonal_relations_adjoint_maps} turns. And it is what lets the
-Notation above rename $T'$ as $T^*$, which is why that passage asks for
-$\dim W < \infty$ and not only $\dim V < \infty$: the identification is needed
-at both ends of the square.
-
-One hypothesis is easier to lose than the others.
-\Cref{prop:matrix_representation_adjoint} says the matrix of $T^*$ is the
-conjugate transpose of the matrix of $T$, but only when both bases are
-\emph{orthonormal}, that being exactly what lets
-\cref{prop:matrix_representation_orthonormal} read the entries off the inner
-product. Chapters 24 and 25 use this identity constantly and always in a basis
-that has been arranged to be orthonormal for precisely this reason.
-\end{ainote}
-
-

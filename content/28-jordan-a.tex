@@ -1,168 +1,95 @@
-% Source: 28.Jordan.a.v02, ten pages. As in chapter 26, Prof. Biran numbers
-% nothing here: every Def., Lemma, Thm. and Cor. is unnumbered in the notes.
-% We print 28.a.1 through 28.a.5 anyway, following the decision taken for the
-% Singular Value Decomposition: nothing downstream shifts, and it keeps these
-% results citable by \cref.
 \renewcommand{\thetheorem}{28.a.\arabic{theorem}}
 \setcounter{theorem}{0}
 \setcounter{chapter}{27}
-% ---------------------------------------------------------------------------
-% Provenance of the prose in this file.
-%   % Extractor: <model>   the block below was transcribed from Prof. Biran's
-%                          handwritten notes by that model
-%   % Creator:   <model>   the block below was written by that model and has no
-%                          counterpart in the notes
-% A tag holds until the next tag.
-% ---------------------------------------------------------------------------
-
-% Extractor: Gemini 3.1 Pro
 \chapter{The Jordan Normal Form}\label{ch:jordan}
 
-\section{Introduction and Motivation}
+A diagonal matrix is the best matrix that an endomorphism can have, but we know since \cref{ch:eigenvalues} that not every endomorphism is diagonalizable. How close can we come to a diagonal matrix in general? If the characteristic polynomial splits into linear factors, we can always find an upper triangular matrix (\cref{thm:trig_condition}). But this is not a satisfying answer, because the same endomorphism has many different triangular matrices.
 
-Let $V$ be a finite-di\-men\-sional vector space over $K$, and let $T \colon V \to V$ be a linear map.
+The Jordan normal form is much better. It has the eigenvalues on the diagonal, some entries $1$ directly above the diagonal, and zeros everywhere else. Moreover, apart from the order of its blocks, it is uniquely determined by the endomorphism. This is the last big theorem of this book, and many earlier ideas come together in its proof: eigenvalues, invariant subspaces, polynomials of endomorphisms and direct sums.
 
-The easiest situation to understand is when $T$ is diagonalizable. That is, there exists a basis $\mathcal{B}$ for $V$ such that 
-\[
-[T]_{\mathcal{B}}^{\mathcal{B}} = \begin{pmatrix} \lambda_1 & & 0 \\ & \ddots & \\ 0 & & \lambda_n \end{pmatrix},
-\]
-where $\lambda_1, \dots, \lambda_n$ are the eigenvalues of $T$.
+Throughout this chapter, $K$ is a field, $V$ is a finite-di\-men\-sional vector space over $K$ with $n := \dim V \ge 1$, and $T$ is an endomorphism of $V$.
 
-Using the basis $\mathcal{B}$, it is also easy to calculate powers of $T$. For example, 
-\[
-[T^k]_{\mathcal{B}}^{\mathcal{B}} = \begin{pmatrix} \lambda_1^k & & 0 \\ & \ddots & \\ 0 & & \lambda_n^k \end{pmatrix} \quad \forall k \in \mathbb{Z}_{\ge 1}.
-\]
+\section{The Theorem and Its Meaning}\label{sec:jordan_theorem}
 
-But \emph{not all} $T \in \End(V)$ are diagonalizable! Why? There are two possible reasons:
+\subsection{Two Obstacles}
 
-\begin{enumerate}[label=\textbf{(\alph*)}]
-    \item The characteristic polynomial $P_T(x)$ does not split as a product of linear factors. This is equivalent to saying that $T$ is not (even) trigonalizable (hence, all the more so not diagonalizable!). In other words, $P_T(x)$ doesn't have enough zeroes in $K$ (or even no zeroes at all).
-    
-    For example, consider $T_A \colon \mathbb{R}^2 \to \mathbb{R}^2$, where $A = R_\theta = \left(\begin{smallmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{smallmatrix}\right)$, with $\theta \neq \pi k$ for $k \in \mathbb{Z}$. The map $T_A$ has \emph{no} eigenvalues (in $\mathbb{R}$). It is a rotation, but not by $0^\circ$ or $180^\circ$.
-    
-    Sometimes we can overcome this \qt{problem} by enlarging (extending) $K$. For example, $K = \mathbb{R}$ can be extended to $K = \mathbb{C}$. Then the above matrix $A$ has two eigenvalues when viewed as $A \in \M_{2 \times 2}(\mathbb{C})$, namely $\lambda_1 = e^{i\theta}$ and $\lambda_2 = e^{-i\theta}$ (Exercise: check this, see \cref{exc:rotation_complex_eigenvalues}).
+Why is an endomorphism not diagonalizable? By \cref{thm:diag_equiv}, there are exactly two possible reasons.
 
-    \item $T$ is trigonalizable, or equivalently $P_T(x)$ splits as a product of linear factors, but for some eigenvalues $\lambda$ of $T$, the geometric multiplicity is strictly less than the algebraic multiplicity:
-    \[
-    m_g(\lambda) < m_a(\lambda).
-    \]
-\end{enumerate}
+\textbf{There are not enough eigenvalues.} This means that the characteristic polynomial $P_T(x)$ does not split into linear factors over $K$. For example, let $K = \mathbb{R}$, and let $R_\theta \in \M_{2 \times 2}(\mathbb{R})$ be the matrix of the rotation by an angle $\theta$ that is not a multiple of $\pi$. The rotation does not map any line to itself, so $R_\theta$ has no eigenvalues in $\mathbb{R}$. We can overcome this obstacle if we enlarge the field. Over $\mathbb{C}$, every polynomial splits into linear factors, and $R_\theta$ has two eigenvalues.
 
-% Extractor: Opus 5
 \begin{exercise}[The Complex Eigenvalues of a Rotation]
 \label{exc:rotation_complex_eigenvalues}
-This is the step Prof. Biran marks with \qt{exc. check this}. Let $\theta \in \mathbb{R}$ and let $R_\theta = \left(\begin{smallmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{smallmatrix}\right)$, regarded as an element of $\M_{2 \times 2}(\mathbb{C})$. Show that its eigenvalues are $e^{i\theta}$ and $e^{-i\theta}$.
+Let $\theta \in \mathbb{R}$. Show that the matrix $R_\theta = \left( \begin{smallmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{smallmatrix} \right) \in \M_{2 \times 2}(\mathbb{C})$ has the eigenvalues $e^{i\theta}$ and $e^{-i\theta}$. When are they real numbers?
 \exsol{sol:rotation_complex_eigenvalues}
 \end{exercise}
-% Extractor: Gemini 3.1 Pro
 
-Let's try to understand case \textbf{(b)} better.
+\textbf{There are not enough eigenvectors.} Even if $P_T(x)$ splits into linear factors, there may be an eigenvalue $\lambda$ with $m_g(T; \lambda) < m_a(T; \lambda)$. A larger field does not help in this case. This is the obstacle that we study in this chapter.
 
-% Def. & Example (28.a.1)
-\begin{definition}[Jordan Matrix]
+We already know the simplest examples from \cref{ex:jordan_block_mult}.
+
+% Def. 28.a.1 (without a number in the lecture, like all statements of this section)
+\begin{definition}[Jordan Block]
 \label{def:jordan_matrix}
-Let $\lambda \in K$ and $n \in \mathbb{Z}_{\ge 1}$. Define:
+Let $\lambda \in K$ and $r \ge 1$. The matrix
 \[
-J_{\lambda, n} = \begin{pmatrix} \lambda & 1 & & 0 \\ & \ddots & \ddots & \\ & & \ddots & 1 \\ 0 & & & \lambda \end{pmatrix} \in \M_{n \times n}(K).
+J_{\lambda, r} := \begin{pmatrix} \lambda & 1 & & 0 \\ & \lambda & \ddots & \\ & & \ddots & 1 \\ 0 & & & \lambda \end{pmatrix} \in \M_{r \times r}(K)
 \]
-This matrix has $\lambda$ on the main diagonal, $1$'s on the diagonal immediately above the main diagonal, and $0$'s everywhere else.
-
-For $n=1$, $J_{\lambda, 1} = (\lambda)$. For $n=2$, $J_{\lambda, 2} = \left(\begin{smallmatrix} \lambda & 1 \\ 0 & \lambda \end{smallmatrix}\right)$. For $n=3$,
-\[
-J_{\lambda, 3} = \begin{pmatrix} \lambda & 1 & 0 \\ 0 & \lambda & 1 \\ 0 & 0 & \lambda \end{pmatrix}, \quad \text{etc.}
-\]
-
-The matrix $J_{\lambda, n}$ is called the \newterm[Jordan matrix]{$n$-dimensional Jordan matrix with eigenvalue $\lambda$}.
+with the entry $\lambda$ on the diagonal, the entry $1$ directly above the diagonal and the entry $0$ everywhere else is called the \newterm{Jordan block} of the size $r$ with the eigenvalue $\lambda$.
 \end{definition}
 
-% Lemma. (28.a.2)
-\begin{lemma}[Properties of the Jordan Matrix]
+For example,
+\[
+J_{\lambda, 1} = \begin{pmatrix} \lambda \end{pmatrix}, \qquad
+J_{\lambda, 2} = \begin{pmatrix} \lambda & 1 \\ 0 & \lambda \end{pmatrix}, \qquad
+J_{\lambda, 3} = \begin{pmatrix} \lambda & 1 & 0 \\ 0 & \lambda & 1 \\ 0 & 0 & \lambda \end{pmatrix}.
+\]
+
+% Lemma 28.a.2
+\begin{lemma}[Eigenvalues and Eigenvectors of a Jordan Block]
 \label{lem:properties_jordan_matrix}
-\leavevmode
+Let $J := J_{\lambda, r}$.
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item $\lambda$ is the only eigenvalue of $J_{\lambda, n}$.
-    \item $P_{J_{\lambda, n}}(x) = (\lambda - x)^n$, and $m_a(J_{\lambda, n}; \lambda) = n$.
-    \item $m_g(J_{\lambda, n}; \lambda) = 1$. In fact, $\Eig_{J_{\lambda, n}}(\lambda) = \Sp(e_1)$, where $e_1 = (1, 0, \dots, 0)\transp$.
+    \item The number $\lambda$ is the only eigenvalue of $J$.
+    \item We have $P_J(x) = (\lambda - x)^r$ and $m_a(J; \lambda) = r$.
+    \item We have $\Eig_J(\lambda) = \Sp(e_1)$ and $m_g(J; \lambda) = 1$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-\leavevmode
-\begin{enumerate}[label=\textbf{(\alph*)}]
-    \item The characteristic polynomial is the determinant of an upper triangular matrix:
-    \[
-    P_{J_{\lambda, n}}(x) = \det \begin{pmatrix} \lambda-x & 1 & & 0 \\ & \ddots & \ddots & \\ & & \ddots & 1 \\ 0 & & & \lambda-x \end{pmatrix} = (\lambda-x)^n,
-    \]
-    which is \cref{lem:properties_char_poly} \textbf{(c)}, the case of an upper triangular matrix with all diagonal entries equal to $\lambda$.
-    The only root of $P_{J_{\lambda, n}}(x)$ is $\lambda$, so $\lambda$ is the only eigenvalue of $J_{\lambda, n}$, by \cref{aiprop:eigenvalue_iff_root}.
-
-    \item From part \textbf{(a)}, the root $\lambda$ has multiplicity $n$, so $m_a(J_{\lambda, n}; \lambda) = n$ (by \cref{def:geom_alg_mult}, the algebraic multiplicity being the multiplicity of $\lambda$ as a root of the characteristic polynomial).
-    
-    \item To find $\Eig_{J_{\lambda, n}}(\lambda)$, we need to solve the equation $(J_{\lambda, n} - \lambda I_n)x = 0$:
-    \[
-    (J_{\lambda, n} - \lambda I_n) \begin{pmatrix} x_1 \\ \vdots \\ x_n \end{pmatrix} = \begin{pmatrix} 0 \\ \vdots \\ 0 \end{pmatrix}.
-    \]
-    Subtracting $\lambda I_n$ clears the main diagonal and leaves only the superdiagonal of $1$'s, so this reads
-    \[
-    \begin{pmatrix} 0 & 1 & & 0 \\ & \ddots & \ddots & \\ & & \ddots & 1 \\ 0 & & & 0 \end{pmatrix} \begin{pmatrix} x_1 \\ \vdots \\ x_n \end{pmatrix} = \begin{pmatrix} 0 \\ \vdots \\ 0 \end{pmatrix}.
-    \]
-    This immediately implies the system of equations:
-    \[
-    \begin{cases}
-    x_2 = 0 \\
-    x_3 = 0 \\
-    \vdots \\
-    x_n = 0 \\
-    0 = 0
-    \end{cases}
-    \]
-    The only free variable is $x_1$. Therefore,
-    \[
-    \Eig_{J_{\lambda, n}}(\lambda) = \Sp\left( \begin{pmatrix} 1 \\ 0 \\ \vdots \\ 0 \end{pmatrix} \right) = \Sp(e_1),
-    \]
-    which means the geometric multiplicity is $1$.
-\end{enumerate}
+The matrix $J$ is upper triangular, and all its diagonal entries are $\lambda$. This yields $P_J(x) = (\lambda - x)^r$, which implies \textbf{(a)} and \textbf{(b)}. The columns of $J - \lambda I_r$ are $0, e_1, \dots, e_{r-1}$. Hence, this matrix has the rank $r - 1$, and its kernel has the dimension $1$. Since the first column is zero, $e_1$ lies in the kernel. This proves \textbf{(c)}.
 \end{proof}
 
-We've seen that the statement \qt{$P_T(x)$ splits as a product of linear factors} does \emph{not} imply that \qt{$T$ is diagonalizable}, and $J_{\lambda, n}$ is a clear counterexample.
+For $r \ge 2$, the matrix $J_{\lambda, r}$ is not diagonalizable, because it has only one line of eigenvectors. Are there other obstacles of this kind? The answer is no: every endomorphism whose characteristic polynomial splits into linear factors is built from Jordan blocks.
 
-\begin{question}
-Is $J_{\lambda, n}$ the \qt{only reason} for this non-implication?
-\end{question}
+\subsection{The Theorem}
 
-% Thm. (28.a.3)
+% Thm. 28.a.3
 \begin{theorem}[Jordan Normal Form]
 \label{thm:jordan_normal_form}
 \defterm{Jordan normal form}
-Let $V$ be an $n$-dimensional vector space over $K$ and $T \in \End(V)$ such that $P_T(x)$ splits as a product of linear factors in $K[x]$ (e.g., if $K = \mathbb{C}$, this always happens). Then there exists a basis $\mathcal{B}$ for $V$ such that
-\[
-[T]_{\mathcal{B}}^{\mathcal{B}} = \begin{pmatrix} J_{\lambda_1, n_1} & & & \\ & J_{\lambda_2, n_2} & & \\ & & \ddots & \\ & & & J_{\lambda_k, n_k} \end{pmatrix},
-\]
-where $k \ge 1$, $\lambda_1, \dots, \lambda_k \in K$, $n_1, \dots, n_k \ge 1$, and $n_1 + \dots + n_k = n$.
-
-Moreover, up to permutation, the blocks $J_{\lambda_1, n_1}, \dots, J_{\lambda_k, n_k}$ are unique.
+Suppose that the characteristic polynomial $P_T(x)$ splits into linear factors over $K$. (For $K = \mathbb{C}$, this is always the case.)
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item There is a basis $\mathcal{B}$ of $V$ such that
+    \begin{equation}
+    \label{eq:jnf_block_diag}
+    [T]_{\mathcal{B}}^{\mathcal{B}} = \begin{pmatrix} J_{\lambda_1, r_1} & & & \\ & J_{\lambda_2, r_2} & & \\ & & \ddots & \\ & & & J_{\lambda_k, r_k} \end{pmatrix}
+    \end{equation}
+    is a block diagonal matrix whose diagonal blocks are Jordan blocks.
+    \item Apart from their order, the blocks are uniquely determined by $T$. In other words, for all $\lambda \in K$ and $r \ge 1$, the number of blocks $J_{\lambda, r}$ is the same for every basis as in \textbf{(a)}.
+\end{enumerate}
 \end{theorem}
 
-% Extractor: Opus 5
-\begin{exercise}[What the Uniqueness in \texorpdfstring{\cref{thm:jordan_normal_form}}{the Jordan Normal Form theorem} Says]
-\label{exc:jnf_uniqueness_meaning}
-Prof. Biran annotates the uniqueness claim with \qt{explain}. Make the statement precise: say exactly which data attached to $T$ is being claimed to be independent of the choice of Jordan basis, and why \qt{up to permutation} is the right qualification. Then verify two concrete instances of that independence directly from \cref{cor:multiplicities_min_poly_jnf}: for each eigenvalue $\lambda$, both the \emph{number} of blocks carrying $\lambda$ and the \emph{size of the largest} such block are determined by $T$ alone.
-\exsol{sol:jnf_uniqueness_meaning}
-\end{exercise}
-% Extractor: Gemini 3.1 Pro
+We will prove this theorem in \cref{sec:jordan_proof}. In this section, we discuss what it says and what we can do with it.
 
-\begin{remark}
-\label{rem:jordan_basis}
-The basis $\mathcal{B}$ is called a \newterm{Jordan basis} for $T$. The resulting block diagonal matrix is called the \newterm[Jordan normal form]{Jordan Normal Form} (JNF) of $T$. A similar theorem holds for matrices $A \in \M_{n \times n}(K)$: there exists an invertible matrix $P$ such that $P^{-1} A P$ is in Jordan Normal Form.
-\end{remark}
+\begin{aidefinition}[Jordan Normal Form and Jordan Basis]
+\label{aidef:jordan_basis}
+A matrix as in \eqref{eq:jnf_block_diag} is said to be in \newterm{Jordan normal form}. If $[T]_{\mathcal{B}}^{\mathcal{B}}$ is in Jordan normal form, then we call it the Jordan normal form of $T$, and we call $\mathcal{B}$ a \newterm{Jordan basis} for $T$.
+\end{aidefinition}
 
-\begin{example}[Jordan Normal Form Block Structure]
-\label{ex:jordan_normal_form}
-Consider a matrix $A \in \M_{13 \times 13}(K)$ in Jordan Normal Form. Prof.~Biran draws it with each Jordan block ringed and with the two off-diagonal regions marked by a single large $0$, so that the block pattern can be read off at a glance:
+The sizes of the blocks satisfy $r_1 + \dots + r_k = n$. The eigenvalues $\lambda_1, \dots, \lambda_k$ do not have to be different, because several blocks can belong to the same eigenvalue (\cref{fig:jordan_normal_form}). A diagonal matrix is in Jordan normal form as well: all its blocks have the size $1$. The order of the blocks cannot be unique, because we can interchange two blocks if we interchange the corresponding vectors of the basis.
 
-% Extractor: Opus 5
-\begin{center}
-$A \;=\;$
+\begin{figure}[ht!]
+\centering
 \begin{tikzpicture}[baseline=(A.center)]
   \matrix (A) [matrix of math nodes,
                nodes in empty cells,
@@ -197,300 +124,124 @@ $A \;=\;$
         minimum width=6.4em, minimum height=4.6em]
     at ($(A-2-9)!0.5!(A-4-12)$) {$0$};
 \end{tikzpicture}
-\end{center}
+\caption{A matrix $A \in \M_{13 \times 13}(K)$ in Jordan normal form with six blocks and three different eigenvalues $\lambda_1, \lambda_2, \lambda_3$. The large zeros say that all entries outside the blocks are zero.}
+\label{fig:jordan_normal_form}
+\end{figure}
 
-Here, $n = 13$. Let's assume the eigenvalues $\lambda_1, \lambda_2, \lambda_3$ are distinct. The picture is what makes the next four lines readable: the algebraic multiplicity of $\lambda_i$ is the \emph{total size} of the boxes carrying $\lambda_i$, whereas the geometric multiplicity is the \emph{number} of those boxes.
-% Extractor: Gemini 3.1 Pro
-\begin{itemize}
-    \item \textbf{Characteristic polynomial:} $P_A(x) = (\lambda_1 - x)^6 \cdot (\lambda_2 - x)^4 \cdot (\lambda_3 - x)^3$.
-    \item \textbf{Algebraic multiplicity:} $m_a(\lambda_1) = 6$, $m_a(\lambda_2) = 4$, $m_a(\lambda_3) = 3$.
-    \item \textbf{Geometric multiplicity:} $m_g(\lambda)$ is exactly the number of blocks with eigenvalue $\lambda$. So, $m_g(\lambda_1) = 2$, $m_g(\lambda_2) = 3$, and $m_g(\lambda_3) = 1$.
-    \item \textbf{Minimal polynomial:} $\mu_A(x) = (x - \lambda_1)^{\ell_1} \cdot (x - \lambda_2)^{\ell_2} \cdot (x - \lambda_3)^{\ell_3}$, where $1 \le \ell_i \le m_a(\lambda_i)$ (why? See \cref{exc:minimal_poly_exponent_bounds}). We will see that $\ell_i$ is precisely the size of the \emph{biggest} block with eigenvalue $\lambda_i$. Thus,
-    \[
-    \mu_A(x) = (x - \lambda_1)^3 \cdot (x - \lambda_2)^2 \cdot (x - \lambda_3)^3.
-    \]
-\end{itemize}
-\end{example}
+For a matrix $A \in \M_{n \times n}(K)$, we apply the theorem to the endomorphism $T_A$ of $K^n$. If $P_A(x)$ splits into linear factors, then there is an invertible matrix $P$ such that $P^{-1} A P$ is in Jordan normal form. The columns of $P$ are a Jordan basis. This also answers an old question: when are two matrices similar? Similar matrices describe the same endomorphism, so they have the same Jordan normal form. Conversely, if two matrices have the same Jordan normal form, then both are similar to it, and so they are similar to each other. Over $\mathbb{C}$, this decides the question for all matrices.
 
-% Creator: Opus 5
-\begin{remark}
-Prof. Biran writes \qt{Remind} beside the minimal polynomial in this example, so we recall the definition. By \cref{def:minimal_poly}, the minimal polynomial of $T$ is the monic polynomial of least degree that annihilates $T$, that is, with $\mu_T(T) = 0$. Note that chapter 21 writes it $m_T(x)$, whereas the notes for the present chapter write $\mu_T(x)$; the two symbols denote the same polynomial, and we keep $\mu$ here to stay with Prof. Biran's notation for the Jordan chapters.
-\end{remark}
+What do the ones above the diagonal mean? Let $b_1, \dots, b_r$ be the vectors of a Jordan basis that belong to one block $J_{\lambda, r}$. The columns of the block say that $Tb_1 = \lambda b_1$ and $Tb_j = \lambda b_j + b_{j-1}$ for $2 \le j \le r$. Hence, the endomorphism $T - \lambda \cdot \id_V$ maps every vector to the previous one:
+\begin{equation}
+\label{eq:jordan_chain}
+b_r \longmapsto b_{r-1} \longmapsto \dots \longmapsto b_2 \longmapsto b_1 \longmapsto 0.
+\end{equation}
+Only the last vector of this chain, $b_1$, is an eigenvector. The others are replacements for the missing eigenvectors.
 
-% Extractor: Opus 5
-\begin{exercise}[The Bounds on the Exponents of the Minimal Polynomial]
-\label{exc:minimal_poly_exponent_bounds}
-These are the two steps Prof. Biran marks with \qt{why?} in the example above. Let $T \in \End(V)$ with $P_T(x)$ splitting into linear factors, and write $\mu_T(x) = \prod_i (x - \lambda_i)^{\ell_i}$ over the distinct eigenvalues $\lambda_i$ of $T$. Show that $1 \le \ell_i \le m_a(\lambda_i)$ for every $i$. (Hint for the lower bound: apply $\mu_T(T)$ to an eigenvector. Hint for the upper bound: \cref{thm:cayley_hamilton}).
-\exsol{sol:minimal_poly_exponent_bounds}
-\end{exercise}
-% Extractor: Gemini 3.1 Pro
+\subsection{Powers of Jordan Blocks}
 
-% A subsection, not a section: the results below are still 28.a.N, and as a
-% \section this heading printed as "Section 28.b", which pushed the actual
-% 28.b part (28b-jordan-b.tex) to "Section 28.c".
-\subsection{Powers of Jordan Matrices and Minimal Polynomials}
+If we want to apply an endomorphism many times, we need the powers of its matrix. For a block diagonal matrix, we can calculate the powers of each block separately. Therefore, we look at the powers of a Jordan block. We write $J_{\lambda, r} = \lambda I_r + N$ with $N := J_{0, r}$.
 
-Let's go back to the Jordan matrices $J_{\lambda, n}$.
-Recall that $J_{\lambda, n} \in \M_{n \times n}(K)$ for $n \in \mathbb{Z}_{\ge 1}$ and $\lambda \in K$.
-We can write $J_{\lambda, n} = \lambda \cdot I_n + N$, where
-\[
-N = \begin{pmatrix} 0 & 1 & & 0 \\ & \ddots & \ddots & \\ & & \ddots & 1 \\ 0 & & & 0 \end{pmatrix} = J_{0, n}.
-\]
-
-% Lemma. (28.a.4)
-\begin{lemma}[Powers of the Nilpotent Matrix $N$ and Jordan Blocks]
+% Lemma 28.a.4
+\begin{lemma}[Powers of a Jordan Block]
 \label{lem:powers_jordan_blocks}
-\leavevmode
+Let $J := J_{\lambda, r}$ and $N := J_{0, r}$.
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item The powers of $N$ shift the diagonal of $1$'s further up:
+    \item For all $k \ge 1$, we have
     \[
-    N^2 = \begin{pmatrix} 0 & 0 & 1 & & 0 \\ & \ddots & \ddots & \ddots & \\ & & \ddots & \ddots & 1 \\ & & & \ddots & 0 \\ 0 & & & & 0 \end{pmatrix}, \quad N^3 = \begin{pmatrix} 0 & 0 & 0 & 1 & \dots \\ & \ddots & \ddots & \ddots & \ddots \\ & & \ddots & \ddots & \ddots \end{pmatrix}, \quad \dots, 
+    N^k e_j = \begin{cases} e_{j-k} & \text{if } k < j \le r, \\ 0 & \text{if } 1 \le j \le k. \end{cases}
     \]
+    Hence, $N^k$ has the entry $1$ at the positions $(i, i + k)$ and the entry $0$ everywhere else. In particular, $N^{r-1} \ne 0$, and $N^k = 0$ for all $k \ge r$.
+    \item For all $k \ge 1$, we have
     \[
-    N^{n-1} = \begin{pmatrix} 0 & \dots & 0 & 1 \\ \vdots & & & 0 \\ \vdots & & & \vdots \\ 0 & \dots & \dots & 0 \end{pmatrix}.
+    J^k = \sum_{j=0}^k \binom{k}{j} \lambda^{k-j} N^j,
     \]
-    Furthermore, $N^n = 0$, and $N^k = 0$ for all $k \ge n$. In other words, $N^k$ has $1$'s in the $k$-th \qt{diagonal} above the \qt{central diagonal} and $0$'s everywhere else.
-    
-    \item For all $k \ge 1$, we have:
-    \[
-    J_{\lambda, n}^k = \begin{pmatrix} \lambda^k & \binom{k}{1}\lambda^{k-1} & \binom{k}{2}\lambda^{k-2} & \dots \\ & \lambda^k & \binom{k}{1}\lambda^{k-1} & \dots \\ & & \ddots & \dots \\ & & & \binom{k}{1}\lambda^{k-1} \\ 0 & & & \lambda^k \end{pmatrix}.
-    \]
-    Written differently, we have $J_{\lambda, n}^k = \sum_{j=0}^k \binom{k}{j} \lambda^{k-j} N^j$ for all $k \ge 1$.
+    where $N^0 := I_r$ and $\lambda^0 := 1$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-\leavevmode
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item This can be shown by direct calculation (exercise, see \cref{exc:powers_of_N_direct}). Alternatively, denote by $e_1, \dots, e_n$ the standard basis for $K^n$. Then the linear map $T_N \colon K^n \to K^n$ acts as a shift operator:
+    \item The columns of $N$ are $0, e_1, \dots, e_{r-1}$. Hence, multiplication by $N$ moves the standard basis vectors by one step:
     \[
-    T_N e_i = e_{i-1} \quad \forall 2 \le i \le n, \quad \text{and} \quad T_N e_1 = 0.
+    e_r \longmapsto e_{r-1} \longmapsto \dots \longmapsto e_2 \longmapsto e_1 \longmapsto 0.
     \]
-    In other words:
-    \[
-    e_n \xrightarrow{T_N} e_{n-1} \xrightarrow{T_N} \dots \xrightarrow{T_N} e_1 \xrightarrow{T_N} 0.
-    \]
-    The map $T_{N^2} (= T_N \circ T_N = T_N^2)$ applies the shift twice:
-    \begin{align*}
-    e_n &\xrightarrow{T_N^2} e_{n-2} \xrightarrow{T_N^2} e_{n-4} \dots \to 0 \\
-    e_{n-1} &\xrightarrow{T_N^2} e_{n-3} \xrightarrow{T_N^2} \dots \to 0
-    \end{align*}
-    By induction on $k$, it follows that for all $k \ge 1$:
-    \[
-    T_{N^k}(e_j) = \begin{cases} e_{j-k} & \text{if } k+1 \le j \le n \\ 0 & \text{if } j \le k \end{cases}.
-    \]
-    Since $N^k = [T_{N^k}]_{\mathcal{E}_n}^{\mathcal{E}_n}$, the matrix form follows immediately.
-    
-    \item Since the scalar matrix $\lambda I_n$ and the matrix $N$ commute, we can use the standard binomial theorem:
-    \[
-    J_{\lambda, n}^k = (\lambda I_n + N)^k = \sum_{j=0}^k \binom{k}{j} (\lambda I_n)^{k-j} N^j = \sum_{j=0}^k \binom{k}{j} \lambda^{k-j} N^j.
-    \]
-    Using the structure of $N^j$ from part \textbf{(a)}, this yields the upper triangular matrix with binomial coefficients along the diagonals.
+    If we multiply $k$ times by $N$, we move them by $k$ steps. The vector $N^k e_j$ is the $j$-th column of $N^k$, and this yields the positions of the ones.
+    \item The matrices $\lambda I_r$ and $N$ commute. The binomial theorem holds for commuting matrices with the same proof as for numbers. We apply it to $J^k = (\lambda I_r + N)^k$. \qedhere
 \end{enumerate}
 \end{proof}
 
-% Extractor: Opus 5
-\begin{exercise}[The Powers of \texorpdfstring{$N$}{N} by Direct Calculation]
-\label{exc:powers_of_N_direct}
-This is the route Prof. Biran marks with \qt{Direct calculation (exc.)}, offered as an alternative to the shift-operator argument given in the proof. With $N = J_{0,n}$, so that $N_{i,j} = 1$ when $j = i+1$ and $N_{i,j} = 0$ otherwise, show by induction on $k$ that
-\[ \left(N^k\right)_{i,j} = \begin{cases} 1 & \text{if } j = i + k, \\ 0 & \text{otherwise,} \end{cases} \]
-and deduce that $N^k = 0$ for all $k \ge n$.
-\exsol{sol:powers_of_N_direct}
-\end{exercise}
-% Extractor: Gemini 3.1 Pro
+For $r = 3$, for example, we have
+\[
+N = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{pmatrix}, \qquad
+N^2 = \begin{pmatrix} 0 & 0 & 1 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}, \qquad
+J_{\lambda, 3}^k = \begin{pmatrix} \lambda^k & k \lambda^{k-1} & \binom{k}{2} \lambda^{k-2} \\ 0 & \lambda^k & k \lambda^{k-1} \\ 0 & 0 & \lambda^k \end{pmatrix}
+\]
+for $k \ge 2$. The powers of a diagonal matrix only contain the numbers $\lambda^k$. If there are larger blocks, new terms such as $k \lambda^{k-1}$ appear.
 
-% Cor. (28.a.5)
-\begin{corollary}[Multiplicities and the Minimal Polynomial from JNF]
+\subsection{What the Jordan Normal Form Tells Us}
+
+From the Jordan normal form, we can read off all the numbers that we have assigned to an eigenvalue.
+
+% Cor. 28.a.5
+\begin{corollary}[Multiplicities and the Minimal Polynomial]
 \label{cor:multiplicities_min_poly_jnf}
-Suppose $T \in \End(V)$ admits a matrix representation in Jordan Normal Form in some basis $\mathcal{B}$:
-\begin{equation}
-\label{eq:jnf_block_diag}
-[T]_{\mathcal{B}}^{\mathcal{B}} = \begin{pmatrix} J_{\lambda_1, n_1} & & \\ & \ddots & \\ & & J_{\lambda_k, n_k} \end{pmatrix}.
-\end{equation}
-Then for every eigenvalue $\lambda$ of $T$, the geometric multiplicity $m_g(\lambda)$ equals the number of blocks in \eqref{eq:jnf_block_diag} labeled with $\lambda$ (i.e., blocks of the type $J_{\lambda, \dots}$). Note that blocks of size $1 \times 1$ also count. In other words,
-\[
-m_g(\lambda) = \# \{ j \mid 1 \le j \le k, \lambda_j = \lambda \}.
-\]
-Furthermore, the minimal polynomial $\mu_T(x)$ is given by:
-\[
-\mu_T(x) = \prod_{\lambda \in \Spec(T)} (x - \lambda)^{s(\lambda)},
-\]
-where $\Spec(T) := \{ \lambda_1, \dots, \lambda_k \}$ is the \newterm{spectrum} of $T$, that is, its set of eigenvalues, each counted once, and where $s(\lambda)$ is the size of the largest block labeled by $\lambda$, i.e., $s(\lambda) = \max \{ n_j \mid 1 \le j \le k, \lambda_j = \lambda \}$.
+Suppose that $[T]_{\mathcal{B}}^{\mathcal{B}}$ is in Jordan normal form as in \eqref{eq:jnf_block_diag}, and let $\lambda$ be an eigenvalue of $T$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item The algebraic multiplicity $m_a(T; \lambda)$ is the sum of the sizes of all blocks with the eigenvalue~$\lambda$.
+    \item The geometric multiplicity $m_g(T; \lambda)$ is the number of blocks with the eigenvalue $\lambda$.
+    \item Let $s(\lambda)$ be the size of the largest block with the eigenvalue $\lambda$. The minimal polynomial of $T$ is
+    \[
+    m_T(x) = \prod_{\lambda} (x - \lambda)^{s(\lambda)},
+    \]
+    where the product runs over the different eigenvalues of $T$.
+\end{enumerate}
 \end{corollary}
 
 \begin{proof}
-\textbf{Geometric Multiplicity:} Suppose that $A \in \M_{n \times n}(K)$ has the block diagonal shape $A = \left(\begin{smallmatrix} B & 0 \\ 0 & C \end{smallmatrix}\right)$ with $B \in \M_{\ell \times \ell}(K)$ and $C \in \M_{m \times m}(K)$. Let $0 \neq u = \left(\begin{smallmatrix} v \\ w \end{smallmatrix}\right)$ with $v \in K^\ell$ and $w \in K^m$. Then $u$ is an eigenvector of $A$ for the eigenvalue $\lambda$ if and only if $Bv = \lambda v$ and $Cw = \lambda w$.
-
-Moreover, the eigenspace decomposes as $\Eig_A(\lambda) = \Eig_B(\lambda) \oplus \Eig_C(\lambda)$, which is the criterion just proved, read as a statement about sets rather than about a single $u$. In particular, $m_g(A, \lambda) = m_g(B, \lambda) + m_g(C, \lambda)$. (We use the convention here that if $\lambda$ is not an eigenvalue of a matrix $D$, then $m_g(D, \lambda) = 0$).
-
-Now recall from \cref{lem:properties_jordan_matrix} that for a single Jordan block, $m_g(J_{\lambda, r}; \lambda') = \begin{cases} 1 & \text{if } \lambda' = \lambda \\ 0 & \text{if } \lambda' \neq \lambda \end{cases}$.
-Applying this additively to $A := [T]_{\mathcal{B}}^{\mathcal{B}}$, by induction on the number of blocks, we obtain:
-\[
-m_g(T, \lambda) = m_g(A, \lambda) = \sum_{i=1}^k m_g(J_{\lambda_i, n_i}; \lambda) = \# \{ i \mid \lambda_i = \lambda \}.
-\]
-% Creator: Opus 5
-(The first equality is the passage from $T$ to its representation matrix. It holds because the coordinate map $\Phi_{\mathcal{B}}$ carries $\Eig_T(\lambda)$ onto $\Eig_A(\lambda)$: for $v \in V$, $Tv = \lambda v$ if and only if $A \cdot [v]_{\mathcal{B}} = \lambda [v]_{\mathcal{B}}$, by \cref{prop:matrix_evaluation}, and $\Phi_{\mathcal{B}}$ is an isomorphism by \cref{prop:coordinate_map_isomorphism}, so the two eigenspaces have the same dimension).
-% Extractor: Gemini 3.1 Pro
-
-\textbf{Minimal Polynomial:} Throughout this half we work with $A := [T]_{\mathcal{B}}^{\mathcal{B}}$ in place of $T$, which is legitimate because $T$ and $A$ have the same minimal polynomial: $q(A) = [q(T)]_{\mathcal{B}}^{\mathcal{B}}$ for every $q(x) \in K[x]$, since $S \mapsto [S]_{\mathcal{B}}^{\mathcal{B}}$ respects sums, scalar multiples and compositions, and it is injective by \cref{thm:homomorphism_isomorphism}; hence $q(T) = 0$ if and only if $q(A) = 0$.
-
-Let $A := \left(\begin{smallmatrix} B & 0 \\ 0 & C \end{smallmatrix}\right)$ as above. We have $A^k = \left(\begin{smallmatrix} B^k & 0 \\ 0 & C^k \end{smallmatrix}\right)$ (check! See \cref{exc:powers_of_block_diagonal}). This implies that for every polynomial $q(x) \in K[x]$, we have $q(A) = \left(\begin{smallmatrix} q(B) & 0 \\ 0 & q(C) \end{smallmatrix}\right)$.
-
-Consider a single Jordan matrix $J_{\lambda, n}$. For every $q(x) \in K[x]$, we have:
-\[
-q(J_{\lambda, n}) = \begin{pmatrix} q(\lambda) & & * \\ & \ddots & \\ 0 & & q(\lambda) \end{pmatrix} \quad \text{(exercise, see \cref{exc:polynomial_of_jordan_block})}.
-\]
-Note the following key properties:
+Let $A := [T]_{\mathcal{B}}^{\mathcal{B}}$, and let $J_1, \dots, J_k$ be its blocks. The multiplicities and the minimal polynomial of $T$ and $A$ are the same.
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item If $q(\lambda) \neq 0$, then $q(J_{\lambda, n})$ is an upper triangular matrix with non-zero diagonal entries, hence it is invertible.
-    \item If $q(x) = (x-\lambda)^s$, then $q(J_{\lambda, n}) = (J_{\lambda, n} - \lambda I_n)^s = N^s$. So, for $q(x) = (x-\lambda)^s$, $q(J_{\lambda, n}) = 0$ if and only if $s \ge n$.
-    \item Now, take a general polynomial $q(x) \in K[x]$ of positive degree (i.e., $q(x) \neq \text{const.}$) and let $\lambda$ be a zero of $q(x)$. We can write $q(x) = (x-\lambda)^s \cdot p(x)$, where $s \ge 1$ and $p(\lambda) \neq 0$. This implies $q(J_{\lambda, n}) = N^s \cdot p(J_{\lambda, n})$. Since $p(\lambda) \neq 0$, $p(J_{\lambda, n})$ is invertible by \textbf{(a)}. Therefore, $q(J_{\lambda, n}) = 0$ if and only if $N^s = 0$, which occurs if and only if $s \ge n$.
+    \item The matrix $A$ is upper triangular, so $P_A(x)$ is the product of the factors $\lambda_i - x$, where $\lambda_i$ runs over the diagonal entries of $A$. A block $J_{\lambda, r}$ contributes $r$ factors $\lambda - x$.
+    \item We divide the vectors $v \in K^n$ into parts $v_1, \dots, v_k$ according to the sizes of the blocks. Since $A$ is block diagonal, we have $Av = \lambda v$ if and only if $J_i v_i = \lambda v_i$ for all $1 \le i \le k$. By \cref{lem:properties_jordan_matrix}, the solutions $v_i$ of this equation form a linear subspace of dimension $1$ if $\lambda$ is the eigenvalue of $J_i$, and of dimension $0$ otherwise. Hence, $\dim \Eig_A(\lambda)$ is the number of blocks with the eigenvalue $\lambda$.
+    \item Let $p \in K[x]$ with $p \ne 0$. Powers and sums of block diagonal matrices are calculated block by block. Hence, $p(A)$ is the block diagonal matrix with the blocks $p(J_1), \dots, p(J_k)$, and $p(A) = 0$ if and only if $p(J_i) = 0$ for all $i$.
+
+    We consider one block $J := J_{\lambda, r}$. By \cref{aiprop:splitting_off_zeros}, we have $p(x) = (x - \lambda)^s \cdot q(x)$ with $s \ge 0$ and $q(\lambda) \ne 0$. With $N := J_{0, r}$, this yields $p(J) = N^s \cdot q(J)$. The matrix $q(J)$ is upper triangular, and all its diagonal entries are $q(\lambda) \ne 0$. Hence, $q(J)$ is invertible. Therefore, $p(J) = 0$ if and only if $N^s = 0$, and by \cref{lem:powers_jordan_blocks} \textbf{(a)}, this is the case if and only if $s \ge r$.
+
+    We have shown that $p(A) = 0$ if and only if every eigenvalue $\lambda$ is a zero of $p$ with the multiplicity $s(\lambda)$ or more. The monic polynomial of the smallest degree with this property is $\prod_\lambda (x - \lambda)^{s(\lambda)}$. \qedhere
 \end{enumerate}
-
-Let $A$ be a matrix in Jordan Normal Form, and let $q(x) \in K[x]$ be a polynomial of positive degree such that $q(A) = 0$. We must have $q(\lambda_j) = 0$ for all $1 \le j \le k$, because if $q(\lambda_j) \neq 0$, then $q(J_{\lambda_j, n_j})$ would be invertible (and thus non-zero) by \textbf{(a)}, which would imply that $q(A) \neq 0$. This proves that $\lambda_1, \dots, \lambda_k$ are all zeroes of $q(x)$.
-
-Let $\lambda \in \{ \lambda_1, \dots, \lambda_k \}$. Write $q(x) = (x-\lambda)^s \cdot p(x)$ where $p(\lambda) \neq 0$. By \textbf{(c)}, we must have $s \ge n_j$ for all $j$ with $\lambda_j = \lambda$. That is, $s \ge \max \{ n_j \mid \lambda_j = \lambda \} = s(\lambda)$.
-This implies that any annihilating polynomial $q(x)$ must be of the form:
-\begin{equation}
-\label{eq:annihilating_poly_form}
-q(x) = \prod_{\lambda \in \{\lambda_1, \dots, \lambda_k\}} (x-\lambda)^{s(\lambda)} \cdot r(x) \quad \text{for some } r(x) \in K[x].
-\end{equation}
-
-On the other hand, we claim that the specific polynomial $\tilde{q}(x) := \prod_{\lambda \in \{\lambda_1, \dots, \lambda_k\}} (x-\lambda)^{s(\lambda)}$ satisfies $\tilde{q}(A) = 0$. If we prove this, then together with \eqref{eq:annihilating_poly_form}, it establishes that $\tilde{q}(x)$ is the monic polynomial of least degree annihilating $A$, meaning $\mu_T(x) = \tilde{q}(x)$.
-
-Indeed, let $A := \blockdiag(J_{\lambda_1, n_1}, \dots, J_{\lambda_k, n_k})$. We have:
-\begin{equation}
-\label{eq:q_tilde_block_eval}
-\tilde{q}(A) = \blockdiag(\tilde{q}(J_{\lambda_1, n_1}), \dots, \tilde{q}(J_{\lambda_k, n_k})).
-\end{equation}
-Let $1 \le j \le k$, and consider the block $\tilde{q}(J_{\lambda_j, n_j})$. We can write $\tilde{q}(x) = (x-\lambda_j)^{s(\lambda_j)} \cdot p_j(x)$ where $p_j(x) \in K[x]$.
-% Creator: Opus 5
-Explicitly, $p_j(x) = \prod_{\lambda \neq \lambda_j} (x-\lambda)^{s(\lambda)}$, the product running over the \emph{distinct} eigenvalues other than $\lambda_j$, and therefore, $p_j(\lambda_j) \neq 0$. This is what property \textbf{(c)} requires.
-% Extractor: Gemini 3.1 Pro
-By the definition of $s(\lambda_j)$, we have $s(\lambda_j) \ge n_j$. By property \textbf{(c)} above, $\tilde{q}(J_{\lambda_j, n_j}) = 0$. This holds for all $1 \le j \le k$, hence the entire block diagonal matrix in \eqref{eq:q_tilde_block_eval} is zero. This proves the last claim, and hence concludes the proof of the corollary.
 \end{proof}
 
-% Extractor: Opus 5
-\begin{exercise}[Powers of a Block Diagonal Matrix]
-\label{exc:powers_of_block_diagonal}
-This is the step Prof. Biran marks with \qt{check!} in the proof above. Let $A = \left(\begin{smallmatrix} B & 0 \\ 0 & C \end{smallmatrix}\right)$ with $B \in \M_{\ell \times \ell}(K)$ and $C \in \M_{m \times m}(K)$. Show that $A^k = \left(\begin{smallmatrix} B^k & 0 \\ 0 & C^k \end{smallmatrix}\right)$ for every $k \ge 1$, and deduce that $q(A) = \left(\begin{smallmatrix} q(B) & 0 \\ 0 & q(C) \end{smallmatrix}\right)$ for every polynomial $q(x) \in K[x]$.
-\exsol{sol:powers_of_block_diagonal}
-\end{exercise}
+We look at the matrix $A$ in \cref{fig:jordan_normal_form} again. The following table contains everything that we can read off.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{lccc}
+\hline
+Eigenvalue & $\lambda_1$ & $\lambda_2$ & $\lambda_3$ \\
+\hline
+Sizes of the blocks & $3, 3$ & $2, 1, 1$ & $3$ \\
+Algebraic multiplicity & $6$ & $4$ & $3$ \\
+Geometric multiplicity & $2$ & $3$ & $1$ \\
+Multiplicity in the minimal polynomial & $3$ & $2$ & $3$ \\
+\hline
+\end{tabular}
+\end{center}
+Hence, $P_A(x) = (\lambda_1 - x)^6 (\lambda_2 - x)^4 (\lambda_3 - x)^3$ and $m_A(x) = (x - \lambda_1)^3 (x - \lambda_2)^2 (x - \lambda_3)^3$.
 
-\begin{exercise}[A Polynomial Evaluated on a Jordan Block]
-\label{exc:polynomial_of_jordan_block}
-This is the step Prof. Biran marks with \qt{exc.} in the proof above. Let $q(x) \in K[x]$ and let $J_{\lambda, n}$ be a Jordan matrix. Show that $q(J_{\lambda, n})$ is upper triangular with every diagonal entry equal to $q(\lambda)$. (Hint: write $J_{\lambda,n} = \lambda I_n + N$ and expand using \cref{lem:powers_jordan_blocks}; the terms involving $N^j$ with $j \ge 1$ are strictly upper triangular).
-\exsol{sol:polynomial_of_jordan_block}
-\end{exercise}
-% Extractor: Gemini 3.1 Pro
-% Creator: Opus 5
-\subsection{Solutions to the Exercises}
-\label{sec:solutions_jordan_a}
+Together with \cref{thm:jordan_normal_form}, the corollary yields a new criterion for diagonalizability: if $P_T(x)$ splits into linear factors, then $T$ is diagonalizable if and only if the minimal polynomial $m_T$ has no multiple zeros. In both cases, the condition says that all Jordan blocks have the size $1$.
 
-\begin{exercisesolution}[Proof of \cref{exc:rotation_complex_eigenvalues}]
-\label{sol:rotation_complex_eigenvalues}
-We compute the characteristic polynomial directly:
-\[
-    P_{R_\theta}(x) = \det \begin{pmatrix} \cos\theta - x & -\sin\theta \\ \sin\theta & \cos\theta - x \end{pmatrix} = (\cos\theta - x)^2 + \sin^2\theta = x^2 - 2\cos\theta \cdot x + 1,
-\]
-where the last step uses $\cos^2\theta + \sin^2\theta = 1$. Over $\mathbb{C}$ the roots are
-\[
-    x = \cos\theta \pm \sqrt{\cos^2\theta - 1} = \cos\theta \pm \sqrt{-\sin^2\theta} = \cos\theta \pm i \sin\theta,
-\]
-which by Euler's formula are exactly $e^{i\theta}$ and $e^{-i\theta}$.
-
-This also makes the point of the surrounding discussion visible: these two roots are real if and only if $\sin\theta = 0$, that is, if and only if $\theta = \pi k$ for some $k \in \mathbb{Z}$, which is precisely the case excluded above.
-\end{exercisesolution}
-
-\begin{exercisesolution}[Proof of \cref{exc:jnf_uniqueness_meaning}]
-\label{sol:jnf_uniqueness_meaning}
-The data claimed to be independent of the choice of Jordan basis is the \emph{multiset} of pairs
-\[ \{ (\lambda_1, n_1), (\lambda_2, n_2), \dots, (\lambda_k, n_k) \}, \]
-that is, the unordered list, counted with repetitions, of the eigenvalues labelling the blocks together with the sizes of those blocks. Equivalently: for every $\lambda \in K$ and every $r \ge 1$, the number of indices $j$ with $\lambda_j = \lambda$ and $n_j = r$ depends only on $T$.
-
-The qualification \qt{up to permutation} is needed because no ordering of the blocks can possibly be canonical. If $\mathcal{B}$ is a Jordan basis, then reordering the basis vectors block by block is again a basis, and it produces the same blocks arranged along the diagonal in a different order. So, the ordered list of blocks is not an invariant of $T$, while the multiset is.
-
-Two instances of this independence follow immediately from \cref{cor:multiplicities_min_poly_jnf}.
+\begin{exercise}[Matrices with Given Polynomials]
+\label{exc:matrices_with_given_polynomials}
+Let $n > m \ge 1$ be integers. Is there always a square matrix over $K$ with the following property?
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item The number of blocks carrying $\lambda$ equals $m_g(\lambda) = \dim \Eig_T(\lambda)$. The eigenspace $\Eig_T(\lambda) = \ker(T - \lambda \id_V)$ is defined without reference to any basis, so its dimension is an invariant of $T$, and hence so is the number of blocks.
-    \item The size of the largest block carrying $\lambda$ is the exponent $s(\lambda)$ of $(x - \lambda)$ in the minimal polynomial $\mu_T(x)$. The minimal polynomial is defined by \cref{def:minimal_poly} purely in terms of $T$, with no basis involved, so $s(\lambda)$ is an invariant of $T$ too.
+    \item The characteristic polynomial is $(-1)^n (x^n + x^m)$.
+    \item The minimal polynomial is $x^m$, and the characteristic polynomial is $(-1)^n x^n$.
+    \item The minimal polynomial is $x^m (x^n - 1)$.
 \end{enumerate}
-These two invariants do not by themselves pin down the whole multiset when $\lambda$ labels three or more blocks, which is why the theorem asserts more than \textbf{(a)} and \textbf{(b)} together give.
-\end{exercisesolution}
+\exinfo{Problem Sheet 28, Multiple Choice Question 1.}
+\exsol{sol:matrices_with_given_polynomials}
+\end{exercise}
 
-\begin{exercisesolution}[Proof of \cref{exc:minimal_poly_exponent_bounds}]
-\label{sol:minimal_poly_exponent_bounds}
-\textbf{The lower bound $\ell_i \ge 1$.} Let $\lambda_i$ be an eigenvalue of $T$ and pick an eigenvector $v \neq 0$, so $Tv = \lambda_i v$. Then $T^m v = \lambda_i^m v$ for every $m \ge 0$, and consequently $g(T)v = g(\lambda_i) v$ for every polynomial $g(x) \in K[x]$. Applying this to $g = \mu_T$ gives
-\[ 0 = \mu_T(T) v = \mu_T(\lambda_i) \cdot v. \]
-Since $v \neq 0$, this forces $\mu_T(\lambda_i) = 0$, so $(x - \lambda_i)$ divides $\mu_T(x)$, that is, $\ell_i \ge 1$.
+\begin{lookback}
+A Jordan block $J_{\lambda, r}$ has only one eigenvalue and only one line of eigenvectors. The theorem on the Jordan normal form says that every endomorphism whose characteristic polynomial splits into linear factors is described by a block diagonal matrix with Jordan blocks. For every eigenvalue, the sum of the sizes of its blocks is the algebraic multiplicity, the number of its blocks is the geometric multiplicity, and the size of the largest block is the multiplicity in the minimal polynomial. The powers of a Jordan block are given by the binomial theorem.
+\end{lookback}
 
-\textbf{The upper bound $\ell_i \le m_a(\lambda_i)$.} First note that $\mu_T$ divides every annihilating polynomial. Indeed, if $g(T) = 0$, divide with remainder, $g = q \cdot \mu_T + r$ with $r = 0$ or $\deg r < \deg \mu_T$. Evaluating at $T$ gives $r(T) = g(T) - q(T)\mu_T(T) = 0$, and if $r \neq 0$ this would contradict the minimality of $\deg \mu_T$. Hence, $r = 0$ and $\mu_T \mid g$.
-
-By \cref{thm:cayley_hamilton} we have $P_T(T) = 0$, so $\mu_T(x)$ divides $P_T(x)$. Since $P_T(x)$ splits, the multiplicity of the factor $(x - \lambda_i)$ in $P_T(x)$ is by definition $m_a(\lambda_i)$, and a divisor cannot contain that factor more often than $P_T$ does. Therefore, $\ell_i \le m_a(\lambda_i)$.
-\end{exercisesolution}
-
-\begin{exercisesolution}[Proof of \cref{exc:powers_of_N_direct}]
-\label{sol:powers_of_N_direct}
-By definition, $N_{i,j} = 1$ if $j = i+1$ and $N_{i,j} = 0$ otherwise, which is the case $k = 1$ of the claim. Assume the claim for some $k \ge 1$. Then
-\[
-    \left(N^{k+1}\right)_{i,j} = \sum_{p=1}^n \left(N^k\right)_{i,p} \cdot N_{p,j}.
-\]
-By the induction hypothesis the factor $\left(N^k\right)_{i,p}$ vanishes unless $p = i+k$, and $N_{p,j}$ vanishes unless $j = p+1$. So, the whole sum is $1$ exactly when $j = (i+k) + 1 = i + (k+1)$, and $0$ otherwise, which is the claim for $k+1$.
-
-For $k \ge n$ there is no pair of indices $1 \le i, j \le n$ with $j = i + k$ at all, since that would force $j \ge 1 + n > n$. Hence, every entry of $N^k$ vanishes, that is, $N^k = 0$.
-\end{exercisesolution}
-
-\begin{exercisesolution}[Proof of \cref{exc:powers_of_block_diagonal}]
-\label{sol:powers_of_block_diagonal}
-We argue by induction on $k$. For $k = 1$ there is nothing to prove. Assuming the claim for $k$, block multiplication gives
-\[
-    A^{k+1} = A^k \cdot A = \begin{pmatrix} B^k & 0 \\ 0 & C^k \end{pmatrix} \begin{pmatrix} B & 0 \\ 0 & C \end{pmatrix} = \begin{pmatrix} B^k B & 0 \\ 0 & C^k C \end{pmatrix} = \begin{pmatrix} B^{k+1} & 0 \\ 0 & C^{k+1} \end{pmatrix}.
-\]
-For the second statement, write $q(x) = \sum_{m=0}^d a_m x^m$. The identity also holds for $m = 0$, because $A^0 = I_n = \left(\begin{smallmatrix} I_\ell & 0 \\ 0 & I_m \end{smallmatrix}\right)$. Hence
-\[
-    q(A) = \sum_{m=0}^d a_m A^m = \sum_{m=0}^d a_m \begin{pmatrix} B^m & 0 \\ 0 & C^m \end{pmatrix} = \begin{pmatrix} \sum_{m} a_m B^m & 0 \\ 0 & \sum_{m} a_m C^m \end{pmatrix} = \begin{pmatrix} q(B) & 0 \\ 0 & q(C) \end{pmatrix}.
-\]
-\end{exercisesolution}
-
-\begin{exercisesolution}[Proof of \cref{exc:polynomial_of_jordan_block}]
-\label{sol:polynomial_of_jordan_block}
-Write $q(x) = \sum_{m=0}^d a_m x^m$ and $J_{\lambda, n} = \lambda I_n + N$ as in the text. By \cref{lem:powers_jordan_blocks} \textbf{(b)},
-\[ J_{\lambda,n}^m = \sum_{j=0}^m \binom{m}{j} \lambda^{m-j} N^j \qquad \text{for all } m \ge 1, \]
-and this also holds for $m = 0$, both sides being $I_n$. Substituting and collecting the terms according to the power of $N$,
-\[
-    q(J_{\lambda,n}) = \sum_{m=0}^d a_m \sum_{j=0}^m \binom{m}{j} \lambda^{m-j} N^j = \underbrace{\left(\sum_{m=0}^d a_m \lambda^m\right)}_{= \, q(\lambda)} N^0 + \sum_{j \ge 1} c_j N^j,
-\]
-where $c_j := \sum_{m \ge j} a_m \binom{m}{j} \lambda^{m-j}$ and $N^0 = I_n$.
-
-By \cref{lem:powers_jordan_blocks} \textbf{(a)}, for every $j \ge 1$ the matrix $N^j$ has its only non-zero entries in positions $(i, i+j)$, so it is strictly upper triangular. A sum of strictly upper triangular matrices is again strictly upper triangular, and therefore,
-\[ q(J_{\lambda,n}) = q(\lambda) \cdot I_n + (\text{strictly upper triangular}). \]
-This is exactly the assertion: $q(J_{\lambda,n})$ is upper triangular, and each of its diagonal entries equals $q(\lambda)$.
-\end{exercisesolution}
-
-% Creator: Opus 5
-\begin{ainote}
-Everything in this chapter happens twice over, once for the endomorphism $T$ and
-once for its matrix $A := [T]_{\mathcal{B}}^{\mathcal{B}}$, and the passage
-between the two is where the care is needed. Two such passages carry the
-argument. The geometric multiplicities agree,
-$m_g(T, \lambda) = m_g(A, \lambda)$, because the coordinate map
-$\Phi_{\mathcal{B}}$ carries $\Eig_T(\lambda)$ onto $\Eig_A(\lambda)$
-(\cref{prop:matrix_evaluation} together with
-\cref{prop:coordinate_map_isomorphism}). The minimal polynomials agree too, and
-that matters more: the second half of \cref{cor:multiplicities_min_poly_jnf}
-argues about the minimal polynomial of the \emph{matrix} $A$ and then draws a
-conclusion about $\mu_T$. The two are the same polynomial because
-$q(A) = [q(T)]_{\mathcal{B}}^{\mathcal{B}}$ for every polynomial $q$, the
-representation map being a ring homomorphism and injective
-(\cref{thm:homomorphism_isomorphism}). Without that identification the corollary
-would be computing the minimal polynomial of the wrong object.
-
-Two smaller points. The binomial expansion of $(\lambda I_n + N)^k$ is
-legitimate only because $\lambda I_n$ and $N$ commute, which they do, and it is
-what makes powers of a Jordan block computable at all. And
-\cref{cor:multiplicities_min_poly_jnf} indexes its product by $\Spec(T)$, the
-only appearance of that operator in the book; the statement names the set it
-means.
-\end{ainote}
-
-
+\input{content/28-jordan-a-solutions.tex}

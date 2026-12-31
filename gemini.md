@@ -141,6 +141,3 @@ sentence has to help the reader. The sister book, `algebra-1-book-fall-2026`, fo
 2. `bash tools/check.sh` passes (references, products of representation matrices, index).
 3. The changed pages were looked at, every new figure in particular.
 4. The rebuilt `en-linalg-2.pdf` is part of the same commit as the change (see `CLAUDE.md`).
-
-The comments `% Extractor: ...` and `% Creator: ...` in the content files date from the transcription. They
-may stay, and no new ones are needed: git records who changed what.

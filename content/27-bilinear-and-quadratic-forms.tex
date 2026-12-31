@@ -1,761 +1,505 @@
-% Source: 27.quadratic forms.v03, twelve pages numbering 27.a.1 through 27.a.9.
-% The Polarization Identity carries no number in the notes (Prof. Biran marks
-% it with a circled star), hence theorem* here.
 \renewcommand{\thetheorem}{27.a.\arabic{theorem}}
 \setcounter{theorem}{0}
-
 \setcounter{chapter}{26}
-% ---------------------------------------------------------------------------
-% Provenance of the prose in this file.
-%   % Extractor: <model>   the block below was transcribed from Prof. Biran's
-%                          handwritten notes by that model
-%   % Creator:   <model>   the block below was written by that model and has no
-%                          counterpart in the notes
-% A tag holds until the next tag.
-% ---------------------------------------------------------------------------
-
-% Extractor: Gemini 3.1 Pro
 \chapter{Bilinear and Quadratic Forms}\label{ch:bilinear_forms}
 
-% Def. (27.a.1)
+Which curve in the plane is described by the equation
+\[
+5x^2 + 6xy + 5y^2 = 8 \, ?
+\]
+Without the mixed term $6xy$, we would recognize the curve at once: an equation such as $x^2 + \frac{1}{4} y^2 = 1$ describes an ellipse. Hence, we would like to find new coordinates in which the mixed term disappears.
+
+The left-hand side of the equation is a quadratic form, that is, a polynomial in which every term has the degree $2$. Quadratic forms come from bilinear forms. These are functions of two vectors that are linear in both arguments, and the scalar products from \cref{ch:euclidean_hermitian} are the most important examples. In this chapter, we no longer require that $B(v, v)$ is positive for all $v \ne 0$, and we ask: how simple does the matrix of a bilinear form become if we choose a suitable basis?
+
+There is a complete answer. Over $\mathbb{R}$, every symmetric bilinear form has a diagonal matrix with the entries $1$, $-1$ and $0$, and the basis has no influence on how often each of them occurs. If we only allow orthonormal bases, then the diagonal entries are eigenvalues, and this solves the problem of the curve. Over $\mathbb{C}$, we only need the entries $1$ and $0$. At the end of the chapter, we find a criterion that decides with a few determinants whether a matrix is positive definite.
+
+Throughout this chapter, $K$ is a field, and $V$ is a finite-di\-men\-sional vector space over $K$ with $n := \dim V \ge 1$.
+
+\section{Normal Forms of Symmetric Bilinear Forms}\label{sec:normal_forms_bilinear}
+
+\subsection{Bilinear Forms and Their Matrices}
+
+% Def. 27.a.1
 \begin{definition}[Bilinear Form]
 \label{def:bilinear_form}
-Let $V$ be a vector space over $K$ (a general field). A function $B \colon V \times V \to K$ is called a \newterm{bilinear form} if the following two conditions are satisfied:
+A function $B \colon V \times V \to K$ is called a \newterm{bilinear form} on $V$ if it is linear in both arguments:
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item For all $w \in V$, the map $B(-, w) \colon V \to K$, $v \mapsto B(v, w)$ is linear.
-    \item For all $v \in V$, the map $B(v, -) \colon V \to K$, $w \mapsto B(v, w)$ is linear.
+    \item For all $w \in V$, the map $V \to K$, $v \mapsto B(v, w)$ is linear.
+    \item For all $v \in V$, the map $V \to K$, $w \mapsto B(v, w)$ is linear.
 \end{enumerate}
 \end{definition}
 
-% Lemma. (27.a.2)
-\begin{lemma}[Matrix Representation of a Bilinear Form]
-\label{lem:matrix_rep_bilinear_form}
-Let $V$ be a vector space over $K$ and $\mathcal{C} := (e_1, \dots, e_n)$ a basis for $V$. Let $B \colon V \times V \to K$ be a bilinear form. Then there exists a matrix $[B]_{\mathcal{C}} \in \M_{n \times n}(K)$ such that
-\[
-B\left(\sum_{i=1}^n c_i e_i, \sum_{j=1}^n d_j e_j\right) = (c_1, \dots, c_n) \cdot [B]_{\mathcal{C}} \cdot (d_1, \dots, d_n)\transp \quad \forall c_i, d_j \in K.
-\]
-The matrix $[B]_{\mathcal{C}}$ is called the \newterm{matrix representation} of $B$ in the basis $\mathcal{C}$. (It is unique, which is what entitles us to the definite article; see the end of the proof).
-\end{lemma}
-
-\begin{proof}
-Define $[B]_{\mathcal{C}} := (a_{ij})$, where $a_{ij} := B(e_i, e_j)$. Then we compute:
-\begin{align*}
-B\left(\sum_{i=1}^n c_i e_i, \sum_{j=1}^n d_j e_j\right) &= \sum_{i=1}^n c_i B\left(e_i, \sum_{j=1}^n d_j e_j\right) \\
-&= \sum_{i=1}^n c_i \left(\sum_{j=1}^n d_j B(e_i, e_j)\right) \\
-&= \sum_{i=1}^n \sum_{j=1}^n c_i d_j B(e_i, e_j) \\
-&= (c_1, \dots, c_n) \cdot [B]_{\mathcal{C}} \cdot \begin{pmatrix} d_1 \\ \vdots \\ d_n \end{pmatrix}.
-\end{align*}
-% Creator: Opus 5
-For uniqueness, suppose $M \in \M_{n \times n}(K)$ also satisfies the displayed identity. Fix $i$ and $j$ and choose the coefficients $c_1, \dots, c_n$ to be $1$ at the index $i$ and $0$ elsewhere, and $d_1, \dots, d_n$ to be $1$ at the index $j$ and $0$ elsewhere. The left-hand side is then $B(e_i, e_j)$ and the right-hand side is the single entry $M_{ij}$, so $M_{ij} = B(e_i, e_j) = ([B]_{\mathcal{C}})_{ij}$ for all $i$ and $j$, that is, $M = [B]_{\mathcal{C}}$.
-% Extractor: Gemini 3.1 Pro
-\end{proof}
-
-We saw that also for $T \in \End(V)$ and $\mathcal{C}$ a basis for $V$, we have a matrix representation $[T]_{\mathcal{C}}^{\mathcal{C}} \in \M_{n \times n}(K)$, and that if $\mathcal{D}$ is another basis for $V$, then
-\begin{equation}
-\label{eq:transition_endomorphism}
-[T]_{\mathcal{D}}^{\mathcal{D}} = [\id_V]_{\mathcal{D}}^{\mathcal{C}} \cdot [T]_{\mathcal{C}}^{\mathcal{C}} \cdot [\id_V]_{\mathcal{C}}^{\mathcal{D}},
-\end{equation}
-where $[\id_V]_{\mathcal{C}}^{\mathcal{D}} = ([\id_V]_{\mathcal{D}}^{\mathcal{C}})^{-1}$ is the transition matrix from basis $\mathcal{D}$ to $\mathcal{C}$.
-
-\begin{question}
-What happens for bilinear forms?
-\end{question}
-
-% Lemma. (27.a.3)
-\begin{lemma}[Change of Basis for Bilinear Forms]
-\label{lem:change_of_basis_bilinear}
-Let $V$ be a finite-di\-men\-sional vector space over $K$ and $\mathcal{C}, \mathcal{D}$ two bases of $V$. Let $B \colon V \times V \to K$ be a bilinear form. Then
-\[
-[B]_{\mathcal{D}} = \left([\id_V]_{\mathcal{C}}^{\mathcal{D}}\right)\transp \cdot [B]_{\mathcal{C}} \cdot [\id_V]_{\mathcal{C}}^{\mathcal{D}}.
-\]
-(Note that this is quite different from \eqref{eq:transition_endomorphism}).
-\end{lemma}
-
-\begin{proof}
-Let $\mathcal{C} := (v_1, \dots, v_n)$ and $\mathcal{D} := (w_1, \dots, w_n)$. We have $([B]_{\mathcal{C}})_{j,k} = B(v_j, v_k)$, and $([B]_{\mathcal{D}})_{j,k} = B(w_j, w_k)$ (this is how the previous proof constructed those matrices, and by the uniqueness just established there is no other reading). Recall that column $j$ in $[\id_V]_{\mathcal{C}}^{\mathcal{D}}$ contains the coordinates of $w_j$ in the basis $\mathcal{C}$, by the Proposition on \cpageref{prop:columns_of_representation_matrix} applied to $\id_V$:
-\[
-w_j = \sum_{p=1}^n \left([\id_V]_{\mathcal{C}}^{\mathcal{D}}\right)_{p,j} \cdot v_p.
-\]
-This implies:
-\begin{align*}
-([B]_{\mathcal{D}})_{j,k} &= B(w_j, w_k) \\
-&= B\left(\sum_{p=1}^n \left([\id_V]_{\mathcal{C}}^{\mathcal{D}}\right)_{p,j} v_p, \sum_{q=1}^n \left([\id_V]_{\mathcal{C}}^{\mathcal{D}}\right)_{q,k} v_q\right) \\
-&= \sum_{p,q=1}^n \left([\id_V]_{\mathcal{C}}^{\mathcal{D}}\right)_{p,j} \cdot B(v_p, v_q) \cdot \left([\id_V]_{\mathcal{C}}^{\mathcal{D}}\right)_{q,k} \\
-&= \left(\left([\id_V]_{\mathcal{C}}^{\mathcal{D}}\right)\transp \cdot [B]_{\mathcal{C}} \cdot [\id_V]_{\mathcal{C}}^{\mathcal{D}}\right)_{j,k}.
-\end{align*}
-\end{proof}
-
-% Def. (27.a.4)
-\begin{definition}[Symmetric, Positive Definite, and Quadratic Forms]
-\label{def:symmetric_positive_definite_quadratic}
-\leavevmode
+\begin{example}[Bilinear Forms]
+\label{ex:bilinear_forms}
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item A bilinear form $B \colon V \times V \to K$ is called \newterm{symmetric} if $B(v, w) = B(w, v)$ for all $v, w \in V$.
-    \item Assume $K = \mathbb{R}$. A bilinear form $B \colon V \times V \to \mathbb{R}$ is called \newterm{positive definite} if $B(v, v) > 0$ for all $0 \neq v \in V$.
-    \item For a bilinear form $B \colon V \times V \to K$, we define $q_B \colon V \to K$ by $q_B(v) := B(v, v)$. We call $q_B$ the \newterm{quadratic form} associated to $B$. Sometimes we just denote it by $q$.
-\end{enumerate}
-\end{definition}
-
-\begin{example}[Standard Bilinear and Quadratic Forms]
-\leavevmode
-\begin{enumerate}
-    \item Let $(V, \langle \cdot, \cdot \rangle)$ be a Euclidean vector space. Then $B(v, w) := \langle v, w \rangle$ is a symmetric, positive definite bilinear form. Its associated quadratic form is $q(v) = \|v\|^2$.
-    \item Let $B \in \M_{n \times n}(K)$. Then $B \colon K^n \times K^n \to K$ defined by $B(v, w) := v\transp B w$ is a bilinear form. (The letter $B$ is doing double duty here, standing both for the matrix and for the form it defines; throughout this item, $B$ written with two arguments is the form and $B$ written alone is the matrix). If $B\transp = B$ (i.e., $B$ is a symmetric matrix), then $B$ is a symmetric bilinear form (left as an exercise, see \cref{exc:symmetric_matrix_symmetric_form}). The associated quadratic form is $q(v) = v\transp B v$.
+    \item The scalar product of a Euclidean space is a bilinear form. A Hermitian product is not a bilinear form, because it is antilinear in the second argument.
+    \item Every matrix $A \in \M_{n \times n}(K)$ yields a bilinear form on $K^n$, namely $B(v, w) := v\transp A w$.
+    \item For $v, w \in K^2$, let $B(v, w) := v_1 w_2 - v_2 w_1$ be the determinant of the matrix with the columns $v$ and $w$. This is the bilinear form that belongs to the matrix $\left( \begin{smallmatrix} 0 & 1 \\ -1 & 0 \end{smallmatrix} \right)$.
+    \item On the space $\mathbb{R}[x]_d$, we obtain a bilinear form by $B(p, q) := p(0) \cdot q(1)$. The order of the arguments is important here: for $p(x) = 1$ and $q(x) = x$, we have $B(p, q) = 1$ and $B(q, p) = 0$.
 \end{enumerate}
 \end{example}
 
-% Extractor: Opus 5
-\begin{exercise}[A Symmetric Matrix Gives a Symmetric Bilinear Form]
-\label{exc:symmetric_matrix_symmetric_form}
-This is the step Prof. Biran marks with \qt{exc.} in the example above. Let $B \in \M_{n \times n}(K)$ with $B\transp = B$, and let $B \colon K^n \times K^n \to K$ be the bilinear form $B(v, w) := v\transp B w$. Show that it is symmetric, that is, $B(v, w) = B(w, v)$ for all $v, w \in K^n$.
-\exsol{sol:symmetric_matrix_symmetric_form}
-\end{exercise}
-% Extractor: Gemini 3.1 Pro
+After the choice of a basis, all bilinear forms are given by matrices, as in \textbf{(b)}.
 
-\begin{remark}
-Note that $B \in \M_{n \times n}(K)$ and $B\transp \in \M_{n \times n}(K)$ give the same quadratic form $q \colon K^n \to K$. Indeed, for all $v \in K^n$, we have:
-\[
-q_B(v) = v\transp B v = (v\transp B v)\transp = v\transp B\transp v = q_{B\transp}(v),
-\]
-where we used the fact that $v\transp B v$ is a scalar, and thus equals its own transpose.
+% Lemma 27.a.2
+\begin{lemma}[The Matrix of a Bilinear Form]
+\label{lem:matrix_rep_bilinear_form}
+Let $\mathcal{C} = (v_1, \dots, v_n)$ be a basis of $V$, and let $B$ be a bilinear form on $V$. There is exactly one matrix $[B]_{\mathcal{C}} \in \M_{n \times n}(K)$ such that
+\begin{equation}
+\label{eq:matrix_of_bilinear_form}
+B(v, w) = [v]_{\mathcal{C}}\transp \cdot [B]_{\mathcal{C}} \cdot [w]_{\mathcal{C}} \qquad \text{for all } v, w \in V.
+\end{equation}
+Its entry in row $i$ and column $j$ is $B(v_i, v_j)$. The matrix $[B]_{\mathcal{C}}$ is called the \newterm[representation matrix!of a bilinear form]{representation matrix} of $B$ with respect to $\mathcal{C}$.
+\end{lemma}
 
-Assume now that $2 \neq 0$ in $K$ (i.e., $1 + 1 \neq 0$). Then $\frac{1}{2}(B + B\transp)$ also gives the same quadratic form as $B$.
-% Creator: Opus 5
-Indeed, for all $v \in K^n$,
-\[
-q_{\frac{1}{2}(B + B\transp)}(v) = \tfrac{1}{2}\left( v\transp B v + v\transp B\transp v \right) = \tfrac{1}{2}\left( q_B(v) + q_{B\transp}(v) \right) = q_B(v),
-\]
-the last step by the identity just proved. What makes this worth recording is not the equality itself but the symmetry of the new matrix: $\left(\frac{1}{2}(B + B\transp)\right)\transp = \frac{1}{2}(B\transp + B)$, so every quadratic form on $K^n$ is $q_A$ for a \emph{symmetric} $A$, which is exactly what the Conclusion below asserts.
-% Extractor: Gemini 3.1 Pro
-\end{remark}
-
-\begin{conclusion}[Quadratic Forms Arise from Symmetric Matrices]
-If $2 \neq 0$ in $K$, then for the discussion on quadratic forms $q \colon K^n \to K$, we can assume they all come from symmetric matrices (or symmetric bilinear forms).
-\end{conclusion}
-
-\begin{theorem*}[Polarization Identity]
-\label{thm:polarization_identity_bilinear}
-\defterm{polarization identity}
-Assume $2 \neq 0$ in $K$. (Note that $2 \neq 0 \implies 4 \neq 0$. Why? This is left as an exercise, see \cref{exc:two_nonzero_four_nonzero}).
-If $B$ is symmetric and defines $q := q_B$, then for all $v, w \in V$ we have:
-\begin{enumerate}[label=\textbf{(\alph*)}]
-    \item $B(v, w) = \frac{1}{4}q(v + w) - \frac{1}{4}q(v - w)$.
-    \item $B(v, w) = \frac{1}{2}(q(v + w) - q(v) - q(w))$.
-\end{enumerate}
-\end{theorem*}
-
-% Creator: Opus 5
-% The notes state the identity with no proof; it is two expansions, and the
-% chapter uses it at a decisive point (the base case of 27.a.7), so it is worth
-% having on the page.
 \begin{proof}
-Bilinearity and the symmetry of $B$ give, for all $v, w \in V$,
+Let $A = (a_{ij})$ be the matrix with the entries $a_{ij} := B(v_i, v_j)$. For $v = c_1 v_1 + \dots + c_n v_n$ and $w = d_1 v_1 + \dots + d_n v_n$, the linearity in both arguments yields
 \[
-    q(v \pm w) = B(v \pm w, v \pm w) = B(v, v) \pm B(v, w) \pm B(w, v) + B(w, w) = q(v) \pm 2 B(v, w) + q(w).
+B(v, w) = \sum_{i=1}^n c_i \cdot B(v_i, w) = \sum_{i=1}^n \sum_{j=1}^n c_i d_j \cdot B(v_i, v_j) = \sum_{i=1}^n \sum_{j=1}^n c_i \cdot a_{ij} \cdot d_j = [v]_{\mathcal{C}}\transp \cdot A \cdot [w]_{\mathcal{C}}.
 \]
-Subtracting the two versions of this identity gives $q(v+w) - q(v-w) = 4 B(v, w)$, which is \textbf{(a)}, division by $4$ being legitimate by \cref{exc:two_nonzero_four_nonzero}. Taking only the version with the plus sign and moving $q(v)$ and $q(w)$ to the left gives $q(v+w) - q(v) - q(w) = 2 B(v, w)$, which is \textbf{(b)}.
+Hence, $A$ has the desired property. Conversely, let $M$ be any matrix with this property. The coordinate vectors of $v_i$ and $v_j$ are $e_i$ and $e_j$. Therefore, $B(v_i, v_j) = e_i\transp M e_j$ is the entry of $M$ in row $i$ and column $j$. This shows that $M = A$.
 \end{proof}
-% Extractor: Gemini 3.1 Pro
 
-% Extractor: Opus 5
-\begin{exercise}[Invertibility of 2 and 4 in Characteristic \texorpdfstring{$\neq 2$}{\ne 2}]
-\label{exc:two_nonzero_four_nonzero}
-This is the question Prof. Biran annotates the Polarization Identity with. Let $K$ be a field in which $2 \neq 0$. Show that then also $4 \neq 0$, so that the divisions by $4$ in part \textbf{(a)} really are legitimate.
-\exsol{sol:two_nonzero_four_nonzero}
-\end{exercise}
+If $B$ is a scalar product, then $[B]_{\mathcal{C}}$ is the Gram matrix of the basis $\mathcal{C}$. Conversely, every matrix in $\M_{n \times n}(K)$ defines a bilinear form on $V$ by \eqref{eq:matrix_of_bilinear_form}.
 
-\begin{exercise}[Polarization Identity for Quadratic Forms]
-  \label{exc:polarization_quadratic_forms_series26}
-  Let $K$ be a field with $\operatorname{char}(K) \neq 2$, let $V$ be a vector space over $K$, and let $B \colon V \times V \to K$ be a symmetric bilinear form on $V$. Let $q_B(v) := B(v, v)$ be the associated quadratic form. Prove that for all $v, w \in V$,
-  \[
-  B(v, w) = \frac{1}{2} \big( q_B(v + w) - q_B(v) - q_B(w) \big).
-  \]
-  \exhint[Hint (Y. St\"aubli)]{Expand $q_B(v + w) = B(v + w, v + w) = B(v, v) + B(v, w) + B(w, v) + B(w, w)$ using bilinearity. By symmetry, $B(w, v) = B(v, w)$, so $q_B(v + w) = q_B(v) + 2B(v, w) + q_B(w)$. Subtracting $q_B(v) + q_B(w)$ from both sides and dividing by $2$ (which is valid since $\operatorname{char}(K) \neq 2$) gives the result.}
-  \exinfo{Problem Sheet 26, Problem 1.}
-\exsol{sol:polarization_quadratic_forms_series26}
-\end{exercise}
-% Extractor: Gemini 3.1 Pro
+Now, a square matrix can have two different meanings. It can describe an endomorphism of $V$, and it can describe a bilinear form on $V$. We see the difference when we change the basis. If $S$ is the change of basis matrix, then the matrix $A$ of an endomorphism becomes $S^{-1} A S$ by \cref{cor:similarity_of_representation_matrices}. For a bilinear form, the inverse matrix is replaced by the transpose.
 
-% Thm. (27.a.5)
+% Lemma 27.a.3
+\begin{lemma}[Change of Basis for Bilinear Forms]
+\label{lem:change_of_basis_bilinear}
+Let $\mathcal{C}$ and $\mathcal{D}$ be bases of $V$, let $S := [\id_V]_{\mathcal{C}}^{\mathcal{D}}$, and let $B$ be a bilinear form on $V$. Then
+\[
+[B]_{\mathcal{D}} = S\transp \cdot [B]_{\mathcal{C}} \cdot S.
+\]
+\end{lemma}
+
+\begin{proof}
+For all $v \in V$, we have $[v]_{\mathcal{C}} = S \cdot [v]_{\mathcal{D}}$ by \cref{prop:matrix_evaluation}. Hence, for all $v, w \in V$,
+\[
+B(v, w) = \left( S \cdot [v]_{\mathcal{D}} \right)\transp \cdot [B]_{\mathcal{C}} \cdot \left( S \cdot [w]_{\mathcal{D}} \right) = [v]_{\mathcal{D}}\transp \cdot \left( S\transp \cdot [B]_{\mathcal{C}} \cdot S \right) \cdot [w]_{\mathcal{D}}.
+\]
+By \cref{lem:matrix_rep_bilinear_form}, there is only one matrix with this property, namely $[B]_{\mathcal{D}}$.
+\end{proof}
+
+Two matrices $A, A' \in \M_{n \times n}(K)$ are called \newterm[congruent matrices]{congruent} if $A' = S\transp A S$ for some $S \in \GL_n(K)$. Similar matrices describe the same endomorphism with respect to different bases, and congruent matrices describe the same bilinear form. Congruent matrices have the same rank, but in general, they do not have the same determinant and the same eigenvalues.
+
+\begin{example}[Removing the Mixed Terms]
+\label{ex:congruent_matrices}
+Let $B$ be the bilinear form on $\mathbb{R}^2$ whose matrix with respect to the standard basis is $A := \left( \begin{smallmatrix} 1 & 2 \\ 2 & 1 \end{smallmatrix} \right)$. This means that $B(v, w) = v_1 w_1 + 2 v_1 w_2 + 2 v_2 w_1 + v_2 w_2$. We choose the basis $\mathcal{D} := \bigl( (1, 1), (1, -1) \bigr)$ and obtain
+\[
+[B]_{\mathcal{D}} = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix} \cdot \begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix} \cdot \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix} = \begin{pmatrix} 6 & 0 \\ 0 & -2 \end{pmatrix}.
+\]
+In the new coordinates, there are no mixed terms. The matrix $A$ has the eigenvalues $3$ and $-1$, and the new matrix has the eigenvalues $6$ and $-2$. The eigenvalues have changed, but their signs have not. We will see that this is not a coincidence.
+\end{example}
+
+\subsection{Quadratic Forms}
+
+% Def. 27.a.4
+\begin{definition}[Symmetric Forms, Positive Definite Forms, Quadratic Forms]
+\label{def:symmetric_positive_definite_quadratic}
+Let $B$ be a bilinear form on $V$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item We call $B$ \newterm[symmetric bilinear form]{symmetric} if $B(v, w) = B(w, v)$ for all $v, w \in V$.
+    \item For $K = \mathbb{R}$, we call $B$ \newterm[positive definite bilinear form]{positive definite} if $B(v, v) > 0$ for all $v \in V$ with $v \ne 0$.
+    \item The function $q_B \colon V \to K$, $q_B(v) := B(v, v)$ is called the \newterm{quadratic form} of $B$.
+\end{enumerate}
+\end{definition}
+
+A scalar product on a real vector space is the same as a symmetric positive definite bilinear form. Its quadratic form is $q(v) = \|v\|^2$.
+
+\begin{ailemma}[Symmetric Forms and Symmetric Matrices]
+\label{ailem:symmetric_form_matrix}
+Let $\mathcal{C}$ be a basis of $V$. A bilinear form $B$ on $V$ is symmetric if and only if its matrix $[B]_{\mathcal{C}}$ is symmetric.
+\end{ailemma}
+
+\begin{proof}
+If $B$ is symmetric, then $B(v_i, v_j) = B(v_j, v_i)$ for all vectors $v_i, v_j$ of the basis. Hence, the matrix is symmetric. Conversely, suppose that $A := [B]_{\mathcal{C}}$ is symmetric. A $1 \times 1$ matrix is equal to its transpose. Therefore,
+\[
+B(w, v) = [w]_{\mathcal{C}}\transp \cdot A \cdot [v]_{\mathcal{C}} = \left( [w]_{\mathcal{C}}\transp \cdot A \cdot [v]_{\mathcal{C}} \right)\transp = [v]_{\mathcal{C}}\transp \cdot A\transp \cdot [w]_{\mathcal{C}} = [v]_{\mathcal{C}}\transp \cdot A \cdot [w]_{\mathcal{C}} = B(v, w)
+\]
+for all $v, w \in V$.
+\end{proof}
+
+What does a quadratic form on $K^n$ look like? If $B(v, w) = v\transp A w$ with $A = (a_{ij})$, then
+\[
+q_B(x) = x\transp A x = \sum_{i=1}^n \sum_{j=1}^n a_{ij} x_i x_j \qquad \text{for } x = (x_1, \dots, x_n).
+\]
+For example, the symmetric matrix $\left( \begin{smallmatrix} 5 & 3 \\ 3 & 5 \end{smallmatrix} \right)$ yields the quadratic form $5x^2 + 6xy + 5y^2$ from the beginning of this chapter. The entries on the diagonal are the coefficients of the squares, and the coefficient of the mixed term is the sum of the two other entries.
+
+Different matrices can yield the same quadratic form. For example, $\left( \begin{smallmatrix} 5 & 6 \\ 0 & 5 \end{smallmatrix} \right)$ also yields $5x^2 + 6xy + 5y^2$. In general, $A$ and $A\transp$ yield the same quadratic form, because the $1 \times 1$ matrix $x\transp A x$ is equal to its transpose $x\transp A\transp x$. Now, suppose that $2 \ne 0$ in $K$. Then the symmetric matrix $\frac{1}{2} \left( A + A\transp \right)$ yields the same quadratic form as well. Hence, every quadratic form on $K^n$ comes from a symmetric matrix. The next proposition says that there is only one symmetric matrix for each quadratic form, because we can recover a symmetric bilinear form from its quadratic form. For Euclidean spaces, we already know this from \cref{exc:polarization}.
+
+\begin{aiproposition}[Polarization Identity]
+\label{aiprop:polarization_identity}
+\defterm{polarization identity}
+Let $K$ be a field with $2 \ne 0$, and let $B$ be a symmetric bilinear form on $V$ with the quadratic form $q$. For all $v, w \in V$, we have
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item $B(v, w) = \frac{1}{4} \left( q(v + w) - q(v - w) \right)$,
+    \item $B(v, w) = \frac{1}{2} \left( q(v + w) - q(v) - q(w) \right)$.
+\end{enumerate}
+\end{aiproposition}
+
+\begin{proof}
+Since $B$ is bilinear and symmetric, we have
+\begin{align*}
+q(v + w) &= B(v + w, v + w) = q(v) + 2 B(v, w) + q(w), \\
+q(v - w) &= B(v - w, v - w) = q(v) - 2 B(v, w) + q(w).
+\end{align*}
+The difference of the two equations is $q(v + w) - q(v - w) = 4 B(v, w)$. Since $2 \ne 0$ and since a field has no zero divisors, we have $4 = 2 \cdot 2 \ne 0$, and we can divide by $4$. This yields \textbf{(a)}. We solve the first equation for $B(v, w)$ and obtain \textbf{(b)}.
+\end{proof}
+
+The condition $2 \ne 0$ is necessary. Over the field $\mathbb{F}_2$, a symmetric matrix $\left( \begin{smallmatrix} a & b \\ b & d \end{smallmatrix} \right)$ yields the quadratic form $a x^2 + 2b xy + d y^2 = a x^2 + d y^2$. Hence, the quadratic form $xy$ does not come from a symmetric matrix.
+
+\subsection{Sylvester's Law of Inertia}
+
+In this subsection, we consider the field $K = \mathbb{R}$. By \cref{ailem:symmetric_form_matrix}, every matrix of a symmetric bilinear form is symmetric, and so we can use the Spectral Theorem for matrices. If $W \subseteq V$ is a linear subspace, we say that $B$ is \emph{positive definite on $W$} if $B(w, w) > 0$ for all $w \in W$ with $w \ne 0$.
+
+% Thm. 27.a.5
 \begin{theorem}[Sylvester's Law of Inertia]
 \label{thm:sylvesters_inertia}
 \defterm{Sylvester's law of inertia}
-Let $B \colon V \times V \to \mathbb{R}$ be a \emph{symmetric} bilinear form on a vector space $V$ over $\mathbb{R}$, of dimension $n$. Then there exists a basis $\mathcal{C}$ for $V$ such that
-\[
-[B]_{\mathcal{C}} = \left( \begin{array}{c|c|c}
-  I_k & 0 & 0 \\ \hline
-  0 & -I_\ell & 0 \\ \hline
-  0 & 0 & 0
-\end{array} \right),
-\]
-for some $k, \ell \in \mathbb{Z}_{\ge 0}$ with $k + \ell \le n$. (The zero block in the bottom right has size $n - (k + \ell)$).
-
-Moreover, $k$ and $\ell$ do \emph{not} depend on the basis $\mathcal{C}$ (they depend only on $B$). In fact:
-\begin{align*}
-k &= \max \{ \dim W \mid W \subseteq V \text{ is a subspace and } B|_{W \times W} \text{ is positive definite} \}, \\
-\ell &= \max \{ \dim U \mid U \subseteq V \text{ is a subspace and } -B|_{U \times U} \text{ is positive definite} \}, \\
-n - (k + \ell) &= \dim \{ z \in V \mid B(z, v) = 0 \text{ for all } v \in V \}.
-\end{align*}
+Let $K = \mathbb{R}$, and let $B$ be a symmetric bilinear form on $V$. Then $V$ has a basis $\mathcal{C}$ such that
+\begin{equation}
+\label{eq:sylvester_normal_form}
+[B]_{\mathcal{C}} = \begin{pmatrix} I_k & 0 & 0 \\ 0 & -I_\ell & 0 \\ 0 & 0 & 0 \end{pmatrix}
+\end{equation}
+for some $k, \ell \ge 0$ with $k + \ell \le n$. The numbers $k$ and $\ell$ do not depend on the choice of $\mathcal{C}$. More precisely:
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item The number $k$ is the largest dimension of a linear subspace $W \subseteq V$ on which $B$ is positive definite.
+    \item The number $\ell$ is the largest dimension of a linear subspace $W \subseteq V$ on which $-B$ is positive definite.
+    \item We have $n - (k + \ell) = \dim \{v \in V \mid B(v, w) = 0 \text{ for all } w \in V\}$.
+\end{enumerate}
 \end{theorem}
 
-\begin{remark}
-\leavevmode
-\begin{enumerate}[label=\textbf{(\alph*)}]
-    \item In the basis $\mathcal{C}$, the quadratic form $q$ associated to $B$ looks like 
-    \[ q(x_1, \dots, x_n) = x_1^2 + \dots + x_k^2 - x_{k+1}^2 - \dots - x_{k+\ell}^2. \]
-    \item $k$ is called the \newterm{positive index} of $B$, $\ell$ is the \newterm{negative index}, and $n - (k + \ell)$ is the \newterm{nullity}. The value $\sigma(B) := \sgn(B) := k - \ell$ is called the \newterm{signature} of $B$. (This is sometimes referred to as type $(k, \ell, n - (k + \ell))$).
-\end{enumerate}
-\end{remark}
+In the coordinates that belong to $\mathcal{C}$, the quadratic form of $B$ is
+\begin{equation}
+\label{eq:sylvester_coordinates}
+q(x) = x_1^2 + \dots + x_k^2 - x_{k+1}^2 - \dots - x_{k+\ell}^2.
+\end{equation}
+There are many ways to remove the mixed terms from a quadratic form, but we always obtain the same number of plus signs and the same number of minus signs. In this sense, the signs are \qt{inert}.
 
 \begin{proof}
-Choose any basis $\mathcal{C}'$ for $V$ and let $A := [B]_{\mathcal{C}'} \in \M_{n \times n}(\mathbb{R})$. Note that $A$ is a symmetric matrix (since $B$ is symmetric: $A_{ij} = B(v'_i, v'_j) = B(v'_j, v'_i) = A_{ji}$). By the Spectral Theorem for matrices (\cref{thm:spectral_thm_matrices} \textbf{(b)}), this implies that $A$ is orthogonally diagonalizable, i.e., there exists $P \in \Orth(n)$ such that $P^{-1} A P$ is a diagonal matrix. But $P^{-1} = P\transp$ (by \cref{lem:char_orthogonal_matrices} \textbf{(d)}), so $P\transp A P$ is diagonal.
+\textbf{A diagonal matrix.} Let $\mathcal{D}$ be a basis of $V$. The matrix $[B]_{\mathcal{D}}$ is symmetric. By \cref{thm:spectral_thm_matrices} \textbf{(b)}, there is an orthogonal matrix $O$ such that $O\transp \cdot [B]_{\mathcal{D}} \cdot O$ is a diagonal matrix. Let $\eta_1, \dots, \eta_n$ be its diagonal entries. The columns of $O$ form a basis of $\mathbb{R}^n$, so they are the coordinate vectors of a basis $w_1, \dots, w_n$ of $V$ with respect to $\mathcal{D}$. By \cref{lem:change_of_basis_bilinear}, we have $B(w_i, w_i) = \eta_i$ and $B(w_i, w_j) = 0$ for $i \ne j$. We order the basis in such a way that $\eta_1, \dots, \eta_k$ are positive, $\eta_{k+1}, \dots, \eta_{k+\ell}$ are negative, and the remaining numbers are zero.
 
-Let $\mathcal{C}''$ be the (unique) basis of $V$ such that $[\id_V]_{\mathcal{C}'}^{\mathcal{C}''} = P$. (That is, if $\mathcal{C}' = (v'_1, \dots, v'_n)$ and $\mathcal{C}'' = (v''_1, \dots, v''_n)$, then $v''_j = \sum_{i=1}^n P_{ij} v'_i$ for all $j$).
-We have, by \cref{lem:change_of_basis_bilinear} applied to the pair $\mathcal{C}'$, $\mathcal{C}''$,
+\textbf{The normal form.} For $1 \le i \le k + \ell$, let $v_i := \frac{1}{\sqrt{|\eta_i|}} \cdot w_i$, and for $i > k + \ell$, let $v_i := w_i$. We have multiplied the vectors of a basis by non-zero numbers. Hence, $\mathcal{C} := (v_1, \dots, v_n)$ is a basis as well. We still have $B(v_i, v_j) = 0$ for $i \ne j$, and
 \[
-[B]_{\mathcal{C}''} = P\transp A P = \begin{pmatrix} \eta_1 & & 0 \\ & \ddots & \\ 0 & & \eta_n \end{pmatrix},
+B(v_i, v_i) = \frac{1}{|\eta_i|} \cdot \eta_i = \begin{cases} 1 & \text{if } 1 \le i \le k, \\ -1 & \text{if } k < i \le k + \ell. \end{cases}
 \]
-where $\eta_j \in \mathbb{R}$ for all $j$.
+Therefore, $[B]_{\mathcal{C}}$ has the form \eqref{eq:sylvester_normal_form}.
 
-By changing the order of the elements in the basis $\mathcal{C}''$, we may assume $\eta_1, \dots, \eta_k > 0$, $\eta_{k+1}, \dots, \eta_{k+\ell} < 0$, and $\eta_{k+\ell+1} = \dots = \eta_n = 0$ for some $k, \ell \in \mathbb{Z}_{\ge 0}$ with $k + \ell \le n$.
-
-We can write:
-\begin{align*}
-\eta_i &= \lambda_i^2, \text{ with } \lambda_i > 0, \quad \forall 1 \le i \le k \quad (\text{so } B(v''_i, v''_i) = \lambda_i^2), \\
-\eta_i &= -\lambda_i^2, \text{ with } \lambda_i > 0, \quad \forall k+1 \le i \le k+\ell \quad (\text{so } B(v''_i, v''_i) = -\lambda_i^2), \\
-\eta_i &= 0, \quad \forall k+\ell+1 \le i \le n \quad (\text{so } B(v''_i, v''_i) = 0).
-\end{align*}
-
-Define $\mathcal{C} := (v_1, \dots, v_k, v_{k+1}, \dots, v_{k+\ell}, v_{k+\ell+1}, \dots, v_n)$, where 
-\[
-v_i = \frac{1}{\lambda_i} v''_i \quad \forall 1 \le i \le k+\ell, \qquad v_i = v''_i \quad \forall k+\ell+1 \le i \le n.
-\]
-In other words: 
-\[
-\mathcal{C} = \left(\frac{1}{\lambda_1} v''_1, \dots, \frac{1}{\lambda_k} v''_k, \frac{1}{\lambda_{k+1}} v''_{k+1}, \dots, \frac{1}{\lambda_{k+\ell}} v''_{k+\ell}, v''_{k+\ell+1}, \dots, v''_n\right).
-\]
-Note that $v_i = c_i v''_i$ for some scalars $c_i \neq 0$, for all $i$. It is left as an exercise to show that $\mathcal{C}$ is indeed a basis, see \cref{exc:scaled_family_is_basis}.
-
-We have $([B]_{\mathcal{C}})_{i,j} = B(v_i, v_j) = B(c_i v''_i, c_j v''_j) = 0$ for all $i \neq j$.
-\noindent
-And for $i = j$:
-\begin{itemize}
-    \item if $1 \le i \le k$, then $([B]_{\mathcal{C}})_{i,i} = B(v_i, v_i) = B\left(\frac{1}{\lambda_i} v''_i, \frac{1}{\lambda_i} v''_i\right) = \frac{1}{\lambda_i^2} \lambda_i^2 = 1$,
-    \item if $k+1 \le i \le k+\ell$, then $([B]_{\mathcal{C}})_{i,i} = B(v_i, v_i) = B\left(\frac{1}{\lambda_i} v''_i, \frac{1}{\lambda_i} v''_i\right) = \frac{1}{\lambda_i^2} (-\lambda_i^2) = -1$,
-    \item if $k+\ell+1 \le i \le n$, then $([B]_{\mathcal{C}})_{i,i} = B(v_i, v_i) = B(v''_i, v''_i) = 0$.
-\end{itemize}
-This proves the existence of the basis $\mathcal{C}$ claimed in the theorem.
-
-We will prove now that $k$ is independent of $\mathcal{C}$. Put 
-\[
-k' := \max \{ \dim W \mid W \subseteq V \text{ is a subspace such that } B|_{W \times W} \text{ is positive definite} \}.
-\]
-
-We will show $k = k'$. Indeed, $k \le k'$, because $B|_{U \times U}$ is positive definite on $U := \Sp(v_1, \dots, v_k)$. This is because:
-\begin{align*}
-    & B(a_1 v_1 + \dots + a_k v_k, a_1 v_1 + \dots + a_k v_k) \\
-    & \quad = (a_1, \dots, a_k, 0, \dots, 0) \cdot \begin{pmatrix} I_k & 0 & 0 \\ 0 & -I_\ell & 0 \\ 0 & 0 & 0 \end{pmatrix} \begin{pmatrix} a_1 \\ \vdots \\ a_k \\ 0 \\ \vdots \\ 0 \end{pmatrix} \\
-    & \quad = a_1^2 + \dots + a_k^2 \\
-    & \quad > 0,
-\end{align*}
-if not all $a_i = 0$.
-
-Suppose by contradiction that $k' \ge k+1$. This implies there exists $W \subseteq V$ of dimension $\ge k+1$ such that $B|_{W \times W}$ is positive definite. Take $X := \Sp(v_{k+1}, \dots, v_n)$.
-Then, by the dimension formula (\cref{prop:properties_of_sums} \textbf{(c)}):
-\[
-\dim(W \cap X) = \dim W + \dim X - \dim(W+X) \ge (k+1) + (n-k) - \dim(W+X) \ge n+1 - n = 1.
-\]
-This implies $W \cap X \neq \{0\}$.
-Take $0 \neq w \in W \cap X$. We can write $w = a_{k+1} v_{k+1} + \dots + a_n v_n$.
-Then $B(w, w) = -a_{k+1}^2 - \dots - a_{k+\ell}^2 \le 0$. But, by the assumption that $W$ is positive definite, $B(w, w) > 0$. This is a contradiction, which implies $k' \le k$.
-This proves $k = k'$.
-
-The proofs for $\ell$ and $n - (k + \ell)$ are similar.
+\textbf{The meaning of $k$ and $\ell$.} Now, let $\mathcal{C} = (v_1, \dots, v_n)$ be an arbitrary basis for which $[B]_{\mathcal{C}}$ has the form \eqref{eq:sylvester_normal_form}. We prove the three equations. The right-hand sides do not mention $\mathcal{C}$, so it follows that $k$ and $\ell$ only depend on $B$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item By \eqref{eq:sylvester_coordinates}, $B$ is positive definite on $\Sp(v_1, \dots, v_k)$, and this linear subspace has the dimension $k$. Conversely, let $B$ be positive definite on a linear subspace $W$. By \eqref{eq:sylvester_coordinates}, we have $B(v, v) \le 0$ for all vectors $v$ in $X := \Sp(v_{k+1}, \dots, v_n)$. Hence, $W \cap X = \{0\}$. By \cref{cor:trivial_intersection}, we obtain $\dim W + \dim X = \dim(W + X) \le n$, and so $\dim W \le n - (n - k) = k$.
+    \item We apply \textbf{(a)} to the bilinear form $-B$. If we put the vectors $v_{k+1}, \dots, v_{k+\ell}$ at the beginning of the basis, then the matrix of $-B$ has the form \eqref{eq:sylvester_normal_form} with $k$ and $\ell$ interchanged.
+    \item Let $v = a_1 v_1 + \dots + a_n v_n$. We have $B(v, w) = 0$ for all $w \in V$ if and only if $B(v, v_j) = 0$ for all $1 \le j \le n$. The number $B(v, v_j)$ is equal to $a_j$ for $j \le k$, to $-a_j$ for $k < j \le k + \ell$ and to $0$ for $j > k + \ell$. Hence, the vectors $v$ with this property form the linear subspace $\Sp(v_{k+\ell+1}, \dots, v_n)$, whose dimension is $n - (k + \ell)$. \qedhere
+\end{enumerate}
 \end{proof}
 
-% Creator: Opus 5.5
-\begin{ainote}[The Proofs for $\ell$ and $n - (k + \ell)$]
-For $\ell$, apply the argument for $k$ to the symmetric bilinear form $-B$ and to the basis $(v_{k+1}, \dots, v_{k+\ell}, v_1, \dots, v_k, v_{k+\ell+1}, \dots, v_n)$, which is $\mathcal{C}$ reordered. The matrix of $-B$ in this basis is $\blockdiag(I_\ell, -I_k, 0)$, so the argument shows $\ell = \max \{ \dim U \mid -B|_{U \times U} \text{ is positive definite} \}$.
+\begin{aidefinition}[Signature of a Symmetric Bilinear Form]
+\label{aidef:signature}
+Let $B$ be a symmetric bilinear form on a real vector space, and let $k$ and $\ell$ be as in \cref{thm:sylvesters_inertia}. We call $k$ the \newterm{positive index}, $\ell$ the \newterm{negative index} and $n - (k + \ell)$ the \newterm{nullity} of $B$. The number $k - \ell$ is called the \newterm{signature} of $B$.
+\end{aidefinition}
 
-For the third identity, write $z = x_1 v_1 + \dots + x_n v_n \in V$. By linearity of $B$ in the second argument, $B(z, v) = 0$ for all $v \in V$ if and only if $B(z, v_j) = 0$ for all $1 \le j \le n$. Since $[B]_{\mathcal{C}} = \blockdiag(I_k, -I_\ell, 0)$, we have $B(z, v_j) = x_j$ for $1 \le j \le k$, $B(z, v_j) = -x_j$ for $k < j \le k + \ell$, and $B(z, v_j) = 0$ for $j > k + \ell$. Hence,
-\[
-\{ z \in V \mid B(z, v) = 0 \text{ for all } v \in V \} = \Sp(v_{k+\ell+1}, \dots, v_n),
-\]
-which has dimension $n - (k + \ell)$, because $v_{k+\ell+1}, \dots, v_n$ belong to the basis $\mathcal{C}$.
-\end{ainote}
+How do we find these numbers? The first step of the proof gives an answer. Let $A$ be the matrix of $B$ with respect to \emph{any} basis of $V$. Then $k$ is the number of the positive eigenvalues of $A$, and $\ell$ is the number of the negative eigenvalues, if we count them with their multiplicities. The eigenvalues depend on the basis, but the number of positive and negative eigenvalues does not. This explains what we have seen in \cref{ex:congruent_matrices}.
 
-% Extractor: Opus 5
-\begin{exercise}[Rescaling a Basis Leaves a Basis]
-\label{exc:scaled_family_is_basis}
-This is the step marked \qt{Exc.} in the proof above. Let $\mathcal{C}'' := (v''_1, \dots, v''_n)$ be a basis for $V$, let $c_1, \dots, c_n \in K \setminus \{0\}$, and put $v_i := c_i v''_i$. Show that $\mathcal{C} := (v_1, \dots, v_n)$ is again a basis for $V$.
-\exsol{sol:scaled_family_is_basis}
-\end{exercise}
+Often, it is faster to complete the square, as in \eqref{eq:complete_square}. For example, $x^2 + 4xy + y^2 = (x + 2y)^2 - 3y^2$ has one positive and one negative term in the new coordinates $x + 2y$ and $y$. Hence, $k = 1$ and $\ell = 1$.
 
-\begin{exercise}[Why Symmetry Cannot Be Dropped in \texorpdfstring{\cref{thm:sylvesters_inertia}}{Sylvester's Law of Inertia}]
+\begin{exercise}[Only Symmetric Forms Have a Diagonal Matrix]
 \label{exc:sylvester_needs_symmetry}
-Prof. Biran annotates the word \qt{symmetric} in the statement of \cref{thm:sylvesters_inertia} with \qt{explain}. Explain why the hypothesis cannot simply be dropped: show that if $[B]_{\mathcal{C}}$ has the form displayed in the theorem for \emph{some} basis $\mathcal{C}$, then $B$ is necessarily symmetric. (Hint: that displayed matrix is symmetric, and \cref{lem:change_of_basis_bilinear} tells you what happens to it under a change of basis). Then give a bilinear form on $\mathbb{R}^2$ for which the conclusion of the theorem fails.
+Why do we assume in \cref{thm:sylvesters_inertia} that $B$ is symmetric? Let $B$ be a bilinear form on $V$, and suppose that $V$ has a basis $\mathcal{C}$ for which $[B]_{\mathcal{C}}$ is a diagonal matrix. Show that $B$ is symmetric. Find a bilinear form on $\mathbb{R}^2$ for which there is no such basis.
 \exsol{sol:sylvester_needs_symmetry}
 \end{exercise}
-% Extractor: Gemini 3.1 Pro
 
-% Thm. (27.a.6)
-\begin{theorem}[Sylvester's Law for Euclidean Spaces]
-\label{thm:sylvesters_euclidean}
-Let $V$ be a finite-di\-men\-sional Euclidean space of dimension $n$. Let $B \colon V \times V \to \mathbb{R}$ be a symmetric bilinear form. Then there exists an \emph{orthonormal} basis $\mathcal{C}$ for $V$ in which
-\[
-[B]_{\mathcal{C}} = \begin{pmatrix}
-\eta_1 & & & & & & & & \\
-& \ddots & & & & & & & \\
-& & \eta_k & & & & & & \\
-& & & \eta_{k+1} & & & & & \\
-& & & & \ddots & & & & \\
-& & & & & \eta_{k+\ell} & & & \\
-& & & & & & 0 & & \\
-& & & & & & & \ddots & \\
-& & & & & & & & 0
-\end{pmatrix},
-\]
-where $k + \ell \le n$, with $\eta_1, \dots, \eta_k > 0$ and $\eta_{k+1}, \dots, \eta_{k+\ell} < 0$, and where the remaining $n - (k+\ell)$ diagonal entries vanish. As before, $k, \ell$ are the positive and negative indices of $B$. Moreover, the scalars $\eta_1, \dots, \eta_k, \eta_{k+1}, \dots, \eta_{k+\ell}, 0, \dots, 0$ are independent of $\mathcal{C}$. They depend only on $B$ (and on the scalar product on $V$). They are the eigenvalues of $[B]_{\mathcal{D}}$ for every \emph{orthonormal} basis $\mathcal{D}$ of $V$ (independent of $\mathcal{D}$ and on whether or not $[B]_{\mathcal{D}}$ is diagonal).
-\end{theorem}
-
-\begin{remark}
-This theorem has a geometric meaning.
-If $q \colon \mathbb{R}^n \to \mathbb{R}$ is a quadratic form $q(x_1, \dots, x_n) = \sum a_{ij} x_i x_j$ for some $a_{ij} \in \mathbb{R}$, then the set
-\[
-Q = \{ (x_1, \dots, x_n) \in \mathbb{R}^n \mid q(x_1, \dots, x_n) = C \} \quad (\text{for some constant } C \in \mathbb{R})
-\]
-is called a \newterm{quadric}. (Examples include an ellipse/ellipsoid, parabola/paraboloid, hyperbola/hyperboloid).
-The theorem tells us that there exists a linear isometry $T \colon \mathbb{R}^n \to \mathbb{R}^n$ such that
-\[
-T(Q) = \left\{ (y_1, \dots, y_n) \in \mathbb{R}^n \;\middle|\; \underbrace{\eta_1 y_1^2 + \dots + \eta_k y_k^2}_{\text{positive coeffs.}} + \underbrace{\eta_{k+1} y_{k+1}^2 + \dots + \eta_{k+\ell} y_{k+\ell}^2}_{\text{negative coeffs.}} = C \right\}.
-\]
-\end{remark}
-
-\begin{proof}[Proof Outline]
-Pick any orthonormal basis $\mathcal{C}'$ for $V$ (similar to the previous proof, only now we take $\mathcal{C}'$ to be orthonormal). Define $A := [B]_{\mathcal{C}'}$, and proceed exactly as in the previous proof, but instead of defining $\mathcal{C}$ with the scaling factors $\lambda_i$, simply take $\mathcal{C} = \mathcal{C}''$.
-
-To see why $\eta_1, \dots, \eta_{k+\ell}, 0, \dots, 0$ depend only on $B$ etc., note that if $\mathcal{D}$ and $\mathcal{D}'$ are two orthonormal bases for $V$, then $[\id_V]_{\mathcal{D}'}^{\mathcal{D}} \in \Orth(n)$ (left as an exercise, see \cref{exc:transition_between_orthonormal_bases}). Put $Q := [\id_V]_{\mathcal{D}'}^{\mathcal{D}}$.
-We have
-\[
-[B]_{\mathcal{D}} = Q\transp \cdot [B]_{\mathcal{D}'} \cdot Q = Q^{-1} [B]_{\mathcal{D}'} Q,
-\]
-since $Q \in \Orth(n)$, so that $Q\transp = Q^{-1}$ by \cref{lem:char_orthogonal_matrices} \textbf{(d)}. Hence, the matrices $[B]_{\mathcal{D}}$ and $[B]_{\mathcal{D}'}$ are similar, which means their eigenvalues are exactly the same: similar matrices share a characteristic polynomial by \cref{lem:properties_char_poly} \textbf{(e)}, and the eigenvalues are its roots by \cref{aiprop:eigenvalue_iff_root}. This is precisely where the congruence $Q\transp [B]_{\mathcal{D}'} Q$ of \cref{lem:change_of_basis_bilinear}, which in general does \emph{not} preserve eigenvalues, is upgraded to a similarity, and it is the reason the theorem must insist on orthonormal bases.
-\end{proof}
-
-% Extractor: Opus 5
-\begin{exercise}[The Transition Matrix Between Two Orthonormal Bases]
-\label{exc:transition_between_orthonormal_bases}
-This is the step marked \qt{exc.} in the proof above, and it is what makes the whole argument work: it converts the congruence $Q\transp [B]_{\mathcal{D}'} Q$ of \cref{lem:change_of_basis_bilinear} into a similarity, so that eigenvalues are preserved. Let $V$ be a Euclidean space and let $\mathcal{D}, \mathcal{D}'$ be two orthonormal bases for $V$. Show that $[\id_V]_{\mathcal{D}'}^{\mathcal{D}} \in \Orth(n)$.
-\exsol{sol:transition_between_orthonormal_bases}
-\end{exercise}
-% Extractor: Gemini 3.1 Pro
-
-% Thm. (27.a.7)
-\begin{theorem}[Diagonalization of Symmetric Bilinear Forms]
-\label{thm:diagonalization_symmetric_bilinear}
-Let $V$ be a finite-di\-men\-sional vector space over a field $K$ of characteristic $0$. Let $B \colon V \times V \to K$ be a symmetric bilinear form. Then there exists a basis $\mathcal{C}$ of $V$ such that $[B]_{\mathcal{C}}$ is a diagonal matrix.
-\end{theorem}
-
-\begin{proof}
-We proceed by induction on $n := \dim V$. We need to show there exists a basis $\mathcal{B} = (v_1, \dots, v_n)$ such that $B(v_i, v_j) = 0$ for all $i \neq j$.
-
-If $B = 0$, or if $n = 1$, there is nothing to prove.
-
-Let $n \ge 2$. Assume the statement of the theorem holds for all vector spaces of dimension $\le n-1$. Let $V$ be an $n$-dimensional vector space.
-If $B(v, v) = 0$ for all $v \in V$, then the polarization formula (on \cpageref{thm:polarization_identity_bilinear}) shows $B = 0$ and we are done. (That identity is available here because $K$ has characteristic $0$, so in particular $2 \neq 0$ in $K$). So, assume that there exists $v_1 \in V$ such that $B(v_1, v_1) \neq 0$.
-
-Put $W := \Sp(v_1)$. The subspace $W$ is 1-dimensional (because $v_1 \neq 0$). Define the orthogonal complement with respect to $B$ as:
-\[
-W^{\perp_B} := \{ w \in V \mid B(v_1, w) = 0 \}.
-\]
-It is left as an exercise to show that $W^{\perp_B} \subseteq V$ is a subspace, see \cref{exc:orthogonal_complement_wrt_B}.
-
-We claim that $W \cap W^{\perp_B} = \{0\}$. Indeed, if $w \in W \cap W^{\perp_B}$, then $w = c \cdot v_1$ and $B(v_1, w) = 0$. But $B(v_1, w) = B(v_1, c \cdot v_1) = c \cdot B(v_1, v_1)$. Since $B(v_1, v_1) \neq 0$, this implies $c = 0$, which means $w = 0$.
-
-We claim that $V = W + W^{\perp_B}$.
-Indeed, if $v \in V$, then the vector 
-\[
-u := v - \frac{B(v_1, v)}{B(v_1, v_1)} \cdot v_1
-\]
-belongs to $W^{\perp_B}$. To see this, we calculate:
-\[
-B(v_1, u) = B(v_1, v) - \frac{B(v_1, v)}{B(v_1, v_1)} \cdot B(v_1, v_1) = 0.
-\]
-This implies $u \in W^{\perp_B}$. So, we can write $v$ as:
-\[
-v = \underbrace{\frac{B(v_1, v)}{B(v_1, v_1)} \cdot v_1}_{\in W} + \underbrace{u}_{\in W^{\perp_B}} \in W + W^{\perp_B}.
-\]
-It follows that $V = W \oplus W^{\perp_B}$. This implies $\dim W^{\perp_B} = n - 1$.
-
-Now, $B|_{W^{\perp_B} \times W^{\perp_B}}$ is a symmetric bilinear form on an $(n-1)$-dimensional vector space ($W^{\perp_B}$). By the induction hypothesis, there exists a basis $\mathcal{C}' = (v_2, \dots, v_n)$ for $W^{\perp_B}$ such that $B(v_i, v_j) = 0$ for all $i \neq j$ with $i, j \ge 2$.
-
-Take $\mathcal{C} := (v_1, \dots, v_n)$. Since $v_1 \in W$ and $v_2, \dots, v_n \in W^{\perp_B}$, we obtain that $B(v_i, v_j) = 0$ for all $i \neq j$.
-\end{proof}
-
-% Extractor: Opus 5
-\begin{exercise}[The Orthogonal Complement with Respect to a Bilinear Form]
-\label{exc:orthogonal_complement_wrt_B}
-This is the step marked \qt{Exc.} in the proof above. With $B$, $V$ and $v_1$ as there, show that
-\[ W^{\perp_B} := \{ w \in V \mid B(v_1, w) = 0 \} \]
-is a linear subspace of $V$.
-\exsol{sol:orthogonal_complement_wrt_B}
-\end{exercise}
-% Extractor: Gemini 3.1 Pro
-
-\begin{question}
-What happens over $\mathbb{C}$?
-\end{question}
-
-% Thm. (27.a.8)
-\begin{theorem}[Complex Symmetric Bilinear Forms]
-\label{thm:complex_symmetric_bilinear}
-Let $B \colon V \times V \to \mathbb{C}$ be a symmetric bilinear form on a vector space $V$ over $\mathbb{C}$, of dimension $n$. Then there exists a basis $\mathcal{C}$ of $V$ such that
-\[
-[B]_{\mathcal{C}} = \begin{pmatrix} I_r & 0 \\ 0 & 0 \end{pmatrix},
-\]
-for some $0 \le r \le n$. (The zero block in the bottom right has size $n - r$).
-
-The number $r$ is independent of the basis $\mathcal{C}$: it depends only on $B$. In fact,
-\[
-n - r = \dim \{ w \in V \mid B(w, v) = 0 \text{ for all } v \in V \}.
-\]
-The number $r$ is sometimes called the \newterm{rank} of $B$.
-\end{theorem}
-
-\begin{proof}
-By the previous theorem (\cref{thm:diagonalization_symmetric_bilinear}), there exists a basis $\mathcal{C}' = (v'_1, \dots, v'_n)$ of $V$ such that
-\[
-[B]_{\mathcal{C}'} = \begin{pmatrix} \eta_1 & & 0 \\ & \ddots & \\ 0 & & \eta_n \end{pmatrix},
-\]
-where, after reordering the vectors of $\mathcal{C}'$ if necessary, $\eta_j \neq 0$ for all $1 \le j \le r$ and $\eta_j = 0$ for all $r < j \le n$. Here $r$ is simply the number of non-zero entries on the diagonal, so $0 \le r \le n$. (The reordering matters: the vectors $v'_j$ with $\eta_j \neq 0$ must come first, since we are about to divide by $\lambda_j$).
-
-Choose $\lambda_j \in \mathbb{C}$ such that $\lambda_j^2 = \eta_j$ for $j = 1, \dots, r$. (This is always possible over $\mathbb{C}$, and $\lambda_j \neq 0$ because $\eta_j \neq 0$).
-Define $v_j := \frac{1}{\lambda_j} v'_j$ for $j = 1, \dots, r$, and $v_q := v'_q$ for all $r < q \le n$.
-
-Take $\mathcal{C} := (v_1, \dots, v_n)$. Then $B(v_i, v_j) = 0$ for all $i \neq j$. Furthermore, for $1 \le j \le r$, we have:
-\[
-B(v_j, v_j) = B\left(\frac{1}{\lambda_j} v'_j, \frac{1}{\lambda_j} v'_j\right) = \frac{1}{\lambda_j^2} \cdot \eta_j = 1,
-\]
-and for all $r+1 \le j \le n$, we have $B(v_j, v_j) = 0$.
-\end{proof}
-
-\subsection{More on Positive Definite Bilinear Forms}
-
-Recall: A symmetric bilinear form $B \colon V \times V \to \mathbb{R}$ is called \newterm{positive definite} if $B(v, v) > 0$ for all $0 \neq v \in V$.
-
-% Thm. (27.a.9)
-\begin{theorem}[Sylvester's Criterion]
-\label{thm:sylvesters_criterion}
-\defterm{Sylvester's criterion}
-Let $V$ be a finite-di\-men\-sional vector space over $\mathbb{R}$ and $B \colon V \times V \to \mathbb{R}$ a symmetric bilinear form. Then the following conditions are equivalent:
+\begin{exercise}[Two Signatures, beyond the lecture]
+\label{exc:two_signatures}
+Determine the positive index, the negative index and the nullity of the following quadratic forms.
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item $B$ is positive definite.
-    \item There exists a basis $\mathcal{C} := (e_1, \dots, e_n)$ for $V$ such that the principal minors 
-    \[ 
-    \det(B(e_j, e_k))_{j,k=1, \dots, \ell} \quad 
-    \]
-    for all $\; 1 \le \ell \le n$, are positive.
-    \item Like \textbf{(b)}, but instead of \qt{there exists a basis\dots}, it holds for \qt{all bases\dots}.
+    \item $q(x, y, z) := xy + yz + zx$ on $\mathbb{R}^3$
+    \item $q(A) := \det(A)$ on $\M_{2 \times 2}(\mathbb{R})$
+\end{enumerate}
+\exsol{sol:two_signatures}
+\end{exercise}
+
+\subsection{Principal Axes}
+
+Now, let $V$ be a Euclidean space. In addition to the scalar product, we consider a second symmetric bilinear form $B$ on $V$. The basis in Sylvester's law of inertia is not orthonormal in general, so it distorts lengths and angles. If we insist on an orthonormal basis, then we can still reach a diagonal matrix, but the diagonal entries are no longer $\pm 1$.
+
+% Thm. 27.a.6
+\begin{theorem}[Principal Axis Theorem]
+\label{thm:principal_axes}
+\defterm{principal axis theorem}
+Let $V$ be a Euclidean space, and let $B$ be a symmetric bilinear form on $V$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item There is an orthonormal basis $\mathcal{C}$ of $V$ such that $[B]_{\mathcal{C}} = \diag(\eta_1, \dots, \eta_n)$ is a diagonal matrix.
+    \item Apart from their order, the numbers $\eta_1, \dots, \eta_n$ only depend on $B$ and on the scalar product. For every orthonormal basis $\mathcal{D}$ of $V$, they are the eigenvalues of $[B]_{\mathcal{D}}$.
+    \item The number of the positive $\eta_i$ is the positive index of $B$, and the number of the negative $\eta_i$ is the negative index of $B$.
 \end{enumerate}
 \end{theorem}
 
-% Extractor: Opus 5
-The minors in \textbf{(b)} are the \emph{leading} ones: writing $b_{jk} := B(e_j, e_k)$, the $\ell$-th of them is the determinant of the top-left $\ell \times \ell$ corner of $[B]_{\mathcal{C}}$. Prof.~Biran draws them as a nest of squares growing out of the entry $b_{11}$, which is also the order in which the induction below consumes them:
-
-\begin{center}
-$[B]_{\mathcal{C}} \;=\;$
-\begin{tikzpicture}[baseline=(M.center)]
-  \matrix (M) [matrix of math nodes,
-               nodes in empty cells,
-               left delimiter=(, right delimiter=),
-               nodes={minimum width=2.9em, minimum height=1.8em, inner sep=1pt},
-               column sep=0pt, row sep=0pt]
-  {
-    b_{11} & b_{12} & b_{13} & \dots & b_{1n} \\
-    b_{21} & b_{22} & b_{23} & \dots & b_{2n} \\
-    b_{31} & b_{32} & b_{33} & \dots & b_{3n} \\
-    \vdots & \vdots & \vdots & \ddots & \vdots \\
-    b_{n1} & b_{n2} & b_{n3} & \dots & b_{nn} \\
-  };
-  % Leading principal minors of orders 1, 2, 3 and n, each drawn with a
-  % slightly smaller padding so that the shared top-left corner stays legible.
-  \foreach \last/\pad in {1/5, 2/3.5, 3/2, 5/0.5}
-    \draw[ThemeAccent, thick]
-      ([xshift=-\pad pt, yshift=\pad pt]M-1-1.north west) rectangle
-      ([xshift=\pad pt, yshift=-\pad pt]M-\last-\last.south east);
-\end{tikzpicture}
-\end{center}
-% Extractor: Gemini 3.1 Pro
-
 \begin{proof}
-\textbf{(b)} $\implies$ \textbf{(a)}: We proceed by induction on $n = \dim V$.
-
-For $n = 1$, the assumption in \textbf{(b)} says $B(e_1, e_1) > 0$. This implies that for all $0 \neq c \in \mathbb{R}$, $B(c e_1, c e_1) = c^2 B(e_1, e_1) > 0$.
-
-Suppose the implication holds for all spaces of dimension $\le n$. Let $V$ be an $(n+1)$-dimensional vector space, and $B \colon V \times V \to \mathbb{R}$ a symmetric bilinear form. Let $\mathcal{C} := (e_1, \dots, e_{n+1})$ be a basis for $V$ such that all the principal minors of $[B]_{\mathcal{C}}$ are positive.
-
-Let $W := \Sp(e_1, \dots, e_n)$ with the basis $\mathcal{C}_W := (e_1, \dots, e_n)$.
-The principal minors of $[B|_{W \times W}]_{\mathcal{C}_W}$ are exactly the same as the first $n$ principal minors of $[B]_{\mathcal{C}}$. Since these are positive, the induction hypothesis implies that $B|_{W \times W}$ is positive definite.
-
-This implies that if we define $\langle w, w' \rangle_B := B(w, w')$, then $\langle \cdot, \cdot \rangle_B$ is a valid scalar product on $W$.
-
-Consider the linear functional $L \colon W \to \mathbb{R}$ defined by $L(w) = B(w, e_{n+1})$.
-By a previous result (Riesz Representation Theorem, \cref{thm:dual_space_inner_product_isomorphism}), there exists $w' \in W$ such that $L(w) = \langle w, w' \rangle_B$ for all $w \in W$. This implies:
-\begin{equation}
-\label{eq:sylvester_ortho}
-B(w, w') = B(w, e_{n+1}) \quad \forall w \in W.
-\end{equation}
-
-Define a new basis for $V$, $\mathcal{C}' := (e_1, \dots, e_n, e_{n+1} - w')$. (It is left as an exercise to show this is a basis, see \cref{exc:shifted_family_is_basis}. Hint: $w' \in W$).
-By \eqref{eq:sylvester_ortho}, we have $B(e_j, e_{n+1} - w') = 0$ for all $1 \le j \le n$. 
-
-This implies that the matrix representation in the new basis is block diagonal:
-\[
-[B]_{\mathcal{C}'} = \begin{pmatrix} C & 0 \\ 0 & d \end{pmatrix} = S\transp [B]_{\mathcal{C}} S,
-\]
-where $d = B(e_{n+1} - w', e_{n+1} - w')$, $S = [\id_V]_{\mathcal{C}}^{\mathcal{C}'}$, and $C = [B|_{W \times W}]_{\mathcal{C}_W}$.
-
-Taking the determinant, we get:
-\[
-\det([B]_{\mathcal{C}'}) = \det(C) \cdot d = \det(S)^2 \cdot \det([B]_{\mathcal{C}}).
-\]
-We know $\det(C) > 0$ (it is a principal minor), $\det(S)^2 > 0$ (since $S$ is invertible), and $\det([B]_{\mathcal{C}}) > 0$ (by assumption).
-This implies that $d > 0$.
-
-Let $v \in V$. We can write $v = w + \alpha \cdot (e_{n+1} - w')$, with $w \in W$ and $\alpha \in \mathbb{R}$.
-Recall that $\langle w, e_{n+1} - w' \rangle_B = 0$.
-This implies:
-\[
-B(v, v) = B(w, w) + \alpha^2 B(e_{n+1} - w', e_{n+1} - w') = B(w, w) + \alpha^2 d > 0,
-\]
-whenever either $w \neq 0$ or $\alpha \neq 0$. This implies that $B$ is positive definite.
-The proof of \qt{\textbf{(b)} $\implies$ \textbf{(a)}} follows now by induction.
-
-\textbf{(a)} $\implies$ \textbf{(b)}: Left as an exercise, see \cref{exc:sylvester_criterion_forward}. Similar ideas apply.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item We begin with an orthonormal basis $\mathcal{D}$ of $V$. As in the first step of the proof of \cref{thm:sylvesters_inertia}, there is an orthogonal matrix $O$ for which $O\transp \cdot [B]_{\mathcal{D}} \cdot O$ is a diagonal matrix, and the columns of $O$ are the coordinate vectors of a basis $\mathcal{C}$. The columns of $O$ are orthonormal. By \cref{ailem:norm_in_orthonormal_basis} \textbf{(a)}, $\mathcal{C}$ is orthonormal as well.
+    \item Let $\mathcal{D}$ and $\mathcal{D}'$ be two orthonormal bases of $V$, and let $S := [\id_V]_{\mathcal{D}'}^{\mathcal{D}}$. The columns of $S$ are the coordinate vectors of the vectors in $\mathcal{D}$ with respect to $\mathcal{D}'$. By \cref{ailem:norm_in_orthonormal_basis} \textbf{(a)}, they are orthonormal, so $S$ is an orthogonal matrix and $S\transp = S^{-1}$. Hence,
+    \[
+    [B]_{\mathcal{D}} = S\transp \cdot [B]_{\mathcal{D}'} \cdot S = S^{-1} \cdot [B]_{\mathcal{D}'} \cdot S.
+    \]
+    In other words, the two matrices are not only congruent, but also similar. Therefore, they have the same eigenvalues with the same multiplicities. For $\mathcal{D} = \mathcal{C}$, these eigenvalues are $\eta_1, \dots, \eta_n$.
+    \item This is the second step of the proof of \cref{thm:sylvesters_inertia}. \qedhere
+\end{enumerate}
 \end{proof}
 
-% Extractor: Opus 5
-\begin{exercise}[Shifting the Last Basis Vector Leaves a Basis]
-\label{exc:shifted_family_is_basis}
-This is the step Prof. Biran marks with \qt{exc.\ show this is a basis. Hint: $w' \in W$} in the proof above. Let $\mathcal{C} := (e_1, \dots, e_n, e_{n+1})$ be a basis for $V$ and let $w' \in W := \Sp(e_1, \dots, e_n)$. Show that $\mathcal{C}' := (e_1, \dots, e_n, e_{n+1} - w')$ is again a basis for $V$.
-\exsol{sol:shifted_family_is_basis}
+This theorem has a geometric meaning.
+
+\begin{aidefinition}[Quadric]
+\label{aidef:quadric}
+Let $q$ be a quadratic form on $\mathbb{R}^n$, and let $c \in \mathbb{R}$. The set $Q := \{x \in \mathbb{R}^n \mid q(x) = c\}$ is called a \newterm{quadric}.
+\end{aidefinition}
+
+By \cref{thm:principal_axes}, there is an orthonormal basis $\mathcal{C} = (u_1, \dots, u_n)$ of $\mathbb{R}^n$ for which $q$ has no mixed terms. If $y_1, \dots, y_n$ are the coordinates of $x$ with respect to $\mathcal{C}$, then
+\[
+x \in Q \qquad \text{if and only if} \qquad \eta_1 y_1^2 + \dots + \eta_n y_n^2 = c.
+\]
+The lines $\Sp(u_1), \dots, \Sp(u_n)$ are called \newterm[principal axis]{principal axes} of $q$. We can also express this with an isometry. Let $O$ be the orthogonal matrix with the columns $u_1, \dots, u_n$. The linear isometry $x \mapsto O^{-1} x$ maps $Q$ to the quadric with the equation $\eta_1 y_1^2 + \dots + \eta_n y_n^2 = c$. Hence, apart from a rotation or a reflection, every quadric has an equation without mixed terms.
+
+\begin{example}[The Curve $5x^2 + 6xy + 5y^2 = 8$]
+\label{ex:principal_axes_ellipse}
+Now, we can answer the question from the beginning of this chapter. The matrix $\left( \begin{smallmatrix} 5 & 3 \\ 3 & 5 \end{smallmatrix} \right)$ has the eigenvalues $8$ and $2$. Two orthonormal eigenvectors are $u_1 := \frac{1}{\sqrt{2}} (1, 1)$ and $u_2 := \frac{1}{\sqrt{2}} (-1, 1)$. In the coordinates $y_1, y_2$ with respect to this basis, the equation becomes
+\[
+8 y_1^2 + 2 y_2^2 = 8, \qquad \text{that is,} \qquad y_1^2 + \frac{y_2^2}{4} = 1.
+\]
+This is an ellipse whose semi-axes have the lengths $1$ and $2$ (\cref{fig:principal_axes_ellipse}).
+\end{example}
+
+\begin{figure}[ht!]
+    \centering
+    \begin{tikzpicture}[scale=1.15, >={Stealth[length=2.2mm]}, font=\small]
+        \draw[->, gray] (-2.2,0) -- (2.4,0) node[right] {$x$};
+        \draw[->, gray] (0,-2.0) -- (0,2.2) node[above] {$y$};
+        \draw[gray, dashed] (225:1.6) -- (45:1.9) node[above right] {$\Sp(u_1)$};
+        \draw[gray, dashed] (-45:2.5) -- (135:2.7) node[above left] {$\Sp(u_2)$};
+        \draw[ThemeSecondary, very thick, rotate=45] (0,0) ellipse (1 and 2);
+        \draw[->, ThemeAccent, very thick] (0,0) -- (45:1);
+        \node[ThemeAccent] at (22:0.72) {$u_1$};
+        \draw[->, ThemeGreen, very thick] (0,0) -- (135:1);
+        \node[ThemeGreen] at (158:0.72) {$u_2$};
+        \fill (0,0) circle (1.2pt);
+    \end{tikzpicture}
+    \caption{The ellipse $5x^2 + 6xy + 5y^2 = 8$ and its principal axes.}
+    \label{fig:principal_axes_ellipse}
+\end{figure}
+
+The signs of the numbers $\eta_i$ determine the type of a quadric. In the plane, the equation $\eta_1 y_1^2 + \eta_2 y_2^2 = 1$ describes an ellipse if both numbers are positive, and a hyperbola if one is positive and the other one is negative. If one number is positive and the other one is zero, then we obtain two parallel lines. If no number is positive, then the set is empty. In space, we obtain ellipsoids and hyperboloids in the same way.
+
+\begin{exercise}[Two Quadrics, beyond the lecture]
+\label{exc:two_quadrics}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Find the principal axes of the quadratic form $x^2 + 4xy + y^2$, and draw the curve $x^2 + 4xy + y^2 = 3$.
+    \item Let $A$ be the matrix from \cref{exc:orthogonal_diagonalization_sheet27}. What kind of surface is $\{x \in \mathbb{R}^3 \mid x\transp A x = 1\}$?
+\end{enumerate}
+\exsol{sol:two_quadrics}
 \end{exercise}
 
-\begin{exercise}[Forward Implication of Sylvester's Criterion (\texorpdfstring{\cref{thm:sylvesters_criterion}}{Theorem~\ref{thm:sylvesters_criterion}})]
-\label{exc:sylvester_criterion_forward}
-This is the implication Prof. Biran leaves with \qt{Exc. Similar ideas.} Prove that \textbf{(a)} $\implies$ \textbf{(b)} in \cref{thm:sylvesters_criterion}: if $B$ is positive definite, then the principal minors $\det(B(e_j, e_k))_{j,k = 1, \dots, \ell}$ are positive for $1 \le \ell \le n$.
-\exsol{sol:sylvester_criterion_forward}
-\end{exercise}
+\subsection{Other Fields}
 
-\begin{exercise}[Testing Positive Definiteness via Sylvester's Criterion]
-  \label{exc:sylvester_criterion_matrix_tests}
-  Determine which of the following real symmetric matrices are positive definite by computing their leading principal minors:
-  \[
-  A := \begin{pmatrix} 3 & 3 & 2 & 3 \\ 3 & 1 & 1 & 2 \\ 2 & 1 & 2 & 1 \\ 3 & 2 & 1 & 3 \end{pmatrix}, \qquad
-  B := \begin{pmatrix} 6 & 3 & 4 \\ 3 & 7 & 3 \\ 4 & 3 & 8 \end{pmatrix}, \qquad
-  C := \begin{pmatrix} 3 & 0 & -1 & 0 \\ 0 & 6 & 1 & 1 \\ -1 & 1 & 8 & 2 \\ 0 & 1 & 2 & 5 \end{pmatrix}.
-  \]
-  \exhint[Official Hint]{Apply Sylvester's Criterion (\cref{thm:sylvesters_criterion}): a real symmetric matrix is positive definite if and only if all its leading principal minors $\Delta_k := \det(M_{1 \le i,j \le k})$ are strictly positive for $1 \le k \le n$.
-  For $A$: $\Delta_1 = 3 > 0$, but $\Delta_2 = \det\left(\begin{smallmatrix} 3 & 3 \\ 3 & 1 \end{smallmatrix}\right) = 3 - 9 = -6 < 0$, so $A$ is not positive definite.
-  For $B$: $\Delta_1 = 6 > 0$, $\Delta_2 = 42 - 9 = 33 > 0$, and $\det(B) = 6(56-9) - 3(24-12) + 4(9-28) = 282 - 36 - 76 = 170 > 0$, so $B$ is positive definite.
-  For $C$: compute the successive leading principal minors $\Delta_1, \Delta_2, \Delta_3, \Delta_4 > 0$ to verify that $C$ is positive definite.}
-  \exinfo{Problem Sheet 26, Problem 3.}
-\exsol{sol:sylvester_criterion_matrix_tests}
-\end{exercise}
+Over an arbitrary field, there are no positive numbers, and the Spectral Theorem is not available. Nevertheless, we can still reach a diagonal matrix. The proof is a method for removing the mixed terms step by step.
 
-\begin{exercise}[Equivalent Characterizations of Positive Definiteness \faHeart]
-  \label{exc:positive_definite_equivalent_characterizations}
-  Let $A \in \M_{n \times n}(\mathbb{R})$ be a symmetric matrix. Prove that the following statements are equivalent:
-  \begin{enumerate}[label=\textbf{(\Alph*)}]
-    \item $A$ is positive definite, i.e., $v\transp A v > 0$ for all non-zero vectors $v \in \mathbb{R}^n \setminus \{0\}$;
-    \item All eigenvalues of $A$ are strictly positive;
-    \item There exists an invertible symmetric matrix $S \in \M_{n \times n}(\mathbb{R})$ such that $S^2 = A$ (a symmetric square root).
-  \end{enumerate}
-  \exhint[Hint (Y. St\"aubli)]{Prove (A) $\implies$ (B) $\implies$ (C) $\implies$ (A).
-  (A) $\implies$ (B): If $(\lambda, v)$ is an eigenvalue-eigenvector pair with $v \neq 0$, then $0 < v\transp A v = v\transp (\lambda v) = \lambda \|v\|^2 \implies \lambda > 0$.
-  (B) $\implies$ (C): By the Spectral Theorem for symmetric matrices (\cref{thm:spectral_thm_matrices}), $A = O D O\transp$ with $O \in \Orth(n)$ and $D = \diag(\lambda_1, \dots, \lambda_n)$ where each $\lambda_i > 0$. Set $\sqrt{D} := \diag(\sqrt{\lambda_1}, \dots, \sqrt{\lambda_n})$ and $S := O \sqrt{D} O\transp$. Then $S\transp = S$, $S^2 = O D O\transp = A$, and $\det(S) = \prod \sqrt{\lambda_i} > 0$, so $S$ is invertible.
-  (C) $\implies$ (A): For any $v \ne 0$, $v\transp A v = v\transp S^2 v = v\transp S\transp S v = \|Sv\|^2$. Since $S$ is invertible and $v \ne 0$, $Sv \ne 0$, hence $\|Sv\|^2 > 0$.}
-  \exinfo{Problem Sheet 26, Problem 4.}
-\exsol{sol:positive_definite_equivalent_characterizations}
-\end{exercise}
-% Extractor: Gemini 3.1 Pro
-% --- Problem Sheet 27, Problems 1 to 3 (B-05 of the full-book review) ---------------
-% Integrated by Opus 5. Problems 4 to 6 of the same sheet are in ch. 25, with the
-% isometries of R^3. Problem 1 is repeated verbatim as Problem 1 of Sheet 28, which is
-% recorded in its \exinfo rather than by integrating the same problem twice.
+% Thm. 27.a.7
+\begin{theorem}[Diagonalization of Symmetric Bilinear Forms]
+\label{thm:diagonalization_symmetric_bilinear}
+Let $K$ be a field with $2 \ne 0$ (for example, a field of characteristic $0$), and let $B$ be a symmetric bilinear form on $V$. Then $V$ has a basis $\mathcal{C}$ such that $[B]_{\mathcal{C}}$ is a diagonal matrix.
+\end{theorem}
 
-\begin{exercise}[Orthogonal Diagonalization of a Symmetric Matrix]
-  \label{exc:orthogonal_diagonalization_sheet27}
-  Consider the real matrix
-  \[
-      A := \begin{pmatrix} 14 & -13 & 8 \\ -13 & 14 & 8 \\ 8 & 8 & -7 \end{pmatrix} \in \M_{3 \times 3}(\mathbb{R}).
-  \]
-  Find a matrix $P \in \Orth(3)$ such that $P^{-1} A P$ is diagonal.
-  \exhint[Hint (Y. St\"aubli)]{You only have to find the eigenvectors and make sure that they are orthonormal.}
-  \exinfo{Problem Sheet 27, Problem 1, and Problem Sheet 28, Problem 1.}
-\exsol{sol:orthogonal_diagonalization_sheet27}
-\end{exercise}
+\begin{proof}
+We use induction on $n = \dim V$. If $n = 1$ or if $B = 0$, then every basis has this property. Hence, let $n \ge 2$ and $B \ne 0$.
 
-\begin{exercise}[Minkowski Space and the Relativistic Football Theorem \faHeart]
-  \label{exc:minkowski_space}
-  For a fixed parameter $c > 0$, define the symmetric bilinear form $s \colon \mathbb{R}^4 \times \mathbb{R}^4 \to \mathbb{R}$ by
-  \[
-      s(v, v') := x x' + y y' + z z' - c \, t t' , \qquad v = (x, y, z, t)\transp, \quad v' = (x', y', z', t')\transp ,
-  \]
-  and normalize $c = 1$ from here on. The space $M := (\mathbb{R}^4, s)$ is called \newterm{Minkowski space}, and $c$ is the speed of light. A linear map $F \colon M \to M$ is called an isometry of $M$, or a \newterm{Lorentz transformation}, if
-  \[
-      s\bigl(F(v), F(w)\bigr) = s(v, w) \qquad \text{for all } v, w \in \mathbb{R}^4 .
-  \]
-  \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item Show that every isometry of $M$ is bijective.
-    \item Show that the following endomorphisms are isometries of $M$:
-    \begin{enumerate}[label=\textbf{(\roman*)}]
-        \item left multiplication by $\left(\begin{smallmatrix} T & 0 \\ 0 & \pm 1 \end{smallmatrix}\right)$, for every $T \in \Orth(3)$;
-        \item a Lorentz boost in the $x$-direction with speed $\beta < c = 1$, that is, left multiplication by
-        \[
-            B := \begin{pmatrix} \gamma & 0 & 0 & -\beta\gamma \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ -\beta\gamma & 0 & 0 & \gamma \end{pmatrix},
-            \qquad \gamma := \frac{1}{\sqrt{1 - \beta^2}}
-        \]
-        (the speed is written $\beta$ rather than $v$, which here names a vector).
-    \end{enumerate}
-    \item The subset $\{x \in M \mid s(x, x) = 0\}$ is called the \newterm{light cone} of $M$. Prove the \qt{relativistic football theorem}: every linear isometry $\varphi$ of $M$ with $\det(\varphi) = 1$ has an eigenvector in the light cone.
-  \end{enumerate}
-  \exhint[Hint (Y. St\"aubli)]{\textbf{(c)} is very hard. \textbf{(a)} Show that $F$ has trivial kernel, for instance by using, for $v = \sum_i x_i e_i$, that $\pm x_i = s(v, e_i) = \dots$ \textbf{(b)} Just compute.}
-  \exinfo{Problem Sheet 27, Problem 2.}
-\exsol{sol:minkowski_space}
-\end{exercise}
+By the polarization identity (\cref{aiprop:polarization_identity}), the quadratic form of $B$ is not zero either. Therefore, there is a vector $v_1 \in V$ with $B(v_1, v_1) \ne 0$. We consider
+\[
+W := \{w \in V \mid B(v_1, w) = 0\}.
+\]
+This is the kernel of the linear functional $V \to K$, $w \mapsto B(v_1, w)$. The functional is not zero, because $B(v_1, v_1) \ne 0$. Hence, its rank is $1$, and $W$ is a linear subspace with $\dim W = n - 1$.
 
-\begin{exercise}[The Trace Form on Complex Square Matrices]
-  \label{exc:trace_form_matrices}
-  Let $n \ge 1$ and let $V := \M_{n \times n}(\mathbb{C})$.
-  \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item Show that
-    \[
-        f(A, B) := n \Tr(A B) - \Tr(A) \Tr(B)
-    \]
-    defines a bilinear form on $V$. Is $f(A, B) = f(B, A)$ for all $A, B$?
-    \item Call a bilinear form $g$ on a vector space $W$ \newterm{degenerate} if there is some $w \in W \setminus \{0\}$ with $g(w, w') = 0$ for all $w' \in W$, and \newterm{non-degenerate} otherwise. Show that $f$ is degenerate. Let $V_1 \subseteq V$ be the subspace of matrices of trace $0$ and let $f_1$ be the restriction of $f$ to $V_1$. Show that $f_1$ is non-degenerate.
-    \item Let $V_2$ be the set of all $A \in V$ with $\Tr(A) = 0$ and $A^* = -A$, where $A^* = \overline{A}\transp$, and let $f_2$ be the restriction of $f$ to $V_2$. Show that $f_2$ is negative definite, that is, $f_2(A, A) < 0$ for every $A \in V_2 \setminus \{0\}$.
-  \end{enumerate}
-  \exhint[Hint (Y. St\"aubli)]{\textbf{(b)} Find a matrix $A \ne 0$ with $f(A, B) = 0$ for every $B$. For $f_1$ you then have to show that an $A \in V_1$ with $f_1(A, B) = 0$ for every $B \in V_1$ must be $0$. \textbf{(c)} Compute $f_2(A, A)$ directly.}
-  \exinfo{Problem Sheet 27, Problem 3.}
+By the induction hypothesis, $W$ has a basis $v_2, \dots, v_n$ with $B(v_i, v_j) = 0$ for $i \ne j$. Since $v_1 \notin W$, the vectors $v_1, \dots, v_n$ are linearly independent, and so they form a basis of $V$. By the definition of $W$, we also have $B(v_1, v_j) = 0$ for all $j \ge 2$. Therefore, the matrix of $B$ with respect to this basis is a diagonal matrix.
+\end{proof}
+
+\begin{example}[One Step of the Method]
+\label{ex:diagonalization_over_q}
+Let $B$ be the bilinear form on $\mathbb{Q}^2$ with the matrix $\left( \begin{smallmatrix} 1 & 2 \\ 2 & 1 \end{smallmatrix} \right)$. We can choose $v_1 := e_1$, because $B(e_1, e_1) = 1$. The condition $B(e_1, w) = w_1 + 2 w_2 = 0$ yields the vector $v_2 := (-2, 1)$, and $B(v_2, v_2) = 4 - 4 - 4 + 1 = -3$. Hence, with respect to the basis $(v_1, v_2)$, the matrix is $\diag(1, -3)$. For the quadratic form, this is the equation
+\[
+x^2 + 4xy + y^2 = (x + 2y)^2 - 3y^2,
+\]
+which we have found by completing the square. All numbers in this calculation are rational, and we did not need any eigenvalues.
+\end{example}
+
+Over $\mathbb{C}$, we can go one step further, because every complex number has a square root.
+
+% Thm. 27.a.8
+\begin{theorem}[Complex Symmetric Bilinear Forms]
+\label{thm:complex_symmetric_bilinear}
+Let $K = \mathbb{C}$, and let $B$ be a symmetric bilinear form on $V$. Then $V$ has a basis $\mathcal{C}$ such that
+\[
+[B]_{\mathcal{C}} = \begin{pmatrix} I_r & 0 \\ 0 & 0 \end{pmatrix}
+\]
+for some $0 \le r \le n$. The number $r$ does not depend on the choice of $\mathcal{C}$. In fact,
+\[
+n - r = \dim \{v \in V \mid B(v, w) = 0 \text{ for all } w \in V\}.
+\]
+The number $r$ is called the \newterm[rank!of a bilinear form]{rank} of $B$.
+\end{theorem}
+
+\begin{proof}
+By \cref{thm:diagonalization_symmetric_bilinear}, $V$ has a basis $w_1, \dots, w_n$ with $B(w_i, w_j) = 0$ for $i \ne j$. Let $\eta_i := B(w_i, w_i)$. We order the basis in such a way that $\eta_1, \dots, \eta_r$ are not zero and $\eta_{r+1} = \dots = \eta_n = 0$. For $1 \le i \le r$, we choose a $\lambda_i \in \mathbb{C}$ with $\lambda_i^2 = \eta_i$, and we define $v_i := \frac{1}{\lambda_i} \cdot w_i$. Then
+\[
+B(v_i, v_i) = \frac{1}{\lambda_i^2} \cdot B(w_i, w_i) = 1.
+\]
+For $i > r$, let $v_i := w_i$. With respect to the basis $(v_1, \dots, v_n)$, the matrix of $B$ has the desired form.
+
+The equation for $n - r$ is proved in the same way as \cref{thm:sylvesters_inertia} \textbf{(c)}. Its right-hand side does not depend on a basis.
+\end{proof}
+
+Why are there no minus signs in this theorem? Over $\mathbb{C}$, the number $-1$ is a square. If $B(v, v) = -1$, then $B(iv, iv) = i^2 \cdot (-1) = 1$. Hence, the signs disappear if we replace $v$ by $iv$.
+
+A bilinear form $B$ on $V$ is called \newterm[degenerate bilinear form]{degenerate} if there is a vector $v \ne 0$ in $V$ with $B(v, w) = 0$ for all $w \in V$. Otherwise, $B$ is called \newterm[non-degenerate bilinear form]{non-degenerate}. For symmetric bilinear forms over $\mathbb{R}$, this means that the nullity is $0$, and over $\mathbb{C}$, it means that the rank is $n$.
+
+\begin{exercise}[The Trace Form]
+\label{exc:trace_form_matrices}
+Let $n \ge 1$ and $V := \M_{n \times n}(\mathbb{C})$. For $A, B \in V$, let $f(A, B) := n \cdot \Tr(AB) - \Tr(A) \cdot \Tr(B)$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Show that $f$ is a bilinear form on $V$. Is it symmetric?
+    \item Show that $f$ is degenerate. Let $V_1 \subseteq V$ be the linear subspace of the matrices with trace $0$. Show that the restriction of $f$ to $V_1$ is non-degenerate.
+    \item Let $V_2$ be the set of all $A \in V$ with $\Tr(A) = 0$ and $A^* = -A$. Show that $f(A, A) < 0$ for all $A \in V_2$ with $A \ne 0$.
+\end{enumerate}
+\exhint[Hint (Y. St\"aubli)]{For \textbf{(b)}, find a matrix $A \ne 0$ with $f(A, B) = 0$ for all $B$.}
+\exinfo{Problem Sheet 27, Problem 3.}
 \exsol{sol:trace_form_matrices}
 \end{exercise}
 
-% Creator: Gemini 3.1 Pro
-\subsection{Solutions to the Exercises}
-\label{sec:solutions_bilinear_quadratic}
+\subsection{Positive Definite Forms}
 
-% Creator: Opus 5
-\begin{exercisesolution}[Proof of \cref{exc:symmetric_matrix_symmetric_form}]
-\label{sol:symmetric_matrix_symmetric_form}
-Let $v, w \in K^n$. The product $w\transp B v$ is a $1 \times 1$ matrix, that is, a scalar, and therefore, it equals its own transpose. Using this together with $B\transp = B$, we compute
+For the rest of this chapter, let $K = \mathbb{R}$. How can we decide whether a symmetric matrix is positive definite? We could calculate its eigenvalues and check whether all of them are positive. But for large matrices, this is difficult. The following criterion only needs determinants. For a matrix $A \in \M_{n \times n}(\mathbb{R})$ and $1 \le r \le n$, let $A_r \in \M_{r \times r}(\mathbb{R})$ be the upper left corner of $A$ with $r$ rows and $r$ columns (\cref{fig:leading_principal_minors}). The numbers $\det(A_1), \dots, \det(A_n)$ are called the \newterm[leading principal minor]{leading principal minors} of $A$.
+
+\begin{figure}[ht!]
+    \centering
+    \begin{tikzpicture}[font=\small]
+        \matrix (M) [matrix of math nodes, nodes in empty cells, left delimiter=(, right delimiter=),
+            nodes={minimum width=2.9em, minimum height=1.9em, inner sep=1pt}, column sep=0pt, row sep=0pt]
+        {
+            a_{11} & a_{12} & a_{13} & a_{14} \\
+            a_{21} & a_{22} & a_{23} & a_{24} \\
+            a_{31} & a_{32} & a_{33} & a_{34} \\
+            a_{41} & a_{42} & a_{43} & a_{44} \\
+        };
+        \foreach \last/\pad/\col in {1/4/ThemeAccent, 2/2.8/ThemeGreen, 3/1.6/ThemePurple, 4/0.4/ThemeSecondary}
+            \draw[\col, thick] ([xshift=-\pad pt, yshift=\pad pt]M-1-1.north west) rectangle ([xshift=\pad pt, yshift=-\pad pt]M-\last-\last.south east);
+    \end{tikzpicture}
+    \caption{The four corners $A_1, A_2, A_3, A_4$ of a $4 \times 4$ matrix. Their determinants are the leading principal minors.}
+    \label{fig:leading_principal_minors}
+\end{figure}
+
+% Thm. 27.a.9
+\begin{theorem}[Sylvester's Criterion]
+\label{thm:sylvesters_criterion}
+\defterm{Sylvester's criterion}
+Let $V$ be a real vector space, and let $B$ be a symmetric bilinear form on $V$. The following statements are equivalent.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item The bilinear form $B$ is positive definite.
+    \item There is a basis $\mathcal{C}$ of $V$ for which all leading principal minors of $[B]_{\mathcal{C}}$ are positive.
+    \item For every basis $\mathcal{C}$ of $V$, all leading principal minors of $[B]_{\mathcal{C}}$ are positive.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(a) implies (c).} Let $\mathcal{C} = (v_1, \dots, v_n)$ be a basis of $V$, let $A := [B]_{\mathcal{C}}$, and let $1 \le r \le n$. The matrix $A_r$ belongs to the restriction of $B$ to $W := \Sp(v_1, \dots, v_r)$. This restriction is a scalar product on $W$, because $B$ is positive definite. By \cref{cor:orthonormal_basis_exists}, $W$ has a basis that is orthonormal with respect to this scalar product. With respect to this basis, the restriction of $B$ has the matrix $I_r$. By \cref{lem:change_of_basis_bilinear}, there is an invertible matrix $S$ with $A_r = S\transp I_r S = S\transp S$. Hence, $\det(A_r) = \det(S)^2 > 0$.
+
+\textbf{(c) implies (b).} The vector space $V$ has a basis.
+
+\textbf{(b) implies (a).} We use induction on $n$. Let $\mathcal{C} = (v_1, \dots, v_n)$ be a basis as in \textbf{(b)}, and let $A := [B]_{\mathcal{C}}$. For $n = 1$, we have $B(v_1, v_1) = \det(A_1) > 0$, and so $B(a v_1, a v_1) = a^2 \cdot B(v_1, v_1) > 0$ for all $a \ne 0$.
+
+Now, let $n \ge 2$, and let $W := \Sp(v_1, \dots, v_{n-1})$. The leading principal minors that belong to the restriction of $B$ to $W$ are $\det(A_1), \dots, \det(A_{n-1})$. They are positive. By the induction hypothesis, $B$ is positive definite on $W$. By \cref{thm:sylvesters_inertia} \textbf{(a)}, the positive index $k$ of $B$ satisfies $k \ge n - 1$.
+
+Let $N$ be the matrix of $B$ in the normal form \eqref{eq:sylvester_normal_form}. By \cref{lem:change_of_basis_bilinear}, we have $A = S\transp N S$ for an invertible matrix $S$, and so $\det(A) = \det(S)^2 \cdot \det(N)$. Since $\det(A) = \det(A_n) > 0$, it follows that $\det(N) > 0$. If we had $k = n - 1$, then the last diagonal entry of $N$ would be $-1$ or $0$, and $\det(N)$ would not be positive. Hence, $k = n$. This means that $N = I_n$ and that $B$ is positive definite.
+\end{proof}
+
+For a symmetric matrix $A \in \M_{n \times n}(\mathbb{R})$, we apply the theorem to the bilinear form $B(v, w) := v\transp A w$ on $\mathbb{R}^n$ and to the standard basis: the matrix $A$ is positive definite if and only if all its leading principal minors are positive. For $n = 2$, this is \cref{aiprop:positive_definite_2x2}. It is not enough that $\det(A)$ is positive. For example, $-I_2$ has the determinant $1$.
+
+In analysis, the criterion is applied to the matrix of the second derivatives of a function of several variables. If this matrix is positive definite at a critical point, then the function has a local minimum there.
+
+\begin{exercise}[Testing Positive Definiteness]
+\label{exc:sylvester_criterion_matrix_tests}
+Which of the following matrices are positive definite?
 \[
-    B(w, v) = w\transp B v = \left(w\transp B v\right)\transp = v\transp B\transp w = v\transp B w = B(v, w),
+A := \begin{pmatrix} 3 & 3 & 2 & 3 \\ 3 & 1 & 1 & 2 \\ 2 & 1 & 2 & 1 \\ 3 & 2 & 1 & 3 \end{pmatrix}, \qquad
+B := \begin{pmatrix} 6 & 3 & 4 \\ 3 & 7 & 3 \\ 4 & 3 & 8 \end{pmatrix}, \qquad
+C := \begin{pmatrix} 3 & 0 & -1 & 0 \\ 0 & 6 & 1 & 1 \\ -1 & 1 & 8 & 2 \\ 0 & 1 & 2 & 5 \end{pmatrix}
 \]
-which is precisely the symmetry of the bilinear form.
-\end{exercisesolution}
+\exhint[Official Hint]{Use Sylvester's criterion.}
+\exinfo{Problem Sheet 26, Problem 3.}
+\exsol{sol:sylvester_criterion_matrix_tests}
+\end{exercise}
 
-% Creator: Gemini 3.1 Pro
-\begin{exercisesolution}[Proof of \cref{exc:two_nonzero_four_nonzero}]
-\label{sol:two_nonzero_four_nonzero}
-Assume $2 \neq 0$ in a field $K$. This means $1 + 1 \neq 0$. If $4 = 0$, then $2 + 2 = 0$, which means $2 \cdot 2 = 0$. Since $K$ is a field, it has no zero divisors. Thus, $2 \cdot 2 = 0$ implies $2 = 0$, which contradicts our assumption. Therefore, $4 \neq 0$.
-\end{exercisesolution}
+\begin{exercise}[Positive Definite Matrices and Square Roots]
+\label{exc:positive_definite_equivalent_characterizations}
+Let $A \in \M_{n \times n}(\mathbb{R})$ be a symmetric matrix. Show that the following statements are equivalent.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item The matrix $A$ is positive definite.
+    \item All eigenvalues of $A$ are positive.
+    \item There is an invertible symmetric matrix $S \in \M_{n \times n}(\mathbb{R})$ with $S^2 = A$.
+\end{enumerate}
+\exhint[Hint (Y. St\"aubli)]{Prove that \textbf{(a)} implies \textbf{(b)}, that \textbf{(b)} implies \textbf{(c)}, and that \textbf{(c)} implies \textbf{(a)}. For the second step, use the Spectral Theorem.}
+\exinfo{Problem Sheet 26, Problem 4.}
+\exsol{sol:positive_definite_equivalent_characterizations}
+\end{exercise}
 
-\begin{exercisesolution}[Proof of \cref{exc:orthogonal_complement_wrt_B}]
-\label{sol:orthogonal_complement_wrt_B}
-Let $w_1, w_2 \in W^{\perp_B}$ and $\alpha, \beta \in K$. We need to show that $\alpha w_1 + \beta w_2 \in W^{\perp_B}$. By definition of $W^{\perp_B}$, we have $B(v_1, w_1) = 0$ and $B(v_1, w_2) = 0$. Using the linearity of $B$ in the second argument, we compute:
+\subsection{Minkowski Space}
+
+Symmetric bilinear forms that are not positive definite occur in physics. In the special theory of relativity, an event is described by three coordinates $x, y, z$ in space and by one coordinate $t$ in time. We choose the units in such a way that the speed of light is $1$. The geometry of space and time is given by the symmetric bilinear form
 \[
-B(v_1, \alpha w_1 + \beta w_2) = \alpha B(v_1, w_1) + \beta B(v_1, w_2) = \alpha \cdot 0 + \beta \cdot 0 = 0.
+s(v, v') := x x' + y y' + z z' - t t' \qquad \text{for } v = (x, y, z, t) \text{ and } v' = (x', y', z', t') \text{ in } \mathbb{R}^4.
 \]
-Thus, $\alpha w_1 + \beta w_2 \in W^{\perp_B}$, proving it is a subspace.
-\end{exercisesolution}
+Its positive index is $3$, and its negative index is $1$. The vector space $\mathbb{R}^4$ together with $s$ is called \newterm{Minkowski space}. A flash of light that starts at the time $0$ at the origin reaches the points $(x, y, z)$ with $x^2 + y^2 + z^2 = t^2$ at the time $t$. That is why the set of all $v \in \mathbb{R}^4$ with $s(v, v) = 0$ is called the \newterm{light cone} (\cref{fig:light_cone}).
 
-\begin{exercisesolution}[Proof of \cref{exc:scaled_family_is_basis}]
-\label{sol:scaled_family_is_basis}
-We are given a basis $\mathcal{C}'' := (v''_1, \dots, v''_n)$ and non-zero scalars $c_1, \dots, c_n \in K \setminus \{0\}$, and we set $v_i := c_i v''_i$.
+A linear map $F \colon \mathbb{R}^4 \to \mathbb{R}^4$ is called a \newterm{Lorentz transformation} if $s(F(v), F(w)) = s(v, w)$ for all $v, w \in \mathbb{R}^4$. Lorentz transformations play the same role for $s$ as orthogonal endomorphisms for a scalar product. They describe how the coordinates change if we pass from one observer to another one who moves with a constant velocity.
 
-\textbf{Independence.} Suppose $\sum_{i=1}^n a_i v_i = 0$. Substituting $v_i = c_i v''_i$ gives $\sum_{i=1}^n (a_i c_i) v''_i = 0$, and since $\mathcal{C}''$ is independent, $a_i c_i = 0$ for every $i$. Each $c_i$ is non-zero and $K$ is a field, so $a_i = 0$ for every $i$.
+\begin{figure}[ht!]
+    \centering
+    \begin{tikzpicture}[scale=1.15, >={Stealth[length=2.2mm]}, font=\small]
+        \fill[ThemeSecondary!12] (0,0) -- (1.549,1.5) arc (-14.5:-165.5:1.6 and 0.4) -- cycle;
+        \fill[ThemeSecondary!12] (0,1.6) ellipse (1.6 and 0.4);
+        \fill[ThemeSecondary!12] (0,0) -- (-1.549,-1.5) arc (165.5:374.5:1.6 and 0.4) -- cycle;
+        \draw[->, gray] (0,-2.2) -- (0,2.5) node[left] {$t$};
+        \draw[->, gray] (-2.4,0) -- (2.6,0) node[right] {$x$};
+        \draw[->, gray] (0.9,0.5) -- (-1.1,-0.61) node[left] {$y$};
+        \draw[ThemeSecondary, thick] (0,1.6) ellipse (1.6 and 0.4);
+        \draw[ThemeSecondary, thick] (-1.6,-1.6) arc (180:360:1.6 and 0.4);
+        \draw[ThemeSecondary, thick, dashed] (1.6,-1.6) arc (0:180:1.6 and 0.4);
+        \draw[ThemeSecondary, thick] (-1.549,-1.5) -- (1.549,1.5);
+        \draw[ThemeSecondary, thick] (1.549,-1.5) -- (-1.549,1.5);
+        \draw[->, ThemeGreen, very thick] (0,0) -- (0.45,1.45);
+        \draw[->, ThemeAccent, very thick] (0,0) -- (1.549,1.5) node[right=1mm] {$s(v, v) = 0$};
+        \draw[->, ThemePurple, very thick] (0,0) -- (1.75,0.45) node[right] {$s(v, v) > 0$};
+        \node[ThemeGreen, right] at (0.75,2.4) {$s(v, v) < 0$};
+        \draw[ThemeGreen, thin] (0.8,2.3) -- (0.49,1.55);
+        \fill (0,0) circle (1.4pt);
+    \end{tikzpicture}
+    \caption{The light cone in Minkowski space. The coordinate $z$ is omitted.}
+    \label{fig:light_cone}
+\end{figure}
 
-\textbf{Spanning.} Each $v''_i = c_i^{-1} v_i \in \Sp(\mathcal{C})$, so $V = \Sp(\mathcal{C}'') \subseteq \Sp(\mathcal{C}) \subseteq V$.
+\begin{exercise}[Lorentz Transformations and the Light Cone]
+\label{exc:minkowski_space}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Show that every Lorentz transformation is bijective.
+    \item Show that the following matrices yield Lorentz transformations: the block matrices $\left( \begin{smallmatrix} T & 0 \\ 0 & \pm 1 \end{smallmatrix} \right)$ with $T \in \Orth(3)$, and for every speed $\beta \in \mathbb{R}$ with $|\beta| < 1$ the \newterm{Lorentz boost}
+    \[
+    \begin{pmatrix} \gamma & 0 & 0 & -\beta\gamma \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ -\beta\gamma & 0 & 0 & \gamma \end{pmatrix} \qquad \text{with } \gamma := \frac{1}{\sqrt{1 - \beta^2}}.
+    \]
+    \item Prove the \qt{relativistic football theorem}: every Lorentz transformation $F$ with $\det(F) = 1$ has an eigenvector in the light cone.
+\end{enumerate}
+\exhint[Hint (Y. St\"aubli)]{Part \textbf{(c)} is very hard. For \textbf{(a)}, show that the kernel of $F$ is $\{0\}$.}
+\exinfo{Problem Sheet 27, Problem 2.}
+\exsol{sol:minkowski_space}
+\end{exercise}
 
-Hence, $\mathcal{C} := (v_1, \dots, v_n)$ is again a basis for $V$. Invertibility of every $c_i$ is what both halves turn on; scaling by $0$ would destroy independence at once.
-\end{exercisesolution}
-
-% Creator: Opus 5
-\begin{exercisesolution}[Proof of \cref{exc:sylvester_needs_symmetry}]
-\label{sol:sylvester_needs_symmetry}
-Suppose that $\mathcal{C}$ is a basis for $V$ in which $M := [B]_{\mathcal{C}}$ has the form displayed in \cref{thm:sylvesters_inertia}. That matrix is symmetric, $M\transp = M$. Now let $v, w \in V$ be arbitrary and let $c, d \in \mathbb{R}^n$ be their coordinate vectors with respect to $\mathcal{C}$. By \cref{lem:matrix_rep_bilinear_form}, $B(v, w) = c\transp M d$, and since a $1 \times 1$ matrix equals its own transpose,
-\[
-    B(w, v) = d\transp M c = \left(d\transp M c\right)\transp = c\transp M\transp d = c\transp M d = B(v, w).
-\]
-So, $B$ is symmetric. In other words, symmetry is not an artefact of the proof but a genuine necessary condition: no non-symmetric form can be brought to that shape in any basis.
-
-For a form where the conclusion fails, take $V := \mathbb{R}^2$ and
-\[ B(v, w) := v_1 w_2 - v_2 w_1, \]
-which is bilinear with $B(e_1, e_2) = 1$ and $B(e_2, e_1) = -1$, hence not symmetric. By the argument just given, $[B]_{\mathcal{C}}$ never has the form of \cref{thm:sylvesters_inertia}. One can also see the failure directly: $q_B(v) = B(v, v) = v_1 v_2 - v_2 v_1 = 0$ for every $v$, so the associated quadratic form vanishes identically even though $B \neq 0$, and the numbers $k$ and $\ell$ could not possibly describe $B$.
-\end{exercisesolution}
-
-\begin{exercisesolution}[Proof of \cref{exc:transition_between_orthonormal_bases}]
-\label{sol:transition_between_orthonormal_bases}
-Write $\mathcal{D} = (d_1, \dots, d_n)$ and $\mathcal{D}' = (d'_1, \dots, d'_n)$, and put $Q := [\id_V]_{\mathcal{D}'}^{\mathcal{D}}$. By the definition of a transition matrix, column $j$ of $Q$ holds the coordinates of $d_j$ in the basis $\mathcal{D}'$, that is,
-\[ d_j = \sum_{p=1}^n Q_{p,j} \, d'_p \qquad \text{for all } 1 \le j \le n. \]
-Since $\mathcal{D}$ is orthonormal, $\langle d_j, d_k \rangle = \delta_{jk}$, and since $\mathcal{D}'$ is orthonormal, $\langle d'_p, d'_q \rangle = \delta_{pq}$. Expanding by bilinearity,
-\[
-    \delta_{jk} = \langle d_j, d_k \rangle = \left\langle \sum_{p=1}^n Q_{p,j} d'_p, \; \sum_{q=1}^n Q_{q,k} d'_q \right\rangle = \sum_{p,q=1}^n Q_{p,j} Q_{q,k} \, \delta_{pq} = \sum_{p=1}^n Q_{p,j} Q_{p,k} = \left(Q\transp Q\right)_{j,k}.
-\]
-Hence, $Q\transp Q = I_n$, which is exactly the statement that $Q \in \Orth(n)$. (Equivalently, the displayed identity says that the columns of $Q$ form an orthonormal system, which is \cref{def:orthogonal_unitary_matrices}).
-\end{exercisesolution}
-
-% Creator: Gemini 3.1 Pro
-\begin{exercisesolution}[Proof of \cref{exc:shifted_family_is_basis}]
-\label{sol:shifted_family_is_basis}
-We are given the basis $\mathcal{C} = (e_1, \dots, e_n, e_{n+1})$. We define $\mathcal{C}' := (e_1, \dots, e_n, e_{n+1} - w')$, where $w' \in W = \Sp(e_1, \dots, e_n)$. We can write $w' = \sum_{i=1}^n \alpha_i e_i$. 
-Suppose a linear combination of $\mathcal{C}'$ equals zero:
-\[
-\sum_{i=1}^n c_i e_i + c_{n+1}(e_{n+1} - w') = 0 \implies \sum_{i=1}^n (c_i - c_{n+1}\alpha_i) e_i + c_{n+1} e_{n+1} = 0.
-\]
-Because $\mathcal{C}$ is a basis, all coefficients must be zero. In particular, $c_{n+1} = 0$. Substituting this back into the other coefficients yields $c_i = 0$ for all $1 \le i \le n$. Thus, the vectors in $\mathcal{C}'$ are linearly independent and form a basis.
-\end{exercisesolution}
-
-\begin{exercisesolution}[Proof of \cref{exc:sylvester_criterion_forward}]
-\label{sol:sylvester_criterion_forward}
-Assume $B$ is positive definite. Let $\mathcal{C} = (e_1, \dots, e_n)$ be any basis for $V$. For any $1 \le \ell \le n$, consider the subspace $W_\ell := \Sp(e_1, \dots, e_\ell)$. Since $B$ is positive definite on $V$, its restriction $B|_{W_\ell \times W_\ell}$ is also positive definite. The matrix representation of this restriction in the basis $\mathcal{E}_\ell := (e_1, \dots, e_\ell)$ is exactly the $\ell \times \ell$ principal submatrix of $[B]_{\mathcal{C}}$, so it is the $\ell$-th principal minor that we must show is positive.
-
-% Creator: Opus 5
-Apply \cref{thm:sylvesters_inertia} to the symmetric bilinear form $B|_{W_\ell \times W_\ell}$ on $W_\ell$. It supplies a basis $\mathcal{F}$ of $W_\ell$ in which the matrix of the restriction is $I_k \oplus (-I_m) \oplus 0$ with $k + m \le \ell$. Here $k$ is the largest dimension of a subspace on which the form is positive definite; since the form is positive definite on all of $W_\ell$, which has dimension $\ell$, we get $k = \ell$, and therefore, $m = 0$ and there is no zero block. In other words,
-\[ \left[B|_{W_\ell \times W_\ell}\right]_{\mathcal{F}} = I_\ell, \qquad \text{so} \qquad \det\left[B|_{W_\ell \times W_\ell}\right]_{\mathcal{F}} = 1 > 0. \]
-Now pass back to the basis $\mathcal{E}_\ell$. By \cref{lem:change_of_basis_bilinear}, with $S := [\id_{W_\ell}]_{\mathcal{F}}^{\mathcal{E}_\ell}$,
-\[ \left[B|_{W_\ell \times W_\ell}\right]_{\mathcal{E}_\ell} = S\transp \cdot \left[B|_{W_\ell \times W_\ell}\right]_{\mathcal{F}} \cdot S, \]
-and taking determinants gives $\det\left[B|_{W_\ell \times W_\ell}\right]_{\mathcal{E}_\ell} = \det(S)^2 \cdot 1 > 0$, because $S$ is invertible. This is the $\ell$-th principal minor of $[B]_{\mathcal{C}}$, and $\ell$ was arbitrary, which proves \textbf{(b)}.
-
-Note that the basis $\mathcal{C}$ was arbitrary throughout, so what we have actually proved is the stronger implication \textbf{(a)} $\implies$ \textbf{(c)}. Since \textbf{(c)} $\implies$ \textbf{(b)} is immediate, the cycle \textbf{(a)} $\implies$ \textbf{(c)} $\implies$ \textbf{(b)} $\implies$ \textbf{(a)} closes, and all three conditions of \cref{thm:sylvesters_criterion} are equivalent. The notes state the three conditions but only ever discuss the passage between \textbf{(a)} and \textbf{(b)}, leaving \textbf{(c)} unproved; this is what closes that gap.
-\end{exercisesolution}
+\begin{lookback}
+After the choice of a basis, a bilinear form is given by a matrix. If we change the basis with the matrix $S$, then the matrix $A$ of the form becomes $S\transp A S$. A symmetric bilinear form over $\mathbb{R}$ has a diagonal matrix with $k$ entries $1$, with $\ell$ entries $-1$ and with zeros otherwise, and the numbers $k$ and $\ell$ only depend on the form. With orthonormal bases, we obtain the eigenvalues on the diagonal, because then $S\transp = S^{-1}$. This describes the shape of all curves and surfaces that are given by quadratic forms. A form is positive definite if and only if all leading principal minors of its matrix are positive.
+\end{lookback}
 
 \input{content/27-bilinear-and-quadratic-forms-solutions.tex}
-% Creator: Opus 5
-\begin{ainote}
-The chapter turns on a distinction that is easy to lose. A change of basis acts
-on a bilinear form by \emph{congruence},
-$[B]_{\mathcal{C}'} = S\transp [B]_{\mathcal{C}} S$
-(\cref{lem:change_of_basis_bilinear}), not by similarity. Congruence preserves
-the rank and the signature but not the eigenvalues, so the step in
-\cref{thm:sylvesters_euclidean} that reads \qt{similar, hence the same
-eigenvalues} is doing real work: it is available only because $S$ is taken
-orthogonal there, and $S\transp = S^{-1}$ is what turns the congruence into a
-similarity. That is why the theorem insists on orthonormal bases, and it is also
-why Sylvester's law of inertia and the spectral theorem remain different
-statements rather than two readings of one.
-
-Two supporting facts are worth having in the open.
-\Cref{lem:matrix_rep_bilinear_form} produces a matrix representation and
-thereafter speaks of \emph{the} matrix representation; it is uniqueness that
-entitles every later argument to read $([B]_{\mathcal{C}})_{jk} = B(v_j, v_k)$
-off the name alone, as the first line of \cref{lem:change_of_basis_bilinear}
-does. And the Remark before the Conclusion observes that
-$\frac{1}{2}(B + B\transp)$ carries the same quadratic form as $B$; the point of
-the observation is that this matrix is \emph{symmetric}, which is exactly what
-the Conclusion goes on to need.
-\end{ainote}
-
-

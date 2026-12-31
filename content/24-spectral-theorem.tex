@@ -1,538 +1,429 @@
-% Source: 24.spectral theorems, which numbers from 24.a.1 through 24.a.11.
 \renewcommand{\thetheorem}{24.a.\arabic{theorem}}
 \setcounter{theorem}{0}
 \setcounter{chapter}{23}
-% ---------------------------------------------------------------------------
-% Provenance of the prose in this file.
-%   % Extractor: <model>   the block below was transcribed from Prof. Biran's
-%                          handwritten notes by that model
-%   % Creator:   <model>   the block below was written by that model and has no
-%                          counterpart in the notes
-% A tag holds until the next tag.
-% ---------------------------------------------------------------------------
-
-% Extractor: Gemini 3.1 Pro
 \chapter{Spectral Theorems}\label{ch:spectral_theorems}
 
-% Creator: Gemini 3.1 Pro
-\begin{ainote}
-The professor left a note to \qt{explain the name} of the Spectral Theorems. In linear algebra, the \newterm{spectrum} of a linear operator is its set of eigenvalues. The Spectral Theorems provide conditions under which an operator can be completely described by its spectrum, specifically, when there exists a basis for the entire space consisting solely of the operator's eigenvectors (making the operator diagonalizable).
-\end{ainote}
+In \cref{ch:eigenvalues}, we looked for bases that consist of eigenvectors, because with respect to such a basis, the matrix of an endomorphism is a diagonal matrix. In \cref{ch:euclidean_hermitian}, we saw that the best bases of an inner product space are the orthonormal bases. Can we have both at the same time? In this chapter, we answer the following question: for which endomorphisms $T$ does an inner product space have an orthonormal basis that consists of eigenvectors of $T$?
 
-% Extractor: Gemini 3.1 Pro
-% Def. (24.a.1)
+The answer is surprisingly simple. We do not have to calculate any eigenvalues or multiplicities. We only have to compare $T$ with its adjoint map $T^*$. Over $\mathbb{C}$, such a basis exists if and only if $T \circ T^* = T^* \circ T$. Over $\mathbb{R}$, it exists if and only if $T^* = T$. In particular, every symmetric real matrix is diagonalizable, and we can choose eigenvectors that are orthogonal to each other. These results are called spectral theorems, because the set of all eigenvalues of an endomorphism is called its \newterm{spectrum}.
+
+Throughout this chapter, $K$ is one of the two fields $\mathbb{R}$ and $\mathbb{C}$, and $V$ is a finite-di\-men\-sional inner product space over $K$ with $n := \dim V \ge 1$. Then every $T \in \End(V)$ has an adjoint map $T^* \in \End(V)$. The space $K^n$ always carries its standard product.
+
+\section{Orthonormal Bases of Eigenvectors}\label{sec:orthonormal_bases_of_eigenvectors}
+
+\subsection{Orthogonally Diagonalizable Endomorphisms}
+
+% Def 24.a.1
 \begin{definition}[Orthogonally Diagonalizable Endomorphism]
 \label{def:orthogonally_diagonalizable}
-Let $V$ be an inner product space and $T \colon V \to V$ an endomorphism. We say that $T$ is \newterm{orthogonally diagonalizable} if there exists an orthonormal basis for $V$ consisting of eigenvectors of $T$.
+An endomorphism $T \in \End(V)$ is called \newterm{orthogonally diagonalizable} if $V$ has an orthonormal basis that consists of eigenvectors of $T$.
 \end{definition}
 
-% Lemma. (24.a.2)
-\begin{lemma}[Orthogonal Diagonalizability Implies Normality]
-\label{lem:orth_diag_implies_commute}
-If $T$ is orthogonally diagonalizable, then $T \circ T^* = T^* \circ T$. (Here, and wherever an adjoint appears in this chapter, $V$ is understood to be finite-di\-men\-sional: the construction of $T^*$ in the previous chapter inverts the map $\Phi_V$, and every statement about adjoints, \cref{lem:properties_adjoint_map} included, assumes as much.)
-\end{lemma}
+By \cref{lem:diagonalizable_matrix_criterion}, this means that there is an orthonormal basis $\mathcal{B}$ of $V$ for which $[T]_{\mathcal{B}}^{\mathcal{B}}$ is a diagonal matrix.
 
-\begin{proof}
-Let $\mathcal{B}$ be an orthonormal basis for $V$ such that all the vectors in $\mathcal{B}$ are eigenvectors of $T$. This implies that the representation matrix $[T]_{\mathcal{B}}^{\mathcal{B}}$ is a diagonal matrix. 
-
-Since $\mathcal{B}$ is an orthonormal basis, we also know that the matrix of the adjoint map is the conjugate transpose of the matrix of the map, meaning $[T^*]_{\mathcal{B}}^{\mathcal{B}} = \left([T]_{\mathcal{B}}^{\mathcal{B}}\right)^*$ (this is \cref{prop:matrix_representation_adjoint}, applied with $\mathcal{C} := \mathcal{B}$). Since the conjugate transpose of a diagonal matrix is still a diagonal matrix, $[T^*]_{\mathcal{B}}^{\mathcal{B}}$ is also a diagonal matrix. 
-
-Recall that if $M$ and $N$ are diagonal matrices of the form
-\[
-    \begin{pmatrix}
-        * & & 0 \\
-        & \ddots & \\
-        0 & & *
-    \end{pmatrix},
-\]
-then they must commute, meaning $M \cdot N = N \cdot M$. Therefore, we have:
-\[
-    [T]_{\mathcal{B}}^{\mathcal{B}} \cdot [T^*]_{\mathcal{B}}^{\mathcal{B}} = [T^*]_{\mathcal{B}}^{\mathcal{B}} \cdot [T]_{\mathcal{B}}^{\mathcal{B}}.
-\]
-By the properties of representation matrices (namely the composition rule, the Proposition on \cpageref{prop:representation_matrix_of_composition}), this implies that
-\[
-    [T \circ T^*]_{\mathcal{B}}^{\mathcal{B}} = [T^* \circ T]_{\mathcal{B}}^{\mathcal{B}},
-\]
-and therefore, $T \circ T^* = T^* \circ T$ (two endomorphisms with the same representation matrix in the same basis are equal, since $\Psi_{\mathcal{B}}^{\mathcal{B}}$ is an isomorphism by \cref{thm:homomorphism_isomorphism}).
-\end{proof}
-
-% Def. (24.a.3)
-\begin{definition}[Normal Endomorphisms and Normal Matrices]
-\label{def:normal_endomorphism}
-Let $V$ be an inner product space. An endomorphism $T \colon V \to V$ is called \newterm{normal} if $T \circ T^* = T^* \circ T$. 
-
-Similarly, a matrix $A \in \M_{n \times n}(K)$ (where $K = \mathbb{R}$ or $\mathbb{C}$) is called \newterm{normal} if $A \cdot \overline{A}\transp = \overline{A}\transp \cdot A$. (Note that $A$ is a normal matrix if and only if the map $T_A \colon K^n \to K^n$ is a normal endomorphism, provided we endow $K^n$ with its standard inner product).
-\end{definition}
-
-We have seen in the previous lemma (\cref{lem:orth_diag_implies_commute}) that if $T \colon V \to V$ is orthogonally diagonalizable, then $T$ is normal. 
-
-\begin{question}
-Is the converse statement true?
-\end{question}
-
-Over $K = \mathbb{R}$, the answer is NO! 
-For example, consider the matrix $A = \left(\begin{smallmatrix} 0 & 1 \\ -1 & 0 \end{smallmatrix}\right)$. The linear map $T_A \colon \mathbb{R}^2 \to \mathbb{R}^2$ is a clockwise rotation by $90^\circ$, so there are no eigenvalues (in $\mathbb{R}$) and no eigenvectors (this is the transpose of the rotation of \cref{ex:no_real_eigenvalues}, and has the same characteristic polynomial $P_A(x) = x^2 + 1$, which has no root in $\mathbb{R}$; now apply \cref{aiprop:eigenvalue_iff_root}). Thus, it cannot be diagonalizable.
-However, $\overline{A}\transp = A\transp = \left(\begin{smallmatrix} 0 & -1 \\ 1 & 0 \end{smallmatrix}\right)$, and we can easily check that $A \cdot A\transp = A\transp \cdot A = I_2$, meaning $A$ is indeed normal.
-
-What about over $\mathbb{C}$?
-
-% Thm. (24.a.4)
-\begin{theorem}[Spectral Theorem over $\mathbb{C}$]
-\label{thm:spectral_thm_c}
-\defterm{spectral theorem}
-Let $V$ be a finite-di\-men\-sional inner product space over $\mathbb{C}$, and let $T \colon V \to V$ be a linear map. Then $T$ is orthogonally diagonalizable if and only if $T$ is normal.
-\end{theorem}
-
-For the proof, we need a lemma.
-
-% Lemma. (24.a.5)
-\begin{lemma}[Properties of Normal Endomorphisms]
-\label{lem:properties_normal_endo}
-Let $V$ be a finite-di\-men\-sional inner product space over $K$ (where $K = \mathbb{R}$ or $\mathbb{C}$). Let $T \colon V \to V$ be a normal endomorphism. Then:
+\begin{example}[Two Diagonalizable Matrices]
+\label{ex:orthogonally_diagonalizable}
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item For all $v \in V$, $\|Tv\| = \|T^*v\|$.
-    \item For all $\lambda \in K$, the endomorphism $T - \lambda \id_V$ is also normal.
-    \item If $v$ is an eigenvector of $T$ with eigenvalue $\lambda$, then $v$ is also an eigenvector of $T^*$ with eigenvalue $\overline{\lambda}$.
-    \item Let $v_1, v_2$ be eigenvectors of $T$ with eigenvalues $\lambda_1, \lambda_2$ respectively. If $\lambda_1 \neq \lambda_2$, then $\langle v_1, v_2 \rangle = 0$ (i.e., $v_1 \perp v_2$).
+    \item Let $A := \left( \begin{smallmatrix} 2 & 1 \\ 1 & 2 \end{smallmatrix} \right)$. In \cref{ex:eigenvalue_R2_stretch}, we have found the eigenvectors $(1, 1)$ and $(1, -1)$ for the eigenvalues $3$ and $1$. They are orthogonal. Hence, their normalizations $u_1 := \frac{1}{\sqrt{2}} (1, 1)$ and $u_2 := \frac{1}{\sqrt{2}} (1, -1)$ form an orthonormal basis of $\mathbb{R}^2$, and $T_A$ is orthogonally diagonalizable. The map stretches the plane by the factor $3$ in the direction of $u_1$, and it does not change lengths in the direction of $u_2$. That is why it maps the unit circle to an ellipse whose axes have these two directions, see \cref{fig:circle_to_ellipse}.
+    \item Let $B := \left( \begin{smallmatrix} 1 & 1 \\ 0 & 2 \end{smallmatrix} \right)$. The eigenvalues are $1$ and $2$, and the eigenspaces are the lines $\Sp(1, 0)$ and $\Sp(1, 1)$. Hence, $T_B$ is diagonalizable. But an eigenvector on the first line is never orthogonal to an eigenvector on the second line. Therefore, $T_B$ is not orthogonally diagonalizable.
 \end{enumerate}
-\end{lemma}
+\end{example}
 
-\begin{proof}
-\begin{enumerate}[label=\textbf{(\alph*)}]
-    \item We compute the squared norm:
-    \[
-        \|Tv\|^2 = \langle Tv, Tv \rangle = \langle v, T^*Tv \rangle = \langle v, TT^*v \rangle = \langle T^*v, T^*v \rangle = \|T^*v\|^2,
-    \]
-    where we used the defining property \eqref{eq:adjoint_property} of the adjoint twice, in the first and in the last step, and the fact that $T$ is normal ($T \circ T^* = T^* \circ T$) in the middle.
-    
-    \item We expand the compositions, using $(T - \lambda \id_V)^* = T^* - \overline{\lambda} \id_V$, which is \cref{lem:properties_adjoint_map} \textbf{(b)}, \textbf{(c)} and \textbf{(e)} taken together:
-    \begin{align*}
-        (T - \lambda \id_V) \circ (T - \lambda \id_V)^* &= (T - \lambda \id_V) \circ (T^* - \overline{\lambda} \id_V) \\
-        &= T \circ T^* - \overline{\lambda} T - \lambda T^* + \lambda \overline{\lambda} \id_V. \quad (*)
-    \end{align*}
-    On the other hand:
-    \begin{align*}
-        (T - \lambda \id_V)^* \circ (T - \lambda \id_V) &= (T^* - \overline{\lambda} \id_V) \circ (T - \lambda \id_V) \\
-        &= T^* \circ T - \lambda T^* - \overline{\lambda} T + \overline{\lambda} \lambda \id_V. \quad (**)
-    \end{align*}
-    Because $T \circ T^* = T^* \circ T$, the expressions $(*)$ and $(**)$ are identically equal.
-    
-    \item If $v$ is an eigenvector of $T$ with eigenvalue $\lambda$, then $(T - \lambda \id_V)v = 0$. By statement \textbf{(b)}, $T - \lambda \id_V$ is normal, hence by statement \textbf{(a)}, we have:
-    \[
-        \|(T^* - \overline{\lambda} \id_V)v\| = \|(T - \lambda \id_V)v\| = \|0\| = 0.
-    \]
-    This implies that $(T^* - \overline{\lambda} \id_V)v = 0$, and therefore $T^*v = \overline{\lambda}v$.
-    
-    \item We compute the inner product in two ways:
-    \[
-        \lambda_1 \langle v_1, v_2 \rangle = \langle \lambda_1 v_1, v_2 \rangle = \langle Tv_1, v_2 \rangle = \langle v_1, T^*v_2 \rangle.
-    \]
-    By statement \textbf{(c)}, $T^*v_2 = \overline{\lambda_2}v_2$. Thus:
-    \[
-        \langle v_1, T^*v_2 \rangle = \langle v_1, \overline{\lambda_2} v_2 \rangle = \lambda_2 \langle v_1, v_2 \rangle.
-    \]
-    Equating the two results gives $\lambda_1 \langle v_1, v_2 \rangle = \lambda_2 \langle v_1, v_2 \rangle$, which implies $(\lambda_1 - \lambda_2) \langle v_1, v_2 \rangle = 0$. 
-    Since $\lambda_1 \neq \lambda_2$, we must have $\langle v_1, v_2 \rangle = 0$.
-\end{enumerate}
-\end{proof}
+\begin{figure}[ht!]
+    \centering
+    \begin{subfigure}[b]{0.46\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.75, >={Stealth[length=2.2mm]}, font=\small]
+            \draw[->, gray] (-2.6,0) -- (2.8,0);
+            \draw[->, gray] (0,-2.5) -- (0,2.7);
+            \draw[ThemeSecondary, thick] (0,0) circle (1);
+            \draw[->, ThemeAccent, very thick] (0,0) -- (0.707,0.707) node[above right] {$u_1$};
+            \draw[->, ThemeGreen, very thick] (0,0) -- (0.707,-0.707) node[below right] {$u_2$};
+            \fill (0,0) circle (1.4pt);
+        \end{tikzpicture}
+        \caption{The unit circle}
+        \label{fig:circle_to_ellipse_circle}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.46\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.75, >={Stealth[length=2.2mm]}, font=\small]
+            \draw[->, gray] (-2.6,0) -- (2.8,0);
+            \draw[->, gray] (0,-2.5) -- (0,2.7);
+            \draw[ThemeSecondary, thick, rotate=45] (0,0) ellipse (3 and 1);
+            \draw[->, ThemeAccent, very thick] (0,0) -- (2.121,2.121) node[right=1mm] {$A u_1 = 3 u_1$};
+            \draw[->, ThemeGreen, very thick] (0,0) -- (0.707,-0.707) node[below right] {$A u_2 = u_2$};
+            \fill (0,0) circle (1.4pt);
+        \end{tikzpicture}
+        \caption{Its image}
+        \label{fig:circle_to_ellipse_ellipse}
+    \end{subfigure}
+    \caption{The matrix $A$ from \cref{ex:orthogonally_diagonalizable} maps the unit circle to an ellipse. The axes of the ellipse are orthogonal eigenvectors.}
+    \label{fig:circle_to_ellipse}
+\end{figure}
 
-\begin{exercise}[Orthogonality of Eigenvectors for Symmetric Matrices \faHeart]
-  \label{exc:symmetric_matrix_orthogonal_eigenvectors}
-  Let $A \in \M_{n \times n}(\mathbb{R})$ be a symmetric matrix.
-  \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item Show that $A\transp A$ is symmetric and positive definite if and only if $A$ is invertible.
-    \item Show that $\rank(A\transp A) = \rank(A)$.
-    \item Let $(\lambda_1, v_1)$ and $(\lambda_2, v_2)$ be eigenvalue-eigenvector pairs of $A$ with non-zero eigenvalues $\lambda_1, \lambda_2 \in \mathbb{R}$. Prove that if $\lambda_1 \ne \lambda_2$, then $v_1 \perp v_2$ with respect to the standard scalar product on $\mathbb{R}^n$.
-  \end{enumerate}
-  \exhint[Hint (Y. St\"aubli)]{For \textbf{(a)} and (b), recall that $\|Av\|^2 = v\transp (A\transp A) v$ and $\ker(A\transp A) = \ker(A)$.
-  For \textbf{(c)}, since $A$ is symmetric, we have $\langle Av_1, v_2 \rangle = (Av_1)\transp v_2 = v_1\transp A\transp v_2 = v_1\transp A v_2 = \langle v_1, Av_2 \rangle$. Evaluating both sides using $Av_1 = \lambda_1 v_1$ and $Av_2 = \lambda_2 v_2$ gives $\lambda_1 \langle v_1, v_2 \rangle = \lambda_2 \langle v_1, v_2 \rangle \iff (\lambda_1 - \lambda_2) \langle v_1, v_2 \rangle = 0$. Since $\lambda_1 \ne \lambda_2$, it follows that $\langle v_1, v_2 \rangle = 0$, so $v_1 \perp v_2$.}
-  \exinfo{Problem Sheet 23, Problem 2.}
+What is the difference between the two matrices? The matrix $A$ is symmetric, and $B$ is not. The following exercise explains why this is important.
+
+\begin{exercise}[Eigenvectors of Symmetric Matrices]
+\label{exc:symmetric_matrix_orthogonal_eigenvectors}
+Let $A \in \M_{n \times n}(\mathbb{R})$ be a symmetric matrix, and let $v_1, v_2 \in \mathbb{R}^n$ be eigenvectors of $A$ for two different eigenvalues $\lambda_1$ and $\lambda_2$. Show that $v_1 \perp v_2$.
+\exhint[Hint (Y. St\"aubli)]{Compare $\langle A v_1, v_2 \rangle$ with $\langle v_1, A v_2 \rangle$.}
+\exinfo{Problem Sheet 23, Problem 2. Its other parts are contained in \cref{exc:gram_matrix_properties}.}
 \exsol{sol:symmetric_matrix_orthogonal_eigenvectors}
 \end{exercise}
 
-% Extractor: Gemini 3.1 Pro
+Now, let $T$ be orthogonally diagonalizable. What can we say about $T$ and $T^*$?
 
-\begin{proof}[Proof of the Spectral Theorem over $\mathbb{C}$ (\cref{thm:spectral_thm_c})]
-We only need to prove the direction \qt{$T$ is normal $\implies T$ is orthogonally diagonalizable}, as the reverse direction was already established in \cref{lem:orth_diag_implies_commute}.
+% Lemma 24.a.2
+\begin{lemma}[A Necessary Condition]
+\label{lem:orth_diag_implies_commute}
+If $T \in \End(V)$ is orthogonally diagonalizable, then $T \circ T^* = T^* \circ T$.
+\end{lemma}
 
-By a previous theorem (\cref{cor:complex_trigonalizable}), $T$ is trigonalizable (here we explicitly use the fact that $K = \mathbb{C}$ and the Fundamental Theorem of Algebra). That is, there exists a basis $\mathcal{C}$ for $V$ such that $[T]_{\mathcal{C}}^{\mathcal{C}}$ is an upper triangular matrix.
-By applying the Gram-Schmidt orthogonalization process to the basis $\mathcal{C}$, we obtain a new basis $\mathcal{B} := (v_1, \dots, v_n)$ which is orthonormal, and such that $[T]_{\mathcal{B}}^{\mathcal{B}}$ is still upper triangular. (This is left as an exercise to check, see \cref{exc:gram_schmidt_keeps_triangular}. The main point is that if $\mathcal{C} = (u_1, \dots, u_n)$, then Gram-Schmidt gives an orthonormal basis $\mathcal{B} = (v_1, \dots, v_n)$ with $\Sp(v_1, \dots, v_k) = \Sp(u_1, \dots, u_k)$ for all $1 \leq k \leq n$, which is \cref{thm:gram_schmidt} \textbf{(c)}).
-
-We claim that $[T]_{\mathcal{B}}^{\mathcal{B}}$ is actually diagonal. To see this, let us write the matrix explicitly as $[T]_{\mathcal{B}}^{\mathcal{B}} = (a_{ij})_{1 \leq i \leq n, 1 \leq j \leq n}$:
+\begin{proof}
+Let $\mathcal{B}$ be an orthonormal basis of $V$ such that $D := [T]_{\mathcal{B}}^{\mathcal{B}}$ is a diagonal matrix. By \cref{prop:matrix_representation_adjoint}, we have $[T^*]_{\mathcal{B}}^{\mathcal{B}} = D^*$, and this is a diagonal matrix as well. Two diagonal matrices always commute. By \cref{prop:representation_matrix_of_composition}, we obtain
 \[
-    [T]_{\mathcal{B}}^{\mathcal{B}} = 
-    \begin{pmatrix}
-        a_{11} & a_{12} & \dots & a_{1n} \\
-        0 & a_{22} & \dots & a_{2n} \\
-        \vdots & \vdots & \ddots & \vdots \\
-        0 & 0 & \dots & a_{nn}
-    \end{pmatrix}.
+[T \circ T^*]_{\mathcal{B}}^{\mathcal{B}} = D \cdot D^* = D^* \cdot D = [T^* \circ T]_{\mathcal{B}}^{\mathcal{B}}.
 \]
-Since $\mathcal{B}$ is orthonormal, the norm of $Tv_1$ is simply the norm of the first column of the matrix (\cref{ailem:norm_in_orthonormal_basis} \textbf{(b)}), which means $\|Tv_1\|^2 = |a_{11}|^2$, the entries below $a_{11}$ in that column vanishing by upper triangularity.
-We also know that $[T^*]_{\mathcal{B}}^{\mathcal{B}} = \left([T]_{\mathcal{B}}^{\mathcal{B}}\right)^*$ (again \cref{prop:matrix_representation_adjoint}, which applies because $\mathcal{B}$ is orthonormal), which means taking the conjugate transpose:
-\[
-    \left( \overline{[T]_{\mathcal{B}}^{\mathcal{B}}} \right)\transp = 
-    \begin{pmatrix}
-        \overline{a_{11}} & 0 & \dots & 0 \\
-        \overline{a_{12}} & \overline{a_{22}} & \dots & 0 \\
-        \vdots & \vdots & \ddots & \vdots \\
-        \overline{a_{1n}} & \overline{a_{2n}} & \dots & \overline{a_{nn}}
-    \end{pmatrix}.
-\]
-Thus, the first column of $[T^*]_{\mathcal{B}}^{\mathcal{B}}$ is the conjugate transpose of the first row of $[T]_{\mathcal{B}}^{\mathcal{B}}$. Therefore, we have (by \cref{ailem:norm_in_orthonormal_basis} \textbf{(b)} applied to $T^*$, together with $|\overline{a}| = |a|$):
-\[
-    \|T^*v_1\|^2 = \sum_{k=1}^n |a_{1k}|^2 = |a_{11}|^2 + |a_{12}|^2 + \dots + |a_{1n}|^2.
-\]
-As $T$ is normal, \cref{lem:properties_normal_endo} \textbf{(a)} tells us that $\|Tv_1\| = \|T^*v_1\|$. This implies that
-\[
-    |a_{11}|^2 = |a_{11}|^2 + |a_{12}|^2 + \dots + |a_{1n}|^2,
-\]
-and therefore, $a_{12} = \dots = a_{1n} = 0$. 
-This shows that the matrix now looks like:
-\[
-    [T]_{\mathcal{B}}^{\mathcal{B}} = 
-    \begin{pmatrix}
-        a_{11} & 0 & \dots & 0 \\
-        0 & * & \dots & * \\
-        \vdots & \vdots & \ddots & \vdots \\
-        0 & * & \dots & *
-    \end{pmatrix}.
-\]
-Now, consider $v_2$. We have $\|Tv_2\|^2 = |a_{22}|^2$ and $\|T^*v_2\|^2 = |a_{22}|^2 + |a_{23}|^2 + \dots + |a_{2n}|^2$. 
-As $\|Tv_2\| = \|T^*v_2\|$, we similarly obtain $a_{23} = \dots = a_{2n} = 0$. 
-
-We can continue this process by induction, and show that for all $1 \leq k < n$ we have $a_{k, k+1} = \dots = a_{k,n} = 0$. (The induction hypothesis is what makes each step legitimate. Suppose rows $1, \dots, k-1$ have already been cleared beyond the diagonal. The $k$-th column of $[T]_{\mathcal{B}}^{\mathcal{B}}$ then has $a_{ik} = 0$ for $i > k$ by upper triangularity and $a_{ik} = 0$ for $i < k$ by those earlier steps, so $\|Tv_k\|^2 = |a_{kk}|^2$; the $k$-th column of $[T^*]_{\mathcal{B}}^{\mathcal{B}}$ is the conjugated $k$-th row of $[T]_{\mathcal{B}}^{\mathcal{B}}$, untouched so far, so $\|T^*v_k\|^2 = \sum_{j \geq k} |a_{kj}|^2$. Equating the two clears row $k$ in turn.) Hence, $[T]_{\mathcal{B}}^{\mathcal{B}}$ is diagonal. Since $\mathcal{B}$ is an orthonormal basis that diagonalizes $T$, it consists of eigenvectors (the $j$-th column of a diagonal $[T]_{\mathcal{B}}^{\mathcal{B}}$ says $Tv_j = a_{jj} v_j$, by the Proposition on \cpageref{prop:columns_of_representation_matrix}), proving that $T$ is orthogonally diagonalizable.
+An endomorphism is determined by its representation matrix, so $T \circ T^* = T^* \circ T$.
 \end{proof}
 
-% Extractor: Opus 5
-\begin{exercise}[Gram-Schmidt Preserves Upper Triangularity]
-\label{exc:gram_schmidt_keeps_triangular}
-This is the step marked \qt{exc.: check this} in the proof above. Let $\mathcal{C} := (u_1, \dots, u_n)$ be a basis for $V$ with $[T]_{\mathcal{C}}^{\mathcal{C}}$ upper triangular, and let $\mathcal{B} := (v_1, \dots, v_n)$ be the orthonormal basis produced from it by Gram-Schmidt. Show that $[T]_{\mathcal{B}}^{\mathcal{B}}$ is again upper triangular. (Prof. Biran's hint: the point is that $\Sp(v_1, \dots, v_k) = \Sp(u_1, \dots, u_k)$ for all $1 \leq k \leq n$.)
-\exsol{sol:gram_schmidt_keeps_triangular}
-\end{exercise}
+This condition will turn out to be very important, and so it has a name.
 
-\begin{exercise}[Spectral Decomposition into Orthogonal Projections \faHeart]
-  \label{exc:spectral_decomposition_projections}
-  Let $V$ be a finite-di\-men\-sional unitary vector space and let $T \in \End(V)$ be a normal operator.
-  \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item Prove that there exist distinct complex numbers $\lambda_1, \dots, \lambda_k \in \mathbb{C}$ and mutually orthogonal subspaces $W_1, \dots, W_k \subseteq V$ such that
+% Def 24.a.3
+\begin{definition}[Normal Endomorphisms and Normal Matrices]
+\label{def:normal_endomorphism}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item An endomorphism $T \in \End(V)$ is called \newterm[normal endomorphism]{normal} if $T \circ T^* = T^* \circ T$.
+    \item A matrix $A \in \M_{n \times n}(K)$ is called \newterm[normal matrix]{normal} if $A \cdot A^* = A^* \cdot A$.
+\end{enumerate}
+\end{definition}
+
+The two notions fit together. By \cref{cor:adjoint_matrix_map}, we have $(T_A)^* = T_{A^*}$. Hence, a matrix $A$ is normal if and only if the endomorphism $T_A$ of $K^n$ is normal. The following lemma says the same for representation matrices.
+
+\begin{ailemma}[Endomorphisms and Their Matrices in Orthonormal Bases]
+\label{ailem:adjoint_conditions_matrices}
+Let $\mathcal{B}$ be an orthonormal basis of $V$, let $T \in \End(V)$, and let $A := [T]_{\mathcal{B}}^{\mathcal{B}}$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item The endomorphism $T$ is normal if and only if the matrix $A$ is normal.
+    \item We have $T^* = T$ if and only if $A^* = A$.
+\end{enumerate}
+\end{ailemma}
+
+\begin{proof}
+By \cref{prop:matrix_representation_adjoint}, $A^*$ is the matrix of $T^*$ with respect to $\mathcal{B}$. Hence, $A \cdot A^*$ is the matrix of $T \circ T^*$, and $A^* \cdot A$ is the matrix of $T^* \circ T$. Two endomorphisms are equal if and only if their matrices with respect to $\mathcal{B}$ are equal. This proves both parts.
+\end{proof}
+
+\begin{example}[Which Matrices Are Normal?]
+\label{ex:normal_matrices}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item If $A^* = A$, then $A$ is normal, because both products are equal to $A \cdot A$. Hence, all symmetric real matrices and all Hermitian matrices are normal.
+    \item If $A$ is orthogonal or unitary, then $A \cdot A^* = I_n = A^* \cdot A$ by \cref{lem:char_unitary_matrices}. Hence, $A$ is normal.
+    \item All diagonal matrices are normal.
+    \item Symmetric matrices with complex entries are not always normal. For example, the matrix $A := \left( \begin{smallmatrix} i & i \\ i & 1 \end{smallmatrix} \right)$ is symmetric, but we have
     \[
-    T = \lambda_1 P_{W_1} + \dots + \lambda_k P_{W_k},
+    A \cdot A^* = \begin{pmatrix} i & i \\ i & 1 \end{pmatrix} \begin{pmatrix} -i & -i \\ -i & 1 \end{pmatrix} = \begin{pmatrix} 2 & 1 + i \\ 1 - i & 2 \end{pmatrix}
     \]
-    where $P_{W_j} \colon V \to W_j$ denotes the orthogonal projection onto $W_j$.
-    \item Show that for every subspace $U \subseteq V$, the orthogonal projection $P_U$ is self-adjoint ($P_U^* = P_U$).
-  \end{enumerate}
-  \exhint[Hint (Y. St\"aubli)]{(a) By the Spectral Theorem (\cref{thm:spectral_thm_c}), $V = \Eig_T(\lambda_1) \oplus \dots \oplus \Eig_T(\lambda_k)$, where $\lambda_1, \dots, \lambda_k$ are the distinct eigenvalues of $T$. By \cref{lem:properties_normal_endo}(d), the eigenspaces $W_j := \Eig_T(\lambda_j)$ are mutually orthogonal. For any $v = w_1 + \dots + w_k$ with $w_j \in W_j$, we have $P_{W_j}(v) = w_j$ and $T(v) = \sum_{j=1}^k \lambda_j w_j = \sum_{j=1}^k \lambda_j P_{W_j}(v)$.
-  (b) Let $v, w \in V$. Decompose $v = u_1 + u_1^\perp$ and $w = u_2 + u_2^\perp$ with $u_1, u_2 \in U$ and $u_1^\perp, u_2^\perp \in U^\perp$. Then $\langle P_U(v), w \rangle = \langle u_1, u_2 + u_2^\perp \rangle = \langle u_1, u_2 \rangle = \langle u_1 + u_1^\perp, u_2 \rangle = \langle v, P_U(w) \rangle$, proving $P_U^* = P_U$.}
-  \exinfo{Problem Sheet 25, Problem 3.}
+    and
+    \[
+    A^* \cdot A = \begin{pmatrix} -i & -i \\ -i & 1 \end{pmatrix} \begin{pmatrix} i & i \\ i & 1 \end{pmatrix} = \begin{pmatrix} 2 & 1 - i \\ 1 + i & 2 \end{pmatrix}.
+    \]
+\end{enumerate}
+\end{example}
+
+Is every normal endomorphism orthogonally diagonalizable? Over $\mathbb{R}$, this is false. The matrix $\left( \begin{smallmatrix} 0 & -1 \\ 1 & 0 \end{smallmatrix} \right)$ is orthogonal, so it is normal. But it describes a rotation by $90^\circ$, and we have seen in \cref{ex:no_real_eigenvalues} that this rotation has no eigenvectors in $\mathbb{R}^2$. Over $\mathbb{C}$, the same matrix has the eigenvectors $(i, 1)$ and $(-i, 1)$, and they are orthogonal, because $i \cdot \overline{(-i)} + 1 \cdot \overline{1} = i^2 + 1 = 0$. Their normalizations form an orthonormal basis of $\mathbb{C}^2$. The next theorem shows that this is not a coincidence.
+
+\subsection{The Spectral Theorem over \texorpdfstring{$\mathbb{C}$}{C}}
+
+% Thm 24.a.4
+\begin{theorem}[Spectral Theorem over $\mathbb{C}$]
+\label{thm:spectral_thm_c}
+\defterm{spectral theorem}
+Let $K = \mathbb{C}$. An endomorphism $T \in \End(V)$ is orthogonally diagonalizable if and only if it is normal.
+\end{theorem}
+
+We have already proved one direction in \cref{lem:orth_diag_implies_commute}. For the other direction, we need some preparations. We begin with the most important properties of normal endomorphisms.
+
+% Lemma 24.a.5
+\begin{lemma}[Properties of Normal Endomorphisms]
+\label{lem:properties_normal_endo}
+Let $T \in \End(V)$ be normal.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item We have $\|Tv\| = \|T^*v\|$ for all $v \in V$.
+    \item For every $\lambda \in K$, the endomorphism $T - \lambda \cdot \id_V$ is normal.
+    \item If $v \in V$ is an eigenvector of $T$ for the eigenvalue $\lambda$, then $v$ is also an eigenvector of $T^*$ for the eigenvalue $\overline{\lambda}$.
+    \item If $v_1$ and $v_2$ are eigenvectors of $T$ for two different eigenvalues $\lambda_1$ and $\lambda_2$, then $v_1 \perp v_2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item We use the equation $\langle T(x), y \rangle = \langle x, T^*(y) \rangle$ for the first step. For the last step, we use the same equation for $T^*$, whose adjoint map is $T$. We obtain
+    \[
+    \|Tv\|^2 = \langle Tv, Tv \rangle = \langle v, T^*(Tv) \rangle = \langle v, T(T^*v) \rangle = \langle T^*v, T^*v \rangle = \|T^*v\|^2.
+    \]
+    \item Let $S := T - \lambda \cdot \id_V$. By \cref{lem:properties_adjoint_map}, we have $S^* = T^* - \overline{\lambda} \cdot \id_V$. Hence,
+    \begin{align*}
+    S \circ S^* &= T \circ T^* - \overline{\lambda} \cdot T - \lambda \cdot T^* + |\lambda|^2 \cdot \id_V, \\
+    S^* \circ S &= T^* \circ T - \overline{\lambda} \cdot T - \lambda \cdot T^* + |\lambda|^2 \cdot \id_V.
+    \end{align*}
+    Since $T \circ T^* = T^* \circ T$, the right-hand sides are equal.
+    \item We apply \textbf{(a)} to the normal endomorphism $T - \lambda \cdot \id_V$ from \textbf{(b)}. This yields
+    \[
+    \|T^*v - \overline{\lambda} v\| = \|Tv - \lambda v\| = 0,
+    \]
+    and so $T^*v = \overline{\lambda} v$.
+    \item By \textbf{(c)}, we have $T^* v_2 = \overline{\lambda_2} v_2$. Hence,
+    \[
+    \lambda_1 \langle v_1, v_2 \rangle = \langle T v_1, v_2 \rangle = \langle v_1, T^* v_2 \rangle = \langle v_1, \overline{\lambda_2} v_2 \rangle = \lambda_2 \langle v_1, v_2 \rangle.
+    \]
+    Since $\lambda_1 \ne \lambda_2$, it follows that $\langle v_1, v_2 \rangle = 0$. \qedhere
+\end{enumerate}
+\end{proof}
+
+By \cref{prop:lin_indep_eigen}, eigenvectors for different eigenvalues are always linearly independent. For normal endomorphisms, they are even orthogonal.
+
+The proof of the spectral theorem has two steps. Over $\mathbb{C}$, every endomorphism has an upper triangular matrix with respect to a suitable basis (\cref{cor:complex_trigonalizable}). In the first step, we show that we can choose an orthonormal basis for this purpose. In the second step, we show that a normal matrix that is upper triangular is already a diagonal matrix.
+
+\begin{ailemma}[Orthonormal Bases and Triangular Matrices]
+\label{ailem:orthonormal_triangular}
+Let $T \in \End(V)$ be trigonalizable. Then $V$ has an \textbf{orthonormal} basis $\mathcal{B}$ such that $[T]_{\mathcal{B}}^{\mathcal{B}}$ is an upper triangular matrix.
+\end{ailemma}
+
+\begin{proof}
+There is a basis $u_1, \dots, u_n$ of $V$ with respect to which $T$ has an upper triangular matrix. By \eqref{eq:trigonal_basis}, this means that the subspaces $U_j := \Sp(u_1, \dots, u_j)$ satisfy $T u_j \in U_j$ for all $1 \le j \le n$. For $i \le j$, we have $T u_i \in U_i \subseteq U_j$. Hence, all subspaces $U_j$ are $T$-invariant.
+
+The Gram-Schmidt process turns the basis $u_1, \dots, u_n$ into an orthonormal basis $v_1, \dots, v_n$ of $V$ with $\Sp(v_1, \dots, v_j) = U_j$ for all $1 \le j \le n$ (\cref{thm:gram_schmidt} \textbf{(c)}). Since $v_j \in U_j$ and since $U_j$ is $T$-invariant, we have $T v_j \in U_j = \Sp(v_1, \dots, v_j)$ for all $j$. By \eqref{eq:trigonal_basis}, the matrix of $T$ with respect to $v_1, \dots, v_n$ is upper triangular.
+\end{proof}
+
+\begin{ailemma}[Normal Triangular Matrices]
+\label{ailem:normal_triangular}
+Let $A \in \M_{n \times n}(K)$ be a normal matrix that is upper triangular. Then $A$ is a diagonal matrix.
+\end{ailemma}
+
+\begin{proof}
+Let $A = (a_{ij})$. The entries of $A^*$ are $\overline{a_{ji}}$. Hence, the $k$-th diagonal entries of $A \cdot A^*$ and $A^* \cdot A$ are
+\[
+\sum_{j=1}^n a_{kj} \cdot \overline{a_{kj}} = \sum_{j=1}^n |a_{kj}|^2 \qquad \text{and} \qquad \sum_{i=1}^n \overline{a_{ik}} \cdot a_{ik} = \sum_{i=1}^n |a_{ik}|^2.
+\]
+The first sum belongs to the $k$-th row of $A$, and the second one belongs to the $k$-th column of $A$. Since $A$ is normal, the two sums are equal.
+
+We show by induction on $k$ that, apart from $a_{kk}$, all entries in the $k$-th row are zero. The matrix is upper triangular, so we only have to consider the entries $a_{kj}$ with $j > k$. By the induction hypothesis, we have $a_{ik} = 0$ for all $i < k$, because these entries lie in the rows above. (For $k = 1$, there are no such entries.) Since $A$ is upper triangular, we also have $a_{ik} = 0$ for all $i > k$. Hence, the sum for the $k$-th column is $|a_{kk}|^2$. The equation between the two sums becomes
+\[
+|a_{kk}|^2 + |a_{k,k+1}|^2 + \dots + |a_{kn}|^2 = |a_{kk}|^2.
+\]
+Therefore, $a_{k,k+1} = \dots = a_{kn} = 0$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:spectral_thm_c}]
+Let $T$ be normal. By \cref{cor:complex_trigonalizable}, $T$ is trigonalizable. By \cref{ailem:orthonormal_triangular}, there is an orthonormal basis $\mathcal{B}$ of $V$ such that $A := [T]_{\mathcal{B}}^{\mathcal{B}}$ is upper triangular. By \cref{ailem:adjoint_conditions_matrices} \textbf{(a)}, the matrix $A$ is normal, and so it is a diagonal matrix by \cref{ailem:normal_triangular}. Hence, $\mathcal{B}$ is an orthonormal basis that consists of eigenvectors of $T$. The other direction is \cref{lem:orth_diag_implies_commute}.
+\end{proof}
+
+The name \qt{spectral theorem} becomes clearer if we write the result in the following way. It says that a normal endomorphism is built from its eigenvalues and from orthogonal projections.
+
+\begin{exercise}[The Spectral Decomposition]
+\label{exc:spectral_decomposition_projections}
+Let $K = \mathbb{C}$, and let $T \in \End(V)$ be normal. For a linear subspace $W \subseteq V$, we regard the orthogonal projection $P_W$ as an endomorphism of $V$. Show that there are $\lambda_1, \dots, \lambda_k \in \mathbb{C}$ and pairwise orthogonal linear subspaces $W_1, \dots, W_k$ of $V$ such that
+\[
+T = \lambda_1 P_{W_1} + \dots + \lambda_k P_{W_k}.
+\]
+\exhint[Hint (Y. St\"aubli)]{Choose the eigenspaces of $T$.}
+\exinfo{Problem Sheet 25, Problem 3. Its second part is contained in \cref{ex:adjoint_maps}.}
 \exsol{sol:spectral_decomposition_projections}
 \end{exercise}
-% Extractor: Gemini 3.1 Pro
-
-\begin{remark}
-In the proof above, we used $K = \mathbb{C}$ \emph{only} at one place: when we stated that $T$ is trigonalizable. Therefore, we immediately obtain the following corollary for the real case.
-\end{remark}
-
-% Cor. (24.a.6)
-\begin{corollary}[Spectral Theorem for Real Trigonalizable Normal Operators]
-\label{cor:spectral_thm_real_trigonalizable}
-Let $V$ be a finite-di\-men\-sional inner product space over $\mathbb{R}$, and let $T \colon V \to V$ be an endomorphism which is normal. If $T$ is trigonalizable (which by \cref{thm:trig_condition} is true if and only if the characteristic polynomial $P_T(x)$ factors as a product of linear factors over $\mathbb{R}$), then $T$ is orthogonally diagonalizable.
-\end{corollary}
-
-% Creator: Opus 5
-% The remark above is the argument, but the corollary carries no proof at all,
-% and the claim that the rest of the argument survives over R is worth
-% checking rather than asserting.
-\begin{proof}
-Read the proof of \cref{thm:spectral_thm_c} again with $K = \mathbb{R}$. Trigonalizability is now a hypothesis instead of a consequence of \cref{cor:complex_trigonalizable}, and every step after it is available over $\mathbb{R}$: \cref{thm:gram_schmidt}, \cref{ailem:norm_in_orthonormal_basis}, \cref{prop:matrix_representation_adjoint} and \cref{lem:properties_normal_endo} are all stated for $K = \mathbb{R}$ as well as for $K = \mathbb{C}$, and over $\mathbb{R}$ the conjugations appearing there are the identity.
-\end{proof}
-% Extractor: Gemini 3.1 Pro
 
 \subsection{The Spectral Theorem over \texorpdfstring{$\mathbb{R}$}{R}}
 
-We've seen that over $\mathbb{R}$, the statement \qt{$T \in \End(V)$ is normal $\implies T$ is orthogonally diagonalizable} does not hold in general. We need a stronger condition.
+In the proof of the spectral theorem over $\mathbb{C}$, we have used the complex numbers only once: they guarantee that $T$ is trigonalizable. The two lemmas hold over both fields. Therefore, we obtain the following result over $\mathbb{R}$ without any additional work.
 
-% Lemma. (24.a.7)
-\begin{lemma}[Real Orthogonally Diagonalizable Operators are Self-Adjoint]
+% Cor 24.a.6
+\begin{corollary}[Normal Endomorphisms over $\mathbb{R}$]
+\label{cor:spectral_thm_real_trigonalizable}
+Let $K = \mathbb{R}$. If $T \in \End(V)$ is normal and trigonalizable, then $T$ is orthogonally diagonalizable.
+\end{corollary}
+
+\begin{proof}
+By \cref{ailem:orthonormal_triangular}, there is an orthonormal basis $\mathcal{B}$ of $V$ such that $A := [T]_{\mathcal{B}}^{\mathcal{B}}$ is upper triangular. By \cref{ailem:adjoint_conditions_matrices} \textbf{(a)}, $A$ is normal, so it is diagonal by \cref{ailem:normal_triangular}.
+\end{proof}
+
+By \cref{thm:trig_condition}, $T$ is trigonalizable if and only if its characteristic polynomial splits into linear factors over $\mathbb{R}$. We would like to have a condition that is easier to check. Over $\mathbb{R}$, there is a stronger necessary condition than in \cref{lem:orth_diag_implies_commute}.
+
+% Lemma 24.a.7
+\begin{lemma}[A Necessary Condition over $\mathbb{R}$]
 \label{lem:real_orth_diag_is_self_adj}
-Let $V$ be a finite-di\-men\-sional inner product space over $\mathbb{R}$, and let $T \in \End(V)$ be orthogonally diagonalizable. Then $T^* = T$.
+Let $K = \mathbb{R}$. If $T \in \End(V)$ is orthogonally diagonalizable, then $T^* = T$.
 \end{lemma}
 
 \begin{proof}
-Let $\mathcal{B}$ be an orthonormal basis such that $[T]_{\mathcal{B}}^{\mathcal{B}}$ is a diagonal matrix. Since we are over $\mathbb{R}$, the conjugate transpose is simply the standard transpose. Then:
-\[
-    [T^*]_{\mathcal{B}}^{\mathcal{B}} = \left([T]_{\mathcal{B}}^{\mathcal{B}}\right)\transp = [T]_{\mathcal{B}}^{\mathcal{B}},
-\]
-where the first equality is \cref{prop:matrix_representation_adjoint}, whose conjugation drops away because we are over $\mathbb{R}$, and the second equality holds because $[T]_{\mathcal{B}}^{\mathcal{B}}$ is a diagonal matrix. Because their representation matrices with respect to the same basis are equal, it follows that $T^* = T$ (by \cref{thm:homomorphism_isomorphism} once more).
+Let $\mathcal{B}$ be an orthonormal basis of $V$ such that $D := [T]_{\mathcal{B}}^{\mathcal{B}}$ is a diagonal matrix. The entries of $D$ are real, so $D^* = D\transp = D$. By \cref{ailem:adjoint_conditions_matrices} \textbf{(b)}, it follows that $T^* = T$.
 \end{proof}
 
-% Def. (24.a.8)
+% Def 24.a.8
 \begin{definition}[Self-Adjoint Endomorphisms and Matrices]
 \label{def:self_adjoint}
-Let $V$ be an inner product space over $K$ (where $K = \mathbb{R}$ or $\mathbb{C}$), and $T \in \End(V)$. $T$ is called \newterm[self-adjoint]{self adjoint} if $T^* = T$. 
-
-Similarly, a matrix $A \in \M_{n \times n}(K)$ is called \newterm[self-adjoint]{self adjoint} if $A^* = A$, where $A^* := \overline{A}\transp$ is the adjoint matrix of \cref{def:adjoint_hermitian_matrices}. (Note that over $K = \mathbb{R}$, a self adjoint matrix is precisely a symmetric matrix, $A\transp = A$).
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item An endomorphism $T \in \End(V)$ is called \newterm[self-adjoint endomorphism]{self-adjoint} if $T^* = T$.
+    \item A matrix $A \in \M_{n \times n}(K)$ is called \newterm[self-adjoint matrix]{self-adjoint} if $A^* = A$.
+\end{enumerate}
 \end{definition}
 
-\begin{exercise}[Matrix Representation of Self-Adjoint Maps]
-\label{exc:self_adjoint_matrix_criterion}
-Show that $T \colon V \to V$ is self adjoint if and only if for every orthonormal basis $\mathcal{B}$ of $V$, the matrix $[T]_{\mathcal{B}}^{\mathcal{B}}$ is self adjoint.
-\exsol{sol:self_adjoint_matrix_criterion}
-\end{exercise}
+We already know these matrices. For $K = \mathbb{R}$, they are the symmetric matrices, and for $K = \mathbb{C}$, they are the Hermitian matrices. By \cref{ailem:adjoint_conditions_matrices} \textbf{(b)}, an endomorphism is self-adjoint if and only if its matrix with respect to an orthonormal basis is self-adjoint. It is important that the basis is orthonormal, as the following exercise shows.
 
-\begin{exercise}[Self-Adjointness and Non-Orthonormal Bases]
-  \label{exc:self_adjoint_non_orthonormal_basis}
-  Equip $V = \mathbb{R}_{\le 2}[x]$ with the inner product $\langle p, q \rangle := \int_0^1 p(x) q(x) \, dx$, and define $T \in \End(\mathbb{R}_{\le 2}[x])$ by $T(a_0 + a_1 x + a_2 x^2) := a_1 x$.
-  \begin{enumerate}[label=\textbf{(\alph*)}]
+\begin{exercise}[A Symmetric Matrix of an Endomorphism That Is Not Self-Adjoint]
+\label{exc:self_adjoint_non_orthonormal_basis}
+Let $V := \mathbb{R}[x]_2$ with the scalar product $\langle p, q \rangle := \int_0^1 p(x) q(x) \, dx$, and let $T \in \End(V)$ be the endomorphism with $T(a_0 + a_1 x + a_2 x^2) := a_1 x$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
     \item Show that $T$ is not self-adjoint.
-    \item The representation matrix of $T$ with respect to the standard monomial basis $\mathcal{B} = (1, x, x^2)$ is
-    \[
-    [T]_{\mathcal{B}}^{\mathcal{B}} = \begin{pmatrix} 0 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 0 \end{pmatrix},
-    \]
-    which is symmetric ($A\transp = A$). Explain why this does not contradict \cref{exc:self_adjoint_matrix_criterion}.
-  \end{enumerate}
-  \exhint[Hint (Y. St\"aubli)]{(a) Compute $\langle T(1), x \rangle = \langle 0, x \rangle = 0$, but $\langle 1, T(x) \rangle = \langle 1, x \rangle = \int_0^1 x \, dx = 1/2 \ne 0$. Thus, $\langle T(1), x \rangle \ne \langle 1, T(x) \rangle$, so $T^* \ne T$.
-  (b) \Cref{exc:self_adjoint_matrix_criterion} and \cref{prop:matrix_representation_adjoint} state that $[T^*]_{\mathcal{B}}^{\mathcal{B}} = ([T]_{\mathcal{B}}^{\mathcal{B}})^*$ holds whenever the basis $\mathcal{B}$ is \emph{orthonormal}; orthonormality is a hypothesis of \cref{prop:matrix_representation_adjoint}, not a consequence of the identity. The standard monomial basis $(1, x, x^2)$ is not orthogonal (e.g. $\langle 1, x \rangle = 1/2 \ne 0$), so the symmetry of $[T]_{\mathcal{B}}^{\mathcal{B}}$ does not imply that $T$ is self-adjoint.}
-  \exinfo{Problem Sheet 25, Problem 4.}
+    \item With respect to the basis $(1, x, x^2)$, $T$ has the diagonal matrix $\diag(0, 1, 0)$. This matrix is symmetric. Why is this not a contradiction?
+\end{enumerate}
+\exhint[Hint (Y. St\"aubli)]{For \textbf{(a)}, compare $\langle T(1), x \rangle$ with $\langle 1, T(x) \rangle$.}
+\exinfo{Problem Sheet 25, Problem 4.}
 \exsol{sol:self_adjoint_non_orthonormal_basis}
 \end{exercise}
 
-% Thm. (24.a.9)
-% The notes state this theorem without ever introducing T; supplied here.
+Over $\mathbb{R}$, the condition $T^* = T$ is not only necessary, but also sufficient.
+
+% Thm 24.a.9
 \begin{theorem}[Spectral Theorem over $\mathbb{R}$]
 \label{thm:spectral_thm_r}
 \defterm{spectral theorem}
-Let $V$ be a Euclidean space (i.e., an inner product space over $\mathbb{R}$) of finite dimension, and let $T \in \End(V)$. Then $T$ is orthogonally diagonalizable if and only if $T$ is self adjoint.
+Let $K = \mathbb{R}$. An endomorphism $T \in \End(V)$ is orthogonally diagonalizable if and only if it is self-adjoint.
 \end{theorem}
 
-For the proof, we need the following lemma:
+For the proof, we have to show that the characteristic polynomial of a self-adjoint endomorphism splits into linear factors over $\mathbb{R}$. We make a detour through the complex numbers.
 
-% Lemma. (24.a.10)
-\begin{lemma}[Eigenvalues and Characteristic Polynomial of Self-Adjoint Operators]
+% Lemma 24.a.10
+\begin{lemma}[Eigenvalues of Self-Adjoint Endomorphisms]
 \label{lem:self_adj_properties}
-Let $V$ be an inner product space over $K$ (where $K = \mathbb{R}$ or $\mathbb{C}$), and let $T \in \End(V)$ be self adjoint. Then:
+Let $K$ be $\mathbb{R}$ or $\mathbb{C}$, and let $T \in \End(V)$ be self-adjoint.
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item All eigenvalues of $T$ are real.
-    \item The characteristic polynomial $P_T(x)$ factors into a product of linear factors over $K$.
+    \item All eigenvalues of $T$ are real numbers.
+    \item The characteristic polynomial $P_T(x)$ splits into linear factors over $K$, and all its zeros are real numbers.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item If $K = \mathbb{R}$, there is nothing to show. So, assume $K = \mathbb{C}$. Let $\lambda \in \mathbb{C}$ be an eigenvalue and $v \in V$ a corresponding non-zero eigenvector. We've seen in \cref{lem:properties_normal_endo} \textbf{(c)} that $v$ is also an eigenvector of $T^*$ with eigenvalue $\overline{\lambda}$ (that lemma applies because a self adjoint endomorphism is in particular normal: $T \circ T^* = T \circ T = T^* \circ T$). But $T^* = T$. This implies:
+    \item Let $v$ be an eigenvector of $T$ for the eigenvalue $\lambda$. Then
     \[
-        \lambda v = Tv = T^*v = \overline{\lambda} v.
+    \lambda \cdot \langle v, v \rangle = \langle Tv, v \rangle = \langle v, Tv \rangle = \langle v, \lambda v \rangle = \overline{\lambda} \cdot \langle v, v \rangle.
     \]
-    Since $v \neq 0$, we must have $\lambda = \overline{\lambda}$, which implies $\lambda \in \mathbb{R}$.
-    
-    \item For $K = \mathbb{C}$, this follows immediately from the Fundamental Theorem of Algebra (\cref{thm:fta}). So, assume $K = \mathbb{R}$. Let $\mathcal{B}$ be an orthonormal basis for $V$ (one exists by \cref{cor:orthonormal_basis_exists}) and consider the matrix $A := [T]_{\mathcal{B}}^{\mathcal{B}} \in \M_{n \times n}(\mathbb{R})$, where $n := \dim V$. The statement would follow if we show that the characteristic polynomial $P_A(x)$ factors as a product of linear terms with real coefficients, since $P_T = P_A$ for the representation matrix $A$ of $T$ in any basis (the second half of \cref{rem:char_poly_well_defined}).
-    
-    Now, $T^* = T$, hence $A = [T]_{\mathcal{B}}^{\mathcal{B}} = [T^*]_{\mathcal{B}}^{\mathcal{B}} = \left([T]_{\mathcal{B}}^{\mathcal{B}}\right)^* = A^* = A\transp$, the third equality by \cref{prop:matrix_representation_adjoint} and the last because $A$ has real entries.
-    Consider $\mathbb{C}^n$ endowed with its standard inner product, and view $A$ as a matrix in $\M_{n \times n}(\mathbb{C})$. Let $T_A \colon \mathbb{C}^n \to \mathbb{C}^n$ be the corresponding linear map. The standard basis $\mathcal{E}_n = (e_1, \dots, e_n)$ is orthonormal, and $[T_A]_{\mathcal{E}_n}^{\mathcal{E}_n} = A$. 
-    
-    We know that $P_{T_A}(x) = P_A(x)$ (once more \cref{rem:char_poly_well_defined}, the standard basis representing $T_A$ by $A$). When viewed as a polynomial over $\mathbb{C}$ (i.e., in $\mathbb{C}[x]$), it factors as a product of linear terms:
+    Since $\langle v, v \rangle \ne 0$, we have $\lambda = \overline{\lambda}$, that is, $\lambda \in \mathbb{R}$.
+    \item For $K = \mathbb{C}$, every polynomial splits into linear factors by \cref{thm:fta}. The zeros of $P_T(x)$ are the eigenvalues of $T$, and they are real by \textbf{(a)}.
+
+    Now, let $K = \mathbb{R}$. Let $\mathcal{B}$ be an orthonormal basis of $V$, and let $A := [T]_{\mathcal{B}}^{\mathcal{B}}$. By \cref{ailem:adjoint_conditions_matrices} \textbf{(b)}, $A$ is a symmetric matrix with real entries. We can also regard $A$ as a matrix with complex entries. Then $A^* = \overline{A}\transp = A\transp = A$, so $T_A \colon \mathbb{C}^n \to \mathbb{C}^n$ is a self-adjoint endomorphism of a Hermitian space. By the first case, we have
     \[
-        P_A(x) = \prod_{k=1}^n (x - \lambda_k) \in \mathbb{C}[x], \quad (*)
+    P_A(x) = (\lambda_1 - x) \cdots (\lambda_n - x)
     \]
-    where $\lambda_1, \dots, \lambda_n$ are the eigenvalues of $T_A$. But $T_A$ is self adjoint (even when viewed over $\mathbb{C}$ since $A\transp = A = A^*$), so by part \textbf{(a)}, all the eigenvalues $\lambda_1, \dots, \lambda_n \in \mathbb{R}$. Therefore, the factorization $(*)$ actually holds in $\mathbb{R}[x]$.
+    with real numbers $\lambda_1, \dots, \lambda_n$. Since $P_T(x) = P_A(x)$, this shows that $P_T(x)$ splits into linear factors over $\mathbb{R}$. \qedhere
 \end{enumerate}
 \end{proof}
 
-\begin{proof}[Proof of the Spectral Theorem over $\mathbb{R}$ (\cref{thm:spectral_thm_r})]
-The forward direction was proven in \cref{lem:real_orth_diag_is_self_adj}. For the reverse direction, if $T$ is self adjoint, then by \cref{lem:self_adj_properties} \textbf{(b)}, its characteristic polynomial splits over $\mathbb{R}$. This implies $T$ is trigonalizable over $\mathbb{R}$, by \cref{thm:trig_condition}. Furthermore, since $T = T^*$, $T$ trivially commutes with its adjoint, making it normal. By \cref{cor:spectral_thm_real_trigonalizable}, a normal map that is trigonalizable over $\mathbb{R}$ is orthogonally diagonalizable.
+\begin{proof}[Proof of \cref{thm:spectral_thm_r}]
+Let $T$ be self-adjoint. Then $T$ is normal, because $T \circ T^* = T \circ T = T^* \circ T$. By \cref{lem:self_adj_properties} \textbf{(b)} and \cref{thm:trig_condition}, $T$ is trigonalizable. By \cref{cor:spectral_thm_real_trigonalizable}, it follows that $T$ is orthogonally diagonalizable. The other direction is \cref{lem:real_orth_diag_is_self_adj}.
 \end{proof}
 
-\begin{exercise}[Differential Operators, Skew-Adjointness, and Fourier Basis \faHeart]
-  \label{exc:differential_operators_fourier}
-  Let $V = C^\infty_{\text{per}}(2\pi, \mathbb{R})$ be the vector space of smooth $2\pi$-periodic functions $f \colon \mathbb{R} \to \mathbb{R}$, equipped with the inner product
-  \[
-  \langle f, g \rangle := \frac{1}{2\pi} \int_0^{2\pi} f(x) g(x) \, dx.
-  \]
-  Consider the derivative operator $D \colon V \to V$, $D(f) := f'$.
-  \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item Is $D$ self-adjoint? Determine the adjoint operator $D^*$.
-    \item Show that $\Delta := -D^2 = -D \circ D$ is self-adjoint.
-    \item Let $U \subset V$ be the subspace spanned by $\{x \mapsto \cos(nx) \mid n \ge 0\} \cup \{x \mapsto \sin(nx) \mid n \ge 1\}$. Find an orthonormal basis of $U$ consisting of eigenvectors of $\Delta|_U$, and determine the eigenvalues and their multiplicities.
-  \end{enumerate}
-  \exhint[Hint (Y. St\"aubli)]{(a) Using integration by parts and $2\pi$-periodicity, $\langle Df, g \rangle = \frac{1}{2\pi} [f(x)g(x)]_0^{2\pi} - \frac{1}{2\pi} \int_0^{2\pi} f(x) g'(x) \, dx = -\langle f, Dg \rangle = \langle f, -Dg \rangle$. Thus, $D^* = -D$, meaning $D$ is skew-adjoint (hence not self-adjoint).
-  (b) $\Delta^* = (-D^2)^* = -(D^*)^2 = -(-D)^2 = -D^2 = \Delta$.
-  (c) Compute $\Delta(\cos(nx)) = n^2 \cos(nx)$ and $\Delta(\sin(nx)) = n^2 \sin(nx)$. The orthonormal basis is $\{1\} \cup \{\sqrt{2}\cos(nx), \sqrt{2}\sin(nx) \mid n \ge 1\}$. The eigenvalue $\lambda_0 = 0$ has multiplicity $1$ (spanned by $1$), and for each $n \ge 1$, the eigenvalue $\lambda_n = n^2$ has multiplicity $2$ (spanned by $\{\sqrt{2}\cos(nx), \sqrt{2}\sin(nx)\}$).}
-  \exinfo{Problem Sheet 25, Problem 6.}
+This theorem has a geometric meaning. A self-adjoint endomorphism of a Euclidean space stretches the space in $n$ directions that are orthogonal to each other, and the factors are the eigenvalues, as in \cref{fig:circle_to_ellipse}. (If an eigenvalue is negative, then the direction is also reversed.)
+
+The spectral theorems only hold in finite dimension. But self-adjoint endomorphisms are also important for spaces of functions. The following exercise shows an example from which the theory of Fourier series begins.
+
+\begin{exercise}[The Second Derivative of Periodic Functions]
+\label{exc:differential_operators_fourier}
+Let $V$ be the vector space of all functions $f \colon \mathbb{R} \to \mathbb{R}$ that have derivatives of all orders and that satisfy $f(x + 2\pi) = f(x)$ for all $x \in \mathbb{R}$, with the scalar product
+\[
+\langle f, g \rangle := \frac{1}{2\pi} \int_0^{2\pi} f(x) g(x) \, dx.
+\]
+Let $D \colon V \to V$ be the derivative $D(f) := f'$, and let $\Delta := -D \circ D$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Find an endomorphism $D^*$ of $V$ with $\langle Df, g \rangle = \langle f, D^* g \rangle$ for all $f, g \in V$. Do we have $D^* = D$?
+    \item Show that $\langle \Delta f, g \rangle = \langle f, \Delta g \rangle$ for all $f, g \in V$.
+    \item Let $U \subseteq V$ be the linear subspace that is generated by the functions $\cos(kx)$ and $\sin(kx)$ with $k \in \mathbb{Z}$. Find an orthonormal basis of $U$ that consists of eigenvectors of $\Delta$. Determine the eigenvalues of the restriction $\Delta|_U$ and their geometric multiplicities.
+\end{enumerate}
+\exhint[Hint (Y. St\"aubli)]{For \textbf{(a)}, use integration by parts.}
+\exinfo{Problem Sheet 25, Problem 6.}
 \exsol{sol:differential_operators_fourier}
 \end{exercise}
 
 \subsection{Spectral Theorems for Matrices}
 
-Let $K = \mathbb{R}$ or $\mathbb{C}$. Recall that a matrix $A \in \M_{n \times n}(K)$ is called normal if $A \cdot A^* = A^* \cdot A$ (the second half of \cref{def:normal_endomorphism}, written there as $A \cdot \overline{A}\transp = \overline{A}\transp \cdot A$).
+We now translate the two spectral theorems into the language of matrices.
 
-\begin{example}[Classes of Normal Matrices]
-\begin{enumerate}[label=\textbf{(\alph*)}]
-    \item For $K = \mathbb{R}$: Symmetric matrices and orthogonal matrices $\Orth(n)$ are normal.
-    \item For $K = \mathbb{C}$: Self adjoint matrices and unitary matrices $\Unit(n)$ are normal.
-\end{enumerate}
-% Creator: Opus 5
-In each case the verification is immediate: a self adjoint $A$ has $A^* = A$, so both products read $A \cdot A$; and a unitary $A$ has $A A^* = A^* A = I_n$ by \cref{lem:char_unitary_matrices}. The real statements are the special cases $A\transp = A$ and $A A\transp = A\transp A = I_n$ of these, since over $\mathbb{R}$ the adjoint is the transpose.
-% Extractor: Gemini 3.1 Pro
-\end{example}
-
-\begin{remark}
-There exist symmetric matrices in $\M_{n \times n}(\mathbb{C})$ that are not normal. For example, let $A = \left(\begin{smallmatrix} i & i \\ i & 1 \end{smallmatrix}\right)$. We have $A\transp = A$, so it is symmetric. However, $A^* = \left(\begin{smallmatrix} -i & -i \\ -i & 1 \end{smallmatrix}\right)$. A quick calculation shows that $A \cdot A^* \neq A^* \cdot A$, so $A$ is not normal.
-\end{remark}
-
-% Extractor: Opus 5
-\begin{exercise}[The Symmetric Matrix that is Not Normal]
-\label{exc:symmetric_not_normal}
-Carry out the calculation Prof. Biran marks with \qt{check that $A A^* \neq A^* A$}: verify for $A = \left(\begin{smallmatrix} i & i \\ i & 1 \end{smallmatrix}\right)$ that the two products really do differ.
-\exsol{sol:symmetric_not_normal}
-\end{exercise}
-
-\begin{exercise}[Algebra of Self-Adjoint and Normal Matrices]
-  \label{exc:algebra_self_adjoint_normal_mc}
-  \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item Let $A, B \in \M_{n \times n}(\mathbb{C})$ be self-adjoint matrices, and $\lambda \in \mathbb{C}$. Which of $A + B$, $\lambda A$, and $\lambda A$ (as normal) are always self-adjoint or normal?
-    \item Let $A, B \in \M_{n \times n}(\mathbb{C})$ be self-adjoint matrices. Which of $AB$, $AB + BA$, $AB - BA$, and $ABA$ are always self-adjoint or normal?
-    \item Let $A \in \M_{n \times n}(\mathbb{C})$ be a normal matrix and let $p \in \mathbb{C}[t]$ be a polynomial. Determine the validity of the following statements:
-    \begin{enumerate}[label=\textbf{(\roman*)}]
-      \item $p(A)^* = p(A^*)$.
-      \item $A^i (A^*)^j = (A^*)^j A^i$ for all $i, j \in \mathbb{N}$.
-      \item $p(A)$ is normal.
-      \item Every eigenvalue $\lambda$ of $A$ is an eigenvalue of $p(A)$.
-      \item Every eigenvector $v$ of $A$ is an eigenvector of $p(A)$.
-    \end{enumerate}
-  \end{enumerate}
-  % Who wrote this hint: unknown. It may be official, or not. It arrived
-  % unlabelled with the Problem Sheet 25 integration (c0adcf6), whose commit
-  % message says it brought in hints translated from Y. Staeubli's
-  % "Tipps Serie 25"; 052dfd3 then labelled it [Official Hint], and
-  % ce04d2f reset it to a bare [Hint] when it found 54 such labels fabricated
-  % and could not attribute this one. It reads like an answer key, so it may
-  % come from the official solutions, from Y. Staeubli's tip sheet, or from
-  % the transcribing model itself. Check the sheet and the tip sheet before
-  % giving it one of the three provenance labels.
-  \exhint[Hint]{(a) $(A+B)^* = A^* + B^* = A + B$ is self-adjoint. $(\lambda A)^* = \overline{\lambda} A^*$ is self-adjoint if and only if $\lambda \in \mathbb{R}$. However, $\lambda A$ is always normal since $(\lambda A)^*(\lambda A) = |\lambda|^2 A^2 = (\lambda A)(\lambda A)^*$.
-  (b) $(AB + BA)^* = B^* A^* + A^* B^* = BA + AB$ and $(ABA)^* = A^* B^* A^* = ABA$ are self-adjoint. $(AB - BA)^* = BA - AB = -(AB - BA)$ is skew-adjoint, hence normal. $AB$ is self-adjoint if and only if $AB = BA$.
-  (c) (i) False (the coefficients of $p$ are conjugated: $p(A)^* = \bar{p}(A^*)$).
-  (ii) True (by induction from $A A^* = A^* A$).
-  (iii) True (since $A$ commutes with $A^*$).
-  (iv) False (if $Av = \lambda v$, then $p(A)v = p(\lambda)v$, so $p(\lambda)$ is the eigenvalue, not $\lambda$).
-  (v) True ($p(A)v = p(\lambda)v$).}
-  \exinfo{Problem Sheet 25, Multiple Choice Questions.}
-\exsol{sol:algebra_self_adjoint_normal_mc}
-\end{exercise}
-% Extractor: Gemini 3.1 Pro
-
-% Thm. (24.a.11)
-\begin{theorem}[Matrix Spectral Theorems]
+% Thm 24.a.11
+\begin{theorem}[Spectral Theorems for Matrices]
 \label{thm:spectral_thm_matrices}
 \defterm{spectral theorem}
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item If $A \in \M_{n \times n}(\mathbb{C})$ is normal, then there exists a unitary matrix $U \in \Unit(n)$ such that $U^{-1} A U$ is diagonal. (Note that $U^{-1} = U^*$, by \cref{lem:char_unitary_matrices} \textbf{(d)}).
-    \item If $A \in \M_{n \times n}(\mathbb{R})$ is a symmetric matrix, then there exists an orthogonal matrix $O \in \Orth(n)$ such that $O^{-1} A O$ is diagonal. (Note that $O^{-1} = O\transp$, by \cref{lem:char_orthogonal_matrices} \textbf{(d)}).
+    \item Let $A \in \M_{n \times n}(\mathbb{C})$ be a normal matrix. Then there is a unitary matrix $U \in \Unit(n)$ such that $U^{-1} A U = U^* A U$ is a diagonal matrix.
+    \item Let $A \in \M_{n \times n}(\mathbb{R})$ be a symmetric matrix. Then there is an orthogonal matrix $O \in \Orth(n)$ such that $O^{-1} A O = O\transp A O$ is a diagonal matrix.
 \end{enumerate}
 \end{theorem}
 
-\begin{proof}[Proof Sketch]
-The proof is left as an exercise (see \cpageref{sol:spectral_thm_matrices}), based on the following key points translating between maps and matrices:
+\begin{proof}
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item $A \in \M_{n \times n}(\mathbb{C})$ is normal if and only if $T_A \colon \mathbb{C}^n \to \mathbb{C}^n$ is normal (when we endow $\mathbb{C}^n$ with its standard inner product).
-    \item If $\mathcal{B}$ is an orthonormal basis for $\mathbb{C}^n$, then the transition matrix $U := [\id_{\mathbb{C}^n}]_{\mathcal{E}_n}^{\mathcal{B}}$ is unitary.
-    \item $A \in \M_{n \times n}(\mathbb{R})$ is symmetric if and only if $T_A \colon \mathbb{R}^n \to \mathbb{R}^n$ is self adjoint, when we endow $\mathbb{R}^n$ with its standard inner product.
-    \item If $\mathcal{B}$ is an orthonormal basis for $\mathbb{R}^n$, then the transition matrix $O := [\id_{\mathbb{R}^n}]_{\mathcal{E}_n}^{\mathcal{B}}$ is orthogonal.
+    \item The endomorphism $T_A$ of $\mathbb{C}^n$ is normal, because $A$ is normal. By \cref{thm:spectral_thm_c}, $\mathbb{C}^n$ has an orthonormal basis $v_1, \dots, v_n$ that consists of eigenvectors of $A$. Let $U$ be the matrix with these columns. It is unitary by definition, and so $U^{-1} = U^*$ by \cref{lem:char_unitary_matrices}. By \cref{aiprop:diagonalizable_matrices}, $U^{-1} A U$ is a diagonal matrix, and its diagonal entries are the eigenvalues of $v_1, \dots, v_n$.
+    \item The endomorphism $T_A$ of $\mathbb{R}^n$ is self-adjoint, because $A$ is symmetric. By \cref{thm:spectral_thm_r}, $\mathbb{R}^n$ has an orthonormal basis that consists of eigenvectors of $A$. The matrix $O$ with these columns is orthogonal, so $O^{-1} = O\transp$ by \cref{lem:char_orthogonal_matrices}. Again, $O^{-1} A O$ is a diagonal matrix. \qedhere
 \end{enumerate}
-% Creator: Opus 5
-% All four points are asserted with no reason, and the solution below leans on
-% every one of them. Each is one citation away.
-None of the four is hard, and each rests on a result already available. Points \textbf{(a)} and \textbf{(c)} follow from $(T_A)^* = T_{A^*}$, which is \cref{cor:adjoint_matrix_map}: composing gives $T_A \circ (T_A)^* = T_{A A^*}$ and $(T_A)^* \circ T_A = T_{A^* A}$, and $B \mapsto T_B$ is injective, so the two compositions agree exactly when $A A^* = A^* A$; for \textbf{(c)} read the same identity with $A^* = A$ and recall that over $\mathbb{R}$ the adjoint matrix is the transpose. Points \textbf{(b)} and \textbf{(d)} are the definition of a unitary and of an orthogonal matrix, \cref{def:orthogonal_unitary_matrices}: the columns of $[\id]_{\mathcal{E}_n}^{\mathcal{B}}$ are the coordinate vectors of the members of $\mathcal{B}$ in the standard basis, by the Proposition on \cpageref{prop:columns_of_representation_matrix}, hence the members of $\mathcal{B}$ themselves, and those form an orthonormal system by hypothesis.
-% Extractor: Gemini 3.1 Pro
 \end{proof}
 
-% Creator: Gemini 3.1 Pro
-\subsection{Solutions to the Exercises}
-\label{sec:solutions_spectral_theorems}
+In both cases, the converse holds as well. If $U^* A U = D$ is a diagonal matrix for a unitary matrix $U$, then $T_A$ is orthogonally diagonalizable, because the columns of $U$ form an orthonormal basis of eigenvectors. Hence, $A$ is normal. If everything is real, then $A$ is symmetric.
 
-\begin{exercisesolution}[Proof of \cref{exc:gram_schmidt_keeps_triangular}]
-\label{sol:gram_schmidt_keeps_triangular}
-Let $\mathcal{C} := (u_1, \dots, u_n)$ be a basis for $V$ such that the representation matrix $[T]_{\mathcal{C}}^{\mathcal{C}}$ is upper triangular. This means that for any $1 \leq k \leq n$, the vector $T(u_k)$ is a linear combination of $u_1, \dots, u_k$. In other words, $T(u_k) \in \Sp(u_1, \dots, u_k)$. Consequently, the subspace $W_k := \Sp(u_1, \dots, u_k)$ is $T$-invariant, meaning $T(W_k) \subseteq W_k$.
+We have already seen an example of \textbf{(b)} at the very beginning of this book. The matrix $\left( \begin{smallmatrix} 0 & 1 \\ 1 & 1 \end{smallmatrix} \right)$ of the shift map on the Fibonacci sequences is symmetric. That is why the two eigenlines in \cref{fig:shift_eigenlines} are perpendicular.
 
-Applying the Gram-Schmidt orthogonalization process to the basis $\mathcal{C}$ produces an orthonormal basis $\mathcal{B} := (v_1, \dots, v_n)$ with the property that for every $1 \leq k \leq n$, the spans are preserved: $\Sp(v_1, \dots, v_k) = \Sp(u_1, \dots, u_k) = W_k$. 
-
-Now, consider the matrix $[T]_{\mathcal{B}}^{\mathcal{B}}$. The $k$-th column of this matrix consists of the coordinates of $T(v_k)$ with respect to the basis $\mathcal{B}$. Since $v_k \in W_k$ and $W_k$ is $T$-invariant, we must have $T(v_k) \in W_k = \Sp(v_1, \dots, v_k)$. This means $T(v_k)$ can be written strictly as a linear combination of $v_1, \dots, v_k$, meaning all coefficients for vectors $v_j$ with $j > k$ are exactly zero. Therefore, $[T]_{\mathcal{B}}^{\mathcal{B}}$ is an upper triangular matrix.
-\end{exercisesolution}
-
-\begin{exercisesolution}[Proof of \cref{exc:self_adjoint_matrix_criterion}]
-\label{sol:self_adjoint_matrix_criterion}
-Let $T \in \End(V)$.
-First, suppose $T$ is self adjoint, so $T = T^*$. Let $\mathcal{B}$ be an arbitrary orthonormal basis for $V$. By the properties of representation matrices for adjoint maps in orthonormal bases (\cref{prop:matrix_representation_adjoint}), we have $[T^*]_{\mathcal{B}}^{\mathcal{B}} = \left([T]_{\mathcal{B}}^{\mathcal{B}}\right)^*$. Since $T = T^*$, we substitute to get $[T]_{\mathcal{B}}^{\mathcal{B}} = \left([T]_{\mathcal{B}}^{\mathcal{B}}\right)^*$, which means the matrix $[T]_{\mathcal{B}}^{\mathcal{B}}$ is self adjoint.
-
-Conversely, suppose that for any orthonormal basis $\mathcal{B}$ of $V$, the matrix $[T]_{\mathcal{B}}^{\mathcal{B}}$ is self adjoint, i.e., $[T]_{\mathcal{B}}^{\mathcal{B}} = \left([T]_{\mathcal{B}}^{\mathcal{B}}\right)^*$. One such basis exists, by \cref{cor:orthonormal_basis_exists}, and one is all the argument needs. Again, using the identity $[T^*]_{\mathcal{B}}^{\mathcal{B}} = \left([T]_{\mathcal{B}}^{\mathcal{B}}\right)^*$, we see that $[T]_{\mathcal{B}}^{\mathcal{B}} = [T^*]_{\mathcal{B}}^{\mathcal{B}}$. Because the map sending an endomorphism to its representation matrix with respect to a fixed basis is an isomorphism (\cref{thm:homomorphism_isomorphism}), this equality of matrices implies the equality of the maps, hence $T = T^*$, meaning $T$ is self adjoint.
-\end{exercisesolution}
-
-% Creator: Opus 5
-\begin{exercisesolution}[Solution of \cref{exc:symmetric_not_normal}]
-\label{sol:symmetric_not_normal}
-With $A = \left(\begin{smallmatrix} i & i \\ i & 1 \end{smallmatrix}\right)$ we have $A^* = \overline{A}\transp = \left(\begin{smallmatrix} -i & -i \\ -i & 1 \end{smallmatrix}\right)$, and, using $i \cdot (-i) = -i^2 = 1$ throughout,
-\[
-    A \cdot A^* = \begin{pmatrix} i & i \\ i & 1 \end{pmatrix} \begin{pmatrix} -i & -i \\ -i & 1 \end{pmatrix} = \begin{pmatrix} 1 + 1 & 1 + i \\ 1 - i & 1 + 1 \end{pmatrix} = \begin{pmatrix} 2 & 1+i \\ 1-i & 2 \end{pmatrix},
-\]
-while
-\[
-    A^* \cdot A = \begin{pmatrix} -i & -i \\ -i & 1 \end{pmatrix} \begin{pmatrix} i & i \\ i & 1 \end{pmatrix} = \begin{pmatrix} 1 + 1 & 1 - i \\ 1 + i & 1 + 1 \end{pmatrix} = \begin{pmatrix} 2 & 1-i \\ 1+i & 2 \end{pmatrix}.
-\]
-The diagonals agree, but the off-diagonal entries are conjugate to one another and $1 + i \neq 1 - i$, so $A \cdot A^* \neq A^* \cdot A$ and $A$ is not normal, even though $A\transp = A$.
-
-The example is not an accident: over $\mathbb{C}$ it is $A^* = A$, and not $A\transp = A$, that forces normality, and the two conditions are unrelated as soon as $A$ has non-real entries.
-\end{exercisesolution}
-% Creator: Gemini 3.1 Pro
-
-\begin{exercisesolution}[Proof of \cref{thm:spectral_thm_matrices}]
-\label{sol:spectral_thm_matrices}
+How do we find the matrix $U$ or $O$ for a given matrix $A$?
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item Let $A \in \M_{n \times n}(\mathbb{C})$ be a normal matrix. By point \textbf{(a)} of the proof sketch above, the linear map $T_A \colon \mathbb{C}^n \to \mathbb{C}^n$ is a normal endomorphism with respect to the standard inner product. By the Spectral Theorem over $\mathbb{C}$ (\cref{thm:spectral_thm_c}), $T_A$ is orthogonally diagonalizable. Thus, there exists an orthonormal basis $\mathcal{B} := (v_1, \dots, v_n)$ for $\mathbb{C}^n$ consisting of eigenvectors of $T_A$. 
-    
-    The representation matrix of $T_A$ with respect to $\mathcal{B}$, which is $[T_A]_{\mathcal{B}}^{\mathcal{B}}$, is a diagonal matrix $D$. Let $\mathcal{E}_n$ be the standard basis for $\mathbb{C}^n$. The transition matrix from $\mathcal{B}$ to $\mathcal{E}_n$ is $U := [\id_{\mathbb{C}^n}]_{\mathcal{E}_n}^{\mathcal{B}}$, whose columns are precisely the vectors $v_1, \dots, v_n$. Since $\mathcal{B}$ is an orthonormal basis, point \textbf{(b)} of that sketch guarantees that $U$ is a unitary matrix. 
-    
-    Using the change of basis formula, we have:
-    \[
-        D = [T_A]_{\mathcal{B}}^{\mathcal{B}} = [\id_{\mathbb{C}^n}]_{\mathcal{B}}^{\mathcal{E}_n} \cdot [T_A]_{\mathcal{E}_n}^{\mathcal{E}_n} \cdot [\id_{\mathbb{C}^n}]_{\mathcal{E}_n}^{\mathcal{B}} = U^{-1} \cdot A \cdot U.
-    \]
-    Thus, $U^{-1} A U$ is diagonal.
-    
-    \item Let $A \in \M_{n \times n}(\mathbb{R})$ be a symmetric matrix. By point \textbf{(c)} of the proof sketch above, the linear map $T_A \colon \mathbb{R}^n \to \mathbb{R}^n$ is self adjoint. By the Spectral Theorem over $\mathbb{R}$ (\cref{thm:spectral_thm_r}), $T_A$ is orthogonally diagonalizable. Thus, there exists an orthonormal basis $\mathcal{B}$ for $\mathbb{R}^n$ consisting of eigenvectors of $T_A$, making $[T_A]_{\mathcal{B}}^{\mathcal{B}}$ a diagonal matrix $D$. 
-    
-    Let $O := [\id_{\mathbb{R}^n}]_{\mathcal{E}_n}^{\mathcal{B}}$ be the transition matrix. Since $\mathcal{B}$ is an orthonormal basis in $\mathbb{R}^n$, point \textbf{(d)} of that sketch guarantees that $O$ is an orthogonal matrix. 
-    By the change of basis formula:
-    \[
-        D = [T_A]_{\mathcal{B}}^{\mathcal{B}} = [\id_{\mathbb{R}^n}]_{\mathcal{B}}^{\mathcal{E}_n} \cdot [T_A]_{\mathcal{E}_n}^{\mathcal{E}_n} \cdot [\id_{\mathbb{R}^n}]_{\mathcal{E}_n}^{\mathcal{B}} = O^{-1} \cdot A \cdot O.
-    \]
-    Thus, $O^{-1} A O$ is diagonal.
+    \item We calculate the eigenvalues of $A$ and a basis of every eigenspace.
+    \item With the Gram-Schmidt process, we turn the basis of every eigenspace into an orthonormal basis of this eigenspace.
+    \item We write all these vectors as the columns of a matrix. Vectors from different eigenspaces are orthogonal by \cref{lem:properties_normal_endo} \textbf{(d)}. Hence, all columns together form an orthonormal basis.
 \end{enumerate}
-\end{exercisesolution}
+
+\begin{example}[Diagonalization by an Orthogonal Matrix]
+\label{ex:orthogonal_diagonalization_3x3}
+We consider the symmetric matrix
+\[
+A := \begin{pmatrix} 0 & 1 & 1 \\ 1 & 0 & 1 \\ 1 & 1 & 0 \end{pmatrix} \in \M_{3 \times 3}(\mathbb{R}).
+\]
+In \cref{ex:diagonalization_3x3}, we have found the eigenvalues $-1$ and $2$. The eigenspace for $-1$ has the basis $v_1 = (1, -1, 0)$, $v_2 = (1, 0, -1)$, and the eigenspace for $2$ is $\Sp(1, 1, 1)$. The vectors $v_1$ and $v_2$ are orthogonal to $(1, 1, 1)$, but they are not orthogonal to each other. The Gram-Schmidt process yields
+\[
+w_1 = v_1 = (1, -1, 0) \qquad \text{and} \qquad w_2 = v_2 - \frac{1}{2} \cdot w_1 = \frac{1}{2} (1, 1, -2).
+\]
+We normalize the three vectors and write them as the columns of a matrix:
+\[
+O := \begin{pmatrix} \frac{1}{\sqrt{2}} & \frac{1}{\sqrt{6}} & \frac{1}{\sqrt{3}} \\[1mm] -\frac{1}{\sqrt{2}} & \frac{1}{\sqrt{6}} & \frac{1}{\sqrt{3}} \\[1mm] 0 & -\frac{2}{\sqrt{6}} & \frac{1}{\sqrt{3}} \end{pmatrix}, \qquad O\transp A O = \begin{pmatrix} -1 & 0 & 0 \\ 0 & -1 & 0 \\ 0 & 0 & 2 \end{pmatrix}.
+\]
+We do not have to calculate the inverse of $O$, because $O^{-1} = O\transp$.
+\end{example}
+
+\begin{exercise}[Diagonalization of a Symmetric Matrix]
+\label{exc:orthogonal_diagonalization_sheet27}
+We consider the matrix
+\[
+A := \begin{pmatrix} 14 & -13 & 8 \\ -13 & 14 & 8 \\ 8 & 8 & -7 \end{pmatrix} \in \M_{3 \times 3}(\mathbb{R}).
+\]
+Find a matrix $P \in \Orth(3)$ such that $P^{-1} A P$ is a diagonal matrix.
+\exhint[Hint (Y. St\"aubli)]{Find the eigenvectors, and make sure that they are orthonormal.}
+\exinfo{Problem Sheet 27, Problem 1, and Problem Sheet 28, Problem 1.}
+\exsol{sol:orthogonal_diagonalization_sheet27}
+\end{exercise}
+
+\begin{exercise}[Diagonalization by a Unitary Matrix, beyond the lecture]
+\label{exc:unitary_diagonalization}
+Show that the matrix $A := \left( \begin{smallmatrix} 2 & i \\ -i & 2 \end{smallmatrix} \right) \in \M_{2 \times 2}(\mathbb{C})$ is normal, and find a unitary matrix $U$ such that $U^* A U$ is a diagonal matrix.
+\exsol{sol:unitary_diagonalization}
+\end{exercise}
+
+\begin{exercise}[Calculating with Self-Adjoint and Normal Matrices]
+\label{exc:algebra_self_adjoint_normal_mc}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Let $A, B \in \M_{n \times n}(\mathbb{C})$ be self-adjoint matrices, and let $\lambda \in \mathbb{C}$. Which of the matrices $A + B$, $\lambda A$, $AB$, $AB + BA$ and $ABA$ are always self-adjoint? Show that $\lambda A$ and $AB - BA$ are always normal.
+    \item Let $A \in \M_{n \times n}(\mathbb{C})$ be normal, and let $p \in \mathbb{C}[x]$ be a polynomial. Show that $A^i (A^*)^j = (A^*)^j A^i$ for all $i, j \ge 0$, and that $p(A)$ is normal.
+    \item Let $A$ and $p$ be as in \textbf{(b)}. Do we always have $p(A)^* = p(A^*)$? Is every eigenvalue of $A$ an eigenvalue of $p(A)$? Is every eigenvector of $A$ an eigenvector of $p(A)$?
+\end{enumerate}
+\exinfo{Problem Sheet 25, Multiple Choice Questions.}
+\exsol{sol:algebra_self_adjoint_normal_mc}
+\end{exercise}
+
+\begin{lookback}
+A finite-di\-men\-sional inner product space has an orthonormal basis of eigenvectors of $T$ if and only if $T$ is normal (over $\mathbb{C}$) or self-adjoint (over $\mathbb{R}$). For matrices, this means that every normal complex matrix is diagonalizable by a unitary matrix and that every symmetric real matrix is diagonalizable by an orthogonal matrix. The proof has two steps: we find an orthonormal basis for which the matrix is triangular, and then we compare the lengths of its rows and columns. The spectral theorem for symmetric matrices is one of the most useful results of linear algebra. We will apply it in \cref{ch:svd} to arbitrary matrices and in \cref{ch:bilinear_forms} to quadratic forms. In the next chapter, we study the other important class of normal endomorphisms, namely those with $T^* = T^{-1}$.
+\end{lookback}
 
 \input{content/24-spectral-theorem-solutions.tex}
-% Creator: Opus 5
-\begin{ainote}
-Orthonormality is doing more work in this chapter than the prose lets on, and it
-is worth naming the two places it enters. The first is that coordinates taken in
-an orthonormal basis compute the norm, the $n$-term Pythagoras. Chapters 22a and
-22b build orthonormal bases at length and prove Pythagoras for two vectors, but
-never write down the general version, and the proof of
-\cref{thm:spectral_thm_c} leans on it four separate times, each on the bare
-strength of \qt{$\mathcal{B}$ is orthonormal}. It is stated here as
-\cref{ailem:norm_in_orthonormal_basis}, marked as not being Prof. Biran's, since
-it appears in the notes only inside that one argument. The second is the
-identity $[T^*]_{\mathcal{B}}^{\mathcal{B}} = ([T]_{\mathcal{B}}^{\mathcal{B}})^*$,
-which this chapter uses five times over; it is
-\cref{prop:matrix_representation_adjoint} of the previous chapter, and
-orthonormality of $\mathcal{B}$ is exactly its hypothesis.
-
-The induction closing the proof of \cref{thm:spectral_thm_c} is not simply the
-first step repeated. At stage $k$ it needs the entries above the $k$-th diagonal
-entry to have been cleared already by stages $1, \dots, k-1$, and that is what
-makes $\|Tv_k\|^2 = |a_{kk}|^2$ hold; without it the step is not available.
-
-One standing convention, made explicit at \cref{lem:orth_diag_implies_commute}:
-the chapter says \qt{inner product space} throughout while writing $T^*$ freely,
-and the adjoint constructed in ch. 23a exists only in finite dimension.
-\end{ainote}
-
-

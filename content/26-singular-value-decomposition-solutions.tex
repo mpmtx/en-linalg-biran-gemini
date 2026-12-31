@@ -1,0 +1,69 @@
+\subsection{Solutions to the Exercises}\label{sec:solutions_svd}
+
+\begin{exercisesolution*}[Solution to \cref{exc:svd_2x3}]
+\label{sol:svd_2x3}
+We have
+\[
+A A\transp = \begin{pmatrix} 17 & 8 \\ 8 & 17 \end{pmatrix} \qquad \text{and} \qquad P_{A A\transp}(x) = x^2 - 34x + 225 = (x - 25)(x - 9).
+\]
+Hence, the singular values of $A\transp$, and therefore also those of $A$, are $\lambda_1 = 5$ and $\lambda_2 = 3$. The matrix $A A\transp$ has the orthonormal eigenvectors $p_1 := \frac{1}{\sqrt{2}} (1, 1)$ and $p_2 := \frac{1}{\sqrt{2}} (1, -1)$. We apply the steps \textbf{(b)} and \textbf{(c)} to $A\transp$ and obtain
+\[
+q_1 := \frac{1}{5} \cdot A\transp p_1 = \frac{1}{\sqrt{2}} \begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix}, \qquad
+q_2 := \frac{1}{3} \cdot A\transp p_2 = \frac{1}{3\sqrt{2}} \begin{pmatrix} 1 \\ -1 \\ 4 \end{pmatrix}.
+\]
+The vector $q_3 := \frac{1}{3} (2, -2, -1)$ is orthogonal to $q_1$ and $q_2$ and has the norm $1$. This yields
+\[
+A = P D Q\transp \qquad \text{with} \qquad
+P = \frac{1}{\sqrt{2}} \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}, \quad
+D = \begin{pmatrix} 5 & 0 & 0 \\ 0 & 3 & 0 \end{pmatrix}, \quad
+Q = \begin{pmatrix} \frac{1}{\sqrt{2}} & \frac{1}{3\sqrt{2}} & \frac{2}{3} \\[1mm] \frac{1}{\sqrt{2}} & -\frac{1}{3\sqrt{2}} & -\frac{2}{3} \\[1mm] 0 & \frac{4}{3\sqrt{2}} & -\frac{1}{3} \end{pmatrix}.
+\]
+We can check the result: $A q_1 = 5 p_1$, $A q_2 = 3 p_2$ and $A q_3 = 0$.
+\end{exercisesolution*}
+
+\begin{exercisesolution}[Solution to \cref{exc:svd_golden_ratio}]
+\label{sol:svd_golden_ratio}
+Let $F := \left( \begin{smallmatrix} 0 & 1 \\ 1 & 1 \end{smallmatrix} \right)$ be the matrix in \eqref{eq:shift_in_coordinates}, which describes the shift map on the Fibonacci sequences. We have
+\[
+A\transp A = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix} \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix} = \begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix}^2 = F^2.
+\]
+By \cref{prop:eigenvectors_shift}, $F$ has the eigenvalues $\varphi$ and $\psi$. If $Fv = \lambda v$, then $F^2 v = \lambda^2 v$. Hence, $A\transp A$ has the eigenvalues $\varphi^2$ and $\psi^2$. The singular values of $A$ are $\sqrt{\varphi^2} = \varphi$ and $\sqrt{\psi^2} = |\psi|$. Since $\varphi \cdot \psi = -1$, we have $|\psi| = \frac{1}{\varphi}$.
+\end{exercisesolution}
+
+\begin{exercisesolution}[Solution to \cref{exc:svd_normal}]
+\label{sol:svd_normal}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item By \cref{thm:spectral_thm_matrices} \textbf{(a)}, there is a unitary matrix $U$ with $A = U M U^*$ and $M := \diag(\mu_1, \dots, \mu_n)$. Hence,
+    \[
+    A^* A = U M^* U^* \cdot U M U^* = U \cdot \diag(|\mu_1|^2, \dots, |\mu_n|^2) \cdot U^*.
+    \]
+    Hence, the eigenvalues of $A^* A$ are $|\mu_1|^2, \dots, |\mu_n|^2$. The square roots of the positive ones are the singular values.
+    \item The matrix $A := \left( \begin{smallmatrix} 0 & 1 \\ 0 & 0 \end{smallmatrix} \right)$ has the only eigenvalue $0$. But $A^* A = \diag(0, 1)$, so $A$ has the singular value $1$. \qedhere
+\end{enumerate}
+\end{exercisesolution}
+
+\begin{exercisesolution}[Solution to \cref{exc:svd_largest}]
+\label{sol:svd_largest}
+Let $v = a_1 q_1 + \dots + a_n q_n$ with $a_1, \dots, a_n \in K$. Since the basis is orthonormal, we have $\|v\|^2 = |a_1|^2 + \dots + |a_n|^2$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item By \eqref{eq:svd_bases}, we have $Av = a_1 \lambda_1 p_1 + \dots + a_k \lambda_k p_k$. Since $p_1, \dots, p_k$ is an orthonormal system, we obtain
+    \[
+    \|Av\|^2 = \lambda_1^2 |a_1|^2 + \dots + \lambda_k^2 |a_k|^2 \le \lambda_1^2 \cdot \left( |a_1|^2 + \dots + |a_k|^2 \right) \le \lambda_1^2 \cdot \|v\|^2.
+    \]
+    For $v = q_1$, we have $\|A q_1\| = \|\lambda_1 p_1\| = \lambda_1 = \lambda_1 \cdot \|q_1\|$.
+    \item By \eqref{eq:svd_sum}, we have $A - A_r = \lambda_{r+1} \cdot p_{r+1} q_{r+1}^* + \dots + \lambda_k \cdot p_k q_k^*$. Hence,
+    \[
+    (A - A_r) v = a_{r+1} \lambda_{r+1} p_{r+1} + \dots + a_k \lambda_k p_k.
+    \]
+    The largest of the numbers $\lambda_{r+1}, \dots, \lambda_k$ is $\lambda_{r+1}$. Now, the same estimate as in \textbf{(a)} yields $\|(A - A_r) v\|^2 \le \lambda_{r+1}^2 \cdot \|v\|^2$. \qedhere
+\end{enumerate}
+\end{exercisesolution}
+
+\begin{exercisesolution}[Solution to \cref{exc:polar_decomposition}]
+\label{sol:polar_decomposition}
+Let $A = P D Q^{-1}$ be a singular value decomposition. Then
+\[
+A = P \cdot Q^{-1} Q \cdot D Q^{-1} = U \cdot H \qquad \text{with } U := P Q^{-1} \text{ and } H := Q D Q^{-1}.
+\]
+The matrix $U$ is unitary, because the unitary matrices form a group (\cref{prop:group_properties}). Since $Q^{-1} = Q^*$ and since $D$ is a real diagonal matrix, we have $H^* = (Q D Q^*)^* = Q D^* Q^* = H$. Hence, $H$ is self-adjoint. It is similar to $D$, and so its eigenvalues are the diagonal entries of $D$, which are non-negative.
+\end{exercisesolution}

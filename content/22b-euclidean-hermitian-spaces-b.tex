@@ -140,7 +140,7 @@ Let $U \subseteq V$ be a finite-di\-men\-sional linear subspace.
 \label{eq:projection_orthogonal_basis}
 P_U(v) = \sum_{i=1}^r \frac{\langle v, w_i \rangle}{\langle w_i, w_i \rangle} \cdot w_i.
 \end{equation}
-This is the sum that we subtract in the Gram-Schmidt process. So the process says that $w_j = v_j - P_{W_{j-1}}(v_j)$, where $W_{j-1}$ is the span of $w_1, \dots, w_{j-1}$.
+This is the sum that we subtract in the Gram-Schmidt process. In other words, the process says that $w_j = v_j - P_{W_{j-1}}(v_j)$, where $W_{j-1}$ is the span of $w_1, \dots, w_{j-1}$.
 
 \begin{figure}[ht!]
   \centering
@@ -225,7 +225,7 @@ Let $V$ be finite-di\-men\-sional, and let $U \subseteq V$ be a linear subspace.
 By \cref{thm:orthogonal_complement_finite_dim}, we have $U + U^\perp = V$ and $U \cap U^\perp = \{0\}$. By \cref{cor:trivial_intersection}, it follows that $\dim V = \dim U + \dim U^\perp$.
 \end{proof}
 
-For example, let $U$ be the row space of a real matrix $A$ with $n$ columns. We have seen that $U^\perp$ is the set of solutions of $Ax = 0$. So the corollary says once more that this set has the dimension $n - \rank(A)$.
+For example, let $U$ be the row space of a real matrix $A$ with $n$ columns. We have seen that $U^\perp$ is the set of solutions of $Ax = 0$. Hence, the corollary says once more that this set has the dimension $n - \rank(A)$.
 
 For a linear subspace of infinite dimension, the last results can be false.
 
@@ -262,9 +262,9 @@ An orthonormal system of $n$ vectors in $K^n$ is linearly independent, so it is 
 \begin{example}[Orthogonal and Unitary Matrices]
 \label{ex:orthogonal_unitary_matrices}
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item For every $\theta \in \mathbb{R}$, the rotation matrix $\begin{pmatrix} \cos \theta & -\sin \theta \\ \sin \theta & \cos \theta \end{pmatrix}$ is orthogonal.
+    \item For every $\theta \in \mathbb{R}$, the rotation matrix $\left( \begin{smallmatrix} \cos \theta & -\sin \theta \\ \sin \theta & \cos \theta \end{smallmatrix} \right)$ is orthogonal.
     \item Every matrix whose columns are $e_1, \dots, e_n$ in some order is orthogonal.
-    \item By \cref{ex:orthogonal_vectors} \textbf{(c)}, the vectors $(1, i)$ and $(1, -i)$ are orthogonal in $\mathbb{C}^2$. Both have the norm $\sqrt{2}$. Hence, the matrix $\frac{1}{\sqrt{2}} \begin{pmatrix} 1 & 1 \\ i & -i \end{pmatrix}$ is unitary.
+    \item By \cref{ex:orthogonal_vectors} \textbf{(c)}, the vectors $(1, i)$ and $(1, -i)$ are orthogonal in $\mathbb{C}^2$. Both have the norm $\sqrt{2}$. Hence, the matrix $\frac{1}{\sqrt{2}} \left( \begin{smallmatrix} 1 & 1 \\ i & -i \end{smallmatrix} \right)$ is unitary.
 \end{enumerate}
 \end{example}
 
@@ -297,7 +297,7 @@ For a real matrix, we have $A^* = A\transp$. Hence, we can prove both lemmas at 
 \[
 \overline{v_i}\transp \cdot v_j = v_j\transp \cdot \overline{v_i} = \langle v_j, v_i \rangle.
 \]
-So $A^* A = I_n$ means that $\langle v_j, v_i \rangle = \delta_{ij}$ for all $i$ and $j$, that is, that the columns form an orthonormal system. This shows that \textbf{(a)} and \textbf{(b)} are equivalent. By \cref{exc:one_sided_inverse_finite_dim}, each of the equations $A^* A = I_n$ and $A A^* = I_n$ implies the other one, and it implies that $A^*$ is the inverse of $A$. Hence, \textbf{(b)}, \textbf{(c)} and \textbf{(d)} are equivalent as well.
+Hence, $A^* A = I_n$ means that $\langle v_j, v_i \rangle = \delta_{ij}$ for all $i$ and $j$, that is, that the columns form an orthonormal system. This shows that \textbf{(a)} and \textbf{(b)} are equivalent. By \cref{exc:one_sided_inverse_finite_dim}, each of the equations $A^* A = I_n$ and $A A^* = I_n$ implies the other one, and it implies that $A^*$ is the inverse of $A$. Hence, \textbf{(b)}, \textbf{(c)} and \textbf{(d)} are equivalent as well.
 \end{proof}
 
 By definition, the columns of an orthogonal matrix form an orthonormal basis. The equation $A A\transp = I_n$ says the same about the rows.
@@ -339,7 +339,7 @@ In \cref{ch:isometries}, we will see that the orthogonal and unitary matrices ar
 \label{exc:hermitian_trace_subspaces_sc}
 A matrix $A \in \M_{n \times n}(\mathbb{C})$ is called \emph{normal} if $A^* A = A A^*$. We will study such matrices in \cref{ch:spectral_theorems}.
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item For which $x \in \mathbb{C}$ is the matrix $\begin{pmatrix} x & -x \\ x & x \end{pmatrix}$ unitary?
+    \item For which $x \in \mathbb{C}$ is the matrix $\left( \begin{smallmatrix} x & -x \\ x & x \end{smallmatrix} \right)$ unitary?
     \item Let $n \ge 2$. Which of the following sets are linear subspaces of the vector space $\M_{n \times n}(\mathbb{C})$ over $\mathbb{C}$: the unitary matrices, the Hermitian matrices, the symmetric matrices, the normal matrices?
     \item Let $A \in \M_{n \times n}(\mathbb{C})$ be a Hermitian matrix. Show that $\Tr(A)$ and $\det(A)$ are real numbers.
 \end{enumerate}

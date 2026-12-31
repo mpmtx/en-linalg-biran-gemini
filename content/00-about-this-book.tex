@@ -1,98 +1,53 @@
-% Creator: Opus 5
-% Frontmatter page (B-10.9 of the full-book review): what the book is, where each of its
-% three layers comes from, why Part II starts at Chapter 18 (B-09), and the conventions a
-% reader needs before Chapter 1. No statement here is numbered, so nothing in the book moves.
+% What the book is, where it comes from and how to read it. No statement here is numbered.
 \chapter*{About This Book}
 \addcontentsline{toc}{chapter}{About This Book}
 \markboth{About This Book}{}
 \extramarks{}{}
 
-This book is a transcription of Linear Algebra I and II as Prof.\ Dr.\ Paul Biran taught the
-two courses at ETH Z\"urich in the academic year 2025/2026. Its source is his handwritten
-lecture notes, and the shape of the book is his: the chapters and their lettered sections
-follow the notes, and his numbering of statements is kept, so a result cited here as 17.e.2
-is the one he numbered 17.e.2. The book is not official course material, it has not been
-reviewed by the lecturer or his assistants, and it was produced with the help of language
-models. The notice on the title page says what that means for a reader.
+This book presents the two courses Linear Algebra~I and Linear Algebra~II as Prof.\ Dr.\ Paul Biran taught them at ETH Z\"urich in the fall semester of 2025 and in the spring semester of 2026. Its sources are the lecturer's handwritten notes and the problem sheets of the two courses. The book follows the lectures in their order, and it keeps their definitions, their notation and the numbers of their statements.
 
-\section*{Three Layers, and How to Tell Them Apart}
-
-Everything here comes from one of three places, and the book is built so that a reader can
-always see which.
-
-\begin{description}
-    \item[Prof.\ Biran's lecture notes.] The definitions, statements, proofs and examples of
-    the two courses, in his order, with his notation and, wherever the notes number a
-    statement, with his number. Where the notes state a result without proving it, the result
-    keeps its place and the omission is said out loud rather than quietly filled.
-
-    \item[The official ETH problem sheets.] Problem Sheets 1 to 28 of the two semesters,
-    with their official solutions. Every exercise taken from a sheet carries an Info tag
-    naming the sheet and the problem it is, and every hint names its origin: the official
-    sheet, Y.~St\"aubli's companion tip sheets, or Prof.\ Biran's own notes. Exercises that
-    Prof.\ Biran set in the lecture notes themselves are marked as his.
-
-    \item[Additions made here.] Mathematics that is in neither the notes nor the sheets
-    stands in an environment of its own, headed AI-Definition, AI-Proposition, AI-Example,
-    AI-Exercise and so on, and commentary of the same origin stands in an AI-Note. These run
-    on counters of their own and never consume a number that belongs to the course, so a
-    reader who wants the lectures alone can skip every one of them and lose nothing that was
-    taught. They exist to close gaps: a prerequisite the lectures assumed, a step a proof
-    compressed, a worked case where the notes give only the general statement.
-\end{description}
+The text around the statements is new. It explains where the ideas come from, it carries out the proofs that the lectures left to the students, and it adds examples and pictures. The book is complete in itself: nobody needs the notes or the problem sheets to read it. Every chapter begins with the question that it answers. It ends with a short paragraph \emph{Looking back}, which repeats the main ideas, and with the solutions to its exercises.
 
 \section*{The Two Parts}
 
-Part~I is Linear Algebra~I, the autumn semester of 2025, and Part~II is Linear Algebra~II,
-the spring semester of 2026. That division is the course's own, and it does not fall between
-two chapters. Section~18.a, on $\Hom(V, W)$ and dual spaces, was still covered at the end of
-the autumn semester, and Problem Sheet~14, its sheet, was handed in during the break; the
-spring semester then opened with the direct sums and quotient spaces of Sections~18.b
-and~18.c and revisited 18.a on its first sheet. Chapter~18 is kept whole and placed at the
-head of Part~II, which is the closest a division by chapters can come to the semester break.
+\textbf{Part~I} is Linear Algebra~I. \Cref{ch:fibonacci} shows the main ideas of the whole subject in one example, the Fibonacci sequence. After three chapters on the language of mathematics, \cref{ch:fields,ch:linear_systems,ch:vector_spaces} introduce fields, systems of linear equations and vector spaces. The following chapters lead from linear independence over bases and dimension to linear maps and their matrices.
 
-\section*{Prerequisites}
+\textbf{Part~II} is Linear Algebra~II. It contains dual spaces and quotient spaces, determinants, eigenvalues, scalar products, the spectral theorems, the singular value decomposition, quadratic forms and the Jordan normal form.
 
-The linear algebra is self-contained: every result the book uses is proved in it, stated in
-it, or named where it is used. A few facts come from the parallel analysis courses, and each
-is named in the sentence that leans on it. They are the behaviour of limits, in the proof
-that the continuous functions on $[0, 1]$ form a subspace (\cref{ex:continuous_subspace});
-the Intermediate Value Theorem, wherever a real polynomial of odd degree is given a real
-root; and the Fundamental Theorem of Algebra (\cref{thm:fta}), which Prof.\ Biran states
-and leaves to a later course to prove.
+The boundary between the two parts is not exactly the boundary between the two semesters: \cref{sec:dual_space} was still taught in the fall.
+
+\section*{What the Reader Should Know Before}
+
+The book begins at the beginning. \Cref{ch:logic,ch:set_theory,ch:maps} explain what statements, proofs, sets and maps are, and apart from that, the mathematics of a high school is enough.
+
+A few examples and proofs use facts from analysis, which is usually taught at the same time. These are the rules for limits, derivatives and integrals, the intermediate value theorem and some properties of the functions $\sin$, $\cos$ and $\exp$. We also use the Fundamental Theorem of Algebra (\cref{thm:fta}) without a proof. In each case, the text says which fact it uses.
+
+\section*{The Numbers and the Marks}
+
+\begin{itemize}
+    \item \textbf{Numbers of the lectures.} A statement such as \cref{prop:gl_group_structure} has the number that it has in the lectures: chapter, letter of the section and position. In chapters without lettered sections, the letter is missing. In \cref{ch:svd,ch:jordan}, the lectures do not use any numbers, and we have added them.
+    \item \textbf{Two unusual sections.} The lectures treated bases in two parts with the numbers 10.a and 11.b. That is why \cref{ch:bases} only has a Section~10.a, and \cref{ch:basis_theorem} only has a Section~11.b.
+    \item \textbf{Letters instead of numbers.} A statement with a letter, such as \cref{ailem:column_relations_preserved}, has no number in the lectures. Either the lecturer mentioned it in passing, or it is an addition of this book. In this way, the numbers of the lectures never change.
+    \item \textbf{The words \emph{beyond the lecture}.} If the title of a statement, an example, an exercise or a section ends with these words, then it is an addition of this book. Many of these additions close a gap or prepare a later proof. Others show an application that is too good to leave out.
+    \item \textbf{Everything else.} Examples, remarks, exercises, figures and equations have numbers of their own.
+\end{itemize}
+
+\section*{The Exercises}
+
+Most problems of the $28$ problem sheets appear as exercises, in the chapter in which their material is. A line with the word \emph{Source} names the sheet and the problem. If the content of a problem has become part of the text, we do not repeat it as an exercise. An exercise without a source comes from the lectures, or it is marked as an addition. The hints come from the problem sheets, from the exercise classes of Y.~St\"aubli, from the lecturer, or from this book.
+
+Every exercise is solved in the book, and the exercise links to its solution. A solution ends with \emph{Q.E.D.} if the task was to prove something, and with \emph{Solved} if the task was to find something.
 
 \section*{Conventions}
 
-\begin{description}
-    \item[Representation matrices.] For a linear map $T \colon V \to W$ with a basis
-    $\mathcal{B}$ of the domain and a basis $\mathcal{C}$ of the codomain, the representation
-    matrix is written $[T]_{\mathcal{C}}^{\mathcal{B}}$: the basis on top is the one the
-    vector comes in, the basis below is the one the result comes out in. The two match up
-    diagonally in a composition, $[S \circ T]_{\mathcal{E}}^{\mathcal{B}} =
-    [S]_{\mathcal{E}}^{\mathcal{C}} \cdot [T]_{\mathcal{C}}^{\mathcal{B}}$, which is the
-    reason for the order.
+\begin{itemize}
+    \item The sign $:=$ defines the left-hand side. The sign $=$ says that two known objects are equal.
+    \item The natural numbers are $\mathbb{N} = \{1, 2, 3, \dots\}$.
+    \item $A \subseteq B$ allows $A = B$. A strict inclusion is written $A \subsetneq B$.
+    \item In running text, we write the vectors of $K^n$ as rows, such as $(1, 2, 3)$. In calculations with matrices, they are columns.
+    \item Bases are ordered lists of vectors, and they have calligraphic letters. For a linear map $T \colon V \to W$, the matrix $[T]_{\mathcal{C}}^{\mathcal{B}}$ has the basis $\mathcal{B}$ of the domain on top and the basis $\mathcal{C}$ of the codomain below. In a product, equal bases meet: $[S \circ T]_{\mathcal{E}}^{\mathcal{B}} = [S]_{\mathcal{E}}^{\mathcal{C}} \cdot [T]_{\mathcal{C}}^{\mathcal{B}}$.
+    \item Elementary row operations stand above the arrow between two matrices. For example, $R_2 - 3 \cdot R_1 \to R_2$ means that three times the first row is subtracted from the second row.
+    \item Inner products are linear in the first argument. Over $\mathbb{C}$, they are antilinear in the second argument.
+\end{itemize}
 
-    \item[Bases.] Bases are written in calligraphic letters, $\mathcal{B}$, $\mathcal{C}$,
-    $\mathcal{E}$, and are ordered: the order of the vectors is what makes coordinates
-    well defined.
-
-    \item[Definitions.] A colon on the equals sign, as in $r := \rank(A)$, means that the
-    left-hand side is being introduced. A plain $=$ is an assertion about two quantities that
-    already exist.
-
-    \item[Elementary row operations.] These are written as Prof.\ Biran writes them, with the
-    row that changes named first inside the sum and again after the arrow: $R_j + c \cdot R_i
-    \to R_j$ for adding a multiple of one row to another, $c \cdot R_i \to R_i$ with
-    $c \ne 0$ for scaling, and $R_i \leftrightarrow R_j$ for a swap. The operation is hung
-    over the arrow between the two matrices it connects.
-
-    \item[Numbering.] Statements are numbered by chapter, section letter and position, as in
-    15.a.4, and chapters whose notes have no sections drop the letter. Remarks, notations,
-    examples, exercises and the AI-environments each run on a counter of their own, so
-    inserting one never moves a theorem.
-
-    \item[Exercises.] Every exercise ends with a link to its worked solution, and every
-    solution closes with a box that says what kind of solution it is: Q.E.D.\ where the task
-    was to prove, show or justify something, and a tick where it was to compute, determine or
-    describe something.
-\end{description}
+At the end of the book, an index lists all terms.

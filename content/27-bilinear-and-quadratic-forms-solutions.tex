@@ -1,240 +1,148 @@
-% Official Solution (Problem Sheet 26, Exercise 1)
-\begin{exercisesolution}[Solution to \cref{exc:polarization_quadratic_forms_series26}]
-\label{sol:polarization_quadratic_forms_series26}
-Let $K$ be a field with $\operatorname{char}(K) \neq 2$, let $V$ be a vector space over $K$, and let $B \colon V \times V \to K$ be a symmetric bilinear form. (The identity is the Polarization Identity on \cpageref{thm:polarization_identity_bilinear} of this chapter, which is stated there without a number; the sheet asks for it to be derived, so the derivation is given in full rather than cited.)
-Using the bilinearity of $B$, we expand the quadratic form $q_B(v + w)$:
-\begin{align*}
-q_B(v + w) &= B(v + w, v + w) \\
-&= B(v, v) + B(v, w) + B(w, v) + B(w, w) \\
-&= q_B(v) + B(v, w) + B(w, v) + q_B(w).
-\end{align*}
-Since $B$ is symmetric, $B(w, v) = B(v, w)$, which simplifies the expression to:
-\[
-q_B(v + w) = q_B(v) + 2 B(v, w) + q_B(w).
-\]
-Rearranging terms:
-\[
-2 B(v, w) = q_B(v + w) - q_B(v) - q_B(w).
-\]
-Since $\operatorname{char}(K) \ne 2$, the scalar $2 \in K$ is invertible. Dividing by $2$ yields the polarization identity:
-\[
-B(v, w) = \frac{1}{2} \big( q_B(v + w) - q_B(v) - q_B(w) \big). \qedhere
-\]
+\subsection{Solutions to the Exercises}\label{sec:solutions_bilinear_quadratic}
+
+\begin{exercisesolution}[Solution to \cref{exc:sylvester_needs_symmetry}]
+\label{sol:sylvester_needs_symmetry}
+A diagonal matrix is symmetric. If $[B]_{\mathcal{C}}$ is a diagonal matrix, then $B$ is symmetric by \cref{ailem:symmetric_form_matrix}.
+
+For the second part, let $B(v, w) := v_1 w_2 - v_2 w_1$ on $\mathbb{R}^2$. We have $B(e_1, e_2) = 1$ and $B(e_2, e_1) = -1$, so $B$ is not symmetric. By the first part, there is no basis for which $B$ has a diagonal matrix.
 \end{exercisesolution}
 
-% Official Solution (Problem Sheet 26, Exercise 3)
-\begin{exercisesolution*}[Solution to \cref{exc:sylvester_criterion_matrix_tests}]
-\label{sol:sylvester_criterion_matrix_tests}
-We apply Sylvester's Criterion (\cref{thm:sylvesters_criterion}), which states that a real symmetric matrix is positive definite if and only if all its leading principal minors $\Delta_k := \det(M_{1 \le i,j \le k})$ are strictly positive for $1 \le k \le n$.
+\begin{exercisesolution*}[Solution to \cref{exc:two_signatures}]
+\label{sol:two_signatures}
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item \textbf{Matrix $A$:}
-    The first two leading principal minors are:
+    \item The symmetric matrix of $q$ is
     \[
-    \Delta_1 = 3 > 0, \qquad \Delta_2 = \det \begin{pmatrix} 3 & 3 \\ 3 & 1 \end{pmatrix} = 3(1) - 3(3) = 3 - 9 = -6 < 0.
+    A = \frac{1}{2} \begin{pmatrix} 0 & 1 & 1 \\ 1 & 0 & 1 \\ 1 & 1 & 0 \end{pmatrix}.
     \]
-    Since $\Delta_2 < 0$, $A$ is \textbf{not positive definite}.
-
-    \item \textbf{Matrix $B$:}
-    The leading principal minors are:
-    \begin{align*}
-    \Delta_1 &= 6 > 0, \\
-    \Delta_2 &= \det \begin{pmatrix} 6 & 3 \\ 3 & 7 \end{pmatrix} = 42 - 9 = 33 > 0, \\
-    \Delta_3 &= \det(B) = 6(56 - 9) - 3(24 - 12) + 4(9 - 28) = 6(47) - 3(12) + 4(-19) \\
-    &= 282 - 36 - 76 = 170 > 0.
-    \end{align*}
-    Since all leading principal minors are strictly positive ($\Delta_1, \Delta_2, \Delta_3 > 0$), $B$ is \textbf{positive definite}.
-
-    \item \textbf{Matrix $C$:}
-    Computing the successive leading principal minors:
-    \begin{align*}
-    \Delta_1 &= 3 > 0, \\
-    \Delta_2 &= \det \begin{pmatrix} 3 & 0 \\ 0 & 6 \end{pmatrix} = 18 > 0, \\
-    \Delta_3 &= \det \begin{pmatrix} 3 & 0 & -1 \\ 0 & 6 & 1 \\ -1 & 1 & 8 \end{pmatrix} = 3(48 - 1) - 1(0 - (-6)) = 3(47) - 6 = 141 - 6 = 135 > 0, \\
-    \Delta_4 &= \det(C) = 3 \cdot \det\begin{pmatrix} 6 & 1 & 1 \\ 1 & 8 & 2 \\ 1 & 2 & 5 \end{pmatrix} + (-1) \cdot \det\begin{pmatrix} 0 & 6 & 1 \\ -1 & 1 & 2 \\ 0 & 1 & 5 \end{pmatrix} \\
-    &= 3\big(6(36) - 1(3) + 1(-6)\big) - \big(30 - 1\big) = 3(207) - 29 = 621 - 29 = 592 > 0.
-    \end{align*}
-    Since all four leading principal minors are strictly positive, $C$ is \textbf{positive definite}. \qedhere
+    By \cref{ex:diagonalization_3x3}, its eigenvalues are $1$ and $-\frac{1}{2}$, and $-\frac{1}{2}$ has the multiplicity $2$. Hence, the positive index is $1$, the negative index is $2$, and the nullity is $0$.
+    \item We write $A = \left( \begin{smallmatrix} a & b \\ c & d \end{smallmatrix} \right)$. Then $q(A) = ad - bc$. In the coordinates $(a, d, b, c)$, the symmetric matrix of $q$ consists of the two diagonal blocks $\frac{1}{2} \left( \begin{smallmatrix} 0 & 1 \\ 1 & 0 \end{smallmatrix} \right)$ and $-\frac{1}{2} \left( \begin{smallmatrix} 0 & 1 \\ 1 & 0 \end{smallmatrix} \right)$. Both blocks have the eigenvalues $\frac{1}{2}$ and $-\frac{1}{2}$. Hence, the positive index is $2$, the negative index is $2$, and the nullity is $0$. We can also see this in the equation
+    \[
+    ad - bc = \frac{1}{4} \left( (a + d)^2 + (b - c)^2 - (a - d)^2 - (b + c)^2 \right). \qedhere
+    \]
 \end{enumerate}
 \end{exercisesolution*}
 
-% Official Solution (Problem Sheet 26, Exercise 4)
-\begin{exercisesolution}[Solution to \cref{exc:positive_definite_equivalent_characterizations}]
-\label{sol:positive_definite_equivalent_characterizations}
-Let $A \in \M_{n \times n}(\mathbb{R})$ be symmetric. We prove the cycle of implications \textbf{(A)} $\implies$ \textbf{(B)} $\implies$ \textbf{(C)} $\implies$ \textbf{(A)}.
-\begin{itemize}
-    \item \textbf{(A) $\implies$ (B):}
-    Let $\lambda$ be an eigenvalue of $A$ with non-zero eigenvector $v \in \mathbb{R}^n \setminus \{0\}$.
-    By positive definiteness of $A$:
+\begin{exercisesolution*}[Solution to \cref{exc:two_quadrics}]
+\label{sol:two_quadrics}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item The matrix is $\left( \begin{smallmatrix} 1 & 2 \\ 2 & 1 \end{smallmatrix} \right)$. It has the eigenvalues $3$ and $-1$ with the orthonormal eigenvectors $u_1 := \frac{1}{\sqrt{2}} (1, 1)$ and $u_2 := \frac{1}{\sqrt{2}} (-1, 1)$. Hence, the principal axes are the lines $\Sp(1, 1)$ and $\Sp(-1, 1)$. In the coordinates with respect to $(u_1, u_2)$, the equation of the curve is $3 y_1^2 - y_2^2 = 3$, that is,
     \[
-    0 < v\transp A v = v\transp (\lambda v) = \lambda (v\transp v) = \lambda \|v\|^2.
+    y_1^2 - \frac{y_2^2}{3} = 1.
     \]
-    Since $v \ne 0$, $\|v\|^2 > 0$, and dividing by $\|v\|^2$ gives $\lambda > 0$.
-    Thus all eigenvalues of $A$ are strictly positive.
-
-    \item \textbf{(B) $\implies$ (C):}
-    Since $A$ is real symmetric, the Spectral Theorem (\cref{thm:spectral_thm_matrices}) ensures there exists an orthogonal matrix $O \in \Orth(n)$ such that:
-    \[
-    A = O D O\transp, \qquad D = \diag(\lambda_1, \dots, \lambda_n).
-    \]
-    By hypothesis, each $\lambda_i > 0$. We define $\sqrt{D} := \diag(\sqrt{\lambda_1}, \dots, \sqrt{\lambda_n})$ and set:
-    \[
-    S := O \sqrt{D} O\transp.
-    \]
-    Then $S$ is symmetric ($S\transp = (O \sqrt{D} O\transp)\transp = O \sqrt{D}\transp O\transp = O \sqrt{D} O\transp = S$), and:
-    \[
-    S^2 = (O \sqrt{D} O\transp)(O \sqrt{D} O\transp) = O \sqrt{D} (O\transp O) \sqrt{D} O\transp = O (\sqrt{D})^2 O\transp = O D O\transp = A.
-    \]
-    Moreover, $\det(S) = \det(O)\det(\sqrt{D})\det(O\transp) = \prod_{i=1}^n \sqrt{\lambda_i} > 0$, so $S$ is invertible.
-
-    \item \textbf{(C) $\implies$ (A):}
-    Let $S \in \M_{n \times n}(\mathbb{R})$ be an invertible symmetric matrix such that $S^2 = A$.
-    For any non-zero vector $v \in \mathbb{R}^n \setminus \{0\}$:
-    \[
-    v\transp A v = v\transp S^2 v = v\transp S\transp S v = (Sv)\transp (Sv) = \|Sv\|^2.
-    \]
-    Since $S$ is invertible and $v \ne 0$, we have $Sv \ne 0$.
-    By positive definiteness of the Euclidean norm, $\|Sv\|^2 > 0$, so $v\transp A v > 0$, proving that $A$ is positive definite. \qedhere
-\end{itemize}
-\end{exercisesolution}
-
-% Official Solution (Problem Sheet 27, Exercise 1; also Problem Sheet 28, Exercise 1)
-% Integrated by Opus 5 with B-05. The official solution states the orthonormal basis and
-% the diagonal form; the computation leading to them is written out here.
-\begin{exercisesolution*}[Solution to \cref{exc:orthogonal_diagonalization_sheet27}]
-\label{sol:orthogonal_diagonalization_sheet27}
-The matrix $A$ is symmetric, so by the real Spectral Theorem (\cref{thm:spectral_thm_matrices} \textbf{(b)}) it has an orthonormal basis of eigenvectors, and for the matrix $P$ whose columns are those eigenvectors we get $P \in \Orth(3)$ and $P^{-1} A P = P\transp A P$ diagonal.
-
-Expanding $\det(A - x I_3)$ along the first column gives the characteristic polynomial
-\[
-    P_A(x) = -x^3 + 21 x^2 + 297 x - 3645 = -(x - 27)(x - 9)(x + 15),
-\]
-so the eigenvalues are $27$, $9$ and $-15$. Solving the three homogeneous systems:
-\begin{itemize}
-    \item For $\lambda = 27$, the system $(A - 27 I_3) v = 0$ reads $-13(v_1 + v_2) + 8 v_3 = 0$ and $8(v_1 + v_2) - 34 v_3 = 0$; the two force $v_3 = 0$ and $v_2 = -v_1$, so $\Eig_A(27) = \Sp\bigl((1, -1, 0)\transp\bigr)$.
-    \item For $\lambda = 9$, the last row gives $v_1 + v_2 = 2 v_3$, and substituting into the first row gives $9 v_1 - 9 v_2 = 0$, so $\Eig_A(9) = \Sp\bigl((1, 1, 1)\transp\bigr)$.
-    \item For $\lambda = -15$, the last row gives $v_1 + v_2 + v_3 = 0$, and substituting into the first row gives $21 v_1 - 21 v_2 = 0$, so $\Eig_A(-15) = \Sp\bigl((1, 1, -2)\transp\bigr)$.
-\end{itemize}
-The three vectors are pairwise orthogonal, as they must be for a symmetric matrix with distinct eigenvalues (\cref{lem:properties_normal_endo} \textbf{(d)}), and their norms are $\sqrt{2}$, $\sqrt{3}$ and $\sqrt{6}$. Normalizing them gives the orthonormal basis
-\[
-    \mathcal{B} = \left( \frac{1}{\sqrt{2}} \begin{pmatrix} 1 \\ -1 \\ 0 \end{pmatrix}, \ \frac{1}{\sqrt{3}} \begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix}, \ \frac{1}{\sqrt{6}} \begin{pmatrix} 1 \\ 1 \\ -2 \end{pmatrix} \right)
-\]
-of eigenvectors of $A$, and with $P := \left( \begin{smallmatrix} 1/\sqrt{2} & 1/\sqrt{3} & 1/\sqrt{6} \\ -1/\sqrt{2} & 1/\sqrt{3} & 1/\sqrt{6} \\ 0 & 1/\sqrt{3} & -2/\sqrt{6} \end{smallmatrix} \right) \in \Orth(3)$ we obtain
-\[
-    P^{-1} A P = \begin{pmatrix} 27 & 0 & 0 \\ 0 & 9 & 0 \\ 0 & 0 & -15 \end{pmatrix} .
-\]
-As a check, $\Tr(A) = 14 + 14 - 7 = 21 = 27 + 9 - 15$ and $\det(A) = -3645 = 27 \cdot 9 \cdot (-15)$.
+    This is a hyperbola (\cref{fig:principal_axes_hyperbola}). It intersects the first principal axis in the two points $\pm u_1$, and it does not intersect the second one.
+    \item In the solution to \cref{exc:orthogonal_diagonalization_sheet27}, we have found the eigenvalues $27$, $9$ and $-15$. In suitable coordinates with respect to an orthonormal basis, the equation of the surface is $27 y_1^2 + 9 y_2^2 - 15 y_3^2 = 1$. This is a hyperboloid. For every fixed value of $y_3$, the points of the surface form an ellipse. \qedhere
+\end{enumerate}
 \end{exercisesolution*}
 
-% Solution: Official / Hybrid (Problem Sheet 27, Exercise 2)
-% Integrated by Opus 5 with B-05. Parts (a) and (b) follow the official solution. In (c)
-% the official solution gets its invariant plane from the real normal form of an
-% endomorphism, which this book does not develop; the step is done here with the
-% quotient space of ch. 18 and a complex eigenvector instead, and the remaining steps
-% follow the official argument.
-\begin{exercisesolution}[Solution to \cref{exc:minkowski_space}]
-\label{sol:minkowski_space}
-Throughout, $(e_1, e_2, e_3, e_4)$ is the standard basis of $\mathbb{R}^4$, so that the matrix of $s$ in it is
-\[
-    [s] = \begin{pmatrix} 1 & & & \\ & 1 & & \\ & & 1 & \\ & & & -1 \end{pmatrix},
-\]
-which is invertible. In particular $s$ is non-degenerate: if $s(v, w) = 0$ for all $w$, then $[s] \cdot v = 0$ and hence $v = 0$. By \cref{thm:sylvesters_inertia} the positive index of $s$ is $3$ and its negative index is $1$.
-\begin{enumerate}[label=\textbf{(\alph*)}]
-    \item Let $F$ be an isometry and let $v = \sum_{i=1}^4 x_i e_i \in \ker F$. For each $i$ we have $s(v, e_i) = \pm x_i$, the sign being $+$ for $i \le 3$ and $-$ for $i = 4$, and therefore
-    \[
-        \pm x_i = s(v, e_i) = s\bigl(F(v), F(e_i)\bigr) = s\bigl(0, F(e_i)\bigr) = 0 .
-    \]
-    So, $v = 0$ and $F$ is injective. An injective endomorphism of a finite-di\-men\-sional vector space is bijective by \cref{cor:equal_dim_iso}.
+\begin{figure}[ht!]
+    \centering
+    \begin{tikzpicture}[scale=0.95, >={Stealth[length=2.2mm]}, font=\small]
+        \draw[->, gray] (-3.2,0) -- (3.4,0) node[right] {$x$};
+        \draw[->, gray] (0,-2.9) -- (0,3.1) node[above] {$y$};
+        \draw[gray, dashed] (225:2.9) -- (45:3.1) node[above right] {$\Sp(u_1)$};
+        \draw[gray, dashed] (-45:2.9) -- (135:3.1) node[above left] {$\Sp(u_2)$};
+        \begin{scope}[rotate=45]
+            \draw[ThemeSecondary, very thick] plot[domain=-1.15:1.15, samples=60, variable=\t] ({cosh(\t)},{1.7321*sinh(\t)});
+            \draw[ThemeSecondary, very thick] plot[domain=-1.15:1.15, samples=60, variable=\t] ({-cosh(\t)},{1.7321*sinh(\t)});
+        \end{scope}
+        \draw[->, ThemeAccent, very thick] (0,0) -- (45:1);
+        \node[ThemeAccent] at (18:0.85) {$u_1$};
+        \draw[->, ThemeGreen, very thick] (0,0) -- (135:1);
+        \node[ThemeGreen] at (162:0.85) {$u_2$};
+        \fill (0,0) circle (1.4pt);
+    \end{tikzpicture}
+    \caption{The hyperbola $x^2 + 4xy + y^2 = 3$ and its principal axes.}
+    \label{fig:principal_axes_hyperbola}
+\end{figure}
 
-    \item \textbf{(i)} Write $v = (v', t)$ with $v' \in \mathbb{R}^3$, and let $M := \left(\begin{smallmatrix} T & 0 \\ 0 & \pm 1\end{smallmatrix}\right)$ with $T \in \Orth(3)$. Then $M v = (T v', \pm t)$ and, since $T$ preserves the standard scalar product of $\mathbb{R}^3$ and $(\pm 1)^2 = 1$,
-    \[
-        s(Mv, Mw) = \langle T v', T w' \rangle - (\pm t)(\pm t') = \langle v', w' \rangle - t t' = s(v, w) .
-    \]
-
-    \textbf{(ii)} For $v = (x, y, z, t)\transp$ we have $B v = (\gamma x - \beta\gamma t, \ y, \ z, \ -\beta\gamma x + \gamma t)\transp$, so for a second vector $v' = (x', y', z', t')\transp$,
-    \begin{align*}
-        s(Bv, Bv') &= \gamma^2 (x - \beta t)(x' - \beta t') + y y' + z z' - \gamma^2 (t - \beta x)(t' - \beta x') \\
-        &= \gamma^2 (1 - \beta^2) \, x x' + y y' + z z' - \gamma^2 (1 - \beta^2) \, t t' \\
-        &= x x' + y y' + z z' - t t' = s(v, v') ,
-    \end{align*}
-    because the mixed terms $-\beta(x t' + t x')$ appear in both brackets and cancel, and because $\gamma^2 (1 - \beta^2) = 1$ by the definition of $\gamma$.
-
-    \item Let $\varphi$ be an isometry of $M$ with $\det(\varphi) = 1$. For a subspace $W \subseteq M$ write $W^{\perp_s} := \{v \in M \mid s(w, v) = 0 \text{ for all } w \in W\}$, a subspace by the same argument as in \cref{exc:orthogonal_complement_wrt_B}.
-
-    \textbf{Step 1: there is a $\varphi$-invariant subspace $U$ with $\dim U = 2$.} If $\varphi$ has no real eigenvalue, let $\lambda = a + i b$ with $b \ne 0$ be a root of its characteristic polynomial and let $z = u + i w$, with $u, w \in \mathbb{R}^4$, be an eigenvector of $\varphi$ regarded as a complex endomorphism. Comparing real and imaginary parts in $\varphi(z) = \lambda z$ gives $\varphi(u) = a u - b w$ and $\varphi(w) = b u + a w$, so $U := \Sp(u, w)$ is $\varphi$-invariant, and $\dim U = 2$ because $u$ and $w$ are linearly independent over $\mathbb{R}$: otherwise $z$ would be a complex multiple of a non-zero real vector, this real vector would be an eigenvector for $\lambda$ as well, and $\lambda$ would be real. If instead $\varphi$ has a real eigenvalue, let $v_1$ be an eigenvector and pass to the quotient $M / \Sp(v_1)$ of \cref{def:quotient_space}, on which $\varphi$ induces an endomorphism. That quotient has dimension $3$, so the characteristic polynomial of the induced map has odd degree and hence a real root, by the Intermediate Value Theorem from analysis; an eigenvector $[w]$ of the induced map gives $\varphi(w) \in \Sp(v_1, w)$, and $U := \Sp(v_1, w)$ is $\varphi$-invariant of dimension $2$.
-
-    \textbf{Step 2: $U^{\perp_s}$ is $\varphi$-invariant with $\dim U^{\perp_s} = 2$.} Let $(u_1, u_2)$ be a basis of $U$. Since $s$ is non-degenerate, the two linear forms $s(u_1, \cdot)$ and $s(u_2, \cdot)$ on $M$ are linearly independent, so the map $M \to \mathbb{R}^2$, $v \mapsto \bigl(s(u_1, v), s(u_2, v)\bigr)$, is surjective, and its kernel $U^{\perp_s}$ has dimension $4 - 2 = 2$. For the invariance, let $v \in U^{\perp_s}$ and $u \in U$. As $\varphi$ is bijective and $U$ is $\varphi$-invariant of finite dimension, $\varphi|_U$ is bijective on $U$, so $u = \varphi(u'')$ for some $u'' \in U$, and
-    \[
-        s\bigl(u, \varphi(v)\bigr) = s\bigl(\varphi(u''), \varphi(v)\bigr) = s(u'', v) = 0 .
-    \]
-
-    \textbf{Step 3: $U \not\subseteq U^{\perp_s}$.} The restriction of $s$ to $V_0 := \{(x, y, z, 0)\transp\}$ is the standard scalar product of $\mathbb{R}^3$, hence positive definite. By the dimension formula (\cref{prop:properties_of_sums}),
-    \[
-        \dim(U \cap V_0) \ge \dim U + \dim V_0 - \dim M = 2 + 3 - 4 = 1 ,
-    \]
-    so there is a $u \in U \cap V_0$ with $u \ne 0$ and therefore $s(u, u) > 0$, which puts $u$ outside $U^{\perp_s}$.
-
-    \textbf{Step 4: the case $U \cap U^{\perp_s} \ne \{0\}$.} By Steps 1 and 2 the intersection is $\varphi$-invariant, and by Step 3 it is a proper subspace of $U$, hence of dimension $1$. Every non-zero $u$ in it spans a $\varphi$-invariant line and is therefore an eigenvector of $\varphi$, and $u \in U \cap U^{\perp_s}$ gives $s(u, u) = 0$. This is the desired eigenvector in the light cone.
-
-    From here on, assume $U \cap U^{\perp_s} = \{0\}$, so that $M = U \oplus U^{\perp_s}$ by dimensions.
-
-    \textbf{Step 5: after exchanging $U$ and $U^{\perp_s}$ if necessary, $s|_U$ is positive definite and $s|_{U^{\perp_s}}$ has positive and negative index $1$.} Join a basis of $U$ to a basis of $U^{\perp_s}$. Since $s(U, U^{\perp_s}) = 0$, the matrix of $s$ in that basis is block diagonal with two blocks of size $2$, so bringing each block to the form of \cref{thm:sylvesters_inertia} brings the whole matrix to that form, and the positive and negative indices add. As $s$ has indices $(3, 1)$ and each block contributes at most $2$, one restriction has indices $(2, 0)$ and the other $(1, 1)$.
-
-    \textbf{Step 6: $\det(\varphi|_U) = \det(\varphi|_{U^{\perp_s}}) = \pm 1$.} The restriction $\varphi|_U$ is an isometry of the Euclidean plane $(U, s|_U)$, so its matrix in an orthonormal basis is orthogonal and its determinant is $\pm 1$ by the Proposition on \cpageref{prop:det_orth_unit_matrices}. Since the decomposition is $\varphi$-invariant, $\det(\varphi|_U) \cdot \det(\varphi|_{U^{\perp_s}}) = \det(\varphi) = 1$, and as $\det(\varphi|_U) = \pm 1$ this gives $\det(\varphi|_{U^{\perp_s}}) = \det(\varphi|_U)$.
-
-    \textbf{Step 7: the case $\det(\varphi|_U) = \det(\varphi|_{U^{\perp_s}}) = -1$.} Then $\varphi|_U$ is an isometry of a Euclidean plane with determinant $-1$, hence a reflection with eigenvalues $+1$ and $-1$ (\cref{cor:2d_isometry_matrix}). On the other side, $\varphi|_{U^{\perp_s}}$ is an endomorphism of a two-dimensional real space with determinant $-1$, so its characteristic polynomial $x^2 - \tau x - 1$ has discriminant $\tau^2 + 4 > 0$ and therefore a real root; let $v \in U^{\perp_s}$ be an eigenvector, say $\varphi(v) = \mu v$. If $s(v, v) = 0$ we are done. Otherwise
-    \[
-        s(v, v) = s\bigl(\varphi(v), \varphi(v)\bigr) = \mu^2 \, s(v, v)
-    \]
-    forces $\mu = \pm 1$, and since the two eigenvalues of $\varphi|_{U^{\perp_s}}$ multiply to $-1$, they are $+1$ and $-1$. Together with the reflection on $U$, the map $\varphi$ then has the eigenvalues $+1$ and $-1$, each with a two-dimensional eigenspace. Both eigenspaces are $\varphi$-invariant planes on which $\varphi$ acts as a scalar, and by Step 5 applied to this new pair one of them carries an indefinite restriction of $s$; a non-zero vector $v$ in that one with $s(v, v) = 0$, which exists because an indefinite form of indices $(1, 1)$ takes the value $0$ on a non-zero vector, is an eigenvector of $\varphi$ in the light cone.
-
-    \textbf{Step 8: the case $\det(\varphi|_U) = \det(\varphi|_{U^{\perp_s}}) = 1$.} By Step 5 the form $s|_{U^{\perp_s}}$ has indices $(1, 1)$, so there is a basis $\mathcal{C}$ of $U^{\perp_s}$ with $[s|_{U^{\perp_s}}]_{\mathcal{C}} = \left(\begin{smallmatrix} 1 & 0 \\ 0 & -1 \end{smallmatrix}\right) =: J$. Put $A := [\varphi|_{U^{\perp_s}}]_{\mathcal{C}}^{\mathcal{C}}$. That $\varphi$ is an isometry says $A\transp J A = J$, and $\det(A) = 1$. Writing $A = \left(\begin{smallmatrix} p & q \\ r & u \end{smallmatrix}\right)$, the equation $A\transp J A = J$ reads
-    \[
-        p^2 - r^2 = 1, \qquad p q = r u, \qquad q^2 - u^2 = -1 .
-    \]
-    Squaring $p u - q r = 1$ and replacing $p q$ by $r u$ gives $p^2 u^2 - 2 r^2 u^2 + q^2 r^2 = 1$; substituting $p^2 = 1 + r^2$ and $q^2 = u^2 - 1$ reduces this to $u^2 - r^2 = 1$. Hence $p^2 = u^2$ and $q^2 = r^2$. If $p = -u$ then $p q = r u$ forces $q = -r$ when $u \ne 0$, and then $\det(A) = -u^2 + r^2 = -1$, while $u = 0$ would make $r^2 = -1$; both are impossible, so $p = u$. Then $\det(A) = u^2 - q r = 1 = u^2 - r^2$ gives $q r = r^2$, hence $q = r$ (for $r = 0$ one has $q^2 = r^2 = 0$ anyway). Therefore
-    \[
-        A = \begin{pmatrix} a & b \\ b & a \end{pmatrix}, \qquad a^2 - b^2 = 1 .
-    \]
-    The vector $v \in U^{\perp_s}$ with coordinates $(1, 1)\transp$ in $\mathcal{C}$ then satisfies $A (1,1)\transp = (a + b)(1,1)\transp$, so it is an eigenvector of $\varphi$, and
-    \[
-        s(v, v) = 1^2 - 1^2 = 0 ,
-    \]
-    so it lies in the light cone. \qedhere
-\end{enumerate}
-\end{exercisesolution}
-
-% Official Solution (Problem Sheet 27, Exercise 3)
-% Integrated by Opus 5 with B-05.
 \begin{exercisesolution}[Solution to \cref{exc:trace_form_matrices}]
 \label{sol:trace_form_matrices}
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item Both $\Tr$ and the matrix product are linear in each argument separately, so for $A, A', B \in V$ and $\lambda \in \mathbb{C}$,
+    \item The trace is linear, and the product $AB$ is linear in $A$ and in $B$. Hence, both summands of $f(A, B)$ are linear in $A$ and in $B$, so $f$ is a bilinear form. It is symmetric, because $\Tr(AB) = \Tr(BA)$ by \cref{lem:properties_trace} \textbf{(a)}.
+    \item For the identity matrix, we have
+    \[
+    f(I_n, B) = n \cdot \Tr(B) - \Tr(I_n) \cdot \Tr(B) = n \cdot \Tr(B) - n \cdot \Tr(B) = 0 \qquad \text{for all } B \in V.
+    \]
+    Therefore, $f$ is degenerate.
+
+    Now, let $A = (a_{ij}) \in V_1$ be a matrix with $f(A, B) = 0$ for all $B \in V_1$. We have to show that $A = 0$. For $B \in V_1$, we have $f(A, B) = n \cdot \Tr(AB)$, so $\Tr(AB) = 0$ for all matrices $B$ with trace $0$. Let $E_{ij}$ be the matrix units. For $i \ne j$, the matrix $E_{ij}$ has the trace $0$, and $\Tr(A E_{ij}) = a_{ji}$. Hence, all entries outside the diagonal of $A$ are zero. The matrix $E_{ii} - E_{jj}$ has the trace $0$ as well, and so $a_{ii} - a_{jj} = 0$. Hence, all diagonal entries of $A$ are equal. Their sum is $\Tr(A) = 0$, so all of them are zero. Therefore, $A = 0$.
+    \item Let $A \in V_2$ with $A \ne 0$. Then $A = -A^*$, and we obtain
+    \[
+    f(A, A) = n \cdot \Tr(A \cdot A) = -n \cdot \Tr(A^* A) = -n \cdot \sum_{i=1}^n \sum_{k=1}^n |a_{ki}|^2 < 0,
+    \]
+    because the $i$-th diagonal entry of $A^* A$ is $|a_{1i}|^2 + \dots + |a_{ni}|^2$. \qedhere
+\end{enumerate}
+\end{exercisesolution}
+
+\begin{exercisesolution*}[Solution to \cref{exc:sylvester_criterion_matrix_tests}]
+\label{sol:sylvester_criterion_matrix_tests}
+We calculate the leading principal minors and apply \cref{thm:sylvesters_criterion}.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item We have $\det(A_1) = 3$ and $\det(A_2) = 3 \cdot 1 - 3 \cdot 3 = -6$. Hence, $A$ is not positive definite.
+    \item We have $\det(B_1) = 6$, $\det(B_2) = 6 \cdot 7 - 3 \cdot 3 = 33$ and
+    \[
+    \det(B_3) = 6 \cdot (56 - 9) - 3 \cdot (24 - 12) + 4 \cdot (9 - 28) = 282 - 36 - 76 = 170.
+    \]
+    All three numbers are positive, so $B$ is positive definite.
+    \item We have $\det(C_1) = 3$, $\det(C_2) = 18$ and
+    \[
+    \det(C_3) = 3 \cdot (48 - 1) - 1 \cdot (0 + 6) = 141 - 6 = 135.
+    \]
+    For the fourth determinant, we expand along the first row:
     \begin{align*}
-        f(A + A', B) &= n \Tr(AB) + n \Tr(A'B) - \bigl(\Tr(A) + \Tr(A')\bigr)\Tr(B) = f(A, B) + f(A', B), \\
-        f(\lambda A, B) &= \lambda n \Tr(AB) - \lambda \Tr(A) \Tr(B) = \lambda f(A, B),
+    \det(C_4) &= 3 \cdot \det \begin{pmatrix} 6 & 1 & 1 \\ 1 & 8 & 2 \\ 1 & 2 & 5 \end{pmatrix} - 1 \cdot \det \begin{pmatrix} 0 & 6 & 1 \\ -1 & 1 & 2 \\ 0 & 1 & 5 \end{pmatrix} \\
+    &= 3 \cdot 207 - 29 = 592.
     \end{align*}
-    and the same computation in the second argument gives $f(A, B + B') = f(A, B) + f(A, B')$ and $f(A, \lambda B) = \lambda f(A, B)$. So, $f$ is a bilinear form. It is symmetric: $\Tr(AB) = \Tr(BA)$ by \cref{lem:properties_trace} \textbf{(a)}, and $\Tr(A)\Tr(B) = \Tr(B)\Tr(A)$, so $f(A, B) = f(B, A)$ for all $A, B$.
+    All four numbers are positive, so $C$ is positive definite. \qedhere
+\end{enumerate}
+\end{exercisesolution*}
 
-    \item The identity matrix shows that $f$ is degenerate: for every $B \in V$,
-    \[
-        f(I_n, B) = n \Tr(I_n B) - \Tr(I_n) \Tr(B) = n \Tr(B) - n \Tr(B) = 0 ,
-    \]
-    and $I_n \ne 0$.
+\begin{exercisesolution}[Solution to \cref{exc:positive_definite_equivalent_characterizations}]
+\label{sol:positive_definite_equivalent_characterizations}
+\textbf{(a) implies (b).} Let $v$ be an eigenvector of $A$ for the eigenvalue $\lambda$. Then $0 < v\transp A v = \lambda \cdot v\transp v = \lambda \cdot \|v\|^2$, and so $\lambda > 0$.
 
-    Now let $A \in V_1$, so $\Tr(A) = 0$, and suppose $f_1(A, B) = 0$ for every $B \in V_1$. For $B \in V_1$ the second term of $f$ vanishes as well, so the assumption reads $n \Tr(AB) = 0$, that is, $\Tr(AB) = 0$ for all traceless $B$. Taking $B := E_{ij}$ with $i \ne j$, which has trace $0$, gives $\Tr(A E_{ij}) = A_{ji} = 0$, so all off-diagonal entries of $A$ vanish. Taking $B := E_{ii} - E_{jj}$, again traceless, gives $A_{ii} - A_{jj} = 0$, so all diagonal entries are equal, say to $c$. Then $0 = \Tr(A) = n c$ and hence $c = 0$, since $n \ne 0$ in $\mathbb{C}$. Therefore $A = 0$, and $f_1$ is non-degenerate.
+\textbf{(b) implies (c).} By \cref{thm:spectral_thm_matrices} \textbf{(b)}, there is an orthogonal matrix $O$ with $A = O D O\transp$ and $D := \diag(\lambda_1, \dots, \lambda_n)$. All eigenvalues $\lambda_i$ are positive, so we can define
+\[
+S := O \cdot \diag \left( \sqrt{\lambda_1}, \dots, \sqrt{\lambda_n} \right) \cdot O\transp.
+\]
+This matrix is symmetric, and $S^2 = O D O\transp = A$, because $O\transp O = I_n$. It is invertible, because it is a product of invertible matrices.
 
-    \item First note that $V_2$ is a subspace over $\mathbb{R}$ but not over $\mathbb{C}$: if $A^* = -A$ then $(iA)^* = -i A^* = i A$, so $iA$ is self-adjoint rather than skew-adjoint. Let $A \in V_2$, so $\Tr(A) = 0$ and $A^* = -A$. Then
+\textbf{(c) implies (a).} For $v \in \mathbb{R}^n$ with $v \ne 0$, we have $v\transp A v = v\transp S\transp S v = (Sv)\transp (Sv) = \|Sv\|^2$. Since $S$ is invertible, $Sv \ne 0$. Hence, $v\transp A v > 0$.
+\end{exercisesolution}
+
+\begin{exercisesolution}[Solution to \cref{exc:minkowski_space}]
+\label{sol:minkowski_space}
+We use two facts about $s$. First, $s$ is non-degenerate, because its matrix $\diag(1, 1, 1, -1)$ is invertible. Second, $s$ is positive definite on the three-di\-men\-sional linear subspace $E := \{(x, y, z, 0) \mid x, y, z \in \mathbb{R}\}$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Let $F(v) = 0$. For all $w \in \mathbb{R}^4$, we have $s(v, w) = s(F(v), F(w)) = s(0, F(w)) = 0$. Since $s$ is non-degenerate, it follows that $v = 0$. Hence, $F$ is injective, and by \cref{cor:equal_dim_iso}, $F$ is bijective.
+    \item For the block matrices, we write $v = (u, t)$ and $v' = (u', t')$ with $u, u' \in \mathbb{R}^3$. Since $T$ preserves the scalar product of $\mathbb{R}^3$, we have
     \[
-        f_2(A, A) = n \Tr(A A) - \Tr(A)^2 = n \Tr(A \cdot A) = -n \Tr(A^* A) .
+    s \left( (Tu, \pm t), (Tu', \pm t') \right) = \langle Tu, Tu' \rangle - t t' = \langle u, u' \rangle - t t' = s(v, v').
     \]
-    The diagonal entries of $A^* A$ are
+    The Lorentz boost maps $(x, y, z, t)$ to $(\gamma (x - \beta t), y, z, \gamma (t - \beta x))$. It does not change $y$ and $z$, and for the other two coordinates, we have
+    \begin{align*}
+    \gamma^2 (x - \beta t)(x' - \beta t') - \gamma^2 (t - \beta x)(t' - \beta x') &= \gamma^2 (1 - \beta^2) \cdot x x' - \gamma^2 (1 - \beta^2) \cdot t t' \\
+    &= x x' - t t',
+    \end{align*}
+    because the mixed terms cancel and $\gamma^2 (1 - \beta^2) = 1$.
+    \item For a linear subspace $U \subseteq \mathbb{R}^4$, let $U^\perp := \{v \in \mathbb{R}^4 \mid s(u, v) = 0 \text{ for all } u \in U\}$.
+
+    \textbf{Step 1: an invariant plane.} We show that there is an $F$-invariant linear subspace $U$ with $\dim U = 2$. If all complex eigenvalues of $F$ are real, then the characteristic polynomial splits into linear factors over $\mathbb{R}$, and $F$ is trigonalizable by \cref{thm:trig_condition}. By \eqref{eq:trigonal_basis}, the first two vectors of a suitable basis generate an $F$-invariant linear subspace. Otherwise, there is an eigenvalue $\lambda = a + ib$ with $b \ne 0$ and an eigenvector $u + iw \in \mathbb{C}^4$ with $u, w \in \mathbb{R}^4$. The real part and the imaginary part of the equation $F(u + iw) = \lambda (u + iw)$ are $F(u) = au - bw$ and $F(w) = bu + aw$. As in the solution to \cref{exc:real_2x2_similarity_classification}, $u$ and $w$ are linearly independent. Hence, we can choose $U := \Sp(u, w)$.
+
+    \textbf{Step 2: the orthogonal plane.} Let $u_1, u_2$ be a basis of $U$. Then $U^\perp$ is the kernel of the linear map $\mathbb{R}^4 \to \mathbb{R}^2$, $v \mapsto (s(u_1, v), s(u_2, v))$. Since $s$ is non-degenerate, no linear combination of the two components is zero except the trivial one. Hence, the rank of this map is $2$, and $\dim U^\perp = 2$. Moreover, $U^\perp$ is $F$-invariant: for $v \in U^\perp$ and $u \in U$, we can write $u = F(u')$ with $u' \in U$, because $F(U) = U$. Then $s(u, F(v)) = s(F(u'), F(v)) = s(u', v) = 0$.
+
+    \textbf{Step 3: the case $U \cap U^\perp \ne \{0\}$.} By the dimension formula, $\dim(U \cap E) \ge 2 + 3 - 4 = 1$. Hence, $U$ contains a vector $u \ne 0$ with $s(u, u) > 0$, and so $U \ne U^\perp$. Therefore, $U \cap U^\perp$ is a line. It is $F$-invariant, so it is generated by an eigenvector $v$ of $F$. Since $v \in U$ and $v \in U^\perp$, we have $s(v, v) = 0$, and we are done.
+
+    \textbf{Step 4: the case $U \cap U^\perp = \{0\}$.} Then $\mathbb{R}^4 = U \oplus U^\perp$. We choose bases of $U$ and $U^\perp$ for which the restrictions of $s$ have the normal form \eqref{eq:sylvester_normal_form}. Together, they form a basis of $\mathbb{R}^4$ for which $s$ has a diagonal matrix with entries $\pm 1$ and $0$. By \cref{thm:sylvesters_inertia}, three entries are $1$ and one entry is $-1$. Hence, $s$ is positive definite on one of the two planes, which we call $P$, and the other plane $N$ has a basis $n_1, n_2$ with $s(n_1, n_1) = 1$, $s(n_2, n_2) = -1$ and $s(n_1, n_2) = 0$.
+
+    For $v = a n_1 + b n_2 \in N$, we have $s(v, v) = a^2 - b^2$. Hence, the light cone intersects $N$ in the two lines that are generated by $\ell_1 := n_1 + n_2$ and $\ell_2 := n_1 - n_2$. Since $F$ preserves $s$ and maps $N$ to itself, it either maps each of the two lines to itself or it interchanges them. In the first case, $\ell_1$ is an eigenvector in the light cone, and we are done.
+
+    \textbf{Step 5: the lines are interchanged.} Then $F(\ell_1) = c \ell_2$ and $F(\ell_2) = d \ell_1$ for some $c, d \in \mathbb{R}$. We have $s(\ell_1, \ell_2) = s(n_1, n_1) - s(n_2, n_2) = 2$, and so $2 = s(F(\ell_1), F(\ell_2)) = cd \cdot 2$. Hence, $cd = 1$. The vectors $\ell_1 + c \ell_2$ and $\ell_1 - c \ell_2$ are eigenvectors of $F$ for the eigenvalues $1$ and $-1$. Since $s(\ell_1 \pm c \ell_2, \ell_1 \pm c \ell_2) = \pm 4c$, one of them satisfies $s(v, v) < 0$. We call it $v$, and we call its eigenvalue $\varepsilon \in \{1, -1\}$. After multiplication by a number, we can assume that $s(v, v) = -1$.
+
+    With respect to the basis $(\ell_1, \ell_2)$, the restriction of $F$ to $N$ has the matrix $\left( \begin{smallmatrix} 0 & d \\ c & 0 \end{smallmatrix} \right)$, whose determinant is $-cd = -1$. Since $\det(F) = 1$, the restriction of $F$ to $P$ has the determinant $-1$. On $P$, the form $s$ is a scalar product, and the restriction of $F$ is an orthogonal endomorphism. By \cref{cor:2d_isometry_matrix} \textbf{(b)}, it has the eigenvalues $1$ and $-1$. In particular, there is a vector $w \in P$ with $F(w) = \varepsilon w$ and $s(w, w) = 1$. Since $s(v, w) = 0$, we obtain
     \[
-        (A^* A)_{ii} = \sum_{k=1}^{n} \overline{A_{ki}} A_{ki} = \sum_{k=1}^{n} |A_{ki}|^2 ,
+    F(v + w) = \varepsilon (v + w) \qquad \text{and} \qquad s(v + w, v + w) = -1 + 0 + 1 = 0.
     \]
-    so $\Tr(A^* A) = \sum_{i, k} |A_{ki}|^2 \ge 0$, with equality if and only if every entry of $A$ vanishes. Hence for $A \ne 0$ we get $\Tr(A^* A) > 0$ and therefore
-    \[
-        f_2(A, A) = -n \Tr(A^* A) < 0 ,
-    \]
-    which says that $f_2$ is negative definite.
+    Hence, $v + w$ is an eigenvector of $F$ in the light cone. \qedhere
 \end{enumerate}
 \end{exercisesolution}

@@ -1,148 +1,117 @@
-% Solution: Gemini / Official Hybrid (Problem Sheet 23, Exercise 2)
+\subsection{Solutions to the Exercises}\label{sec:solutions_spectral_theorems}
+
 \begin{exercisesolution}[Solution to \cref{exc:symmetric_matrix_orthogonal_eigenvectors}]
 \label{sol:symmetric_matrix_orthogonal_eigenvectors}
-Let $A \in \M_{n \times n}(\mathbb{R})$ be a symmetric matrix ($A\transp = A$). (Problem Sheet~22 had already asked for the symmetry and the positive semi-definiteness of $A\transp A$; that solution is on \cpageref{sol:gram_matrix_properties}. Part \textbf{(c)} below is the case of \cref{lem:properties_normal_endo} \textbf{(d)} for a symmetric matrix, proved here directly.)
-\begin{enumerate}[label=\textbf{(\alph*)}]
-    \item \textbf{Positive definiteness of $A\transp A$:}
-    For any $v \in \mathbb{R}^n$, we have $v\transp (A\transp A) v = (Av)\transp (Av) = \|Av\|^2 \ge 0$.
-    Thus $v\transp (A\transp A) v > 0$ for all $v \ne 0 \iff \|Av\| > 0$ for all $v \ne 0 \iff Av \ne 0$ for all $v \ne 0 \iff \ker A = \{0\} \iff A$ is invertible.
-
-    \item \textbf{Rank equality:}
-    We have $\ker(A\transp A) = \ker(A)$ because if $A\transp A v = 0$, then $\|Av\|^2 = v\transp A\transp A v = 0 \implies Av = 0$.
-    By the Rank-Nullity Theorem:
-    \[
-    \rank(A\transp A) = n - \dim\ker(A\transp A) = n - \dim\ker(A) = \rank(A).
-    \]
-
-    \item \textbf{Orthogonality of eigenvectors:}
-    Let $Av_1 = \lambda_1 v_1$ and $Av_2 = \lambda_2 v_2$ with $\lambda_1 \ne \lambda_2$.
-    Using symmetry of $A$:
-    \[
-    \langle Av_1, v_2 \rangle = (Av_1)\transp v_2 = v_1\transp A\transp v_2 = v_1\transp A v_2 = \langle v_1, Av_2 \rangle.
-    \]
-    Substituting the eigenvalue equations gives:
-    \[
-    \lambda_1 \langle v_1, v_2 \rangle = \lambda_2 \langle v_1, v_2 \rangle \implies (\lambda_1 - \lambda_2) \langle v_1, v_2 \rangle = 0.
-    \]
-    Since $\lambda_1 \ne \lambda_2$, we must have $\langle v_1, v_2 \rangle = 0$, so $v_1 \perp v_2$. \qedhere
-\end{enumerate}
+Since $A$ is symmetric, we have $A^* = A$. By \eqref{eq:adjoint_matrix_property}, we obtain
+\[
+\lambda_1 \langle v_1, v_2 \rangle = \langle A v_1, v_2 \rangle = \langle v_1, A v_2 \rangle = \lambda_2 \langle v_1, v_2 \rangle.
+\]
+Hence, $(\lambda_1 - \lambda_2) \cdot \langle v_1, v_2 \rangle = 0$. Since $\lambda_1 \ne \lambda_2$, it follows that $\langle v_1, v_2 \rangle = 0$.
 \end{exercisesolution}
 
-% Solution: Gemini / Official Hybrid (Problem Sheet 25, Exercise 3)
 \begin{exercisesolution}[Solution to \cref{exc:spectral_decomposition_projections}]
 \label{sol:spectral_decomposition_projections}
-\begin{enumerate}[label=\textbf{(\alph*)}]
-    \item \textbf{Spectral decomposition:}
-    Let $T \in \End(V)$ be a normal operator on a finite-di\-men\-sional unitary space $V$.
-    By the Spectral Theorem (\cref{thm:spectral_thm_c}), $V = W_1 \oplus \dots \oplus W_k$, where $W_j := \Eig_T(\lambda_j)$ are the distinct eigenspaces of $T$ corresponding to distinct eigenvalues $\lambda_1, \dots, \lambda_k \in \mathbb{C}$.
-    By \cref{lem:properties_normal_endo} \textbf{(d)}, the eigenspaces $W_j$ are mutually orthogonal: $W_i \perp W_j$ for $i \ne j$.
-    Therefore, every $v \in V$ decomposes uniquely as $v = \sum_{j=1}^k w_j$ with $w_j = P_{W_j}(v) \in W_j$.
-    Applying $T$:
-    \[
-    T(v) = \sum_{j=1}^k T(w_j) = \sum_{j=1}^k \lambda_j w_j = \sum_{j=1}^k \lambda_j P_{W_j}(v).
-    \]
-    Since this holds for all $v \in V$, we obtain the spectral resolution $T = \sum_{j=1}^k \lambda_j P_{W_j}$.
+Let $\lambda_1, \dots, \lambda_k$ be the different eigenvalues of $T$, and let $W_j := \Eig_T(\lambda_j)$. By \cref{lem:properties_normal_endo} \textbf{(d)}, these eigenspaces are pairwise orthogonal. By \cref{thm:spectral_thm_c}, $V$ has a basis that consists of eigenvectors of $T$. Hence, every $v \in V$ has the form $v = w_1 + \dots + w_k$ with $w_j \in W_j$.
 
-    \item \textbf{Self-adjointness of orthogonal projections:}
-    Let $U \subseteq V$ be any subspace, and decompose $v, w \in V$ as $v = u_1 + u_1^\perp$ and $w = u_2 + u_2^\perp$ with $u_1, u_2 \in U$ and $u_1^\perp, u_2^\perp \in U^\perp$.
-    Then:
-    \[
-    \langle P_U(v), w \rangle = \langle u_1, u_2 + u_2^\perp \rangle = \langle u_1, u_2 \rangle = \langle u_1 + u_1^\perp, u_2 \rangle = \langle v, P_U(w) \rangle.
-    \]
-    By definition of the adjoint, this proves $P_U^* = P_U$. \qedhere
-\end{enumerate}
+We show that $w_j = P_{W_j}(v)$. The difference $v - w_j$ is the sum of the vectors $w_i$ with $i \ne j$, and all these vectors lie in $W_j^\perp$. Hence, $v = w_j + (v - w_j)$ is the decomposition of $v$ into a vector in $W_j$ and a vector in $W_j^\perp$, and so $P_{W_j}(v) = w_j$. Therefore,
+\[
+T(v) = T(w_1) + \dots + T(w_k) = \lambda_1 w_1 + \dots + \lambda_k w_k = \lambda_1 P_{W_1}(v) + \dots + \lambda_k P_{W_k}(v). \qedhere
+\]
 \end{exercisesolution}
 
-% Solution: Gemini / Official Hybrid (Problem Sheet 25, Exercise 4)
 \begin{exercisesolution}[Solution to \cref{exc:self_adjoint_non_orthonormal_basis}]
 \label{sol:self_adjoint_non_orthonormal_basis}
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item \textbf{$T$ is not self-adjoint:}
-    We test $T$ on basis polynomials $p(x) = 1$ and $q(x) = x$:
-    \begin{align*}
-    \langle T(1), x \rangle &= \langle 0, x \rangle = 0, \\
-    \langle 1, T(x) \rangle &= \langle 1, x \rangle = \int_0^1 x \, dx = \frac{1}{2}.
-    \end{align*}
-    Since $\langle T(1), x \rangle \ne \langle 1, T(x) \rangle$, we have $T^* \ne T$, so $T$ is not self-adjoint.
-
-    \item \textbf{Why this does not contradict \cref{exc:self_adjoint_matrix_criterion}:}
-    \Cref{exc:self_adjoint_matrix_criterion} and \cref{prop:matrix_representation_adjoint} state that $[T^*]_\mathcal{B}^\mathcal{B} = ([T]_\mathcal{B}^\mathcal{B})^*$ holds when the basis $\mathcal{B}$ is \emph{orthonormal}.
-    The standard monomial basis $\mathcal{B} = (1, x, x^2)$ is not orthonormal with respect to the $L^2(0, 1)$ inner product, since for example $\langle 1, x \rangle = 1/2 \ne 0$.
-    In a non-orthonormal basis, the representation matrix of the adjoint is $[T^*]_\mathcal{B}^\mathcal{B} = G^{-1} ([T]_\mathcal{B}^\mathcal{B})^* G$, where $G = [\langle \cdot, \cdot \rangle]_\mathcal{B}$ is the Gram matrix.
-    Thus symmetry of $[T]_\mathcal{B}^\mathcal{B}$ does not imply self-adjointness of $T$ unless $\mathcal{B}$ is orthonormal ($G = I$). \qedhere
+    \item We have $\langle T(1), x \rangle = \langle 0, x \rangle = 0$ and $\langle 1, T(x) \rangle = \langle 1, x \rangle = \int_0^1 x \, dx = \frac{1}{2}$. If $T$ were self-adjoint, these two numbers would be equal.
+    \item By \cref{ailem:adjoint_conditions_matrices} \textbf{(b)}, the matrix of $T$ with respect to an \emph{orthonormal} basis is symmetric if and only if $T$ is self-adjoint. The basis $(1, x, x^2)$ is not orthonormal, because $\langle 1, x \rangle = \frac{1}{2} \ne 0$. Hence, the symmetry of this matrix says nothing about $T^*$. \qedhere
 \end{enumerate}
 \end{exercisesolution}
 
-% Solution: Gemini / Official Hybrid (Problem Sheet 25, Exercise 6)
-\begin{exercisesolution}[Solution to \cref{exc:differential_operators_fourier}]
+\begin{exercisesolution*}[Solution to \cref{exc:differential_operators_fourier}]
 \label{sol:differential_operators_fourier}
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item \textbf{Adjoint of $D$:}
-    For $f, g \in C^\infty_{\text{per}}(2\pi, \mathbb{R})$, using integration by parts:
+    \item Integration by parts yields
     \[
-    \langle Df, g \rangle = \frac{1}{2\pi} \int_0^{2\pi} f'(x) g(x) \, dx = \frac{1}{2\pi} \big[ f(x) g(x) \big]_0^{2\pi} - \frac{1}{2\pi} \int_0^{2\pi} f(x) g'(x) \, dx.
+    \langle Df, g \rangle = \frac{1}{2\pi} \Bigl[ f(x) g(x) \Bigr]_0^{2\pi} - \frac{1}{2\pi} \int_0^{2\pi} f(x) g'(x) \, dx = - \langle f, Dg \rangle.
     \]
-    By $2\pi$-periodicity, $f(2\pi)g(2\pi) - f(0)g(0) = 0$. Thus:
+    The first term is zero, because $f$ and $g$ have the same values at $0$ and at $2\pi$. Hence, we can choose $D^* := -D$. By \cref{lem:basic_properties_inner_prod} \textbf{(c)}, this is the only possibility. We have $D^* \ne D$, because the derivative of the sine is not zero.
+    \item By \textbf{(a)}, we can move $D$ from one side to the other if we change the sign. We do this twice:
     \[
-    \langle Df, g \rangle = -\langle f, Dg \rangle = \langle f, -Dg \rangle.
+    \langle \Delta f, g \rangle = -\langle D(Df), g \rangle = \langle Df, Dg \rangle = -\langle f, D(Dg) \rangle = \langle f, \Delta g \rangle.
     \]
-    Therefore, $D^* = -D$ (in the sense of the defining relation $\langle Df, g \rangle = \langle f, D^* g \rangle$ for all $f, g \in V$, as in \cref{exc:adjoint_existence_finite_dim}: $V$ is infinite-di\-men\-sional, so the existence of $D^*$ is part of the claim, and such a map is unique by \cref{lem:basic_properties_inner_prod} \textbf{(c)}). Since $D^* = -D \ne D$ (for non-constant functions), $D$ is skew-adjoint, not self-adjoint.
-
-    \item \textbf{Self-adjointness of $\Delta = -D^2$:}
-    Using the product rule for adjoints (valid here although $V$ is infinite-di\-men\-sional, since both adjoints exist: $\langle (D \circ D) f, g \rangle = \langle Df, D^* g \rangle = \langle f, D^*(D^* g) \rangle$ for all $f, g \in V$):
+    \item We have $\cos(-kx) = \cos(kx)$ and $\sin(-kx) = -\sin(kx)$, and $\sin(0x)$ is the zero function. Hence, $U$ is generated by the functions $1$, $\cos(kx)$ and $\sin(kx)$ with $k \ge 1$. These functions are eigenvectors of $\Delta$:
     \[
-    \Delta^* = (-D^2)^* = -(D \circ D)^* = -(D^* \circ D^*) = -((-D) \circ (-D)) = -D^2 = \Delta.
+    \Delta(1) = 0, \qquad \Delta(\cos(kx)) = k^2 \cos(kx), \qquad \Delta(\sin(kx)) = k^2 \sin(kx).
     \]
-    Thus $\Delta$ is self-adjoint.
+    In the solution to \cref{exc:symmetric_matrix_orthogonal_eigenvectors}, we have only used that $A$ can be moved to the other side of the scalar product. By \textbf{(b)}, the same argument shows that eigenvectors of $\Delta$ for different eigenvalues are orthogonal. The functions $\cos(kx)$ and $\sin(kx)$ belong to the same eigenvalue, but they are also orthogonal, because
+    \[
+    \int_0^{2\pi} \cos(kx) \sin(kx) \, dx = \frac{1}{2} \int_0^{2\pi} \sin(2kx) \, dx = 0.
+    \]
+    It remains to calculate the norms. We have $\|1\| = 1$. The functions $\cos^2(kx)$ and $\sin^2(kx)$ have the sum $1$, and they have the same integral over $[0, 2\pi]$, because the sine is a shifted cosine. Hence, $\|\cos(kx)\|^2 = \|\sin(kx)\|^2 = \frac{1}{2}$. Therefore, the functions
+    \[
+    1, \qquad \sqrt{2} \cos(kx), \qquad \sqrt{2} \sin(kx) \qquad \text{with } k \ge 1
+    \]
+    form an orthonormal system that generates $U$. By \cref{thm:properties_orthogonal_systems} \textbf{(a)}, they are linearly independent, so they form an orthonormal basis of $U$.
 
-    \item \textbf{Eigenbasis and spectrum of $\Delta|_U$:}
-    Evaluating $\Delta = -d^2/dx^2$ on the basis functions:
-    \begin{align*}
-    \Delta(1) &= 0 = 0 \cdot 1, \\
-    \Delta(\cos(nx)) &= -(-n^2 \cos(nx)) = n^2 \cos(nx), \\
-    \Delta(\sin(nx)) &= -(-n^2 \sin(nx)) = n^2 \sin(nx).
-    \end{align*}
-    Orthonormality under $\langle f, g \rangle = \frac{1}{2\pi}\int_0^{2\pi} f(x)g(x)\,dx$:
-    \begin{itemize}
-        \item $\|1\|^2 = \frac{1}{2\pi} \int_0^{2\pi} 1\,dx = 1 \implies u_0(x) = 1$.
-        \item $\|\cos(nx)\|^2 = \frac{1}{2\pi} \int_0^{2\pi} \cos^2(nx)\,dx = \frac{1}{2} \implies c_n(x) = \sqrt{2}\cos(nx)$ for $n \ge 1$.
-        \item $\|\sin(nx)\|^2 = \frac{1}{2\pi} \int_0^{2\pi} \sin^2(nx)\,dx = \frac{1}{2} \implies s_n(x) = \sqrt{2}\sin(nx)$ for $n \ge 1$.
-    \end{itemize}
-    The orthonormal basis of $U$ is $\{1\} \cup \{\sqrt{2}\cos(nx), \sqrt{2}\sin(nx) \mid n \ge 1\}$.
-    The eigenvalues are:
-    \begin{itemize}
-        \item $\lambda_0 = 0$ with multiplicity $m_g(0) = 1$ and eigenspace $\Sp(1)$.
-        \item $\lambda_n = n^2$ ($n \ge 1$) with multiplicity $m_g(n^2) = 2$ and eigenspace $\Sp(\cos(nx), \sin(nx))$. \qedhere
-    \end{itemize}
-\end{enumerate}
-\end{exercisesolution}
-
-% Solution: Gemini / Official Hybrid (Problem Sheet 25, Multiple Choice)
-\begin{exercisesolution*}[Solution to \cref{exc:algebra_self_adjoint_normal_mc}]
-\label{sol:algebra_self_adjoint_normal_mc}
-\begin{enumerate}[label=\textbf{(\alph*)}]
-    \item \textbf{Linear combinations of self-adjoint matrices $A^* = A, B^* = B$:}
-    \begin{itemize}
-        \item $A + B$: $(A+B)^* = A^* + B^* = A + B$, always self-adjoint (and hence normal).
-        \item $\lambda A$: $(\lambda A)^* = \overline{\lambda} A^* = \overline{\lambda} A$. This equals $\lambda A$ if and only if $\lambda = \overline{\lambda}$, i.e., $\lambda \in \mathbb{R}$.
-        \item $\lambda A$ is always normal: $(\lambda A)^* (\lambda A) = (\overline{\lambda} A)(\lambda A) = |\lambda|^2 A^2 = (\lambda A)(\lambda A)^*$.
-    \end{itemize}
-
-    \item \textbf{Products of self-adjoint matrices $A, B$:}
-    \begin{itemize}
-        \item $AB$: $(AB)^* = B^* A^* = BA$. Self-adjoint if and only if $AB = BA$.
-        \item $AB + BA$: $(AB + BA)^* = (AB)^* + (BA)^* = BA + AB = AB + BA$, always self-adjoint.
-        \item $AB - BA$: $(AB - BA)^* = BA - AB = -(AB - BA)$, always skew-adjoint (hence normal, since $[X, X^*] = [X, -X] = 0$).
-        \item $ABA$: $(ABA)^* = A^* B^* A^* = ABA$, always self-adjoint.
-    \end{itemize}
-
-    \item \textbf{Properties of polynomial evaluations $p(A)$ for normal $A$:}
-    \begin{enumerate}[label=\textbf{(\roman*)}]
-        \item \emph{False:} For $p(t) = \sum c_k t^k$, $p(A)^* = \sum \overline{c_k} (A^*)^k = \bar{p}(A^*)$, which equals $p(A^*)$ only if all coefficients $c_k$ are real.
-        \item \emph{True:} Since $A A^* = A^* A$, powers commute: $A^i (A^*)^j = (A^*)^j A^i$ for all $i, j \in \mathbb{N}$.
-        \item \emph{True:} Since $p(A) = \sum c_i A^i$ and $p(A)^* = \sum \overline{c_j} (A^*)^j$, and $A^i$ commutes with $(A^*)^j$, $p(A)$ commutes with $p(A)^*$, so $p(A)$ is normal.
-        \item \emph{False:} If $Av = \lambda v$, then $p(A)v = p(\lambda)v$. The eigenvalue is $p(\lambda)$, which in general differs from $\lambda$.
-        \item \emph{True:} If $Av = \lambda v$, then $A^k v = \lambda^k v$, so $p(A)v = p(\lambda)v$, showing $v$ is an eigenvector of $p(A)$. \qedhere
-    \end{enumerate}
+    Let $f \in U$ be a linear combination of these basis vectors with $\Delta f = \lambda f$. We compare the coefficients on both sides. If a basis vector for the eigenvalue $k^2$ occurs in $f$ with a coefficient that is not zero, then $k^2 = \lambda$. Hence, the eigenvalues of $\Delta|_U$ are the numbers $k^2$ with $k \ge 0$. The eigenspace for $0$ is $\Sp(1)$ and has the dimension $1$. For $k \ge 1$, the eigenspace for $k^2$ is $\Sp(\cos(kx), \sin(kx))$ and has the dimension $2$. \qedhere
 \end{enumerate}
 \end{exercisesolution*}
+
+\begin{exercisesolution*}[Solution to \cref{exc:orthogonal_diagonalization_sheet27}]
+\label{sol:orthogonal_diagonalization_sheet27}
+We calculate the characteristic polynomial and find its zeros:
+\[
+P_A(x) = -x^3 + 21 x^2 + 297 x - 3645 = -(x - 27)(x - 9)(x + 15).
+\]
+The three eigenvalues are different, so each eigenspace is a line. We solve the systems of linear equations.
+\begin{itemize}
+    \item For $\lambda = 27$, the system $(A - 27 I_3) v = 0$ consists of the equations $-13 (v_1 + v_2) + 8 v_3 = 0$ (twice) and $8 (v_1 + v_2) - 34 v_3 = 0$. They imply $v_3 = 0$ and $v_1 + v_2 = 0$. Hence, $\Eig_A(27) = \Sp(1, -1, 0)$.
+    \item For $\lambda = 9$, the third equation is $8 (v_1 + v_2) - 16 v_3 = 0$, that is, $v_1 + v_2 = 2 v_3$. We subtract the second equation from the first one and obtain $18 v_1 - 18 v_2 = 0$. Hence, $\Eig_A(9) = \Sp(1, 1, 1)$.
+    \item For $\lambda = -15$, the third equation is $8 (v_1 + v_2 + v_3) = 0$. We subtract the second equation from the first one and obtain $42 v_1 - 42 v_2 = 0$. Hence, $\Eig_A(-15) = \Sp(1, 1, -2)$.
+\end{itemize}
+The three vectors are orthogonal to each other, as they have to be by \cref{lem:properties_normal_endo} \textbf{(d)}. Their norms are $\sqrt{2}$, $\sqrt{3}$ and $\sqrt{6}$. We normalize them and write them as the columns of a matrix:
+\[
+P := \begin{pmatrix} \frac{1}{\sqrt{2}} & \frac{1}{\sqrt{3}} & \frac{1}{\sqrt{6}} \\[1mm] -\frac{1}{\sqrt{2}} & \frac{1}{\sqrt{3}} & \frac{1}{\sqrt{6}} \\[1mm] 0 & \frac{1}{\sqrt{3}} & -\frac{2}{\sqrt{6}} \end{pmatrix}, \qquad P^{-1} A P = \begin{pmatrix} 27 & 0 & 0 \\ 0 & 9 & 0 \\ 0 & 0 & -15 \end{pmatrix}. \qedhere
+\]
+\end{exercisesolution*}
+
+\begin{exercisesolution}[Solution to \cref{exc:unitary_diagonalization}]
+\label{sol:unitary_diagonalization}
+We have $A^* = A$, so $A$ is normal. The characteristic polynomial is $P_A(x) = (2 - x)^2 - 1 = (x - 1)(x - 3)$. We solve the systems $(A - I_2) v = 0$ and $(A - 3 I_2) v = 0$ and find the eigenspaces
+\[
+\Eig_A(1) = \Sp(-i, 1) \qquad \text{and} \qquad \Eig_A(3) = \Sp(i, 1).
+\]
+Both vectors have the norm $\sqrt{2}$. Hence, we can choose
+\[
+U := \frac{1}{\sqrt{2}} \begin{pmatrix} -i & i \\ 1 & 1 \end{pmatrix}, \qquad U^* A U = \begin{pmatrix} 1 & 0 \\ 0 & 3 \end{pmatrix}. \qedhere
+\]
+\end{exercisesolution}
+
+\begin{exercisesolution}[Solution to \cref{exc:algebra_self_adjoint_normal_mc}]
+\label{sol:algebra_self_adjoint_normal_mc}
+We use the rules for adjoint matrices from \cref{prop:properties_adjoint_matrix}.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item The matrices $A + B$, $AB + BA$ and $ABA$ are always self-adjoint, because
+    \begin{align*}
+    (A + B)^* &= A^* + B^* = A + B, \\
+    (AB + BA)^* &= B^* A^* + A^* B^* = BA + AB, \\
+    (ABA)^* &= A^* B^* A^* = ABA.
+    \end{align*}
+    The matrix $\lambda A$ is not always self-adjoint. For example, $(i \cdot I_n)^* = -i \cdot I_n$. The matrix $AB$ is not always self-adjoint either, because $(AB)^* = BA$. For example, for $n = 2$ and
+    \[
+    A := \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}, \qquad B := \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \qquad \text{we have} \qquad AB = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix} \ne BA.
+    \]
+
+    Now, we show that the other matrices are normal. We have $(\lambda A)(\lambda A)^* = \lambda \overline{\lambda} A^2 = (\lambda A)^* (\lambda A)$. For $C := AB - BA$, we have $C^* = BA - AB = -C$. Hence, $C C^* = -C^2 = C^* C$.
+    \item We have $A A^* = A^* A$. In the product $A^i (A^*)^j$, we can therefore move the factors $A^*$ to the front one after the other. This shows that $A^i (A^*)^j = (A^*)^j A^i$. Now, let $p(x) = a_0 + a_1 x + \dots + a_d x^d$. Then
+    \[
+    p(A) = \sum_{i=0}^d a_i A^i \qquad \text{and} \qquad p(A)^* = \sum_{j=0}^d \overline{a_j} (A^*)^j.
+    \]
+    Every summand of $p(A)$ commutes with every summand of $p(A)^*$. Hence, $p(A)$ commutes with $p(A)^*$.
+    \item The first answer is no. In \textbf{(b)}, we have seen that the coefficients of $p$ are conjugated. For example, for $p(x) = i x$ and $A = I_n$, we have $p(A)^* = -i \cdot I_n$ and $p(A^*) = i \cdot I_n$.
+
+    The second answer is no as well. If $Av = \lambda v$, then $p(A) v = p(\lambda) v$ by \cref{ailem:polynomials_of_endomorphisms} \textbf{(b)}. Hence, $p(\lambda)$ is an eigenvalue of $p(A)$, but $\lambda$ does not have to be one. For example, for $p(x) = 1$ and $A = 0$, the only eigenvalue of $A$ is $0$, and the only eigenvalue of $p(A) = I_n$ is $1$.
+
+    The third answer is yes, because the equation $p(A) v = p(\lambda) v$ holds for every eigenvector $v$ of $A$ for the eigenvalue $\lambda$. \qedhere
+\end{enumerate}
+\end{exercisesolution}

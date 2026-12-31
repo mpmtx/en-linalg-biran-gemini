@@ -1,257 +1,137 @@
-% Solution: Gemini / Official Hybrid (Problem Sheet 26, Exercise 2)
+\subsection{Solutions to the Exercises}\label{sec:solutions_isometries}
+
+\begin{exercisesolution}[Solution to \cref{exc:distance_preserving_maps}]
+\label{sol:distance_preserving_maps}
+For $q = 0$, the assumption says that $\|T(p)\| = \|p\|$ for all $p \in V$. We expand both sides of $\|T(p) - T(q)\|^2 = \|p - q\|^2$ and obtain
+\[
+\|T(p)\|^2 - 2 \langle T(p), T(q) \rangle + \|T(q)\|^2 = \|p\|^2 - 2 \langle p, q \rangle + \|q\|^2.
+\]
+Hence, $\langle T(p), T(q) \rangle = \langle p, q \rangle$ for all $p, q \in V$.
+
+It remains to show that $T$ is linear. Let $p, q \in V$. If we expand $\|T(p + q) - T(p) - T(q)\|^2$, we obtain a sum of inner products of the vectors $T(p + q)$, $T(p)$ and $T(q)$. By the first part, the value does not change if we omit $T$ in all these inner products. Therefore,
+\[
+\|T(p + q) - T(p) - T(q)\|^2 = \|(p + q) - p - q\|^2 = 0,
+\]
+and so $T(p + q) = T(p) + T(q)$. In the same way, $\|T(\lambda p) - \lambda T(p)\|^2 = \|\lambda p - \lambda p\|^2 = 0$ for all $\lambda \in \mathbb{R}$, and so $T(\lambda p) = \lambda T(p)$.
+\end{exercisesolution}
+
+\begin{exercisesolution}[Solution to \cref{exc:trace_orthogonal_endomorphism}]
+\label{sol:trace_orthogonal_endomorphism}
+Let $\mathcal{B}$ be an orthonormal basis of $V$, and let $A = (a_{ij}) := [f]_{\mathcal{B}}^{\mathcal{B}}$. By \cref{prop:orth_unitary_matrix_rep}, $A$ is an orthogonal matrix, so its columns have the norm $1$. Hence, $a_{1j}^2 + \dots + a_{nj}^2 = 1$ for all $1 \le j \le n$, and in particular $|a_{jj}| \le 1$. By the triangle inequality, we obtain
+\[
+|\Tr(f)| = |a_{11} + \dots + a_{nn}| \le |a_{11}| + \dots + |a_{nn}| \le n.
+\]
+We have $|\Tr(f)| = n$ if and only if the numbers $a_{11}, \dots, a_{nn}$ are all equal to $1$ or all equal to $-1$. If $a_{jj} = \pm 1$, then all other entries of the $j$-th column are zero, because the norm of this column is $1$. Hence, $A = I_n$ or $A = -I_n$. Therefore, equality holds exactly for $f = \id_V$ and $f = -\id_V$.
+\end{exercisesolution}
+
 \begin{exercisesolution}[Solution to \cref{exc:rotation_matrix_axis_angle}]
 \label{sol:rotation_matrix_axis_angle}
-Let
-\[
-A = \frac{1}{3} \begin{pmatrix} 2 & -2 & 1 \\ -1 & -2 & -2 \\ 2 & 1 & -2 \end{pmatrix} \in \M_{3 \times 3}(\mathbb{R}).
-\]
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item \textbf{Verification that $A \in \SOrth(3)$:}
-    Computing $A\transp A$:
-    \begin{align*}
-    A\transp A &= \frac{1}{9} \begin{pmatrix} 2 & -1 & 2 \\ -2 & -2 & 1 \\ 1 & -2 & -2 \end{pmatrix} \begin{pmatrix} 2 & -2 & 1 \\ -1 & -2 & -2 \\ 2 & 1 & -2 \end{pmatrix} \\
-    &= \frac{1}{9} \begin{pmatrix} 4+1+4 & -4+2+2 & 2+2-4 \\ -4+2+2 & 4+4+1 & -2+4-2 \\ 2+2-4 & -2+4-2 & 1+4+4 \end{pmatrix} = I_3.
-    \end{align*}
-    Thus $A \in \Orth(3)$. Next, computing the determinant:
+    \item We have
     \[
-    \det(A) = \frac{1}{27} \Big( 2(4 - (-2)) - (-2)(2 - (-4)) + 1(-1 - (-4)) \Big) = \frac{1}{27}(12 + 12 + 3) = \frac{27}{27} = 1.
+    A\transp A = \frac{1}{9} \begin{pmatrix} 2 & -1 & 2 \\ -2 & -2 & 1 \\ 1 & -2 & -2 \end{pmatrix} \begin{pmatrix} 2 & -2 & 1 \\ -1 & -2 & -2 \\ 2 & 1 & -2 \end{pmatrix} = \frac{1}{9} \begin{pmatrix} 9 & 0 & 0 \\ 0 & 9 & 0 \\ 0 & 0 & 9 \end{pmatrix} = I_3,
     \]
-    Therefore, $A \in \SOrth(3)$.
-
-    \item \textbf{Rotation axis and angle:}
-    The rotation axis is the eigenspace $\Eig_A(1) = \ker(A - I_3)$.
-    We solve $(3A - 3I_3)v = 0$:
+    and expansion along the first row yields
+    \[
+    \det(A) = \frac{1}{27} \left( 2 \cdot (4 + 2) + 2 \cdot (2 + 4) + 1 \cdot (-1 + 4) \right) = \frac{27}{27} = 1.
+    \]
+    \item The axis is the eigenspace for the eigenvalue $1$. We solve $(3A - 3I_3) v = 0$:
     \[
     \begin{pmatrix} -1 & -2 & 1 \\ -1 & -5 & -2 \\ 2 & 1 & -5 \end{pmatrix} \begin{pmatrix} x \\ y \\ z \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \\ 0 \end{pmatrix}.
     \]
-    Subtracting row 1 from row 2: $-3y - 3z = 0 \implies y = -z$.
-    Substituting into row 1: $-x - 2(-z) + z = 0 \implies x = 3z$.
-    Thus,
-    \[
-    \Eig_A(1) = \Sp\left( \begin{pmatrix} 3 \\ -1 \\ 1 \end{pmatrix} \right).
-    \]
-    The unit axis vector is
-    \[
-    v_1 = \frac{1}{\sqrt{11}} \begin{pmatrix} 3 \\ -1 \\ 1 \end{pmatrix}.
-    \]
+    The difference of the first two rows yields $3y + 3z = 0$, so $y = -z$. Then the first row yields $x = -2y + z = 3z$. Hence, the axis is $\Sp(3, -1, 1)$.
 
-    By the classification of $\SOrth(3)$ (\cref{prop:classification_so3}), $A$ is orthogonally similar to $\diag(1, R_\theta)$, where $R_\theta = \left(\begin{smallmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{smallmatrix}\right)$.
-    Taking the trace:
+    For the angle, we use \cref{aicor:angle_of_rotation}. We have $\Tr(A) = \frac{1}{3} (2 - 2 - 2) = -\frac{2}{3}$, and so
     \[
-    \Tr(A) = 1 + 2\cos\theta.
+    \cos\theta = \frac{\Tr(A) - 1}{2} = -\frac{5}{6}, \qquad \theta = \arccos \left( -\tfrac{5}{6} \right) \approx 146.4^\circ. \qedhere
     \]
-    From the matrix entries: $\Tr(A) = \frac{1}{3}(2 - 2 - 2) = -\frac{2}{3}$.
-    Equating the two:
-    \[
-    1 + 2\cos\theta = -\frac{2}{3} \implies 2\cos\theta = -\frac{5}{3} \implies \cos\theta = -\frac{5}{6}.
-    \]
-    The rotation angle is $\theta = \arccos\left(-\frac{5}{6}\right) \approx 146.44^\circ$. \qedhere
 \end{enumerate}
 \end{exercisesolution}
 
-% Solution: Gemini / Official Hybrid (Problem Sheet 26, Exercise 5)
-% Methods 1 and 2 are the official solution's first and third proofs, restored by
-% Opus 5.5. Method 3 is the earlier (Gemini) proof; it replaces the official second
-% proof, which uses the real normal form of orthogonal maps that the book does not
-% prove. Its reason for |lambda_j| = 1 cited a lemma on real eigenvalues only and
-% is now given directly.
-\begin{exercisesolution}[Solution to \cref{exc:trace_orthogonal_endomorphism}]
-\label{sol:trace_orthogonal_endomorphism}
-Let $V$ be an $n$-dimensional Euclidean space, and $f \in \End(V)$ an orthogonal endomorphism.
-Let $\mathcal{B}$ be an orthonormal basis of $V$.
-Write $\mathcal{B} = (b_1, \dots, b_n)$ and $A = (a_{ij}) := [f]_\mathcal{B}^\mathcal{B}$, so that $\Tr(f) = \Tr(A)$, and $A \in \Orth(n)$ by \cref{prop:orth_unitary_matrix_rep}. We give three proofs.
-
-\textbf{Method 1 (the columns of $A$).} The columns of $A \in \Orth(n)$ have norm $1$ (\cref{lem:char_orthogonal_matrices}), so $\sum_{i=1}^n a_{ij}^2 = 1$ for every $1 \le j \le n$. In particular, $a_{jj}^2 \le 1$, so $|a_{jj}| \le 1$, and by the triangle inequality,
+\begin{exercisesolution*}[Solution to \cref{exc:so3_axis_angle_general}]
+\label{sol:so3_axis_angle_general}
+Let $\mathcal{B} = (v_1, v_2, v_3)$ and $\theta$ be as in \cref{prop:classification_so3}. We have $\theta \ne 0$, because $A \ne I_3$. The matrix of $(T_A)^* = T_{A\transp}$ with respect to the orthonormal basis $\mathcal{B}$ is the transpose of the matrix of $T_A$. Hence, the matrix of $T_A + (T_A)^*$ is
 \[
-|\Tr(f)| = \left| \sum_{j=1}^n a_{jj} \right| \le \sum_{j=1}^n |a_{jj}| \le n.
+\begin{pmatrix} 1 & 0 \\ 0 & R_\theta \end{pmatrix} + \begin{pmatrix} 1 & 0 \\ 0 & R_\theta\transp \end{pmatrix} = \begin{pmatrix} 2 & 0 & 0 \\ 0 & 2\cos\theta & 0 \\ 0 & 0 & 2\cos\theta \end{pmatrix}.
 \]
-Equality $|\Tr(f)| = n$ holds if and only if $|a_{jj}| = 1$ for every $j$ and all $a_{jj}$ have the same sign, that is, $a_{jj} = 1$ for all $j$ or $a_{jj} = -1$ for all $j$. In either case, $\sum_{i=1}^n a_{ij}^2 = 1$ forces $a_{ij} = 0$ for all $i \ne j$, so $A = \pm I_n$ and $f = \pm \id_V$. Conversely, $f = \pm \id_V$ has $|\Tr(f)| = n$.
-
-\textbf{Method 2 (Cauchy--Schwarz).} Since $\mathcal{B}$ is orthonormal, $a_{ii} = \langle f(b_i), b_i \rangle$, and $\|f(b_i)\| = \|b_i\| = 1$ because $f$ is an isometry. The Cauchy--Schwarz inequality (\cref{thm:cauchy_schwarz}) gives $|a_{ii}| \le \|f(b_i)\| \, \|b_i\| = 1$, and so again $|\Tr(f)| \le \sum_{i=1}^n |a_{ii}| \le n$. Equality forces $a_{ii} = 1$ for all $i$ or $a_{ii} = -1$ for all $i$, as in Method 1, and $a_{ii} = \pm 1$ gives
+By \cref{aicor:angle_of_rotation}, we have $2 \cos\theta = \Tr(A) - 1$. We subtract this number on the diagonal. Hence, the endomorphism that belongs to the matrix
 \[
-\|f(b_i) \mp b_i\|^2 = \|f(b_i)\|^2 \mp 2 \langle f(b_i), b_i \rangle + \|b_i\|^2 = 1 - 2 + 1 = 0,
+C := A + A\transp - (\Tr(A) - 1) \cdot I_3
 \]
-that is, $f(b_i) = \pm b_i$, with the same sign for all $i$. Hence, $f = \pm \id_V$.
-
-\textbf{Method 3 (complex eigenvalues).}
-The representation matrix $A = [f]_\mathcal{B}^\mathcal{B} \in \Orth(n) \subset \Unit(n)$ is a normal matrix.
-By the Complex Spectral Theorem (\cref{thm:spectral_thm_c}), $A$ is diagonalizable over $\mathbb{C}$ with eigenvalues $\lambda_1, \dots, \lambda_n \in \mathbb{C}$.
-Since $A$ is unitary, every eigenvalue satisfies $|\lambda_j| = 1$ (since $T_A$ is an isometry of $\mathbb{C}^n$ by \cref{prop:orth_unitary_matrix_rep}, $Av = \lambda v$ with $0 \ne v \in \mathbb{C}^n$ gives $\langle v, v \rangle = \langle Av, Av \rangle = |\lambda|^2 \langle v, v \rangle$; this is the argument of \cref{lem:eigenvalues_orthogonal}, now over $\mathbb{C}$).
-The trace is the sum of the eigenvalues:
+maps $v_1$ to $(2 - 2\cos\theta) \cdot v_1 \ne 0$, and it maps $v_2$ and $v_3$ to $0$. Therefore, its image is the axis $\Sp(v_1)$. The columns of $C$ generate this image. Hence, every column of $C$ that is not zero generates the axis of rotation, and there is at least one such column. If we write out the entries, we obtain the three columns
 \[
-\Tr(f) = \Tr(A) = \sum_{j=1}^n \lambda_j.
+\begin{pmatrix} 1 + a_{11} - a_{22} - a_{33} \\ a_{12} + a_{21} \\ a_{13} + a_{31} \end{pmatrix}, \quad
+\begin{pmatrix} a_{12} + a_{21} \\ 1 - a_{11} + a_{22} - a_{33} \\ a_{23} + a_{32} \end{pmatrix}, \quad
+\begin{pmatrix} a_{13} + a_{31} \\ a_{23} + a_{32} \\ 1 - a_{11} - a_{22} + a_{33} \end{pmatrix}.
 \]
-By the generalized triangle inequality for complex numbers:
-\[
-|\Tr(f)| = \left| \sum_{j=1}^n \lambda_j \right| \le \sum_{j=1}^n |\lambda_j| = \sum_{j=1}^n 1 = n.
-\]
-Equality $|\Tr(f)| = n$ holds if and only if all complex numbers $\lambda_1, \dots, \lambda_n$ lie on the same ray from the origin, i.e., $\lambda_1 = \dots = \lambda_n = e^{i\varphi}$.
-Since $\Tr(f) \in \mathbb{R}$, we must have $e^{i\varphi} \in \mathbb{R}$, which leaves only two possibilities:
-\begin{itemize}
-    \item $\lambda_1 = \dots = \lambda_n = 1$: in this case $[f]_\mathcal{B}^\mathcal{B}$ is orthogonally similar to $I_n$, so $f = \id_V$.
-    \item $\lambda_1 = \dots = \lambda_n = -1$: in this case $[f]_\mathcal{B}^\mathcal{B}$ is orthogonally similar to $-I_n$, so $f = -\id_V$. \qedhere
-\end{itemize}
-\end{exercisesolution}
-
-% Official Solution (Problem Sheet 26, Exercise 6)
-\begin{exercisesolution*}[Solution to \cref{exc:so3_rotations_subspaces}]
-\label{sol:so3_rotations_subspaces}
-Let $E_1, E_2 \subset \mathbb{R}^3$ be two-dimensional subspaces.
-\begin{enumerate}[label=\textbf{(\alph*)}]
-    \item \textbf{Case $E_1 = E_2 = E_0 := \Sp(e_1, e_2)$:}
-    Let $T \in \SOrth(3)$ satisfy $T(E_0) = E_0$.
-    Since $T$ is an isometry, it preserves orthogonal complements, so $T(E_0^\perp) = E_0^\perp$, where $E_0^\perp = \Sp(e_3)$.
-    Thus $T(e_3) = \pm e_3$.
-    \begin{itemize}
-        \item If $T(e_3) = e_3$, then $1 = \det(T) = \det(T|_{E_0}) \cdot 1 \implies \det(T|_{E_0}) = 1$.
-        Thus $T|_{E_0} = R_\theta \in \SOrth(2)$ is a rotation of angle $\theta \in [0, 2\pi)$, so
-        \[
-        T = \begin{pmatrix} R_\theta & 0 \\ 0 & 1 \end{pmatrix}.
-        \]
-        \item If $T(e_3) = -e_3$, then $1 = \det(T) = \det(T|_{E_0}) \cdot (-1) \implies \det(T|_{E_0}) = -1$.
-        Thus $T|_{E_0}$ is an orthogonal reflection in $E_0$, represented by $\left(\begin{smallmatrix} \cos\theta & \sin\theta \\ \sin\theta & -\cos\theta \end{smallmatrix}\right)$, so
-        \[
-        T = \begin{pmatrix} R_\theta \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix} & 0 \\ 0 & -1 \end{pmatrix}.
-        \]
-    \end{itemize}
-
-    \item \textbf{General case:}
-    Choose orthonormal bases $(u_1, u_2)$ for $E_1$ and $(w_1, w_2)$ for $E_2$, and extend them (\cref{aicor:extension_orthonormal}) to orthonormal bases $(u_1, u_2, u_3)$ and $(w_1, w_2, w_3)$ of $\mathbb{R}^3$; replacing $u_3$ by $-u_3$ (resp.\ $w_3$ by $-w_3$) if necessary ensures $\det(u_1 | u_2 | u_3) = \det(w_1 | w_2 | w_3) = 1$.
-    The matrices $M_1 = (u_1 | u_2 | u_3)$ and $M_2 = (w_1 | w_2 | w_3)$ belong to $\SOrth(3)$ and satisfy $M_1(E_0) = E_1$ and $M_2(E_0) = E_2$.
-    Then $T(E_1) = E_2 \iff (M_2^{-1} \circ T \circ M_1)(E_0) = E_0$.
-    Therefore, the set of all such rotations is:
-    \[
-    \{ T \in \SOrth(3) \mid T(E_1) = E_2 \} = \{ M_2 \cdot D \cdot M_1\transp \mid D \in \SOrth(3), \, D(E_0) = E_0 \}. \qedhere
-    \]
-\end{enumerate}
+For the matrix from \cref{exc:rotation_matrix_axis_angle}, the first column is $(3, -1, 1)$. This is the vector that we have found there.
 \end{exercisesolution*}
 
-% Solution: Official / Hybrid (Problem Sheet 27, Exercise 4)
-% Integrated by Opus 5 with B-05. Parts (a) and (c) are already contained in
-% prop:classification_so3, so the official arguments are given alongside the citation
-% rather than in place of it; part (b) is the one piece the chapter does not have.
-\begin{exercisesolution}[Solution to \cref{exc:so3_axis_angle_general}]
-\label{sol:so3_axis_angle_general}
-\begin{enumerate}[label=\textbf{(\alph*)}]
-    \item This is the first assertion of \cref{prop:classification_so3}. The official solution argues directly, and the argument is worth recording, since it does not use the classification.
-
-    Read $A$ as a complex matrix and let $\lambda \in \mathbb{C}$ be an eigenvalue with eigenvector $v \in \mathbb{C}^3 \setminus \{0\}$. Since $A$ is real with $A\transp A = I_3$, the standard Hermitian product of \cref{def:hermitian_product_complex} gives
-    \[
-        \langle Av, Av \rangle = \overline{(Av)}\transp (Av) = \overline{v}\transp \overline{A}\transp A v = \overline{v}\transp A\transp A v = \overline{v}\transp v = \langle v, v \rangle ,
-    \]
-    while $\langle Av, Av \rangle = \langle \lambda v, \lambda v \rangle = |\lambda|^2 \langle v, v \rangle$. As $\langle v, v \rangle > 0$, this forces $|\lambda| = 1$.
-
-    The characteristic polynomial $P_A(x)$ has real coefficients and degree $3$, so its non-real roots come in conjugate pairs and at least one eigenvalue is real; by the above it is $1$ or $-1$. Suppose no eigenvalue equals $1$. Then every real eigenvalue equals $-1$, and there are two cases. If the other two eigenvalues are a non-real conjugate pair $\mu, \overline{\mu}$, then
-    \[
-        \det(A) = (-1) \cdot \mu \overline{\mu} = (-1) \cdot |\mu|^2 = -1 ,
-    \]
-    contradicting $\det(A) = 1$. If instead all three eigenvalues are real, they are all $-1$, and $\det(A) = (-1)^3 = -1$, the same contradiction. Hence $1$ is an eigenvalue of $A$.
-
-    \item The axis of rotation is the eigenspace $\Eig_A(1) = \ker(A - I_3)$. Since $A \ne I_3$, the normal form of \cref{prop:classification_so3} has $\theta \ne 0$, so the fixed space is exactly the line $\Sp(v_1)$; by the Rank-Nullity Theorem (\cref{thm:rank_nullity}), $\rank(A - I_3) = 2$. Write the rows of $A - I_3$ as
-    \[
-        r_1 := (a_{11} - 1, \ a_{12}, \ a_{13}), \qquad
-        r_2 := (a_{21}, \ a_{22} - 1, \ a_{23}), \qquad
-        r_3 := (a_{31}, \ a_{32}, \ a_{33} - 1),
-    \]
-    and assume first that $r_1$ and $r_2$ are linearly independent. Put
-    \[
-        u := \begin{pmatrix}
-            a_{12} a_{23} - a_{13}(a_{22} - 1) \\
-            a_{13} a_{21} - (a_{11} - 1) a_{23} \\
-            (a_{11} - 1)(a_{22} - 1) - a_{12} a_{21}
-        \end{pmatrix} .
-    \]
-    Multiplying out gives $\langle r_1, u \rangle = 0$ and $\langle r_2, u \rangle = 0$: in each case the six products cancel in pairs. Moreover $u \ne 0$, because the three coordinates of $u$ are, up to sign, the three $2 \times 2$ minors of the matrix with rows $r_1$ and $r_2$, and these vanish simultaneously only when that matrix has rank at most $1$. (If, say, $a_{11} - 1 \ne 0$, the vanishing of the second and third coordinates expresses $a_{23}$ and $a_{22} - 1$ as the same multiple $a_{21}/(a_{11}-1)$ of $a_{13}$ and $a_{12}$, so $r_2$ is a multiple of $r_1$; the other cases are symmetric.) Finally, $\rank(A - I_3) = 2$ makes $r_3$ a linear combination of $r_1$ and $r_2$, so $\langle r_3, u \rangle = 0$ as well. All three rows annihilate $u$, that is, $(A - I_3) u = 0$, and therefore
-    \[
-        \Eig_A(1) = \Sp(u)
-    \]
-    is the axis of rotation. If $r_1$ and $r_2$ happen to be linearly dependent, two of the three rows are independent because the rank is $2$, and the same formula applied to that pair gives the axis.
-    \inlinemetanote{The vector $u$ is the cross product $r_1 \times r_2$ of vector calculus, which this book does not develop. It is used here only as an abbreviation for the three determinants written out above, and every step of the verification is carried out directly.}
-
-    \item By \cref{prop:classification_so3} there is an orthonormal basis $\mathcal{B}$ with
-    \[
-        [T_A]_{\mathcal{B}}^{\mathcal{B}} = \begin{pmatrix} 1 & 0 \\ 0 & R_\theta \end{pmatrix}, \qquad R_\theta = \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix} .
-    \]
-    Similar matrices have the same trace by \cref{lem:properties_trace} \textbf{(b)}, so
-    \[
-        \Tr(A) = 1 + \cos\theta + \cos\theta = 1 + 2\cos\theta ,
-    \]
-    which is the assertion. Equivalently, in the complex picture of part \textbf{(a)} the three eigenvalues are $1$, $e^{i\theta}$ and $e^{-i\theta}$, and $e^{i\theta} + e^{-i\theta} = 2\cos\theta$.
-\end{enumerate}
-\end{exercisesolution}
-
-% Official Solution (Problem Sheet 27, Exercise 5)
-% Integrated by Opus 5 with B-05.
 \begin{exercisesolution}[Solution to \cref{exc:so3_trace_bounds}]
 \label{sol:so3_trace_bounds}
-All three parts rest on the identity $\Tr(A) = 1 + 2\cos\theta$ of \cref{exc:so3_axis_angle_general} \textbf{(c)}, where $\theta \in [0, 2\pi)$ is the angle of the rotation $T_A$. For $A = I_3$ the identity holds with $\theta = 0$, so it is available for every $A \in \SOrth(3)$.
+Let $\theta$ be the angle of the rotation. By \cref{aicor:angle_of_rotation}, we have $\Tr(A) = 1 + 2 \cos\theta$.
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item Since $-1 \le \cos\theta \le 1$, we get $-1 = 1 + 2(-1) \le 1 + 2\cos\theta \le 1 + 2 \cdot 1 = 3$, that is, $-1 \le \Tr(A) \le 3$.
-
-    \item If $\Tr(A) = 3$, then $1 + 2\cos\theta = 3$, so $\cos\theta = 1$ and $\theta = 0$. The normal form of \cref{prop:classification_so3} then reads $[T_A]_{\mathcal{B}}^{\mathcal{B}} = I_3$, so $T_A = \id_{\mathbb{R}^3}$ and hence $A = I_3$. Conversely, $\Tr(I_3) = 3$.
-
-    \item If $\Tr(A) = -1$, then $1 + 2\cos\theta = -1$, so $\cos\theta = -1$ and $\theta = \pi$, which says that $T_A$ is a rotation by the angle $\pi$. Conversely, a rotation by $\pi$ has $\Tr(A) = 1 + 2\cos\pi = 1 - 2 = -1$.
+    \item Since $-1 \le \cos\theta \le 1$, we have $-1 \le 1 + 2 \cos\theta \le 3$.
+    \item If $\Tr(A) = 3$, then $\cos\theta = 1$, and so $\theta = 0$. Then the matrix of $T_A$ in \cref{prop:classification_so3} is $I_3$, so $T_A$ is the identity and $A = I_3$. Conversely, $\Tr(I_3) = 3$.
+    \item We have $\Tr(A) = -1$ if and only if $\cos\theta = -1$, that is, $\theta = \pi$. \qedhere
 \end{enumerate}
 \end{exercisesolution}
 
-% Solution: Official / Hybrid (Problem Sheet 27, Exercise 6)
-% Integrated by Opus 5 with B-05. The figure is the one in the official solution,
-% redrawn in TikZ.
+\begin{exercisesolution*}[Solution to \cref{exc:so3_rotations_subspaces}]
+\label{sol:so3_rotations_subspaces}
+\textbf{The special case.} Let $E_0 := \Sp(e_1, e_2)$, and let $D \in \SOrth(3)$ with $D(E_0) = E_0$. Since $D$ preserves the scalar product, it maps the vector $e_3$, which is orthogonal to $E_0$, to a vector that is orthogonal to $D(E_0) = E_0$. This vector has the norm $1$, so $De_3 = \pm e_3$. Therefore,
+\[
+D = \begin{pmatrix} Q & 0 \\ 0 & \varepsilon \end{pmatrix} \qquad \text{with } Q \in \Orth(2) \text{ and } \varepsilon = \pm 1.
+\]
+Since $1 = \det(D) = \det(Q) \cdot \varepsilon$, we have $\varepsilon = \det(Q)$. By \cref{prop:classification_o2}, there is a $\theta \in [0, 2\pi)$ with
+\begin{equation}
+\label{eq:rotations_of_a_plane}
+D = \begin{pmatrix} \cos\theta & -\sin\theta & 0 \\ \sin\theta & \cos\theta & 0 \\ 0 & 0 & 1 \end{pmatrix} \qquad \text{or} \qquad D = \begin{pmatrix} \cos\theta & \sin\theta & 0 \\ \sin\theta & -\cos\theta & 0 \\ 0 & 0 & -1 \end{pmatrix}.
+\end{equation}
+Conversely, all these matrices lie in $\SOrth(3)$, and they map $E_0$ to itself.
+
+\textbf{The general case.} We choose an orthonormal basis $u_1, u_2$ of $E_1$ and an orthonormal basis $w_1, w_2$ of $E_2$. We extend them to orthonormal bases $u_1, u_2, u_3$ and $w_1, w_2, w_3$ of $\mathbb{R}^3$, and we write these vectors as the columns of two matrices $M_1$ and $M_2$. If $\det(M_1) = -1$, then we replace $u_3$ by $-u_3$, and in the same way for $M_2$. Hence, we can assume that $M_1, M_2 \in \SOrth(3)$. We have $M_1(E_0) = E_1$ and $M_2(E_0) = E_2$. Hence, a matrix $T \in \SOrth(3)$ maps $E_1$ to $E_2$ if and only if $D := M_2^{-1} T M_1$ maps $E_0$ to $E_0$. Since $M_1^{-1} = M_1\transp$, the solution is
+\[
+\{T \in \SOrth(3) \mid T(E_1) = E_2\} = \{M_2 D M_1\transp \mid D \text{ is one of the matrices in \eqref{eq:rotations_of_a_plane}}\}.
+\]
+Geometrically, $T$ maps $u_1, u_2$ to an arbitrary orthonormal basis of $E_2$. The image of $u_3$ is then determined, because $\det(T) = 1$.
+\end{exercisesolution*}
+
 \begin{exercisesolution}[Solution to \cref{exc:composition_two_reflections}]
 \label{sol:composition_two_reflections}
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item A reflection in a plane through the origin is an orthogonal endomorphism: in an orthonormal basis adapted to $P_i$, in which the two vectors spanning $P_i$ come first, its matrix is $\diag(1, 1, -1)$, which is orthogonal with determinant $-1$. By \cref{prop:group_properties} the composition of two orthogonal endomorphisms is orthogonal, and by \cref{thm:det_multiplicative},
-    \[
-        \det(T) = \det(\sigma_2) \cdot \det(\sigma_1) = (-1) \cdot (-1) = 1 .
-    \]
-    So, $T \in \SOrth(3)$, that is, $T$ is orthogonal and orientation preserving.
+    \item We choose an orthonormal basis of $\mathbb{R}^3$ whose first two vectors lie in $P_i$. With respect to this basis, $\sigma_i$ has the matrix $\diag(1, 1, -1)$. Hence, $\sigma_i$ is orthogonal with $\det(\sigma_i) = -1$. Therefore, the composition $T$ is orthogonal as well, and $\det(T) = (-1) \cdot (-1) = 1$.
+    \item Let $v \in L$. Then $v \in P_1$ and $v \in P_2$, so $\sigma_1(v) = v$ and $\sigma_2(v) = v$. Hence, $T(v) = v$.
+    \item Since $P_1 \ne P_2$, we have $P_1 + P_2 = \mathbb{R}^3$, and so $\dim L = 2 + 2 - 3 = 1$. Hence, $L$ is a line, and $L^\perp$ is a plane. The plane $P_i$ contains $L$, so it is generated by $L$ and a line $\ell_i \subseteq L^\perp$. The reflection $\sigma_i$ maps $L^\perp$ to itself: it fixes the vectors in $\ell_i$, and it maps the vectors in $L^\perp$ that are orthogonal to $\ell_i$ to their negatives, because these vectors are orthogonal to $P_i$. In other words, the restriction of $\sigma_i$ to $L^\perp$ is the reflection in the line $\ell_i$.
 
-    \item Let $v \in L = P_1 \cap P_2$. A reflection fixes every vector of its plane, so $\sigma_1(v) = v$ because $v \in P_1$, and $\sigma_2(v) = v$ because $v \in P_2$. Hence
+    The normal vectors of $P_1$ and $P_2$ lie in $L^\perp$ and are orthogonal to $\ell_1$ and $\ell_2$, respectively. Therefore, the angle between the lines $\ell_1$ and $\ell_2$ is also $\theta$ (\cref{fig:two_reflections}). We choose an orthonormal basis $e_1, e_2$ of $L^\perp$ with
     \[
-        T(v) = \sigma_2(\sigma_1(v)) = \sigma_2(v) = v .
+    \ell_1 = \Sp(e_1) \qquad \text{and} \qquad \ell_2 = \Sp(\cos\theta \cdot e_1 + \sin\theta \cdot e_2).
     \]
-    Since $P_1 \ne P_2$ are distinct planes through the origin, $L$ is a line, and $T$ fixes it pointwise.
-
-    \item Everything happens on the plane $L^{\perp}$, which is two-dimensional and, by part \textbf{(b)} together with the fact that an orthogonal map preserves orthogonal complements, is mapped to itself by $T$. Choose an orthonormal basis $(e_1, e_2, e_3)$ of $\mathbb{R}^3$ with
+    By \cref{prop:classification_o2} \textbf{(b)}, the matrix of the reflection in the line with the angle $\frac{\alpha}{2}$ is $R_\alpha \cdot \diag(1, -1)$. Hence, with respect to the basis $(e_1, e_2)$, the restrictions of $\sigma_1$ and $\sigma_2$ to $L^\perp$ have the matrices
     \[
-        L = \Sp(e_3), \qquad L^{\perp} = \Sp(e_1, e_2), \qquad P_1 \cap L^{\perp} = \Sp(e_1) .
+    S_1 = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix} \qquad \text{and} \qquad S_2 = R_{2\theta} \cdot \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}.
     \]
-    Then $P_1 = \Sp(e_1, e_3)$, so the unit normal of $P_1$ is $e_2$, and
-    \[
-        \sigma_1(e_1) = e_1, \qquad \sigma_1(e_2) = -e_2, \qquad \sigma_1(e_3) = e_3 .
-    \]
-    Write $f := \cos\theta \cdot e_1 + \sin\theta \cdot e_2$ for the unit vector of $L^{\perp}$ at angle $\theta$ from $e_1$, so that $P_2 = \Sp(f, e_3)$; the normals $e_2$ of $P_1$ and $-\sin\theta \cdot e_1 + \cos\theta \cdot e_2$ of $P_2$ then enclose the angle $\theta$, as required. The reflection $\sigma_2$ fixes $f$ and $e_3$ and negates the normal of $P_2$, so on $L^{\perp}$, in the basis $(e_1, e_2)$,
-    \[
-        S_1 := \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}, \qquad
-        S_2 := \begin{pmatrix} \cos 2\theta & \sin 2\theta \\ \sin 2\theta & -\cos 2\theta \end{pmatrix},
-    \]
-    where $S_2$ is obtained by rotating $L^{\perp}$ by $-\theta$, reflecting in $\Sp(e_1)$ and rotating back, that is, $S_2 = R_\theta S_1 R_{-\theta}$, and the product is multiplied out with the identities $\cos^2\theta - \sin^2\theta = \cos 2\theta$ and $2 \sin\theta \cos\theta = \sin 2\theta$. Therefore
-    \[
-        S_2 S_1 = \begin{pmatrix} \cos 2\theta & \sin 2\theta \\ \sin 2\theta & -\cos 2\theta \end{pmatrix} \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix} = \begin{pmatrix} \cos 2\theta & -\sin 2\theta \\ \sin 2\theta & \cos 2\theta \end{pmatrix} = R_{2\theta} .
-    \]
-    In the basis $(e_3, e_1, e_2)$ the map $T$ therefore has the matrix $\left(\begin{smallmatrix} 1 & 0 \\ 0 & R_{2\theta} \end{smallmatrix}\right)$, which is exactly the normal form of \cref{prop:classification_so3}: $T$ is the rotation about the axis $L = P_1 \cap P_2$ through the angle $2\theta$.
+    Since $S_2 S_1 = R_{2\theta}$, the map $T$ is the rotation about the axis $L$ by the angle $2\theta$, which is twice the angle between the planes. \qedhere
 \end{enumerate}
-
-Seen face on in the plane $L^{\perp}$, with the axis $L$ pointing out of the page, the two planes meet $L^{\perp}$ in two lines enclosing the angle $\theta$, and $T$ turns every vector by $2\theta$:
-
-\begin{center}
-  \begin{tikzpicture}[scale=1.9, >=stealth]
-    \def\th{30}
-    % the plane L^perp, seen face on
-    \draw[->, HeaderFooterFaint] (-1.25,0) -- (1.35,0) node[right] {$e_1$};
-    \draw[->, HeaderFooterFaint] (0,-1.05) -- (0,1.25) node[above] {$e_2$};
-    % the two lines of intersection
-    \draw[thick, ThemeGreen] (-1.2,0) -- (1.2,0) node[below right, inner sep=1pt] {$P_1 \cap L^{\perp}$};
-    \draw[thick, ThemeGreen] ({-1.2*cos(\th)},{-1.2*sin(\th)}) -- ({1.2*cos(\th)},{1.2*sin(\th)}) node[above right, inner sep=1pt] {$P_2 \cap L^{\perp}$};
-    % a vector and its image
-    \draw[->, very thick, MidnightBlue] (0,0) -- ({cos(-20)},{sin(-20)}) node[below right] {$v$};
-    \draw[->, very thick, MidnightBlue] (0,0) -- ({cos(40)},{sin(40)}) node[above right] {$T(v)$};
-    % angles
-    \draw[ThemeGreen] (0.62,0) arc (0:\th:0.62);
-    \node[ThemeGreen] at ({0.78*cos(\th/2)},{0.78*sin(\th/2)}) {$\theta$};
-    \draw[MidnightBlue] ({0.42*cos(-20)},{0.42*sin(-20)}) arc (-20:40:0.42);
-    \node[MidnightBlue] at ({0.56*cos(10)},{0.56*sin(10)}) {$2\theta$};
-    \fill (0,0) circle (0.022);
-  \end{tikzpicture}
-\end{center}
 \end{exercisesolution}
+
+\begin{figure}[ht!]
+    \centering
+    \begin{tikzpicture}[scale=1.25, >={Stealth[length=2.2mm]}, font=\small]
+        \draw[ThemeSecondary, thick] (-1.0,0) -- (2.6,0) node[right] {$\ell_1$};
+        \draw[ThemeSecondary, thick] (215:1.0) -- (35:2.6) node[right] {$\ell_2$};
+        \draw[->, very thick] (0,0) -- (18:1.9) node[right] {$v$};
+        \draw[->, ThemePurple, very thick] (0,0) -- (-18:1.9) node[right] {$\sigma_1(v)$};
+        \draw[->, ThemeGreen, very thick] (0,0) -- (88:1.9) node[above] {$T(v)$};
+        \draw[->, ThemeAccent, thick] (18:1.15) arc (18:88:1.15);
+        \node[ThemeAccent] at (60:1.38) {$2\theta$};
+        \draw[->, ThemeSecondary] (0.62,0) arc (0:35:0.62);
+        \node[ThemeSecondary] at (9:0.8) {$\theta$};
+        \draw[dashed, gray] (18:1.9) -- (-18:1.9);
+        \draw[dashed, gray] (-18:1.9) -- (88:1.9);
+        \fill (0,0) circle (1.4pt) node[below left] {$L$};
+    \end{tikzpicture}
+    \caption{The plane $L^\perp$. The axis $L$ is orthogonal to the page. First, $\sigma_1$ reflects $v$ in the line $\ell_1$. Then $\sigma_2$ reflects the result in the line $\ell_2$. Together, $v$ is rotated by $2\theta$.}
+    \label{fig:two_reflections}
+\end{figure}

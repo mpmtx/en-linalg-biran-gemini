@@ -115,9 +115,5 @@ We say that a row has $z$ leading zeros if its first $z$ entries are $0$ and the
 
 \textbf{Step 3: Sorting the rows.} The numbers $z_1, \dots, z_n$ are $n$ different elements of $\{0, \dots, n - 1\}$, so each of these $n$ numbers occurs exactly once. We sort the rows of $M$ such that the row with $k - 1$ leading zeros becomes the $k$-th row. The result is an upper triangular matrix $B'$. Sorting the rows is the multiplication by a permutation matrix $Q$ from the left: if the $i$-th row of $M$ becomes the $k$-th row of $B'$, then the $k$-th row of $Q$ has its entry $1$ in column $i$. Thus, $B' = QM = QUA$.
 
-\textbf{Step 4: The decomposition.} The entry of $Q \cdot Q\transp$ in row $k$ and column $\ell$ is the product of the $k$-th row and the $\ell$-th row of $Q$. It is $1$ for $k = \ell$ and $0$ for $k \ne \ell$, because different rows of $Q$ have their entry $1$ in different columns. Hence, $Q \cdot Q\transp = I_n$, so $Q$ is invertible, and $Q^{-1} = Q\transp$ is a permutation matrix as well. In particular, $B' = QUA$ is invertible. We solve this equation for $A$ and obtain
-\[
-A = U^{-1} \cdot Q^{-1} \cdot B' = B P B' \qquad \text{with } B := U^{-1} \text{ and } P := Q^{-1}.
-\]
-By \cref{aiprop:invertible_triangular_matrices} \textbf{(b)}, the matrix $B$ is upper triangular.
+\textbf{Step 4: The decomposition.} We have $Q \cdot Q\transp = I_n$, because different rows of $Q$ have their entry $1$ in different columns. Hence, $Q^{-1} = Q\transp$ is a permutation matrix as well, and $B' = QUA$ is invertible. We solve this equation for $A$ and obtain $A = U^{-1} Q^{-1} B' = B P B'$ with $B := U^{-1}$ and $P := Q^{-1}$. By \cref{aiprop:invertible_triangular_matrices} \textbf{(b)}, the matrix $B$ is upper triangular.
 \end{exercisesolution}

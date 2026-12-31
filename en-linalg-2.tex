@@ -1,4 +1,4 @@
-\documentclass[10pt,a4paper]{report}
+\documentclass[11pt,a4paper]{report}
 
 % GEMINI
 
@@ -54,9 +54,9 @@
 \usepackage{mathtools}
 \usepackage{etoolbox}
 \usepackage[dvipsnames, x11names]{xcolor}
-\usepackage[top=15mm, bottom=15mm, includehead, includefoot,
-            headheight=9mm, headsep=3.5mm, footskip=9mm,
-            nomarginpar]{geometry} % try 25 mm
+% Page size, margins and type size are those of the Algebra I book (2026-12-31; before, 10pt type on a text
+% block of 147 mm). Both books then have the same line distance, and every gap has the same size.
+\usepackage[margin=1in, headheight=40pt, headsep=15.7pt]{geometry}
 
 % change enumerations:
 \usepackage{enumitem, tabstackengine}
@@ -178,7 +178,9 @@
 
 % --- EMPHASIS & AUTOMATIC BOLD MATH IN BOLD TEXT ---
 \DeclareTextFontCommand{\emph}{\sffamily\bfseries\boldmath\color{TextEmphColor}}
-\RenewDocumentCommand{\textbf}{m}{{\sffamily\bfseries\boldmath\color{TextBoldColor}#1}}
+% \leavevmode: if a paragraph begins with bold text, its color command must not stand before the paragraph.
+% There, it would allow a page break between the heading of a proof and its first line.
+\RenewDocumentCommand{\textbf}{m}{\ifvmode\leavevmode\fi{\sffamily\bfseries\boldmath\color{TextBoldColor}#1}}
 \makeatletter
 \g@addto@macro\bfseries{\ifmmode\else\boldmath\fi}
 \makeatother
@@ -219,7 +221,6 @@
   \let\Cref\linalg@pdfref
   \def\qt#1{\textquotedblleft#1\textquotedblright}%
   \renewcommand{\newterm}[2][]{\textquotedblleft#2\textquotedblright}%
-  \def\inlinemetanote#1{[#1]}%
   \def\Sp{Sp}%
   \def\Hom{Hom}%
   \def\End{End}%
@@ -247,6 +248,8 @@
 % index also comes out of a bare pdflatex run, not only from latexmk.
 \usepackage{imakeidx}
 \makeindex[title=Index, intoc, columns=2]
+% The header says "Index" and not "INDEX", and the footer has no titles from the last chapter.
+\indexsetup{headers={\indexname}{}, othercode={\extramarks{}{}}}
 
 % \defterm{entry} marks the place where a term is *defined*. It sets that page
 % number in bold, so a reader scanning a run of pages can pick the definition
@@ -264,7 +267,7 @@
 % ==========================================
 % --- VERTICAL RHYTHM (the values of the Algebra I book since 2026-12-31) ---
 % Every vertical space is a multiple of \textline, the line distance of the body text
-% (\baselineskip at \normalsize: 12.6pt with 10pt type and \linespread{1.05}). A different line
+% (\baselineskip at \normalsize: 14.28pt with 11pt type and \linespread{1.05}). A different line
 % spacing scales every gap with the lines; to try one, define \textlinespread before the
 % preamble is read, e.g.
 %   pdflatex -jobname=spacing-test '\def\textlinespread{1.3}\input{en-linalg-2}'
@@ -275,9 +278,11 @@
 %                                                       proof, and above the first note of a statement
 %   block: statement, proof            0.30 L + 0.21 L  \customenvspace plus \parskip, the same
 %                                                       above and below a statement
-%   display formula                    0.25 L           (short: 0.10 L above, 0.17 L below)
+%   display formula                    0.25 L           (short: 0.10 L above, 0.17 L below); between
+%                                                       the lines of an align 0.21 L more than usual (\jot)
 %   centred diagram or table           0.63 L + 0.21 L  \topsep of center, plus \parskip
 %   figure with a caption              0.84 L           \intextsep, the same value
+%     above and below its caption      0.70 L / 0
 %   subsubsection / subsection /       0.90 / 1.08 / 1.26 L above,
 %     section                          0.36 / 0.43 / 0.65 L below
 %   chapter                            1.26 L           below the rule under its title
@@ -294,7 +299,7 @@
   \setlength{\belowdisplayskip}{0.25\textline plus 0.18\textline minus 0.07\textline}%
   \setlength{\abovedisplayshortskip}{0.10\textline plus 0.07\textline}%
   \setlength{\belowdisplayshortskip}{0.17\textline plus 0.07\textline minus 0.04\textline}}
-% \normalsize resets the display skips to the class's 10pt; this keeps ours.
+% \normalsize resets the display skips to the class's 11pt; this keeps ours.
 \g@addto@macro\normalsize{\ifdim\textline>\z@\rhythm@displayskips\fi}
 \AtBeginDocument{%
   \normalsize
@@ -303,6 +308,8 @@
   \setlength{\parskip}{\customparskip}%
   \setlength{\customenvspace}{0.30\textline plus 0.066\textline minus 0.033\textline}%
   \rhythm@displayskips
+  \setlength{\jot}{0.21\textline}%
+  \setlength{\abovecaptionskip}{0.70\textline}%
   \setlength{\topsep}{0.63\textline plus 0.21\textline minus 0.35\textline}%
   \setlength{\partopsep}{0.21\textline plus 0.07\textline minus 0.07\textline}%
   % The Algebra I book has no floats; the figures here get the gap of its centred diagrams.
@@ -360,7 +367,6 @@
 
 % Custom commands for italicized terminology and "quotes".
 % \newterm    -> English quotes ``...''   (the default; this is an English text)
-% \germanterm -> German quotes  \glqq...\grqq  for German technical terms
 % \definecolor{QuoteRed}{HTML}{EB2D00}
 \definecolor{QuoteRed}{HTML}{BD2400}
 % \newterm already marks a term at exactly the place where the text introduces
@@ -394,7 +400,6 @@
   \fi
   \endgroup
 }
-\newcommand{\germanterm}[1]{\textcolor{QuoteRed}{\glqq}\textcolor{TextBoldColor}{\textit{#1}}\textcolor{QuoteRed}{\grqq}}
 % A formula at the end of a quotation, as in "if A, then B": the space that \mathsurround puts after it
 % would separate it from the closing quotation mark, which then seems to belong to the next word.
 % (\lastnodetype = 10: the formula ends right here.)
@@ -409,15 +414,6 @@
     \endgroup
   \fi
 }
-\DeclareRobustCommand{\inlinemetanote}[1]{%
-  \textcolor{TextMetaNote}{%
-    \insideqttrue
-    \colorlet{QuoteRed}{TextMetaNote}%
-    \colorlet{TextBoldColor}{TextMetaNote}%
-    \colorlet{TextEmphColor}{TextMetaNote}%
-    \footnotesize\itshape[#1]%
-  }%
-}
 
 % Redefine \bigbreak to ensure the following paragraph is not indented
 \let\oldbigbreak\bigbreak
@@ -430,11 +426,8 @@
 \renewcommand{\bottomtitlespace}{3.5\baselineskip}
 \usepackage{titletoc}
 
-% Headings hang into the left margin, staggered by level.
-\newlength{\chapouthang}\setlength{\chapouthang}{-3.2ex}
-\newlength{\secouthang}\setlength{\secouthang}{-2.4ex}
-\newlength{\subsecouthang}\setlength{\subsecouthang}{-1.6ex}
-\newlength{\subsubsecouthang}\setlength{\subsubsecouthang}{-0.8ex}
+% All headings begin at the left margin of the text, as in the Algebra I book (the user, 2026-12-31;
+% before, they hung into the margin, staggered by level).
 
 % 1. Custom Chapter Format: Title (chapter X)
 \titleformat{name=\chapter}[block]  % [block] forces it onto a single line
@@ -467,7 +460,7 @@
 \titlespacing*{\part}{0pt}{0.28\textheight}{0pt}
 
 % 2. Space-efficient Chapter Headings
-\titlespacing*{\chapter}{\chapouthang}{-2.392\textline}{1.26\textline plus 0.28\textline minus 0.14\textline}
+\titlespacing*{\chapter}{0pt}{-2.392\textline}{1.26\textline plus 0.28\textline minus 0.14\textline}
 
 % 3. Custom Section Format: Title (section X.Y)
 \titleformat{name=\section}
@@ -509,9 +502,9 @@
 \makeatletter
 \newcommand{\headingbefore}[1]{\if@nobreak 0pt\else #1\fi}
 \makeatother
-\titlespacing*{\section}{\secouthang}{\headingbefore{1.26\textline plus 0.36\textline minus 0.07\textline}}{0.65\textline plus 0.07\textline}
-\titlespacing*{\subsection}{\subsecouthang}{\headingbefore{1.08\textline plus 0.36\textline minus 0.07\textline}}{0.43\textline plus 0.07\textline}
-\titlespacing*{\subsubsection}{\subsubsecouthang}{\headingbefore{0.90\textline plus 0.36\textline minus 0.07\textline}}{0.36\textline plus 0.07\textline}
+\titlespacing*{\section}{0pt}{\headingbefore{1.26\textline plus 0.36\textline minus 0.07\textline}}{0.65\textline plus 0.07\textline}
+\titlespacing*{\subsection}{0pt}{\headingbefore{1.08\textline plus 0.36\textline minus 0.07\textline}}{0.43\textline plus 0.07\textline}
+\titlespacing*{\subsubsection}{0pt}{\headingbefore{0.90\textline plus 0.36\textline minus 0.07\textline}}{0.36\textline plus 0.07\textline}
 
 % ==========================================
 % TABLE OF CONTENTS TYPOGRAPHY & COLORS
@@ -550,7 +543,7 @@
   {\color{TocDotColor}\titlerule*[0.6pc]{.}\color{TocSecColor}\contentspage}
 
 \titlecontents{subsection}[8.5ex]
-  {\addvspace{0.4ex}\hypersetup{linkcolor=TocSubsecColor}\sffamily\footnotesize\color{TocSubsecColor}}
+  {\addvspace{0.34ex}\hypersetup{linkcolor=TocSubsecColor}\sffamily\footnotesize\color{TocSubsecColor}}
   {\thecontentslabel\hspace{1.2ex}}
   {}
   {\color{TocDotColor}\titlerule*[0.6pc]{.}\color{TocSubsecColor}\contentspage}
@@ -629,8 +622,6 @@
 
 \NewIconThmStyle{purplethm}{EnvTheorem}{\faGem}
 \NewIconThmStyle{defthm}{EnvTheorem}{\faBookOpen}
-\NewIconThmStyle{questionthm}{MidnightBlue}{\faQuestionCircle}
-\NewIconThmStyle{answerthm}{MidnightBlue}{\faCommentDots}
 \NewIconThmStyle{remarkthm}{ProofTint}{\faInfoCircle}
 \NewIconThmStyle{importantremarkthm}{EnvImportantRemark}{\faExclamationTriangle}
 \NewIconThmStyle{examplethm}{EnvTheorem}{\faLightbulb}
@@ -727,12 +718,6 @@
 \theoremstyle{defthm}
 \newtheorem*{definition*}{Definition}
 
-\theoremstyle{questionthm}
-\newtheorem{question}{Question}[chapter]
-
-\theoremstyle{answerthm}
-\newtheorem{answer}{Answer}[chapter]
-
 % "Looking back": the summary that closes a chapter, before its solutions
 \NewIconThmStyle{lookbackthm}{MidnightBlue}{\faHistory}
 
@@ -745,15 +730,12 @@
 \newtheorem{notation}{Notation}[chapter]
 \newtheorem{remark}{Remark}[chapter]
 \newtheorem{summary}{Summary}[chapter]
-\newtheorem{goals}{Goals}[chapter]
-\newtheorem{conclusion}{Conclusion}[chapter]
 
 \theoremstyle{importantremarkthm}
 \newtheorem{importantremark}{Important remark}[chapter]
 
 \theoremstyle{lookbackthm}
 \newtheorem*{lookback}{Looking back}
-\newtheorem*{ainote}{Note}% TEMPORARY: until every chapter is reworked
 
 % --- STATEMENTS THAT THE LECTURES DO NOT HAVE ---
 % Added to close a gap or to make a step of a proof citable. Their titles end in "beyond the
@@ -799,7 +781,6 @@
   \@namedef{theHaidefinition}{\theHaitheorem}%
   \renewcommand{\theHexercise}{exercise.\thechapter.\arabic{exercise}}%
   \renewcommand{\theHexample}{example.\thechapter.\arabic{example}}%
-  \renewcommand{\theHwarmup}{warmup.\thechapter.\arabic{warmup}}%
   \renewcommand{\theHaiexample}{aiexample.\thechapter.\arabic{aiexample}}%
   \renewcommand{\theHaiexercise}{aiexercise.\thechapter.\arabic{aiexercise}}%
 }
@@ -808,7 +789,6 @@
 \theoremstyle{examplethm}
 \newtheorem{exercise}{Exercise}[chapter]
 \newtheorem{example}{Example}[chapter]
-\newtheorem{warmup}{Warm up}[chapter]
 \newtheorem{aiexample}{Example}[chapter]
 \newtheorem{aiexercise}{Exercise}[chapter]
 \renewcommand{\theaiexample}{\thechapter.\Alph{aiexample}}
@@ -857,16 +837,6 @@
 \Crefname{notation}{Notation}{Notations}
 \crefname{summary}{Summary}{Summaries}
 \Crefname{summary}{Summary}{Summaries}
-\crefname{question}{Question}{Questions}
-\Crefname{question}{Question}{Questions}
-\crefname{answer}{Answer}{Answers}
-\Crefname{answer}{Answer}{Answers}
-\crefname{goals}{Goals}{Goals}
-\Crefname{goals}{Goals}{Goals}
-\crefname{conclusion}{Conclusion}{Conclusions}
-\Crefname{conclusion}{Conclusion}{Conclusions}
-\crefname{warmup}{Warm up}{Warm ups}
-\Crefname{warmup}{Warm up}{Warm ups}
 \crefname{aitheorem}{Theorem}{Theorems}
 \Crefname{aitheorem}{Theorem}{Theorems}
 \crefname{ailemma}{Lemma}{Lemmas}
@@ -938,6 +908,12 @@
 % The mark stays on the last line of the proof when there is room for it, also when the line above
 % ends with a hyphen (\finalhyphendemerits would push it to a line of its own).
 \AtEndEnvironment{proof}{\finalhyphendemerits=0 }
+% The same for a mark that \qedhere sets at the end of a list item. amsthm sets it inside a group of its
+% own, so the assignment has to come after it.
+\makeatletter
+\let\linalg@qedhere\qedhere
+\DeclareRobustCommand{\qedhere}{\linalg@qedhere\ifhmode\finalhyphendemerits=0 \fi}
+\makeatother
 
 % Two spellings, differing ONLY in the closing marker -- same heading, same pen-nib icon,
 % same spacing:
@@ -1126,8 +1102,8 @@
 
 % \parbox[b] lets a multi-line header grow upwards, so it always sits flush
 % with the page number on the rule.
-\fancyhead[L]{\parbox[b]{0.8\textwidth}{\sloppy\raggedright\small\sffamily\color{HeaderFooterFaint}\leftmark}}
-\fancyhead[R]{\parbox[b]{0.18\textwidth}{\sloppy\raggedleft\small\sffamily\color{HeaderFooterFaint}\textbf{\thepage} / \pageref*{LastPage}}}
+\fancyhead[L]{\parbox[b]{0.8\textwidth}{\sloppy\raggedright\footnotesize\sffamily\color{HeaderFooterFaint}\leftmark}}
+\fancyhead[R]{\parbox[b]{0.18\textwidth}{\sloppy\raggedleft\footnotesize\sffamily\color{HeaderFooterFaint}\textbf{\thepage} / \pageref*{LastPage}}}
 
 % 2026-11-26 (as in the Algebra I lecture notes, algebra-1 65c57c8): The footer stays on one line.
 % Before, the section (left) and the subsection (right) each had a fixed box of 0.47\textwidth,
@@ -1140,7 +1116,7 @@
 \newlength{\FooterGap}
 \setlength{\FooterGap}{2em}
 \newlength{\FooterRoom}
-\newcommand{\FooterFont}{\small\sffamily}
+\newcommand{\FooterFont}{\footnotesize\sffamily}
 \newcommand{\FooterMarker}{\,\dots\unkern}% \unkern: \dots ends in a kern, which would keep a cut
                                          % right-hand title off the margin
 % \FooterCut{<box>}{<width>}{<text>}: sets <box> to <text> cut after the last whole word that fits
@@ -1206,13 +1182,13 @@
 }
 \fancyfoot[C]{\OneLineFooter{\rightmark}{\lastxmark}}
 
-\renewcommand{\headrule}{\hbox to\headwidth{\color{HeaderFooterLine}\leaders\hrule height 0.5pt\hfill}}
-\renewcommand{\footrule}{\hbox to\headwidth{\color{HeaderFooterLine}\leaders\hrule height 0.5pt\hfill}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{HeaderFooterLine}\leaders\hrule height 1pt\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{HeaderFooterLine}\leaders\hrule height 1pt\hfill}}
 
 % Chapter openings switch to 'plain' automatically: no rules, centred page number.
 \fancypagestyle{plain}{%
   \fancyhf{}%
-  \fancyfoot[C]{\small\sffamily\color{HeaderFooterFaint}\textbf{\thepage} / \pageref*{LastPage}}%
+  \fancyfoot[C]{\footnotesize\sffamily\color{HeaderFooterFaint}\textbf{\thepage} / \pageref*{LastPage}}%
   \renewcommand{\headrule}{}%
   \renewcommand{\footrule}{}%
 }

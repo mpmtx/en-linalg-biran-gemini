@@ -1,784 +1,392 @@
-% Source: 28.Jordan.b.v01, nineteen pages. This section continues chapter 28,
-% which was opened in 28-jordan-a.tex. Do NOT reset the chapter counter here.
-%
-% Prof. Biran numbers his four preparatory lemmata "Lemma 1" through
-% "Lemma 4" and leaves everything else unnumbered. We print the global
-% 28.b.N scheme, as everywhere else in the book, and record his own numbering
-% in a comment above each label.
 \renewcommand{\thetheorem}{28.b.\arabic{theorem}}
 \setcounter{theorem}{0}
-% ---------------------------------------------------------------------------
-% Provenance of the prose in this file.
-%   % Extractor: <model>   the block below was transcribed from Prof. Biran's
-%                          handwritten notes by that model
-%   % Creator:   <model>   the block below was written by that model and has no
-%                          counterpart in the notes
-% A tag holds until the next tag.
-%
-% This whole file was transcribed from the scans by Opus 5; there was
-% no earlier transcription of 28.b to audit.
-% ---------------------------------------------------------------------------
 
-% Extractor: Opus 5
-\section{Proof of the Existence of the Jordan Normal Form}
+\section{Proof of the Theorem}\label{sec:jordan_proof}
 
-\subsection{Preparations}
+If $T$ is diagonalizable, then $V$ is the direct sum of the eigenspaces of $T$. In general, the eigenspaces are too small for this. In this section, we replace them by larger subspaces, the generalized eigenspaces, and we prove \cref{thm:jordan_normal_form} in three steps.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item We show that $V$ is the direct sum of the generalized eigenspaces of $T$. Hence, we can study every eigenvalue separately.
+    \item On the generalized eigenspace for $\lambda$, some power of $N := T - \lambda \cdot \id_V$ is zero. We show that such an endomorphism has a basis that consists of chains as in \eqref{eq:jordan_chain}. This yields the Jordan basis.
+    \item We calculate the number of the blocks from the dimensions of the kernels of $N, N^2, N^3, \dots$. These dimensions do not depend on the basis, and so the blocks are unique.
+\end{enumerate}
+At the end of the section, we turn this proof into a method.
 
-% Lemma 1.
-\begin{lemma}[The Generalized Eigenspace]
+\subsection{Generalized Eigenspaces}
+
+The vectors of a Jordan basis that belong to a block $J_{\lambda, r}$ are not all eigenvectors. But by \eqref{eq:jordan_chain}, each of them becomes zero if we apply $T - \lambda \cdot \id_V$ often enough.
+
+\begin{aidefinition}[Generalized Eigenspace]
+\label{aidef:generalized_eigenspace}
+Let $\lambda \in K$ be an eigenvalue of $T$. The set
+\[
+\gEig_T(\lambda) := \bigcup_{j=1}^\infty \ker \left( (T - \lambda \cdot \id_V)^j \right) = \left\{ v \in V \;\middle|\; (T - \lambda \cdot \id_V)^j (v) = 0 \text{ for some } j \ge 1 \right\}
+\]
+is called the \newterm{generalized eigenspace} of $T$ for the eigenvalue $\lambda$.
+\end{aidefinition}
+
+For example, the generalized eigenspace of the Jordan block $J_{\lambda, r}$ is the whole space $K^r$, because $(J_{\lambda, r} - \lambda I_r)^r = 0$. Its eigenspace is only the line $\Sp(e_1)$.
+
+% Lemma 28.b.1 (Lemma 1 in the lecture)
+\begin{lemma}[Properties of the Generalized Eigenspace]
 \label{lem:generalized_eigenspace}
-Let $V$ be a finite-di\-men\-sional vector space over $K$, and put $n := \dim V$. Let $T \in \End(V)$ and let $\lambda \in K$ be an eigenvalue of $T$. Consider the \newterm{generalized eigenspace}
-\[
-    \gEig_T(\lambda) := \bigcup_{j=1}^{\infty} \ker\left(T - \lambda \id_V\right)^j.
-\]
-Then:
+Let $\lambda$ be an eigenvalue of $T$.
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item $\gEig_T(\lambda)$ is a subspace of $V$. In fact, $\gEig_T(\lambda) = \ker\left(T - \lambda \id_V\right)^n$.
-    \item If $v \in \gEig_T(\lambda)$ is an eigenvector of $T$ corresponding to some eigenvalue $\mu$ of $T$, then $\mu = \lambda$. In other words, the only eigenvectors of $T$ that belong to $\gEig_T(\lambda)$ are the eigenvectors of $\lambda$.
+    \item The generalized eigenspace is a linear subspace of $V$. In fact, $\gEig_T(\lambda) = \ker \left( (T - \lambda \cdot \id_V)^n \right)$, where $n = \dim V$.
+    \item If $v \in \gEig_T(\lambda)$ is an eigenvector of $T$ for an eigenvalue $\mu$, then $\mu = \lambda$. In other words, for $\mu \ne \lambda$, the map $T - \mu \cdot \id_V$ is injective on $\gEig_T(\lambda)$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item We have the chain of nested subspaces
+    \item Let $N := T - \lambda \cdot \id_V$ and $U_j := \ker(N^j)$ for $j \ge 0$. We have $U_0 = \{0\}$, and
     \[
-        \{0\} \subsetneq \ker(T - \lambda \id_V) \subseteq \ker(T - \lambda \id_V)^2 \subseteq \dots \subseteq \ker(T - \lambda \id_V)^n \subseteq \ker(T - \lambda \id_V)^{n+1} \subseteq V,
+    U_0 \subseteq U_1 \subseteq U_2 \subseteq U_3 \subseteq \dots \subseteq V.
     \]
-    where the first inclusion is strict because $\lambda$ is an eigenvalue of $T$, so that $\ker(T - \lambda \id_V)$ is at least $1$-di\-men\-sional, and where $V$ is $n$-di\-men\-sional.
+    Suppose that $U_j = U_{j+1}$ for some $j$. We show that $U_{j+1} = U_{j+2}$ as well. Let $v \in U_{j+2}$. Then $N^{j+1}(Nv) = 0$, so $Nv \in U_{j+1} = U_j$. Hence, $N^{j+1} v = N^j(Nv) = 0$, that is, $v \in U_{j+1}$. Therefore, as soon as two neighbors in the chain are equal, all the following subspaces are equal to them.
 
-    We therefore have a sequence of $n+1$ nested subspaces of $V$, inside a space of dimension $n$, whose first member is already at least $1$-di\-men\-sional. The dimensions cannot strictly increase at every step, and consequently, there exists $1 \le k \le n$ such that
-    \begin{equation}
-    \label{eq:kernel_chain_stabilizes}
-        \ker(T - \lambda \id_V)^k = \ker(T - \lambda \id_V)^{k+1}.
-    \end{equation}
-
-    We claim that
-    \[
-        \ker(T - \lambda \id_V)^k = \ker(T - \lambda \id_V)^{k+1} = \ker(T - \lambda \id_V)^{k+2} = \dots = \ker(T - \lambda \id_V)^{k+\ell}
-    \]
-    for all $\ell \ge 1$. In particular, $\ker(T - \lambda \id_V)^k = \ker(T - \lambda \id_V)^n$.
-
-    \textit{Proof of the claim.} Let us first show that $\ker(T - \lambda \id_V)^{k+2} = \ker(T - \lambda \id_V)^{k}$. It is enough to show the inclusion $\ker(T - \lambda \id_V)^{k+2} \subseteq \ker(T - \lambda \id_V)^{k}$, because the reverse inclusion is obvious.
-
-    Let $v \in \ker(T - \lambda \id_V)^{k+2}$, so that $(T - \lambda \id_V)^{k+2} v = 0$. Put $w := (T - \lambda \id_V)v$. Then $(T - \lambda \id_V)^{k+1} w = 0$, which means that
-    \[
-        w \in \ker(T - \lambda \id_V)^{k+1} = \ker(T - \lambda \id_V)^{k},
-    \]
-    where the equality is \eqref{eq:kernel_chain_stabilizes}. Consequently, $(T - \lambda \id_V)^{k} w = 0$, that is, $(T - \lambda \id_V)^{k+1} v = 0$, and therefore, $v \in \ker(T - \lambda \id_V)^{k+1}$. This proves that
-    \[
-        \ker(T - \lambda \id_V)^{k+2} \subseteq \ker(T - \lambda \id_V)^{k+1} = \ker(T - \lambda \id_V)^{k},
-    \]
-    and hence $\ker(T - \lambda \id_V)^{k+2} = \ker(T - \lambda \id_V)^{k}$.
-
-    Applying the same argument again and again, we obtain $\ker(T - \lambda \id_V)^{k} = \ker(T - \lambda \id_V)^{k+\ell}$ for all $\ell \ge 1$, which proves the claim.
-
-    It follows that
-    \[
-        \gEig_T(\lambda) = \bigcup_{j=1}^{\infty} \ker(T - \lambda \id_V)^j = \ker(T - \lambda \id_V)^k = \ker(T - \lambda \id_V)^n.
-    \]
-    Being a kernel of a linear map, this is a subspace of $V$.
-
-    \item Let $v$ be an eigenvector of $T$ with eigenvalue $\mu$, and assume that $v \in \gEig_T(\lambda)$. We have $Tv = \mu v$, hence $T^j v = \mu^j v$ for all $j \ge 0$, and consequently, $q(T)v = q(\mu) \cdot v$ for every polynomial $q(x) \in K[x]$.
-
-    Apply this to $q(x) := (x - \lambda)^n$. We obtain
-    \[
-        q(T)v = (T - \lambda \id_V)^n v = q(\mu) \cdot v = (\mu - \lambda)^n v.
-    \]
-    The left-hand side vanishes by part \textbf{(a)}, since $v \in \gEig_T(\lambda) = \ker(T - \lambda \id_V)^n$. Therefore, $(\mu - \lambda)^n v = 0$. As $v \neq 0$, this forces $(\mu - \lambda)^n = 0$, and hence $\mu = \lambda$.
+    As long as the neighbors are different, the dimension grows by at least $1$ in every step. But it cannot become larger than $n$. Hence, there is a $j \le n$ with $U_j = U_{j+1}$, and we obtain $U_n = U_{n+1} = U_{n+2} = \dots$. Since the subspaces are nested, their union is $U_n$.
+    \item Let $Tv = \mu v$ with $v \ne 0$. Then $(T - \lambda \cdot \id_V)v = (\mu - \lambda)v$, and so $(T - \lambda \cdot \id_V)^n v = (\mu - \lambda)^n v$. If $v \in \gEig_T(\lambda)$, then the left-hand side is zero by \textbf{(a)}. Since $v \ne 0$, it follows that $\mu = \lambda$. \qedhere
 \end{enumerate}
 \end{proof}
 
-% Def.
-\begin{definition}[Invariant Subspace]
-\label{def:s_invariant_subspace}
-Let $W$ be a vector space over $K$ and $S \in \End(W)$. A subspace $\mathcal{U} \subseteq W$ is called \newterm[S-invariant@$S$-invariant]{$S$-invariant} if $S(\mathcal{U}) \subseteq \mathcal{U}$, that is, if $Su \in \mathcal{U}$ for all $u \in \mathcal{U}$. If $\mathcal{U}$ is $S$-invariant, then $S$ defines an endomorphism $S|_{\mathcal{U}} \colon \mathcal{U} \to \mathcal{U}$.
-\end{definition}
+We want to restrict $T$ to its generalized eigenspaces. Recall that a linear subspace $U \subseteq V$ is called $T$-invariant if $T(U) \subseteq U$. In this case, we have the endomorphism $T|_U \in \End(U)$.
 
-\begin{exercise}[The Characteristic Polynomial of a Restriction]
-\label{exc:char_poly_restriction_divides}
-Let $S \colon W \to W$ be an endomorphism and let $\mathcal{U} \subseteq W$ be a subspace invariant under $S$. Denote by $S_U := S|_{\mathcal{U}} \colon \mathcal{U} \to \mathcal{U}$ the induced endomorphism. Show that $P_{S_U}(x)$ divides $P_S(x)$.
-
-(Prof. Biran's hint: choose a basis $\mathcal{B}$ for $\mathcal{U}$ and extend it to a basis $\mathcal{C}$ for $W$. Then
-\[
-    [S]_{\mathcal{C}}^{\mathcal{C}} = \left(\begin{array}{c|c} [S_U]_{\mathcal{B}}^{\mathcal{B}} & M \\ \hline 0 & N \end{array}\right),
-\]
-which implies $P_S(x) = P_{S_U}(x) \cdot P_N(x)$).
-\exsol{sol:char_poly_restriction_divides}
-\end{exercise}
-
-% Lemma 2.
-\begin{lemma}[Kernels of Polynomials in $T$ are Invariant]
+% Lemma 28.b.2 (Lemma 2 in the lecture)
+\begin{lemma}[Kernels of Polynomials in $T$ Are Invariant]
 \label{lem:kernel_poly_invariant}
-Let $V$ be a finite-di\-men\-sional vector space over $K$ and $T \in \End(V)$. Let $f(x) \in K[x]$. Then $\ker f(T)$ is a $T$-invariant subspace of $V$. In particular, if $\lambda$ is an eigenvalue of $T$, then $\gEig_T(\lambda)$ is a $T$-invariant subspace.
+Let $f \in K[x]$ be a polynomial. Then $\ker f(T)$ is $T$-invariant. In particular, every generalized eigenspace of $T$ is $T$-invariant.
 \end{lemma}
 
 \begin{proof}
-Let $v \in \ker f(T)$. Since $T$ and $f(T)$ commute,
-\[
-    f(T)\, Tv = T f(T) v = T \cdot 0 = 0,
-\]
-and therefore, $Tv \in \ker f(T)$. This shows that $\ker f(T)$ is $T$-invariant.
-
-Now apply this to $f(x) := (x - \lambda)^n$, where $n := \dim V$. We obtain that
-\[
-    \ker f(T) = \ker(T - \lambda \id_V)^n = \gEig_T(\lambda)
-\]
-is $T$-invariant, the last equality being \cref{lem:generalized_eigenspace} \textbf{(a)}.
+The endomorphisms $T$ and $f(T)$ commute. If $f(T)v = 0$, then $f(T)(Tv) = T(f(T)v) = T(0) = 0$, and so $Tv \in \ker f(T)$. For $f(x) = (x - \lambda)^n$, the kernel is $\gEig_T(\lambda)$ by \cref{lem:generalized_eigenspace} \textbf{(a)}.
 \end{proof}
 
-\begin{notation}[Splitting into Linear Factors]
-\label{not:splf}
-Prof. Biran introduces the abbreviation \qt{splf} for \qt{splits as a product of linear factors (in $K[x]$)}, noting that it is a non-standard abbreviation to be used only in these lectures. We keep the full phrase in the prose below, but record the abbreviation here so that the notes can be read alongside this text.
-\end{notation}
+\begin{ailemma}[The Characteristic Polynomial of a Restriction]
+\label{ailem:char_poly_restriction}
+Let $U \ne \{0\}$ be a $T$-invariant linear subspace of $V$. Then the characteristic polynomial of $T|_U$ divides $P_T(x)$. In particular, if $P_T(x)$ splits into linear factors, then so does $P_{T|_U}(x)$.
+\end{ailemma}
 
-% Lemma 3.
+\begin{proof}
+We extend a basis $\mathcal{C}$ of $U$ to a basis $\mathcal{B}$ of $V$. Since $T$ maps the vectors of $\mathcal{C}$ to $U$, the matrix of $T$ has the form
+\[
+[T]_{\mathcal{B}}^{\mathcal{B}} = \begin{pmatrix} [T|_U]_{\mathcal{C}}^{\mathcal{C}} & M \\ 0 & A \end{pmatrix}
+\]
+for some matrices $M$ and $A$. By \cref{lem:properties_char_poly} \textbf{(d)}, we have $P_T(x) = P_{T|_U}(x) \cdot P_A(x)$. The second statement follows from \cref{aiprop:zeros_of_products} \textbf{(b)}.
+\end{proof}
+
+% Lemma 28.b.3 (Lemma 3 in the lecture)
 \begin{lemma}[The Characteristic Polynomial on a Generalized Eigenspace]
 \label{lem:char_poly_on_generalized_eigenspace}
-Let $V$ be a finite-di\-men\-sional vector space over $K$ and $T \in \End(V)$ such that $P_T(x)$ splits as a product of linear factors. Let $\lambda \in K$ be an eigenvalue of $T$ and denote
+Suppose that $P_T(x)$ splits into linear factors. Let $\lambda$ be an eigenvalue of $T$, let $m := \dim \gEig_T(\lambda)$, and let $T_\lambda$ be the restriction of $T$ to $\gEig_T(\lambda)$. Then
 \[
-    T_\lambda := T|_{\gEig_T(\lambda)} \in \End\left(\gEig_T(\lambda)\right),
-\]
-which is well defined by \cref{lem:kernel_poly_invariant}. Then $P_{T_\lambda}(x) = (\lambda - x)^m$, where $m \le m_a(\lambda; T)$, and $m_a(\lambda; T)$ denotes the algebraic multiplicity of $\lambda$ for $T$.
-
-Moreover, if $\mu$ is another eigenvalue of $T$ with $\mu \neq \lambda$, then
-\[
-    \gEig_T(\lambda) \cap \gEig_T(\mu) = \{0\}.
+P_{T_\lambda}(x) = (\lambda - x)^m \qquad \text{and} \qquad m \le m_a(T; \lambda).
 \]
 \end{lemma}
 
 \begin{proof}
-Write $P_T(x) = (\lambda - x)^{m_a(\lambda)} \cdot q(x)$, where $q(\lambda) \neq 0$ and $m_a(\lambda) := m_a(\lambda; T)$. Since $P_T(x)$ splits as a product of linear factors, so does $q(x)$.
-
-By \cref{exc:char_poly_restriction_divides}, $P_{T_\lambda}(x)$ divides $P_T(x)$. It is therefore enough to show that $P_{T_\lambda}(x)$ has no zeroes other than $\lambda$, because this will imply that $P_{T_\lambda}(x)$ divides $(\lambda - x)^{m_a(\lambda)}$, which is exactly the assertion. (A divisor of a polynomial that splits into linear factors splits itself, by unique factorization in $K[x]$; so $P_{T_\lambda}(x)$ is a product of factors $(\lambda' - x)$ with each $\lambda'$ a zero of it, and if $\lambda$ is the only such zero, then $P_{T_\lambda}(x) = (\lambda - x)^m$ with $m \le m_a(\lambda)$, the leading coefficient being right because $P_S(x) = \det(S - x \cdot \id)$ always has leading term $(-x)^{\deg}$).
-
-So, let $\lambda'$ be a zero of $P_{T_\lambda}(x)$. Then $T_\lambda \in \End\left(\gEig_T(\lambda)\right)$ has $\lambda'$ as an eigenvalue, and an eigenvector for it lies in $\gEig_T(\lambda)$ by construction. By \cref{lem:generalized_eigenspace} \textbf{(b)}, $\lambda' = \lambda$.
-
-For the second assertion, suppose $\mu \neq \lambda$ is another eigenvalue of $T$ and put
-\[
-    \mathcal{U} := \gEig_T(\lambda) \cap \gEig_T(\mu).
-\]
-Assume by contradiction that $\mathcal{U} \neq \{0\}$, so that $\dim \mathcal{U} \ge 1$. The subspace $\mathcal{U}$ is $T$-invariant, being an intersection of two $T$-invariant subspaces, so $T|_{\mathcal{U}}$ is an endomorphism of $\mathcal{U}$ and $P_{T|_{\mathcal{U}}}(x)$ is a polynomial of degree $\dim \mathcal{U} \ge 1$.
-
-Since $\mathcal{U} \subseteq \gEig_T(\lambda)$ and $\mathcal{U} \subseteq \gEig_T(\mu)$, the polynomial $P_{T|_{\mathcal{U}}}(x)$ divides both
-\[
-    P_{T_\lambda}(x) = (\lambda - x)^m \qquad \text{and} \qquad P_{T_\mu}(x) = (\mu - x)^{m'},
-\]
-again by \cref{exc:char_poly_restriction_divides} (for some $m, m' \ge 1$). This is impossible, because $\lambda \neq \mu$ and a non-constant polynomial cannot divide two coprime polynomials. Consequently, $\dim \mathcal{U} = 0$, that is, $\mathcal{U} = \{0\}$.
+By \cref{ailem:char_poly_restriction}, $P_{T_\lambda}(x)$ splits into linear factors. Its zeros are the eigenvalues of $T_\lambda$, and by \cref{lem:generalized_eigenspace} \textbf{(b)}, the only eigenvalue is $\lambda$. Since the degree of $P_{T_\lambda}(x)$ is $m$, it follows that $P_{T_\lambda}(x) = (\lambda - x)^m$. This polynomial divides $P_T(x)$. Therefore, $m$ is at most the multiplicity of $\lambda$ in $P_T(x)$.
 \end{proof}
 
-% Lemma 4.
-\begin{lemma}[Generalized Eigenspaces Form a Direct Sum]
+% Lemma 28.b.4 (Lemma 4 in the lecture)
+\begin{lemma}[The Sum of Generalized Eigenspaces Is Direct]
 \label{lem:generalized_eigenspaces_direct_sum}
-Under the same assumptions as in \cref{lem:char_poly_on_generalized_eigenspace}, if $\lambda_1, \dots, \lambda_r$ are distinct eigenvalues of $T$, then the sum
-\[
-    \gEig_T(\lambda_1) + \dots + \gEig_T(\lambda_r)
-\]
-forms a direct sum.
+Let $\lambda_1, \dots, \lambda_r$ be different eigenvalues of $T$. Then the sum $\gEig_T(\lambda_1) + \dots + \gEig_T(\lambda_r)$ is direct. In particular, $\gEig_T(\lambda_i) \cap \gEig_T(\lambda_j) = \{0\}$ for $i \ne j$.
 \end{lemma}
 
 \begin{proof}
-We proceed by induction on $r$. For $r = 1$ there is nothing to prove, and for $r = 2$ the statement follows from \cref{lem:char_poly_on_generalized_eigenspace}.
-
-Assume the lemma holds for $r-1$ distinct eigenvalues, so that
+Let $v_1 + \dots + v_r = 0$ with $v_i \in \gEig_T(\lambda_i)$. By \cref{prop:direct_sum_conditions}, we have to show that all $v_i$ are zero. We show this for $v_1$, and the argument for the others is the same. Let $S$ be the composition of all endomorphisms $(T - \lambda_j \cdot \id_V)^n$ with $2 \le j \le r$. These endomorphisms commute, and so $Sv_j = 0$ for all $j \ge 2$. Hence,
 \[
-    \gEig_T(\lambda_1) + \dots + \gEig_T(\lambda_{r-1}) = \gEig_T(\lambda_1) \oplus \dots \oplus \gEig_T(\lambda_{r-1}) =: W_1.
+0 = S(v_1 + v_2 + \dots + v_r) = Sv_1.
 \]
-Put $W_2 := \gEig_T(\lambda_r)$, and write $T_{W_1} := T|_{W_1}$ and $T_{W_2} := T|_{W_2}$.
-
-Assume by contradiction that $\mathcal{U} := W_1 \cap W_2 \neq \{0\}$, so that $\dim \mathcal{U} \ge 1$. Each $\gEig_T(\lambda_i)$ is $T$-invariant by \cref{lem:kernel_poly_invariant}, and hence so are $W_1$, $W_2$ and $\mathcal{U}$. Put $T_{\mathcal{U}} := T|_{\mathcal{U}}$.
-
-By \cref{lem:char_poly_on_generalized_eigenspace} (for $W_1$, applied one summand at a time: taking a basis of $W_1$ adapted to the direct sum $W_1 = \bigoplus_{i=1}^{r-1} \gEig_T(\lambda_i)$ makes $[T_{W_1}]$ block diagonal with the $[T_{\lambda_i}]$ as its blocks, so its characteristic polynomial is the product of theirs by \cref{prop:block_matrix}),
-\[
-    P_{T_{W_1}}(x) = (\lambda_1 - x)^{m_1} \cdots (\lambda_{r-1} - x)^{m_{r-1}}, \qquad P_{T_{W_2}}(x) = (\lambda_r - x)^{m_r}.
-\]
-By \cref{exc:char_poly_restriction_divides}, $P_{T_{\mathcal{U}}}(x)$ divides both $P_{T_{W_1}}(x)$ and $P_{T_{W_2}}(x)$, which is impossible because $\deg P_{T_{\mathcal{U}}}(x) \ge 1$ and the two polynomials have no common zero, the eigenvalues $\lambda_1, \dots, \lambda_r$ being distinct. This is a contradiction, and therefore, $\mathcal{U} = \{0\}$.
-
-Consequently, $\gEig_T(\lambda_1) + \dots + \gEig_T(\lambda_r)$ forms a direct sum. (What the induction has just supplied is exactly criterion \textbf{(c)} of \cref{prop:direct_sum_conditions}, one index at a time: at step $r$ it gives $W_2 \cap W_1 = \{0\}$, that is, $\gEig_T(\lambda_r) \cap \left(\gEig_T(\lambda_1) + \dots + \gEig_T(\lambda_{r-1})\right) = \{0\}$, while the earlier steps give the same for every smaller index).
+Each of the maps $T - \lambda_j \cdot \id_V$ with $j \ge 2$ maps $\gEig_T(\lambda_1)$ to itself, and it is injective on this subspace by \cref{lem:generalized_eigenspace} \textbf{(b)}. Hence, $S$ is injective on $\gEig_T(\lambda_1)$, and $Sv_1 = 0$ implies $v_1 = 0$.
 \end{proof}
 
-% Prop.
+% Prop. 28.b.5
 \begin{proposition}[Decomposition into Generalized Eigenspaces]
 \label{prop:decomposition_generalized_eigenspaces}
-Let $V$ be a finite-di\-men\-sional vector space over $K$ and $T \in \End(V)$. Assume that $P_T(x)$ splits into a product of linear factors in $K[x]$. Then
+Suppose that $P_T(x)$ splits into linear factors, and let $\lambda_1, \dots, \lambda_r$ be the different eigenvalues of $T$. Then
 \[
-    V = \bigoplus_{\lambda \text{ eigenvalue of } T} \gEig_T(\lambda).
+V = \gEig_T(\lambda_1) \oplus \dots \oplus \gEig_T(\lambda_r).
 \]
 \end{proposition}
 
 \begin{proof}
-We proceed by induction on the number of different eigenvalues of $T$, equivalently the number of distinct zeroes of $P_T(x)$. Denote this number by $z_T$, and put $n := \dim V$.
-
-\textbf{Base of the induction, $z_T = 1$.} We have $P_T(x) = (\lambda - x)^n$. By the Cayley-Hamilton theorem (\cref{thm:cayley_hamilton}), $P_T(T) = 0$, so $(\lambda \id_V - T)^n = 0$. Consequently,
+By \cref{lem:generalized_eigenspaces_direct_sum}, the sum is direct. We show by induction on the number $r$ of eigenvalues that it is the whole space $V$. Let $\lambda := \lambda_1$, and let $k := m_a(T; \lambda)$. We write
 \[
-    V = \ker(T - \lambda \id_V)^n = \gEig_T(\lambda),
+P_T(x) = (x - \lambda)^k \cdot q(x) \qquad \text{with } q(\lambda) \ne 0.
 \]
-the last equality by \cref{lem:generalized_eigenspace} \textbf{(a)}.
+The polynomial $q$ splits into linear factors, and its zeros are $\lambda_2, \dots, \lambda_r$. Let $W := \ker q(T)$.
 
-\textbf{The induction step.} Let $\ell \ge 2$ and assume the proposition holds for all endomorphisms $T'$ satisfying the assumptions of the proposition with $z_{T'} \le \ell - 1$. Let $T \in \End(V)$ be such that $P_T(x)$ splits into a product of linear factors and $z_T = \ell$. Let $\lambda$ be an eigenvalue of $T$ and write
+\textbf{We have $V = \gEig_T(\lambda) \oplus W$.} By the Cayley-Hamilton theorem (\cref{thm:cayley_hamilton}), we have
 \[
-    P_T(x) = (x - \lambda)^k q(x), \qquad k \ge 1, \quad q(x) \in K[x], \quad q(\lambda) \neq 0.
+(T - \lambda \cdot \id_V)^k \circ q(T) = P_T(T) = 0.
 \]
-
-We claim that
-\begin{equation}
-\label{eq:image_kernel_decomposition}
-    V = \Img q(T) \oplus \ker q(T)
-\end{equation}
-and moreover that
-\begin{equation}
-\label{eq:generalized_kernel_decomposition}
-    V = \gEig_T(\lambda) \oplus \ker q(T).
-\end{equation}
-
-To prove \eqref{eq:image_kernel_decomposition}, note that $\dim V = \dim \Img q(T) + \dim \ker q(T)$ by \cref{thm:rank_nullity}, and that $\Img q(T) + \ker q(T) \subseteq V$. It is therefore enough to show that
-\begin{equation}
-\label{eq:image_kernel_trivial_intersection}
-    \Img q(T) \cap \ker q(T) = \{0\}.
-\end{equation}
-
-We will show the following two statements:
-\begin{enumerate}[label=\textbf{(\alph*)}]
-    \item $\Img q(T) \subseteq \gEig_T(\lambda)$, and
-    \item $\gEig_T(\lambda) \cap \ker q(T) = \{0\}$.
-\end{enumerate}
-These imply that
+Hence, the image of $q(T)$ is contained in $\gEig_T(\lambda)$. On the other hand, $q(T)$ is, up to a non-zero factor, a composition of the maps $T - \lambda_j \cdot \id_V$ with $j \ge 2$, and these maps are injective on $\gEig_T(\lambda)$. Therefore, $\gEig_T(\lambda) \cap W = \{0\}$, and we obtain
 \[
-    \Img q(T) \cap \ker q(T) \subseteq \gEig_T(\lambda) \cap \ker q(T) = \{0\},
+\dim \left( \gEig_T(\lambda) \oplus W \right) = \dim \gEig_T(\lambda) + \dim W \ge \dim \Img q(T) + \dim \ker q(T) = \dim V.
 \]
-which is \eqref{eq:image_kernel_trivial_intersection}, and hence \eqref{eq:image_kernel_decomposition}. Also, \textbf{(b)} says that $\gEig_T(\lambda) + \ker q(T)$ is a direct sum, so together with \textbf{(a)} and \eqref{eq:image_kernel_decomposition} we obtain \eqref{eq:generalized_kernel_decomposition}, and also that the inclusion in \textbf{(a)} is in fact an equality, $\Img q(T) = \gEig_T(\lambda)$. So, instead of proving the claim, we prove \textbf{(a)} and \textbf{(b)}.
+This proves the claim.
 
-\textit{Proof of \textbf{(a)}.} By the Cayley-Hamilton theorem (\cref{thm:cayley_hamilton}),
-\[
-    0 = P_T(T) = (T - \lambda \id_V)^k \circ q(T),
-\]
-and therefore, $\Img q(T) \subseteq \ker(T - \lambda \id_V)^k \subseteq \gEig_T(\lambda)$.
-
-\textit{Proof of \textbf{(b)}.} By \cref{lem:kernel_poly_invariant}, both $\ker q(T)$ and $\gEig_T(\lambda)$ are $T$-invariant, and consequently so is
-\[
-    Y := \gEig_T(\lambda) \cap \ker q(T).
-\]
-We want to show that $Y = \{0\}$. Assume by contradiction that $Y \neq \{0\}$, that is, $\dim Y \ge 1$. Since $Y$ is invariant under $T$, the restriction $T|_Y$ defines an endomorphism $T_Y \colon Y \to Y$.
-
-By assumption, $P_T(x)$ splits into a product of linear factors. As $P_{T_Y}(x)$ divides $P_T(x)$ by \cref{exc:char_poly_restriction_divides}, and $\deg P_{T_Y}(x) \ge 1$ because $\dim Y \ge 1$, the polynomial $P_{T_Y}(x)$ also splits as a product of linear factors. Consequently, $P_{T_Y}(x)$ has a zero in $K$, so $T_Y$ has at least one eigenvalue and an eigenvector $v \in Y$.
-
-But we have seen in \cref{lem:generalized_eigenspace} \textbf{(b)} that the only eigenvectors of $T$ lying inside $\gEig_T(\lambda)$ are the eigenvectors of $\lambda$. So, $Tv = \lambda v$, and therefore,
-\[
-    q(T)v = q(\lambda) \cdot v \neq 0,
-\]
-because $q(\lambda) \neq 0$ and $v \neq 0$. At the same time $v \in Y = \gEig_T(\lambda) \cap \ker q(T) \subseteq \ker q(T)$, so $q(T)v = 0$. This is a contradiction, and hence $Y = \{0\}$. This proves \textbf{(b)}.
-
-Now put $W := \ker q(T)$, which we recall is $T$-invariant, and define $S := T|_W \colon W \to W$. By \cref{exc:char_poly_restriction_divides}, $P_S(x)$ divides $P_T(x)$. Also, $\lambda$ is not a zero of $P_S(x)$, because $\lambda$ cannot be an eigenvalue of $S$: if $Tv = \lambda v$ for some $0 \neq v \in W$, then
-\[
-    \underbrace{q(T)v}_{= \, 0} = \underbrace{q(\lambda) v}_{\neq \, 0},
-\]
-which is impossible. Consequently, the number $z_S$ of different zeroes of $P_S(x)$ is strictly smaller than the number $z_T = \ell$ of different zeroes of $P_T(x)$.
-
-By the induction hypothesis,
-\[
-    W = \bigoplus_{\mu \text{ eigenvalue of } S} \gEig_S(\mu).
-\]
-Recall from \eqref{eq:generalized_kernel_decomposition} that $V = \gEig_T(\lambda) \oplus W$, and therefore,
-\begin{equation}
-\label{eq:V_decomposed_via_S}
-    V = \gEig_T(\lambda) \oplus \bigoplus_{\mu \text{ eigenvalue of } S} \gEig_S(\mu).
-\end{equation}
-But for every eigenvalue $\mu$ of $S$ we have $\gEig_S(\mu) \subseteq \gEig_T(\mu)$. By \cref{lem:generalized_eigenspaces_direct_sum}, the sum
-\[
-    V' := \sum_{\eta \text{ eigenvalue of } T} \gEig_T(\eta)
-\]
-forms a direct sum, and $V'$ contains the right-hand side of \eqref{eq:V_decomposed_via_S}. Consequently, $V' = V$, which is the assertion.
+\textbf{The induction.} If $r = 1$, then $q$ is a constant. Hence, $W = \{0\}$ and $V = \gEig_T(\lambda)$. Now, let $r \ge 2$. If $W = \{0\}$, we are done. Otherwise, let $S := T|_W$, which is defined because $W$ is $T$-invariant (\cref{lem:kernel_poly_invariant}). By \cref{ailem:char_poly_restriction}, $P_S(x)$ splits into linear factors. The eigenvalues of $S$ are eigenvalues of $T$, but $\lambda$ is not among them, because $W \cap \gEig_T(\lambda) = \{0\}$. By the induction hypothesis, $W$ is the sum of the generalized eigenspaces of $S$. For every eigenvalue $\mu$ of $S$, we have $\gEig_S(\mu) \subseteq \gEig_T(\mu)$. Therefore, $V = \gEig_T(\lambda) + W$ is the sum of the generalized eigenspaces of $T$.
 \end{proof}
 
-\subsection{Proof of the Existence}
+\subsection{Nilpotent Endomorphisms}
 
-% Def.
+Now, we look at one generalized eigenspace. There, a power of $T - \lambda \cdot \id_V$ is zero. Endomorphisms with this property have a name.
+
+% Def. 28.b.6
 \begin{definition}[Nilpotent Endomorphisms and Matrices]
 \label{def:nilpotent}
-\begin{enumerate}[label=\textbf{(\alph*)}]
-    \item Let $V$ be a finite-di\-men\-sional vector space over $K$ and $N \in \End(V)$. We call $N$ \newterm{nilpotent} if there exists $k \in \mathbb{Z}_{\ge 1}$ such that $N^k = 0$.
-    \item A matrix $A \in \M_{n \times n}(K)$ is called \newterm{nilpotent} if there exists $k$ such that $A^k = 0$.
-\end{enumerate}
-The minimal $k \in \mathbb{Z}_{\ge 1}$ such that $N^k = 0$ (resp. $A^k = 0$) is called the \newterm{nilpotency index} of $N$ (resp. of $A$).
+An endomorphism $N \in \End(V)$ is called \newterm[nilpotent endomorphism]{nilpotent} if $N^k = 0$ for some $k \ge 1$. In the same way, a matrix $A \in \M_{n \times n}(K)$ is called \newterm[nilpotent matrix]{nilpotent} if $A^k = 0$ for some $k \ge 1$. The smallest $k$ with this property is called the \newterm{nilpotency index} of $N$ or $A$.
 \end{definition}
 
-\begin{example}[Nilpotency of Standard Jordan Blocks]
-The Jordan matrix $J_{0,n} \in \M_{n \times n}(K)$ is nilpotent of index $n$, by \cref{lem:powers_jordan_blocks} \textbf{(a)}.
-\end{example}
+For example, the Jordan block $J_{0, r}$ is nilpotent with the index $r$ by \cref{lem:powers_jordan_blocks} \textbf{(a)}.
 
-\begin{exercise}[Basic Properties of Nilpotent Endomorphisms]
-\label{exc:nilpotent_properties}
-Prof. Biran collects the following five statements as an exercise. Throughout, $V$ is a finite-di\-men\-sional vector space over $K$.
-\begin{enumerate}[label=\textbf{(\alph*)}]
-    \item If $N \in \End(V)$ is nilpotent, then $0$ is an eigenvalue of $N$, and it is the only eigenvalue of $N$.
-    \item If $N \in \End(V)$ is nilpotent, then $N^{\dim V} = 0$. Hence, the nilpotency index of $N$ is at most $\dim V$. (Prof. Biran's hint: by the definition of the generalized eigenspace we have $\gEig_N(0) = \bigcup_{j=1}^\infty \ker(N^j) = V$. By \cref{lem:generalized_eigenspace}, $\gEig_N(0) = \ker\left(N^{\dim V}\right)$, and therefore, $\ker\left(N^{\dim V}\right) = V$, which gives $N^{\dim V} = 0$).
-    \item Suppose that $N \in \End(V)$ is nilpotent and that $P_N(x)$ splits as a product of linear factors in $K[x]$. Then $P_N(x) = (-x)^{\dim V}$. (Prof. Biran notes that this assumption is not really necessary, but assumes it for simplicity).
-    \item Let $T \in \End(V)$ and assume $P_T(x)$ splits as a product of linear factors over $K[x]$. Let $\eta \in K$ and define $S := T - \eta \id_V$. Then $P_S(x)$ also splits as a product of linear factors over $K[x]$. In fact, $P_S(x) = P_T(x + \eta)$.
-    \item Let $T \in \End(V)$ and assume that $\lambda \in K$ is the only eigenvalue of $T$ and that $P_T(x)$ splits as a product of linear factors in $K[x]$. Define $N := T - \lambda \id_V$. Then $P_N(x) = (-x)^{\dim V}$ and $N^{\dim V} = 0$.
-\end{enumerate}
-\exsol{sol:nilpotent_properties}
-\end{exercise}
-
-% Cor. (from the exercises)
-\begin{corollary}[Nilpotency Index on a Generalized Eigenspace]
+% Cor. 28.b.7
+\begin{corollary}[The Dimension of a Generalized Eigenspace]
 \label{cor:nilpotency_on_generalized_eigenspace}
-Let $T \in \End(V)$ and let $\lambda \in K$ be an eigenvalue of $T$. We have seen that $\gEig_T(\lambda) = \ker(T - \lambda \id_V)^{\dim V}$, so that
-\[
-    \left. (T - \lambda \id_V)^{\dim V} \right|_{\gEig_T(\lambda)} = 0.
-\]
-In fact, we have the sharper statement
-\[
-    \left. (T - \lambda \id_V)^{m} \right|_{\gEig_T(\lambda)} = 0, \qquad \text{where } m := \dim \gEig_T(\lambda),
-\]
-and note that $m \le \dim V$. Moreover, if $P_T(x)$ splits as a product of linear factors, then
-\[
-    \dim \gEig_T(\lambda) = m_a(\lambda; T).
-\]
+Let $\lambda$ be an eigenvalue of $T$, and let $m := \dim \gEig_T(\lambda)$. On $\gEig_T(\lambda)$, the endomorphism $T - \lambda \cdot \id_V$ is nilpotent, and its $m$-th power is zero. If $P_T(x)$ splits into linear factors, then $m = m_a(T; \lambda)$.
 \end{corollary}
 
 \begin{proof}
-The first statement follows from \cref{exc:nilpotent_properties} \textbf{(b)}, applied to the restriction of $T - \lambda \id_V$ to $\gEig_T(\lambda)$, which is an endomorphism of that subspace because $\gEig_T(\lambda)$ is $T$-invariant by \cref{lem:kernel_poly_invariant}, and is nilpotent on it because $\gEig_T(\lambda) = \ker(T - \lambda \id_V)^{\dim V}$.
+Let $U := \gEig_T(\lambda)$ and $S := T|_U$. Every vector in $U$ becomes zero if we apply $S - \lambda \cdot \id_U$ often enough. This means that $\gEig_S(\lambda) = U$. We apply \cref{lem:generalized_eigenspace} \textbf{(a)} to $S$ and obtain $U = \ker \left( (S - \lambda \cdot \id_U)^m \right)$. Hence, the $m$-th power is zero on $U$.
 
-For the statement about $\dim \gEig_T(\lambda)$, use \cref{prop:decomposition_generalized_eigenspaces}, which gives $V = \bigoplus_\lambda \gEig_T(\lambda)$, together with the fact that
-\[
-    P_{T|_{\gEig_T(\lambda)}}(x) = (\lambda - x)^{\dim \gEig_T(\lambda)}
-\]
-from \cref{lem:char_poly_on_generalized_eigenspace}. Multiplying these characteristic polynomials over all eigenvalues recovers $P_T(x)$, and comparing the exponent of $(\lambda - x)$ on both sides gives $\dim \gEig_T(\lambda) = m_a(\lambda; T)$. (The multiplication is legitimate because taking a basis of each summand and concatenating them, which is a basis of $V$ by \cref{prop:direct_sum_conditions}, represents $T$ by a block diagonal matrix whose blocks are the $[T|_{\gEig_T(\lambda)}]$; \cref{prop:block_matrix} then splits the determinant, and \cref{rem:char_poly_well_defined} says that the polynomial so computed is $P_T$).
+Now, suppose that $P_T(x)$ splits into linear factors. We choose a basis of each generalized eigenspace. By \cref{prop:decomposition_generalized_eigenspaces}, together they form a basis of $V$, and the matrix of $T$ with respect to this basis is block diagonal. By \cref{lem:char_poly_on_generalized_eigenspace}, $P_T(x)$ is the product of the polynomials $(\lambda_i - x)^{m_i}$ with $m_i := \dim \gEig_T(\lambda_i)$. Hence, $m_i$ is the algebraic multiplicity of $\lambda_i$.
 \end{proof}
 
-\subsubsection*{Back to the proof of existence of the Jordan Normal Form}
-
-\begin{claim}[Reduction to the Nilpotent Case]
-\label{claim:reduction_to_nilpotent}
-In order to prove the existence of the Jordan Normal Form, it is enough to prove it for $N \in \End(\mathcal{U})$ with $N^m = 0$, where $m = \dim \mathcal{U}$.
-\end{claim}
-
-\begin{proof}[Reason]
-Let $T \in \End(V)$ with $P_T(x)$ splitting as a product of linear factors. We have seen in \cref{prop:decomposition_generalized_eigenspaces} that
-\[
-    V = \bigoplus_{\lambda} \gEig_T(\lambda).
-\]
-Since each subspace $\gEig_T(\lambda)$ is $T$-invariant, we can consider
-\[
-    N_\lambda := \left. (T - \lambda \id_V) \right|_{\gEig_T(\lambda)},
-\]
-and we have that $N_\lambda$ sends $\gEig_T(\lambda)$ to $\gEig_T(\lambda)$, so $N_\lambda \in \End\left(\gEig_T(\lambda)\right)$. Also, $P_{N_\lambda}(x)$ splits as a product of linear factors, because $P_T(x)$ has this property: the restriction $T|_{\gEig_T(\lambda)}$ inherits the property by \cref{exc:char_poly_restriction_divides}, and subtracting $\lambda \id$ preserves it by \cref{exc:nilpotent_properties} \textbf{(d)}. Consequently,
-\[
-    N_\lambda^{m_\lambda} = \left. (T - \lambda \id_V)^{m_\lambda}\right|_{\gEig_T(\lambda)} = 0, \qquad \text{where } m_\lambda := \dim \gEig_T(\lambda),
-\]
-by \cref{cor:nilpotency_on_generalized_eigenspace}.
-
-If we obtain a Jordan Normal Form for $N_\lambda$, that is, a basis $\mathcal{B}_\lambda$ for $\gEig_T(\lambda)$ such that $[N_\lambda]_{\mathcal{B}_\lambda}^{\mathcal{B}_\lambda}$ is in Jordan Normal Form, then we also get a Jordan Normal Form for $T|_{\gEig_T(\lambda)}$, because
-\[
-    \left[\left. T \right|_{\gEig_T(\lambda)}\right]_{\mathcal{B}_\lambda}^{\mathcal{B}_\lambda} = [N_\lambda]_{\mathcal{B}_\lambda}^{\mathcal{B}_\lambda} + \lambda \cdot I_{m_\lambda}.
-\]
-Doing this on each $\gEig_T(\lambda)$ separately, where $\lambda$ runs over the eigenvalues of $T$, we obtain a basis $\mathcal{B} = (\mathcal{B}_{\lambda_1}, \dots, \mathcal{B}_{\lambda_r})$ for $V$ such that $[T]_{\mathcal{B}}^{\mathcal{B}}$ is in Jordan Normal Form.
-
-In conclusion, it is enough to show the existence of a Jordan Normal Form for each $N_\lambda$.
-\end{proof}
-
-\begin{remark}[Change in Notation]
-\label{rem:change_of_notation_nilpotent}
-From here on, $V$ is a finite-di\-men\-sional vector space, $n = \dim V$, and $N \in \End(V)$ is nilpotent with $P_N(x)$ splitting as a product of linear factors, so that $N^n = 0$. Previously this $V$ was $\gEig_T(\lambda)$, this $N$ was $N_\lambda$, and this $n$ was $m_\lambda$.
-\end{remark}
-
-\begin{proof}[Proof of the existence of the Jordan Normal Form for a nilpotent $N$]
-We do induction on $n = \dim V$.
-
-\textbf{The case $n = 1$.} We have $N = 0$, and consequently $[N]_{\mathcal{B}}^{\mathcal{B}} = 0$ for every basis $\mathcal{B}$, which is already in Jordan Normal Form.
-
-\textbf{The induction step.} Let $n > 1$, and assume we have already proved the existence of a Jordan Normal Form for all $N$ as above on vector spaces of dimension at most $n-1$. Let $V$ be of dimension $n$ and $N \in \End(V)$ nilpotent with $P_N(x)$ splitting as a product of linear factors. Define
-\[
-    k := \min\{ j \ge 1 \mid N^j = 0 \} \le n.
-\]
-If $k = 1$, then $N = 0$ and $[N]_{\mathcal{B}}^{\mathcal{B}} = 0$ for every basis $\mathcal{B}$. So, assume $k > 1$. Then $N^{k-1} \neq 0$, because $k$ was minimal, and consequently there exists $e_k \in V$ such that $N^{k-1} e_k \neq 0$, while $N^k e_k = 0$ because $N^k = 0$. Define
-\[
-    e_j := N^{k-j} e_k, \qquad j = 1, \dots, k-1,
-\]
-so that the list $e_1, e_2, \dots, e_{k-1}, e_k$ is precisely $N^{k-1}e_k, N^{k-2}e_k, \dots, Ne_k, e_k$.
-
-\begin{claim*}
-\label{claim:jordan_chain_independent}
-The vectors $e_1, \dots, e_k$ are linearly independent.
-\end{claim*}
-
-\begin{proof}[Proof of the claim]
-Suppose that
-\begin{equation}
-\label{eq:jordan_chain_relation}
-    c_1 e_1 + \dots + c_k e_k = 0.
-\end{equation}
-Apply $N^{k-1}$ to \eqref{eq:jordan_chain_relation}. For all $1 \le j \le k-1$ we have
-\[
-    N^{k-1} e_j = N^{k-1} N^{k-j} e_k = N^{2k - (j+1)} e_k = 0,
-\]
-because $2k - (j+1) \ge k$ and $N^k = 0$. What remains is
-\[
-    0 + \dots + 0 + c_k \underbrace{N^{k-1} e_k}_{= \, e_1 \, \neq \, 0} = 0,
-\]
-and therefore, $c_k = 0$.
-
-Now apply $N^{k-2}$ to \eqref{eq:jordan_chain_relation}. By the same reasoning all terms with $j \le k-2$ vanish, while the term with $j = k$ has already been removed, its coefficient $c_k$ being zero by the step just carried out. What is left is the term involving $e_{k-1}$, giving
-\[
-    0 + \dots + 0 + c_{k-1} \underbrace{N^{k-2} e_{k-1}}_{= \, N^{k-1}e_k \, = \, e_1 \, \neq \, 0} + 0 = 0,
-\]
-and therefore, $c_{k-1} = 0$. Continuing in this way, we obtain $c_{k-2} = \dots = c_1 = 0$. This proves the claim.
-\end{proof}
-
-Note that $W := \Sp(e_1, \dots, e_k)$ is $N$-invariant, so $N|_W \in \End(W)$. Moreover, with $\mathcal{B}_1 := (e_1, \dots, e_k)$,
-\[
-    [N|_W]_{\mathcal{B}_1}^{\mathcal{B}_1} = \begin{pmatrix} 0 & 1 & & 0 \\ & \ddots & \ddots & \\ & & \ddots & 1 \\ 0 & & & 0 \end{pmatrix} = J_{0,k},
-\]
-which is a Jordan matrix, and in fact the biggest block of $N$.
-
-Since $W$ is $N$-invariant, $N$ induces a map
-\[
-    N' \colon V/W \to V/W, \qquad N'[v] := [Nv],
-\]
-on the quotient space of \cref{def:quotient_space}. Clearly, $N'$ is nilpotent (see \cref{exc:induced_map_nilpotent}). Moreover, $P_{N'}(x)$ divides $P_N(x)$, and hence $P_{N'}(x)$ splits as a product of linear factors.
-
-To see why $P_{N'}(x)$ divides $P_N(x)$, extend $e_1, \dots, e_k$ to a basis $\mathcal{C} = (e_1, \dots, e_k, v_{k+1}, \dots, v_n)$ of $V$. Let $[v_j] \in V/W$, for $j = k+1, \dots, n$, be the images of $v_j$ in the quotient. Then $\mathcal{C}' = ([v_{k+1}], \dots, [v_n])$ is a basis for $V/W$, and we have
-\[
-    [N]_{\mathcal{C}}^{\mathcal{C}} = \left(\begin{array}{c|c} [N|_W]_{\mathcal{B}_1}^{\mathcal{B}_1} & * \\ \hline 0 & [N']_{\mathcal{C}'}^{\mathcal{C}'} \end{array}\right),
-\]
-where the top left block has size $k \times k$, which implies $P_N(x) = P_{N|_W}(x) \cdot P_{N'}(x)$.
-
-Now, $\dim V/W = \dim V - \dim W = n - k < n$ by \cref{prop:dim_quotient}. We may therefore apply the induction hypothesis to $N' \in \End(V/W)$. We obtain a basis $\mathcal{B}' = (u_1, \dots, u_\ell)$ of $V/W$, where $\ell = n-k$, such that $[N']_{\mathcal{B}'}^{\mathcal{B}'}$ is in Jordan Normal Form. We can write $u_i = [f_i]$ with $f_i \in V$, for $i = 1, \dots, \ell$. Note that (by the same independence-and-dimension check as in \cref{exc:B3_is_a_basis}, with $\dim V = k + \ell$)
-\[
-    \mathcal{B}_2 := (e_1, \dots, e_k, f_1, \dots, f_\ell)
-\]
-is a basis for $V$, and we have
-\begin{equation}
-\label{eq:N_in_basis_B2}
-    [N]_{\mathcal{B}_2}^{\mathcal{B}_2} = \left(\begin{array}{c|c} J_{0,k} & * \\ \hline 0 & [N']_{\mathcal{B}'}^{\mathcal{B}'} \end{array}\right) = \left(\begin{array}{c|cc} J_{0,k} & * & * \\ \hline 0 & J_{0,m} & \\ 0 & & \ddots \end{array}\right),
-\end{equation}
-where $J_{0,m}$ is the first Jordan block of $[N']_{\mathcal{B}'}^{\mathcal{B}'}$.
-
-Note that $m \le k$, and in fact every Jordan block in $[N']_{\mathcal{B}'}^{\mathcal{B}'}$ has size at most $k$. Indeed, if $m \ge k+1$, then $J_{0,m}^{m-1} \neq 0$, and consequently $J_{0,m}^{k} \neq 0$ because $k \le m-1$. This would give $\left([N]_{\mathcal{B}_2}^{\mathcal{B}_2}\right)^k \neq 0$. But $k$ was defined so that $N^k = 0$, a contradiction.
-
-We will now modify the elements $f_1, \dots, f_m$ into $e_{k+1}, \dots, e_{k+m}$ such that $[f_i] = [e_{k+i}]$ and such that, in the basis
-\[
-    \mathcal{B}_3 := (e_1, \dots, e_k, e_{k+1}, \dots, e_{k+m}, f_{m+1}, \dots, f_\ell),
-\]
-the matrix $[N]_{\mathcal{B}_3}^{\mathcal{B}_3}$ has no $*$ block above the second, $m \times m$, block, that is,
-\[
-    [N]_{\mathcal{B}_3}^{\mathcal{B}_3} = \left(\begin{array}{c|c|c} J_{0,k} & 0 & * \\ \hline 0 & J_{0,m} & \\ 0 & & \ddots \end{array}\right).
-\]
-
-To prove this, note that by \eqref{eq:N_in_basis_B2}, for all $1 \le j \le m$ we have
-\[
-    N^{m-j} f_m = f_j + (\text{something from } W),
-\]
-because $J_{0,m}^{m-j} \varepsilon_m = \varepsilon_j$, where $\varepsilon_1, \dots, \varepsilon_m$ is the standard basis for $K^m$. Also $N^m f_m \in W$, because $J_{0,m}^m = 0$. Consequently,
-\[
-    N^m f_m = c_1 e_1 + \dots + c_k e_k \qquad \text{for some } c_1, \dots, c_k \in K.
-\]
-
-\begin{claim*}
-\label{claim:top_coefficients_vanish}
-We have $c_{k-m+1} = \dots = c_k = 0$.
-\end{claim*}
-
-\begin{proof}[Proof of the claim]
-Recall that $m \le k$, and therefore,
-\[
-    0 = N^k f_m = N^{k-m} \circ N^m f_m = N^{k-m}\left(c_1 e_1 + \dots + c_k e_k\right) = c_{k-m+1} e_1 + \dots + c_k e_m,
-\]
-where the first equality holds because $N^k = 0$, the third step needs $k - m \ge 0$, and the last uses that
-\[
-    J_{0,k}^r \cdot \varepsilon_j = \begin{cases} 0 & \text{if } j \le r, \\ \varepsilon_{j-r} & \text{if } r+1 \le j \le k. \end{cases}
-\]
-Since $e_1, \dots, e_m$ are linearly independent, we obtain $c_{k-m+1} = \dots = c_k = 0$, which proves the claim.
-\end{proof}
-
-We now define
-\[
-    e_{k+m} := f_m - \left(c_1 e_{m+1} + c_2 e_{m+2} + \dots + c_{k-m} e_k\right),
-\]
-where, if $m = k$, we simply define $e_{k+m} := f_m$. We then set
-\[
-    e_{k+m-1} := N e_{k+m}, \quad e_{k+m-2} := N^2 e_{k+m}, \quad \dots, \quad e_{k+1} := N^{m-1} e_{k+m}.
-\]
-Note that
-\[
-    e_{k+m} \xrightarrow{\;N\;} e_{k+m-1} \xrightarrow{\;N\;} e_{k+m-2} \longmapsto \dots \xrightarrow{\;N\;} e_{k+1},
-\]
-and
-\begin{align*}
-    N e_{k+1} &= N \circ N^{m-1} e_{k+m} = N^m\left(f_m - c_1 e_{m+1} - c_2 e_{m+2} - \dots - c_{k-m} e_k\right) \\
-    &= \underbrace{\left(c_1 e_1 + \dots + c_{k-m} e_{k-m}\right)}_{\text{by the previous claim}} - \underbrace{\left(c_1 e_1 + \dots + c_{k-m} e_{k-m}\right)}_{\text{because } [N|_W]_{\mathcal{B}_1}^{\mathcal{B}_1} \, = \, J_{0,k}} = 0.
-\end{align*}
-So, $e_{k+1} \xmapsto{\;N\;} 0$, and the vectors $e_{k+1}, \dots, e_{k+m}$ form a Jordan chain of their own.
-
-The elements of $\mathcal{B}_3$ are linearly independent, and hence form a basis for $V$; this is left as an exercise, see \cref{exc:B3_is_a_basis}. It is easy to see now that
-\[
-    [N]_{\mathcal{B}_3}^{\mathcal{B}_3} = \left(\begin{array}{c|c|c} J_{0,k} & 0 & * \\ \hline 0 & J_{0,m} & \\ 0 & & \ddots \end{array}\right).
-\]
-
-Now continue in the same way with the next blocks after $J_{0,m}$, if there are any, until we obtain a basis $\mathcal{B}$ such that $[N]_{\mathcal{B}}^{\mathcal{B}}$ is in Jordan Normal Form.
-\end{proof}
-
-% Creator: Opus 5
-\begin{ainote}
-The last sentence of the proof is worth unpacking, because it is not obvious that clearing one block leaves the blocks already cleared alone. Repeating the step for a later block replaces its vectors $f_r$, with $r > m$, by $f_r - w_r$ for suitable $w_r \in W = \Sp(e_1, \dots, e_k)$. Two things stay as they were. The starred entries above $J_{0,m}$, which have just been made zero, are not touched, because $[N']_{\mathcal{B}'}^{\mathcal{B}'}$ is already in Jordan Normal Form on $V/W$ and is therefore block diagonal there: $N f_r$ lies in $\Sp(f_{m+1}, \dots, f_\ell) + W$ and so has coefficient zero on $e_{k+1}, \dots, e_{k+m}$. And the correction itself adds nothing in those rows either, since $N w_r \in W = \Sp(e_1, \dots, e_k)$. So, each block can be cleared in turn, and after finitely many steps every starred entry outside the Jordan blocks is gone.
-\end{ainote}
-
-\begin{exercise}[The Induced Map on the Quotient is Nilpotent]
-\label{exc:induced_map_nilpotent}
-This is the step Prof. Biran marks with \qt{check!}. Let $N \in \End(V)$ be nilpotent and let $W \subseteq V$ be an $N$-invariant subspace. Show that the induced map $N' \colon V/W \to V/W$, $N'[v] := [Nv]$, is well defined and nilpotent.
-\exsol{sol:induced_map_nilpotent}
-\end{exercise}
-
-\begin{exercise}[Basis Property of the Shifted Family in Jordan Decomposition]
-\label{exc:B3_is_a_basis}
-This is the step Prof. Biran marks with \qt{Exc.} in the proof above. Show that the elements of
-\[
-    \mathcal{B}_3 = (e_1, \dots, e_k, e_{k+1}, \dots, e_{k+m}, f_{m+1}, \dots, f_\ell)
-\]
-are linearly independent, and hence form a basis for $V$. (Prof. Biran's hint: $e_{k+j} = f_j + (\text{something from } W)$).
-\exsol{sol:B3_is_a_basis}
-\end{exercise}
-
-\subsection{Proof of the Uniqueness}
-
-% Lemma.
-\begin{lemma}[Counting Jordan Blocks by Kernel Dimensions]
-\label{lem:counting_blocks_by_kernels}
-Let $V$ be a finite-di\-men\-sional vector space over $K$, and let $N \in \End(V)$ be nilpotent. Let $A$ be a matrix in Jordan Normal Form such that $A = [N]_{\mathcal{B}}^{\mathcal{B}}$ in some basis $\mathcal{B}$ for $V$. Then:
+\begin{exercise}[Properties of Nilpotent Endomorphisms]
+\label{exc:nilpotent_properties}
+Show the following statements without using the theorem on the Jordan normal form. Let $N, T \in \End(V)$.
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item $\dim \ker(N) = \#\{\text{Jordan blocks in } A\}$.
-    \item $\dim \ker(N^2) = \#\{\text{Jordan blocks in } A\} + \#\{\text{Jordan blocks of dimension} \ge 2 \text{ in } A\}$.
-    \item $\dim \ker(N^3) = \#\{\text{Jordan blocks in } A\} + \#\{\text{Jordan blocks of dimension} \ge 2 \text{ in } A\} + \#\{\text{Jordan blocks of dimension} \ge 3 \text{ in } A\}$.
-    \item And so on: for every $r \ge 1$,
-    \[
-        \dim \ker(N^r) = \sum_{i=1}^{r} \#\{\text{Jordan blocks of dimension} \ge i \text{ in } A\}.
-    \]
+    \item If $N$ is nilpotent, then $0$ is an eigenvalue of $N$, and it is the only one.
+    \item If $N$ is nilpotent, then $N^n = 0$. In other words, the nilpotency index is at most $n$.
+    \item If $N$ is nilpotent and if $P_N(x)$ splits into linear factors, then $P_N(x) = (-x)^n$.
+    \item Suppose that $P_T(x)$ splits into linear factors, and let $\eta \in K$ and $S := T - \eta \cdot \id_V$. Then $P_S(x) = P_T(x + \eta)$, and this polynomial splits into linear factors as well.
+    \item Suppose that $P_T(x)$ splits into linear factors and that $\lambda$ is the only eigenvalue of $T$. Let $N := T - \lambda \cdot \id_V$. Then $P_N(x) = (-x)^n$ and $N^n = 0$.
 \end{enumerate}
+\exhint[Official Hint]{Use \cref{lem:generalized_eigenspace}.}
+\exinfo{Problem Sheet 28, Problem 2.}
+\exsol{sol:nilpotent_properties}
+\end{exercise}
+
+What does a basis look like for which a nilpotent endomorphism has the Jordan normal form?
+
+\begin{aidefinition}[Jordan Chain]
+\label{aidef:jordan_chain}
+Let $N \in \End(V)$, and let $v \in V$ be a vector with $N^{r-1} v \ne 0$ and $N^r v = 0$ for some $r \ge 1$. The list $(N^{r-1} v, \dots, N v, v)$ is called a \newterm{Jordan chain} of $N$ of the length $r$.
+\end{aidefinition}
+
+If we apply $N$, every vector of the chain is mapped to its left neighbor, and the first vector is mapped to zero. Hence, if a basis of $V$ consists of Jordan chains of the lengths $r_1, \dots, r_k$, then the matrix of $N$ is block diagonal with the blocks $J_{0, r_1}, \dots, J_{0, r_k}$. The following proposition is the heart of the whole proof.
+
+\begin{aiproposition}[Bases of Jordan Chains]
+\label{aiprop:basis_of_jordan_chains}
+Let $N \in \End(V)$ be nilpotent. Then $V$ has a basis that consists of Jordan chains of $N$.
+\end{aiproposition}
+
+\begin{proof}
+We use induction on $\dim V$. If $N = 0$, then every basis of $V$ consists of Jordan chains of the length $1$. This includes the case $\dim V = 1$.
+
+Now, let $N \ne 0$. The idea is to begin with the image $V' := \Img(N)$ and to extend its chains. The map $N$ is not surjective, because otherwise all powers of $N$ would be surjective as well. Hence, $\dim V' < \dim V$. Moreover, $N$ maps $V'$ to itself, and the restriction of $N$ to $V'$ is nilpotent. By the induction hypothesis, $V'$ has a basis that consists of $s$ Jordan chains
+\[
+\left( N^{r_i - 1} u_i, \dots, N u_i, u_i \right) \qquad \text{with } 1 \le i \le s.
+\]
+
+\textbf{We extend the chains.} Since $u_i$ lies in the image of $N$, there is a vector $w_i \in V$ with $N w_i = u_i$. Then $(N^{r_i} w_i, \dots, N w_i, w_i)$ is a Jordan chain of the length $r_i + 1$. It consists of the old chain and the new vector $w_i$.
+
+\textbf{We add new chains.} The first vectors of the old chains, $N^{r_1 - 1} u_1, \dots, N^{r_s - 1} u_s$, lie in the kernel of $N$, and they are linearly independent. We extend them by vectors $z_1, \dots, z_t$ to a basis of $\ker(N)$. Every vector $z_j$ is a Jordan chain of the length $1$.
+
+\textbf{All these vectors form a basis of $V$} (\cref{fig:jordan_chains}). Their number is
+\[
+\sum_{i=1}^s (r_i + 1) + t = \sum_{i=1}^s r_i + (s + t) = \dim \Img(N) + \dim \ker(N) = \dim V.
+\]
+Hence, it is enough to show that they are linearly independent. Suppose that
+\[
+\sum_{i=1}^s \sum_{j=0}^{r_i} a_{ij} \cdot N^j w_i + \sum_{j=1}^t b_j z_j = 0
+\]
+with $a_{ij}, b_j \in K$. We apply $N$. Since $N^{r_i + 1} w_i = 0$ and $N z_j = 0$, we obtain
+\[
+\sum_{i=1}^s \sum_{j=0}^{r_i - 1} a_{ij} \cdot N^j u_i = 0.
+\]
+This is a linear combination of the basis of $V'$. Hence, $a_{ij} = 0$ for all $j \le r_i - 1$. In the first equation, only the vectors $N^{r_i} w_i = N^{r_i - 1} u_i$ and $z_j$ are left. They form a basis of $\ker(N)$, so their coefficients are zero as well.
+\end{proof}
+
+\begin{figure}[ht!]
+    \centering
+    \begin{tikzpicture}[scale=1.0, >={Stealth[length=2.2mm]}, font=\small]
+        \fill[ThemeAccent!10, rounded corners=4pt] (-0.75,-0.38) rectangle (10.4,0.38);
+        \node[ThemeAccent, right] at (10.45,0) {$\ker(N)$};
+        \foreach \x/\h in {0/3, 3/2, 6/1} {
+            \foreach \y in {1,...,\h} \draw[->, gray] (\x,{1.1*\y-0.16}) -- (\x,{1.1*\y-0.94});
+        }
+        \foreach \x/\y/\t in {0/2/$u_1$, 0/1/$N u_1$, 0/0/$N^2 u_1$, 3/1/$u_2$, 3/0/$N u_2$, 6/0/$u_3$}
+            \fill[ThemeSecondary] (\x,{1.1*\y}) circle (2.6pt) node[right=2mm, ThemeSecondary] {\t};
+        \foreach \x/\y/\t in {0/3/$w_1$, 3/2/$w_2$, 6/1/$w_3$}
+            \fill[ThemeGreen] (\x,{1.1*\y}) circle (2.6pt) node[right=2mm, ThemeGreen] {\t};
+        \foreach \x/\t in {8/$z_1$, 9.4/$z_2$}
+            \fill[ThemeAccent] (\x,0) circle (2.6pt) node[right=2mm, ThemeAccent] {\t};
+    \end{tikzpicture}
+    \caption{The basis in the proof of \cref{aiprop:basis_of_jordan_chains}. The arrows show the map $N$. The blue vectors form the basis of $\Img(N)$. Each of its chains is extended by a green vector, and the red vectors complete the basis of the kernel.}
+    \label{fig:jordan_chains}
+\end{figure}
+
+\subsection{Existence}
+
+\begin{proof}[Proof of \cref{thm:jordan_normal_form} \textbf{(a)}]
+Suppose that $P_T(x)$ splits into linear factors, and let $\lambda_1, \dots, \lambda_r$ be the different eigenvalues of $T$. We consider one of the generalized eigenspaces $U_i := \gEig_T(\lambda_i)$. It is $T$-invariant, and the restriction $N_i$ of $T - \lambda_i \cdot \id_V$ to $U_i$ is nilpotent by \cref{cor:nilpotency_on_generalized_eigenspace}. By \cref{aiprop:basis_of_jordan_chains}, $U_i$ has a basis $\mathcal{B}_i$ that consists of Jordan chains of $N_i$. With respect to $\mathcal{B}_i$, the matrix of $N_i$ is block diagonal with blocks of the form $J_{0, m}$. Since $T|_{U_i} = N_i + \lambda_i \cdot \id_{U_i}$, the matrix of $T|_{U_i}$ is block diagonal with the blocks $J_{0, m} + \lambda_i I_m = J_{\lambda_i, m}$.
+
+By \cref{prop:decomposition_generalized_eigenspaces}, the bases $\mathcal{B}_1, \dots, \mathcal{B}_r$ together form a basis $\mathcal{B}$ of $V$. The matrix $[T]_{\mathcal{B}}^{\mathcal{B}}$ is block diagonal, and all its blocks are Jordan blocks.
+\end{proof}
+
+\subsection{Uniqueness}
+
+How can we find the sizes of the blocks if we only know the endomorphism? The answer is hidden in the kernels of the powers.
+
+% Lemma 28.b.8
+\begin{lemma}[Counting Jordan Blocks]
+\label{lem:counting_blocks_by_kernels}
+Let $N \in \End(V)$ be nilpotent, and let $\mathcal{B}$ be a basis of $V$ such that $[N]_{\mathcal{B}}^{\mathcal{B}}$ is in Jordan normal form. For $i \ge 1$, let $b_i$ be the number of blocks of the size $i$ or larger. Then
+\[
+\dim \ker(N^r) = b_1 + b_2 + \dots + b_r \qquad \text{for all } r \ge 1.
+\]
+In particular, $\dim \ker(N)$ is the number of all blocks.
 \end{lemma}
 
 \begin{proof}
-Here and below we identify matrices $M$ with the linear maps $T_M(v) := M \cdot v$ they define.
-
-For one Jordan block $J_{0,n}$ we have
-\[
-    \dim \ker\left(J_{0,n}^r\right) = r \quad \text{for all } r \le n, \qquad \text{and} \qquad \dim \ker\left(J_{0,n}^r\right) = n \quad \text{for } r > n,
-\]
-which follows from \cref{lem:powers_jordan_blocks} \textbf{(a)}: the matrix $J_{0,n}^r$ has $1$'s on the $r$-th diagonal above the main diagonal and $0$'s elsewhere, so its rank is $n-r$ for $r \le n$, and $0$ for $r > n$.
-
-If
-\[
-    A = \begin{pmatrix} J_{0,n_1} & & & \\ & J_{0,n_2} & & \\ & & \ddots & \\ & & & J_{0,n_\ell} \end{pmatrix}, \qquad \text{then} \qquad A^r = \begin{pmatrix} J_{0,n_1}^r & & & \\ & J_{0,n_2}^r & & \\ & & \ddots & \\ & & & J_{0,n_\ell}^r \end{pmatrix}
-\]
-by \cref{exc:powers_of_block_diagonal}, and the kernel of a block diagonal matrix is the direct sum of the kernels of its blocks.
-
-\begin{enumerate}[label=\textbf{(\alph*)}]
-    \item Each Jordan block in $A$ contributes exactly $1$ to the dimension of $\ker(A)$. This proves \textbf{(a)}.
-    \item For $r = 2$, each Jordan block in $A$ of dimension $1$ contributes $1$ to $\ker(A^2)$, and each Jordan block of dimension $\ge 2$ in $A$ contributes $2$ to $\ker(A^2)$. So, in total we have
-    \begin{align*}
-        \dim \ker(A^2) &= \#\{\text{Jordan blocks of dimension } 1 \text{ in } A\} \\
-        &\quad + 2 \cdot \#\{\text{Jordan blocks of dimension} \ge 2 \text{ in } A\} \\
-        &= \#\{\text{Jordan blocks in } A\} \\
-        &\quad + \#\{\text{Jordan blocks of dimension} \ge 2 \text{ in } A\}.
-    \end{align*}
-    \item Statements \textbf{(c)} and \textbf{(d)} are proved in the same way.
-\end{enumerate}
+All blocks have the eigenvalue $0$. By \cref{lem:powers_jordan_blocks} \textbf{(a)}, the kernel of $(J_{0, m})^r$ is generated by the vectors $e_j$ with $j \le r$. Hence, its dimension is the smaller one of the two numbers $r$ and $m$. In other words, a block of the size $m$ contributes $1$ for every $i \in \{1, \dots, r\}$ with $i \le m$. The power of a block diagonal matrix is calculated block by block, and the dimension of its kernel is the sum of the dimensions for the blocks. If we add the contributions of all blocks for a fixed $i$, we obtain $b_i$.
 \end{proof}
 
-\begin{proof}[Proof of the uniqueness of the Jordan Normal Form]
-Assume that $A$ and $A'$ are two matrices in Jordan Normal Form that both represent $T \in \End(V)$. Consequently, $P_A(x) = P_T(x) = P_{A'}(x)$, by \cref{rem:char_poly_well_defined}, which says that the characteristic polynomial computed from a representation matrix does not depend on the basis.
+In \cref{fig:jordan_chains}, we can see this formula: the vectors in the lowest $r$ rows form a basis of $\ker(N^r)$, and the $i$-th row contains $b_i$ vectors.
 
-Now, $A$ being upper triangular, \cref{lem:properties_char_poly} \textbf{(c)} gives
-\[
-    P_A(x) = \prod_{\lambda} (\lambda - x)^{\#\{\lambda\text{'s in the diagonal of } A\}},
-\]
-and similarly for $P_{A'}(x)$. This shows that every $\lambda$ appears the same number of times in the diagonals of both $A$ and $A'$.
+\begin{aicorollary}[The Number of Jordan Blocks of Each Size]
+\label{aicor:number_of_jordan_blocks}
+Suppose that $P_T(x)$ splits into linear factors. Let $\lambda$ be an eigenvalue of $T$, and let $d_r := \dim \ker \left( (T - \lambda \cdot \id_V)^r \right)$ for $r \ge 0$. In every Jordan normal form of $T$, the number of blocks with the eigenvalue $\lambda$ and the size $r$ or larger is $d_r - d_{r-1}$.
+\end{aicorollary}
 
-Let $\lambda$ be an eigenvalue of $T$. By permuting the Jordan blocks in each of $A$ and $A'$, we obtain two matrices $B$ and $B'$, also in Jordan Normal Form, that both represent $T$ in some bases, and such that
-\[
-    B = \left(\begin{array}{cccc|c} J_{\lambda, n_1} & & & & \\ & J_{\lambda, n_2} & & & \\ & & \ddots & & \\ & & & J_{\lambda, n_\ell} & \\ \hline & & & & \text{JNF with eigenvalues} \neq \lambda \end{array}\right)
-\]
-and
-\[
-    B' = \left(\begin{array}{cccc|c} J_{\lambda, m_1} & & & & \\ & J_{\lambda, m_2} & & & \\ & & \ddots & & \\ & & & J_{\lambda, m_{\ell'}} & \\ \hline & & & & \text{JNF with eigenvalues} \neq \lambda \end{array}\right).
-\]
-We have seen above that $n_1 + \dots + n_\ell = m_1 + \dots + m_{\ell'}$; denote this common value by $r$.
-
-Consider $S := T - \lambda \id_V$. Note that both $C := B - \lambda I$ and $C' := B' - \lambda I$ are matrices that represent $S$, and
-\[
-    C = \left(\begin{array}{cccc|c} J_{0, n_1} & & & & \\ & J_{0, n_2} & & & \\ & & \ddots & & \\ & & & J_{0, n_\ell} & \\ \hline & & & & \text{JNF with eigenvalues} \neq 0 \end{array}\right),
-\]
-and similarly for $C'$, with the blocks $J_{0,m_1}, \dots, J_{0,m_{\ell'}}$.
-
-Define
-\[
-    D := \begin{pmatrix} J_{0,n_1} & & \\ & \ddots & \\ & & J_{0,n_\ell} \end{pmatrix}, \qquad D' := \begin{pmatrix} J_{0,m_1} & & \\ & \ddots & \\ & & J_{0,m_{\ell'}} \end{pmatrix}.
-\]
-Both $D$ and $D'$ are nilpotent matrices of size $r \times r$.
-
-Note that for every $k$,
-\[
-    \dim \ker S^k = \dim \ker C^k = \dim \ker D^k,
-\]
-because the complementary part of $C$, namely the Jordan Normal Form with all eigenvalues different from $0$, is invertible and so contributes nothing to the kernel. (It is invertible because it is upper triangular with all diagonal entries non-zero, so its determinant is a product of non-zero scalars; a power of it is invertible too, and the kernel of a block diagonal matrix is the direct sum of the kernels of its blocks. The first equality, $\dim \ker S^k = \dim \ker C^k$, is the passage from an endomorphism to a representation matrix, exactly as in the proof of \cref{cor:multiplicities_min_poly_jnf}: the coordinate map carries $\ker S^k$ isomorphically onto $\ker C^k$). Similarly, for every $k$,
-\[
-    \dim \ker S^k = \dim \ker (C')^k = \dim \ker (D')^k.
-\]
-Consequently,
-\begin{equation}
-\label{eq:equal_kernel_dimensions}
-    \dim \ker D^k = \dim \ker (D')^k \qquad \text{for all } k \ge 1.
-\end{equation}
-
-We now apply \cref{lem:counting_blocks_by_kernels} to \eqref{eq:equal_kernel_dimensions} for the various values of $k$.
-\begin{description}
-    \item[$k=1$.] We obtain $\ell = \ell'$, that is, the number of Jordan blocks in $D$ and in $D'$ coincide.
-    \item[$k=2$.] We obtain $\#\{i \mid n_i \ge 2\} = \#\{j \mid m_j \ge 2\}$, which implies $\#\{i \mid n_i = 1\} = \#\{j \mid m_j = 1\}$.
-    \item[$k=3$.] We obtain $\#\{i \mid n_i \ge 3\} = \#\{j \mid m_j \ge 3\}$, which implies $\#\{i \mid n_i = 2\} = \#\{j \mid m_j = 2\}$.
-\end{description}
-Continuing in this way, we obtain that for every $k$,
-\[
-    \#\{i \mid n_i = k\} = \#\{j \mid m_j = k\}.
-\]
-Consequently, up to permutation of blocks, $D$ and $D'$ coincide, and therefore, the blocks in $B$ and $B'$ that correspond to $\lambda$ are the same, up to permutation.
-
-This holds for all eigenvalues $\lambda$ of $T$, and consequently, $A$ and $A'$ are the same up to permutation of the Jordan blocks.
+\begin{proof}
+Let $\mathcal{B}$ be a Jordan basis for $T$. The matrix of $T - \lambda \cdot \id_V$ with respect to $\mathcal{B}$ is block diagonal. A block $J_{\lambda, m}$ of $T$ becomes $J_{0, m}$. A block $J_{\mu, m}$ with $\mu \ne \lambda$ becomes $J_{\mu - \lambda, m}$. This matrix is invertible, so its powers have the kernel $\{0\}$. Therefore, only the blocks with the eigenvalue $\lambda$ contribute to $d_r$. By \cref{lem:counting_blocks_by_kernels}, we have $d_r = b_1 + \dots + b_r$, where $b_i$ is the number of blocks $J_{\lambda, m}$ with $m \ge i$. Hence, $d_r - d_{r-1} = b_r$.
 \end{proof}
 
-% Creator: Opus 5
-\subsection{Solutions to the Exercises}
-\label{sec:solutions_jordan_b}
+\begin{proof}[Proof of \cref{thm:jordan_normal_form} \textbf{(b)}]
+The number of blocks $J_{\lambda, r}$ is $b_r - b_{r+1}$ in the notation of the last proof. By \cref{aicor:number_of_jordan_blocks}, this number is equal to $(d_r - d_{r-1}) - (d_{r+1} - d_r)$. The numbers $d_r$ are defined by $T$ and $\lambda$ alone. Hence, the number of blocks $J_{\lambda, r}$ does not depend on the choice of the basis.
+\end{proof}
 
-\begin{exercisesolution}[Proof of \cref{exc:char_poly_restriction_divides}]
-\label{sol:char_poly_restriction_divides}
-Choose a basis $\mathcal{B} := (u_1, \dots, u_d)$ for $\mathcal{U}$ and extend it to a basis $\mathcal{C} := (u_1, \dots, u_d, w_{d+1}, \dots, w_p)$ for $W$, which is possible by the basis extension theorem.
+\subsection{How to Find the Jordan Normal Form}
 
-Because $\mathcal{U}$ is $S$-invariant, each $S u_i$ lies in $\mathcal{U}$, so its coordinate vector with respect to $\mathcal{C}$ has zeroes in the last $p - d$ entries. The first $d$ columns of $[S]_{\mathcal{C}}^{\mathcal{C}}$ therefore have the shape claimed, and consequently
-\[
-    [S]_{\mathcal{C}}^{\mathcal{C}} = \left(\begin{array}{c|c} [S_U]_{\mathcal{B}}^{\mathcal{B}} & M \\ \hline 0 & N \end{array}\right)
-\]
-for some $M$ and $N$ of the appropriate sizes.
-
-Subtracting $x$ from the diagonal preserves this block upper triangular shape, so by \cref{prop:block_matrix},
-\[
-    P_S(x) = \det\left([S]_{\mathcal{C}}^{\mathcal{C}} - x I_p\right) = \det\left([S_U]_{\mathcal{B}}^{\mathcal{B}} - x I_d\right) \cdot \det\left(N - x I_{p-d}\right) = P_{S_U}(x) \cdot P_N(x).
-\]
-Hence, $P_{S_U}(x)$ divides $P_S(x)$.
-\end{exercisesolution}
-
-\begin{exercisesolution}[Proof of \cref{exc:nilpotent_properties}]
-\label{sol:nilpotent_properties}
+We collect what we have found and obtain a method for a matrix $A \in \M_{n \times n}(K)$ whose characteristic polynomial splits into linear factors.
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item Let $k$ be the nilpotency index of $N$, so $N^k = 0$ and $N^{k-1} \neq 0$ (with the convention $N^0 = \id_V$). Pick $v$ with $N^{k-1} v \neq 0$ and put $u := N^{k-1} v$. Then $u \neq 0$ and $Nu = N^k v = 0$, so $u$ is an eigenvector for the eigenvalue $0$. Hence, $0$ is an eigenvalue of $N$.
-
-    Conversely, let $\mu$ be any eigenvalue of $N$ with eigenvector $w \neq 0$. Then $N^k w = \mu^k w$, and since $N^k = 0$ this gives $\mu^k w = 0$, hence $\mu^k = 0$ and therefore $\mu = 0$. So, $0$ is the only eigenvalue.
-
-    \item By the definition of the generalized eigenspace and the fact that some power of $N$ vanishes,
-    \[
-        \gEig_N(0) = \bigcup_{j=1}^\infty \ker\left(N^j\right) = V.
-    \]
-    By \cref{lem:generalized_eigenspace} \textbf{(a)} applied with $T := N$ and $\lambda := 0$, we also have $\gEig_N(0) = \ker\left(N^{\dim V}\right)$. Combining the two gives $\ker\left(N^{\dim V}\right) = V$, that is, $N^{\dim V} = 0$. In particular, the nilpotency index, being the least such exponent, is at most $\dim V$.
-
-    \item By part \textbf{(a)}, the only eigenvalue of $N$ is $0$. Since $P_N(x)$ splits as a product of linear factors, it is a product of factors of the form $(\mu - x)$ with $\mu$ an eigenvalue of $N$, hence $\mu = 0$ in every factor. As $\deg P_N(x) = \dim V$ and $P_N$ is normalized so that its leading term is $(-x)^{\dim V}$, we get $P_N(x) = (-x)^{\dim V}$.
-
-    \item Let $\mathcal{B}$ be any basis for $V$ and put $A := [T]_{\mathcal{B}}^{\mathcal{B}}$. Then $[S]_{\mathcal{B}}^{\mathcal{B}} = A - \eta I$, and consequently
-    \[
-        P_S(x) = \det\left(A - \eta I - x I\right) = \det\left(A - (x+\eta) I\right) = P_T(x + \eta).
-    \]
-    If $P_T(x) = \prod_i (\lambda_i - x)$, then $P_S(x) = \prod_i (\lambda_i - \eta - x)$, which is again a product of linear factors. So, $P_S(x)$ splits as a product of linear factors.
-
-    \item By part \textbf{(d)} with $\eta := \lambda$, the polynomial $P_N(x) = P_T(x + \lambda)$ splits as a product of linear factors. If $\mu$ were an eigenvalue of $N$, then $\mu + \lambda$ would be an eigenvalue of $T$, and since $\lambda$ is the only eigenvalue of $T$ this forces $\mu = 0$. So, $0$ is the only eigenvalue of $N$, and exactly as in part \textbf{(c)} we obtain $P_N(x) = (-x)^{\dim V}$.
-
-    By the Cayley-Hamilton theorem (\cref{thm:cayley_hamilton}), $P_N(N) = 0$, that is, $(-N)^{\dim V} = 0$, and therefore, $N^{\dim V} = 0$.
+    \item We calculate the eigenvalues and their algebraic multiplicities.
+    \item For every eigenvalue $\lambda$, we calculate the numbers $d_r = \dim \ker \left( (A - \lambda I_n)^r \right) = n - \rank \left( (A - \lambda I_n)^r \right)$ for $r = 1, 2, \dots$, until we reach the algebraic multiplicity of $\lambda$. There are $d_r - d_{r-1}$ blocks of the size $r$ or larger. This yields the Jordan normal form.
+    \item If we also need a Jordan basis, we choose chains for every eigenvalue, and we begin with the longest ones. For a chain of the length $r$, we choose a vector $v$ in $\ker \left( (A - \lambda I_n)^r \right)$ that does not lie in $\ker \left( (A - \lambda I_n)^{r-1} \right)$. The other vectors of the chain are $(A - \lambda I_n) v, (A - \lambda I_n)^2 v, \dots$, and the last one of them is an eigenvector. We have to take care that the eigenvectors of all chains are linearly independent.
 \end{enumerate}
-\end{exercisesolution}
+Why is the condition in \textbf{(c)} enough? If the eigenvectors of the chains are linearly independent, then the vectors of all chains together are linearly independent. This follows as in the proof of \cref{aiprop:basis_of_jordan_chains}: we apply $A - \lambda I_n$ to a linear combination until only the eigenvectors of the longest chains are left.
 
-\begin{exercisesolution}[Proof of \cref{exc:induced_map_nilpotent}]
-\label{sol:induced_map_nilpotent}
-\textbf{Well defined.} Suppose $[v] = [v']$, that is, $v - v' \in W$. Since $W$ is $N$-invariant, $N(v - v') \in W$, and consequently $[Nv] = [Nv']$. So, $N'$ does not depend on the representative chosen, and it is clearly linear because $N$ is.
-
-\textbf{Nilpotent.} Let $k$ be such that $N^k = 0$. An easy induction gives $(N')^j [v] = [N^j v]$ for all $j \ge 1$: the case $j = 1$ is the definition, and
+\begin{example}[A Jordan Basis]
+\label{ex:jordan_basis_3x3}
+Let
 \[
-    (N')^{j+1}[v] = N'\left((N')^j [v]\right) = N'\left[N^j v\right] = \left[N^{j+1} v\right].
+A := \begin{pmatrix} 2 & 0 & 1 \\ 1 & 1 & 1 \\ -1 & 0 & 0 \end{pmatrix} \in \M_{3 \times 3}(\mathbb{R}).
 \]
-Consequently,
+The characteristic polynomial is $P_A(x) = (1 - x)^3$. The only eigenvalue is $1$, with the algebraic multiplicity $3$. We have
 \[
-    (N')^k [v] = \left[N^k v\right] = [0] = 0_{V/W} \qquad \text{for every } [v] \in V/W,
+N := A - I_3 = \begin{pmatrix} 1 & 0 & 1 \\ 1 & 0 & 1 \\ -1 & 0 & -1 \end{pmatrix} \qquad \text{and} \qquad N^2 = 0.
 \]
-that is, $(N')^k = 0$. So, $N'$ is nilpotent, with nilpotency index at most that of $N$.
-\end{exercisesolution}
+Hence, $d_1 = 3 - \rank(N) = 2$ and $d_2 = 3$. There are $2$ blocks, and $d_2 - d_1 = 1$ of them has the size $2$ or larger. Therefore, the blocks are $J_{1, 2}$ and $J_{1, 1}$.
 
-\begin{exercisesolution}[Proof of \cref{exc:B3_is_a_basis}]
-\label{sol:B3_is_a_basis}
-Recall that $\mathcal{B}_2 = (e_1, \dots, e_k, f_1, \dots, f_\ell)$ is a basis for $V$, and that $\mathcal{B}_3$ is obtained from it by replacing $f_1, \dots, f_m$ with $e_{k+1}, \dots, e_{k+m}$. Since $\mathcal{B}_3$ has $k + \ell = n$ elements, it is enough to prove linear independence.
-
-The key point is Prof. Biran's hint: for each $1 \le j \le m$ we have
-\begin{equation}
-\label{eq:e_shifted_by_W}
-    e_{k+j} = f_j + w_j \qquad \text{for some } w_j \in W = \Sp(e_1, \dots, e_k).
-\end{equation}
-For $j = m$ this is the definition of $e_{k+m}$, whose correction term $c_1 e_{m+1} + \dots + c_{k-m} e_k$ lies in $W$. For $j < m$ it follows because $e_{k+j} = N^{m-j} e_{k+m}$ and, as established in the proof, $N^{m-j} f_m = f_j + (\text{something from } W)$, while $N^{m-j}$ maps $W$ into $W$ by $N$-invariance.
-
-Now suppose
+For the longer chain, we choose a vector that does not lie in $\ker(N)$, for example $e_1$. We have $N e_1 = (1, 1, -1)$. For the shorter chain, we need another eigenvector, for example $e_2 \in \ker(N)$. The vectors $(1, 1, -1)$ and $e_2$ are linearly independent. Hence, $\left( (1, 1, -1), e_1, e_2 \right)$ is a Jordan basis, and
 \[
-    \sum_{i=1}^{k} a_i e_i + \sum_{j=1}^{m} b_j e_{k+j} + \sum_{i=m+1}^{\ell} d_i f_i = 0.
+P^{-1} A P = \begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix} \qquad \text{for } P := \begin{pmatrix} 1 & 1 & 0 \\ 1 & 0 & 1 \\ -1 & 0 & 0 \end{pmatrix}.
 \]
-Substituting \eqref{eq:e_shifted_by_W} and collecting the terms lying in $W$, this becomes
+Since $N^2 = 0$, we also obtain a simple formula for all powers of $A$, namely $A^k = (I_3 + N)^k = I_3 + k \cdot N$.
+\end{example}
+
+If the algebraic multiplicity of an eigenvalue is at most $3$, then the geometric multiplicity already determines the blocks. For example, for $m_a = 3$ and $m_g = 2$, the sizes can only be $2$ and $1$. For $m_a = 4$ and $m_g = 2$, there are two possibilities, namely $2, 2$ and $3, 1$. Then we need $d_2$.
+
+\begin{exercise}[One Matrix over Two Fields]
+\label{exc:jordan_two_fields}
+Determine the Jordan normal form of the matrix
 \[
-    \underbrace{\left(\sum_{i=1}^{k} a_i e_i + \sum_{j=1}^{m} b_j w_j\right)}_{\in \, W} + \sum_{j=1}^{m} b_j f_j + \sum_{i=m+1}^{\ell} d_i f_i = 0.
+A := \begin{pmatrix} 2 & 1 & 1 \\ 1 & 2 & 1 \\ 1 & 1 & 2 \end{pmatrix}
 \]
-Pass to the quotient $V/W$. The first bracket dies, and we are left with
+over $\mathbb{R}$ and over $\mathbb{F}_3$.
+\exinfo{Problem Sheet 28, Problem 3.}
+\exsol{sol:jordan_two_fields}
+\end{exercise}
+
+\begin{exercise}[Jordan Normal Form and Jordan Basis]
+\label{exc:jordan_basis_4x4}
+Determine the Jordan normal form of the matrix
 \[
-    \sum_{j=1}^{m} b_j [f_j] + \sum_{i=m+1}^{\ell} d_i [f_i] = 0 \quad \text{in } V/W.
+A := \begin{pmatrix} 2 & 2 & 2 & 2 \\ 0 & 3 & 0 & 2 \\ 0 & 0 & 3 & 2 \\ 0 & 0 & 0 & 3 \end{pmatrix} \in \M_{4 \times 4}(\mathbb{R}),
 \]
-But $([f_1], \dots, [f_\ell]) = \mathcal{B}'$ is a basis for $V/W$, so all $b_j$ and all $d_i$ vanish.
+and find an invertible matrix $P$ such that $P^{-1} A P$ is in Jordan normal form.
+\exinfo{Problem Sheet 28, Problem 4.}
+\exsol{sol:jordan_basis_4x4}
+\end{exercise}
 
-The relation therefore reduces to $\sum_{i=1}^{k} a_i e_i = 0$, and $e_1, \dots, e_k$ are linearly independent by the first claim in the proof, so all $a_i$ vanish as well. Hence, $\mathcal{B}_3$ is linearly independent, and being of the right cardinality, it is a basis for $V$.
-\end{exercisesolution}
+\begin{exercise}[Questions about Generalized Eigenspaces]
+\label{exc:generalized_eigenspaces_sc}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Let $\lambda$ be an eigenvalue of $T$. Is every non-zero vector in $\gEig_T(\lambda)$ an eigenvector of $T$?
+    \item Suppose that $P_T(x)$ splits into linear factors, and let $\lambda$ be an eigenvalue of $T$. Which of the following equations always hold: $\gEig_T(\lambda) = \ker(T - \lambda \cdot \id_V)$, $\dim \gEig_T(\lambda) = 1$, $\dim \gEig_T(\lambda) = n$, $\gEig_T(\lambda) = \ker \left( (T - \lambda \cdot \id_V)^n \right)$?
+    \item Find the dimension of the generalized eigenspace of the matrix
+    \[
+    A := \begin{pmatrix} 2 & 3 & -1 & 5 \\ 0 & 2 & -3 & 1 \\ 0 & 0 & 2 & -2 \\ 0 & 0 & 0 & 3 \end{pmatrix} \in \M_{4 \times 4}(\mathbb{R})
+    \]
+    for the eigenvalue $2$.
+    \item Let $A \in \M_{3 \times 3}(K)$ be a matrix with $A \ne 0$ and $A^2 = 0$. How many Jordan blocks does the Jordan normal form of $A$ have?
+\end{enumerate}
+\exinfo{Problem Sheet 28, Single Choice Questions.}
+\exsol{sol:generalized_eigenspaces_sc}
+\end{exercise}
 
-% Creator: Opus 5
-\begin{ainote}
-It is worth stepping back from nineteen pages of induction to see the shape of
-the argument, because the two halves of this section are doing quite different
-things.
+\begin{exercise}[A Matrix and Its Transpose, beyond the lecture]
+\label{exc:similar_to_transpose}
+Let $A \in \M_{n \times n}(\mathbb{C})$. Show that $A$ and $A\transp$ are similar.
+\exhint[Hint]{Compare the ranks of $(A - \lambda I_n)^r$ and $(A\transp - \lambda I_n)^r$.}
+\exsol{sol:similar_to_transpose}
+\end{exercise}
 
-The \emph{existence} proof is a reduction followed by a construction. The
-reduction is \cref{prop:decomposition_generalized_eigenspaces}: once $P_T$
-splits, $V$ falls apart into the generalized eigenspaces
-$\gEig_T(\lambda) = \ker(T - \lambda \id_V)^n$, each of them $T$-invariant, so
-that $T$ may be studied one eigenvalue at a time. On a single generalized
-eigenspace, $T - \lambda \id_V$ is nilpotent, and adding back the scalar
-$\lambda I$ turns a Jordan form for the nilpotent map into one for $T$; that is
-all \cref{claim:reduction_to_nilpotent} says. What remains is a purely nilpotent
-question, and the construction answers it by chasing a single vector: take $e_k$
-with $N^{k-1} e_k \neq 0$, and the chain
-$e_k \mapsto N e_k \mapsto \dots \mapsto N^{k-1} e_k \mapsto 0$ is automatically
-independent and spans an invariant $W$ on which $N$ is exactly $J_{0,k}$. Pass to
-$V/W$, apply the induction hypothesis there, and the only real work left is the
-correction $e_{k+m} := f_m - (c_1 e_{m+1} + \dots + c_{k-m} e_k)$, which shifts
-the lifted vectors by an element of $W$ so as to kill the $*$ block that a naive
-lift leaves behind.
+\begin{exercise}[What the Polynomials Do Not Tell Us, beyond the lecture]
+\label{exc:polynomials_and_similarity}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Show that two matrices in $\M_{3 \times 3}(\mathbb{C})$ are similar if and only if they have the same characteristic polynomial and the same minimal polynomial.
+    \item Find two matrices in $\M_{4 \times 4}(\mathbb{C})$ that have the same characteristic polynomial and the same minimal polynomial but are not similar.
+\end{enumerate}
+\exsol{sol:polynomials_and_similarity}
+\end{exercise}
 
-The \emph{uniqueness} proof is of a completely different character: it is a
-counting argument, and it is the reason \cref{lem:counting_blocks_by_kernels}
-exists. The numbers $\dim \ker(T - \lambda \id_V)^r$ are defined without
-reference to any basis, and the lemma says that this list of numbers determines,
-by successive differences, how many Jordan blocks of each size carry $\lambda$.
-Two Jordan forms of the same $T$ therefore produce the same list, and hence the
-same blocks. Nothing about the construction above is used, which is why
-uniqueness holds even though the Jordan basis is very far from unique.
+\subsection{Back to the Beginning}
 
-One warning about reading the notes alongside this text. Prof. Biran numbers his
-four preparatory lemmata \qt{Lemma 1} to \qt{Lemma 4} and leaves the rest
-unnumbered, so the labels 28.b.1 to 28.b.7 here are the book's own and agree
-with his only where he gives a number at all. The abbreviation \qt{splf} of
-\cref{not:splf} is his, and he uses it throughout; the prose here always writes
-the phrase out.
+This book began with the Fibonacci sequence. In \cref{ch:fibonacci}, we found a formula for it, because the space of all Fibonacci sequences has a basis of geometric sequences, and these are the eigenvectors of the shift map. The same method works for many recursions. But sometimes, it fails.
 
-One step of the existence half is easy to grant too quickly. In
-\cref{lem:char_poly_on_generalized_eigenspace}, knowing that $P_{T_\lambda}$ has
-no zero other than $\lambda$ does not on its own give
-$P_{T_\lambda}(x) = (\lambda - x)^m$: that needs the fact that a divisor of a
-split polynomial splits, without which $P_{T_\lambda}$ could still carry an
-irreducible factor of higher degree hiding no root in $K$.
-\end{ainote}
+\begin{example}[A Recursion with Too Few Geometric Sequences]
+\label{ex:recursion_double_zero}
+Let $U$ be the vector space of all sequences $(a_0, a_1, a_2, \dots)$ of real numbers with
+\[
+a_{n+2} = 4 a_{n+1} - 4 a_n \qquad \text{for all } n \ge 0.
+\]
+As for the Fibonacci sequences, such a sequence is determined by $a_0$ and $a_1$, and so $\dim U = 2$. The shift map $S \colon U \to U$ with $S(a_0, a_1, a_2, \dots) := (a_1, a_2, a_3, \dots)$ satisfies $S^2 = 4S - 4 \cdot \id_U$, that is,
+\[
+(S - 2 \cdot \id_U)^2 = 0.
+\]
+Hence, $2$ is the only eigenvalue. Its eigenvectors are the multiples of the geometric sequence $b := (1, 2, 4, 8, \dots)$. Therefore, $S$ is not diagonalizable, and we cannot write every sequence in $U$ as a sum of geometric sequences.
 
+But now, we know what replaces the missing eigenvector. We need a Jordan chain, that is, a sequence $c \in U$ with $(S - 2 \cdot \id_U)c = b$. This means that $c_{n+1} = 2 c_n + 2^n$ for all $n \ge 0$. If we begin with $c_0 = 0$, we obtain
+\[
+c = (0, 1, 4, 12, 32, \dots) \qquad \text{with } c_n = n \cdot 2^{n-1}.
+\]
+The sequences $b$ and $c$ form a Jordan basis of $U$, and the matrix of $S$ is $J_{2, 2} = \left( \begin{smallmatrix} 2 & 1 \\ 0 & 2 \end{smallmatrix} \right)$. Hence, every sequence in $U$ has the form
+\[
+a_n = \alpha \cdot 2^n + \beta \cdot n \cdot 2^{n-1} \qquad \text{with } \alpha, \beta \in \mathbb{R}.
+\]
+\end{example}
 
+The factor $n$ comes from the entry $1$ above the diagonal. The same thing happens for systems of linear differential equations, which are treated in analysis: there, the Jordan normal form explains why solutions such as $t \cdot e^{\lambda t}$ appear next to the exponential functions $e^{\lambda t}$.
+
+\begin{lookback}
+If the characteristic polynomial of $T$ splits into linear factors, then $V$ is the direct sum of the generalized eigenspaces $\gEig_T(\lambda) = \ker \left( (T - \lambda \cdot \id_V)^n \right)$, and the dimension of each of them is the algebraic multiplicity. On each generalized eigenspace, $T - \lambda \cdot \id_V$ is nilpotent and has a basis of Jordan chains. This proves that the Jordan normal form exists. It is unique, because the dimensions of the kernels of $(T - \lambda \cdot \id_V)^r$ determine the number of blocks of each size.
+
+This is also the end of the book. We began with one sequence of numbers and with the question of how a linear map acts on it. On the way, we have seen vector spaces, bases, matrices, determinants, eigenvalues and scalar products. In the end, we can answer the question for every endomorphism of a finite-di\-men\-sional complex vector space: it is built from Jordan blocks, and we know how each of them acts.
+\end{lookback}
+
+\input{content/28b-jordan-b-solutions.tex}

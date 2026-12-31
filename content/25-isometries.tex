@@ -1,656 +1,581 @@
-% Source: 25.isometries.v03, which numbers from 25.a.1 through 25.a.10.
 \renewcommand{\thetheorem}{25.a.\arabic{theorem}}
 \setcounter{theorem}{0}
 \setcounter{chapter}{24}
-% ---------------------------------------------------------------------------
-% Provenance of the prose in this file.
-%   % Extractor: <model>   the block below was transcribed from Prof. Biran's
-%                          handwritten notes by that model
-%   % Creator:   <model>   the block below was written by that model and has no
-%                          counterpart in the notes
-% A tag holds until the next tag.
-% ---------------------------------------------------------------------------
+\chapter{Isometries}\label{ch:isometries}
 
-% Extractor: Gemini 3.1 Pro
-\chapter{Orthogonal and Unitary Maps / Isometries}\label{ch:isometries}
+We turn a ball about one axis through its center, then about a second axis, then about a third one, and so on. In the end, the ball lies somehow twisted in our hands. A famous result of Leonhard Euler says that we could have reached this position with one single rotation about one axis. This is surprising. We will see that it is a statement about the eigenvalue $1$ of a certain matrix.
 
-\section{Linear Isometries}
+More generally, in this chapter we study the linear maps that do not change lengths and angles. They are called isometries. We already know their matrices: they are the orthogonal and the unitary matrices from \cref{ch:euclidean_hermitian}. In small dimensions, we can describe all isometries geometrically. In the plane, there are only rotations and reflections. In space, there are only rotations about an axis and compositions of such a rotation with a reflection.
 
-% Def. (25.a.1)
+Throughout this chapter, $K$ is one of the two fields $\mathbb{R}$ and $\mathbb{C}$, and $V$ and $W$ are inner product spaces over $K$.
+
+\section{Orthogonal and Unitary Maps}\label{sec:orthogonal_and_unitary_maps}
+
+\subsection{Linear Isometries}
+
+% Def. 25.a.1
 \begin{definition}[Linear Isometry]
 \label{def:linear_isometry}
-Let $V, W$ be inner product spaces over $K$ (where $K = \mathbb{R}$ or $\mathbb{C}$). A map $T \colon V \to W$ is called a \newterm{linear isometry} if $T$ is linear and for all $v_1, v_2 \in V$, 
-\[ \langle Tv_1, Tv_2 \rangle_W = \langle v_1, v_2 \rangle_V. \]
-(In other words, $T$ preserves the inner product).
+A linear map $T \colon V \to W$ is called a \newterm{linear isometry} if
+\[
+\langle Tv_1, Tv_2 \rangle_W = \langle v_1, v_2 \rangle_V \qquad \text{for all } v_1, v_2 \in V.
+\]
 \end{definition}
 
-\begin{remark}
-If $T \colon V \to W$ is a linear isometry, then:
-\begin{enumerate}
-    \item For all $v \in V$, $\|Tv\| = \|v\|$.
-    \item For all $p, q \in V$, the distance is preserved:
-    \[ \dist_W(Tp, Tq) = \|Tp - Tq\|_W = \|p - q\|_V = \dist_V(p, q). \]
-    \item $T$ is injective. Indeed, if $v \in \ker T$, then $0 = \|Tv\| = \|v\|$, which implies $v = 0$. So, $\ker T = \{0\}$.
+The left-hand side uses the inner product of $W$, and the right-hand side uses the inner product of $V$. A linear isometry preserves everything that is defined by means of the inner product (\cref{fig:isometry_triangle}):
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item It preserves lengths, that is, $\|Tv\| = \|v\|$ for all $v \in V$.
+    \item It preserves distances, because $\|Tp - Tq\| = \|T(p - q)\| = \|p - q\|$ for all $p, q \in V$.
+    \item It preserves angles. In particular, if $v_1 \perp v_2$, then $Tv_1 \perp Tv_2$.
 \end{enumerate}
+Moreover, every linear isometry is injective: if $Tv = 0$, then $\|v\| = \|Tv\| = 0$, that is, $v = 0$. But a linear isometry is not always surjective, as the first of the following examples shows.
 
-\begin{center}
-\begin{tikzpicture}[scale=1.2]
-    % Space V
-    \draw[thick] (0,0) -- (2,0.2) -- (2.2,2) -- (0.2,1.8) -- cycle;
-    \node at (1.8, 1.8) {$V$};
-    \filldraw (0.6, 1.2) circle (1pt) node[above left] {$p$};
-    \filldraw (1.4, 0.6) circle (1pt) node[below right] {$q$};
-    \draw[dashed] (0.6, 1.2) -- (1.4, 0.6);
-    \filldraw (0.8, 0.4) circle (1pt) node[below] {$0$};
+\begin{figure}[ht!]
+    \centering
+    \begin{tikzpicture}[scale=1.25, >={Stealth[length=2.2mm]}, font=\small]
+        \begin{scope}
+            \fill[ThemeSecondary!12] (0,0) -- (0.5,1.6) -- (2.0,0.7) -- cycle;
+            \draw[ThemeSecondary, thick] (0,0) -- (0.5,1.6) -- (2.0,0.7) -- cycle;
+            \fill (0,0) circle (1.4pt) node[below] {$0$};
+            \fill (0.5,1.6) circle (1.4pt) node[above] {$p$};
+            \fill (2.0,0.7) circle (1.4pt) node[right] {$q$};
+            \node[gray] at (-0.55,1.8) {$V$};
+        \end{scope}
+        \draw[->, thick] (2.9,0.9) -- node[above] {$T$} (4.1,0.9);
+        \begin{scope}[shift={(5.6,0)}]
+            \fill[ThemeGreen!12] (0,0) -- (-0.904,1.411) -- (0.749,1.982) -- cycle;
+            \draw[ThemeGreen, thick] (0,0) -- (-0.904,1.411) -- (0.749,1.982) -- cycle;
+            \fill (0,0) circle (1.4pt) node[below] {$0$};
+            \fill (-0.904,1.411) circle (1.4pt) node[left] {$Tp$};
+            \fill (0.749,1.982) circle (1.4pt) node[right] {$Tq$};
+            \node[gray] at (1.6,0.5) {$W$};
+        \end{scope}
+    \end{tikzpicture}
+    \caption{A linear isometry maps every triangle to a triangle with the same side lengths and the same angles.}
+    \label{fig:isometry_triangle}
+\end{figure}
 
-    % Arrow T
-    \draw[->, thick] (2.5, 1) -- (3.5, 1) node[midway, above] {$T$};
+\begin{example}[Linear Isometries]
+\label{ex:linear_isometries}
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item The map $\mathbb{R}^2 \to \mathbb{R}^3$, $(x_1, x_2) \mapsto (x_1, x_2, 0)$ is a linear isometry. It puts the plane into space without distorting it.
+    \item Let $\mathcal{B}$ be an orthonormal basis of $V$, and let $n := \dim V$. By \cref{ailem:norm_in_orthonormal_basis} \textbf{(a)}, the coordinate map $V \to K^n$, $v \mapsto [v]_{\mathcal{B}}$ is a linear isometry. It is also bijective. In this sense, every $n$-di\-men\-sional inner product space over $K$ looks exactly like $K^n$ with the standard product.
+    \item For every $\theta \in \mathbb{R}$, the counterclockwise rotation of the plane $\mathbb{R}^2$ by the angle $\theta$ is a linear isometry, as we have seen in the solution to \cref{exc:rotation_invariance_angle}.
+    \item The map $V \to V$, $v \mapsto 2v$ preserves all angles. But it doubles all lengths, so it is not a linear isometry if $V \ne \{0\}$.
+\end{enumerate}
+\end{example}
 
-    % Space W
-    \draw[thick] (4,0.2) -- (6,0.4) -- (6.2,2.2) -- (4.2,2) -- cycle;
-    \node at (5.8, 2.0) {$W$};
-    \filldraw (4.6, 1.0) circle (1pt) node[below left] {$Tp$};
-    \filldraw (5.6, 1.4) circle (1pt) node[below right] {$Tq$};
-    \draw[dashed] (4.6, 1.0) -- (5.6, 1.4);
-    \filldraw (5.2, 0.6) circle (1pt) node[below] {$0$};
-\end{tikzpicture}
-\end{center}
-\end{remark}
+In \cref{def:linear_isometry}, we only consider linear maps. For Euclidean spaces, this is not a real restriction: every map that preserves distances and that maps $0$ to $0$ is automatically linear.
 
-From now on, we will concentrate on the case where $W = V$, meaning $T \in \End(V)$.
+\begin{exercise}[Maps That Preserve Distances, beyond the lecture]
+\label{exc:distance_preserving_maps}
+Let $V$ and $W$ be Euclidean spaces, and let $T \colon V \to W$ be a map with $T(0) = 0$ and $\|T(p) - T(q)\| = \|p - q\|$ for all $p, q \in V$. We do not assume that $T$ is linear. Show that $T$ is a linear isometry.
+\exhint[Hint]{Show first that $\langle T(p), T(q) \rangle = \langle p, q \rangle$. Then calculate $\|T(p + q) - T(p) - T(q)\|^2$.}
+\exsol{sol:distance_preserving_maps}
+\end{exercise}
 
-% Creator: Opus 5
-% The two terms the whole rest of the chapter is about, introduced in running
-% prose and then used by 25.a.3, 25.a.6, 25.a.8 and by both exercises with
-% nothing to point at. Unnumbered, to leave Prof. Biran's numbering
-% 25.a.1--25.a.10 intact; the naming sentence below is the transcript's, verbatim.
-\begin{definition*}[Orthogonal and Unitary Endomorphism]
+From now on, we consider linear isometries from a space $V$ to itself. They have special names.
+
+\begin{aidefinition}[Orthogonal and Unitary Endomorphisms]
 \label{def:orthogonal_unitary_endomorphism}
-Let $V$ be an inner product space over $K$ (where $K = \mathbb{R}$ or $\mathbb{C}$) and let $T \in \End(V)$.
-% Extractor: Gemini 3.1 Pro
-If such a map $T$ is an isometry, we also call it an \newterm{orthogonal endomorphism} if $K = \mathbb{R}$, or a \newterm{unitary endomorphism} if $K = \mathbb{C}$.
-\end{definition*}
+A linear isometry $T \in \End(V)$ is called an \newterm{orthogonal endomorphism} if $K = \mathbb{R}$ and a \newterm{unitary endomorphism} if $K = \mathbb{C}$.
+\end{aidefinition}
 
-% Thm. (25.a.2)
+\subsection{How to Recognize Isometries}
+
+The following theorem describes the linear isometries from a finite-di\-men\-sional space to itself in many different ways.
+
+% Thm. 25.a.2
 \begin{theorem}[Characterization of Isometries]
 \label{thm:isometry_equivalences}
-Let $V$ be a finite-di\-men\-sional inner product space over $\mathbb{R}$ or $\mathbb{C}$, and let $T \in \End(V)$. The following statements are equivalent:
-\begin{enumerate}
-    \item $T$ is an isometry.
-    \item For all $v \in V$, $\|Tv\| = \|v\|$.
-    \item For every orthonormal system $e_1, \dots, e_k$ of $V$, the list of vectors $Te_1, \dots, Te_k$ is also an orthonormal system.
-    \item There exists an orthonormal \emph{basis} $\mathcal{B} := (e_1, \dots, e_n)$ of $V$ such that $Te_1, \dots, Te_n$ is also an orthonormal basis.
+Let $V$ be finite-di\-men\-sional, and let $T \in \End(V)$. The following statements are equivalent.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item $T$ is a linear isometry.
+    \item $\|Tv\| = \|v\|$ for all $v \in V$.
+    \item For every orthonormal system $e_1, \dots, e_k$ in $V$, the list $Te_1, \dots, Te_k$ is an orthonormal system as well.
+    \item There is an orthonormal basis $e_1, \dots, e_n$ of $V$ for which $Te_1, \dots, Te_n$ is an orthonormal basis of $V$ as well.
     \item $T \circ T^* = \id_V$.
     \item $T^* \circ T = \id_V$.
-    \item $T^* = T^{-1}$.
-    \item $T^*$ is an isometry.
+    \item $T$ is an isomorphism, and $T^{-1} = T^*$.
+    \item $T^*$ is a linear isometry.
 \end{enumerate}
 \end{theorem}
 
+Statement \textbf{(b)} says that a linear map that preserves lengths automatically preserves angles. Statement \textbf{(d)} yields a quick test, because it is enough to consider one single orthonormal basis. The statements \textbf{(e)} to \textbf{(g)} are equations that we can check by a calculation.
+
 \begin{proof}
-We will prove some of the equivalences here; the rest are left as exercises (and for the exercise sheet).
-
-\textbf{(b)} $\implies$ \textbf{(a)}: Using the polarization identity for the real case (\cref{exc:polarization} \textbf{(a)}), we have:
+\textbf{(a) and (b) are equivalent.} We have already seen that \textbf{(a)} implies \textbf{(b)}. Conversely, let \textbf{(b)} hold. The polarization identities (\cref{exc:polarization}) express the inner product by norms. For $K = \mathbb{R}$, we obtain
 \begin{align*}
-    \langle Tv, Tw \rangle &= \frac{1}{2} \left( \|Tv + Tw\|^2 - \|Tv\|^2 - \|Tw\|^2 \right) \\
-    &= \frac{1}{2} \left( \|T(v + w)\|^2 - \|Tv\|^2 - \|Tw\|^2 \right) \\
-    &= \frac{1}{2} \left( \|v + w\|^2 - \|v\|^2 - \|w\|^2 \right) \\
-    &= \langle v, w \rangle.
+\langle Tv, Tw \rangle &= \frac{1}{2} \left( \|Tv + Tw\|^2 - \|Tv\|^2 - \|Tw\|^2 \right) \\
+&= \frac{1}{2} \left( \|T(v + w)\|^2 - \|Tv\|^2 - \|Tw\|^2 \right) \\
+&= \frac{1}{2} \left( \|v + w\|^2 - \|v\|^2 - \|w\|^2 \right) = \langle v, w \rangle
 \end{align*}
-% Creator: Opus 5
-The identity used here is stated for a Euclidean space, so this settles only the case $K = \mathbb{R}$, whereas the theorem is asserted over $\mathbb{R}$ and over $\mathbb{C}$ alike. The complex case runs identically once the Hermitian polarization identity of \cref{exc:polarization} \textbf{(b)} is put in place of the real one: that identity, worked out in the solutions to ch. 22a, writes $\langle u, v \rangle$ in terms of $\|u\|$, $\|v\|$, $\|u+v\|$ and $\|u+iv\|$ alone, and a $T$ satisfying \textbf{(b)} leaves all four unchanged.
-% Extractor: Gemini 3.1 Pro
+for all $v, w \in V$. For $K = \mathbb{C}$, the polarization identity contains one more norm, and $\|Tv + iTw\| = \|T(v + iw)\| = \|v + iw\|$. Hence, the same argument works.
 
-\textbf{(a)} $\implies$ \textbf{(c)}: Let $e_1, \dots, e_k$ be an orthonormal system. Then, for all $1 \leq i, j \leq k$, we have:
-\[ \langle Te_i, Te_j \rangle = \langle e_i, e_j \rangle = \delta_{ij}. \]
-This implies that $Te_1, \dots, Te_k$ is also an orthonormal system.
+\textbf{(a) implies (c).} We have $\langle Te_i, Te_j \rangle = \langle e_i, e_j \rangle = \delta_{ij}$ for all $1 \le i, j \le k$.
 
-\textbf{(d)} $\implies$ \textbf{(e)}: Assume there exists an orthonormal basis $\mathcal{B} = (e_1, \dots, e_n)$ of $V$ such that $Te_1, \dots, Te_n$ is also an orthonormal basis. Let $1 \leq j \leq n$. Then, for all $1 \leq i \leq n$, the defining property \eqref{eq:adjoint_property} of the adjoint map gives
-\begin{equation}
-\label{eq:isometry_adjoint_on_basis}
-    \langle e_i, e_j \rangle = \delta_{ij} = \langle Te_i, Te_j \rangle = \langle e_i, T^*Te_j \rangle.
-\end{equation}
-Since $(e_1, \dots, e_n)$ is a basis for $V$, the equality \eqref{eq:isometry_adjoint_on_basis} extends by linearity in the first argument to
-\[ \langle v, e_j \rangle = \langle v, T^*Te_j \rangle \quad \text{for all } v \in V, \]
-and therefore, $T^*Te_j = e_j$ (by \cref{lem:basic_properties_inner_prod} \textbf{(c)}). This last equality holds for all $1 \leq j \leq n$, so the linear map $T^* \circ T$ agrees with $\id_V$ on the basis $\mathcal{B}$. Thus, $T^* \circ T = \id_V$ (by the uniqueness half of \cref{thm:existence_uniqueness_linear_map}), which proves \textbf{(d)} $\implies$ \textbf{(f)}.
+\textbf{(c) implies (d).} By \cref{cor:orthonormal_basis_exists}, $V$ has an orthonormal basis $e_1, \dots, e_n$. By \textbf{(c)}, $Te_1, \dots, Te_n$ is an orthonormal system, and so it is linearly independent by \cref{thm:properties_orthogonal_systems} \textbf{(a)}. Since it consists of $n = \dim V$ vectors, it is a basis of $V$.
 
-Finally, $T^* \circ T = \id_V$ shows that $T$ is injective, and since $V$ is finite-di\-men\-sional, $T$ is an isomorphism by \cref{cor:equal_dim_iso}. Consequently, $T^* = T^* \circ T \circ T^{-1} = T^{-1}$, and therefore, $T \circ T^* = \id_V$, which proves \textbf{(e)}.
+\textbf{(d) implies (f).} By the definition of the adjoint map, we have
+\[
+\langle e_i, T^*(Te_j) \rangle = \langle Te_i, Te_j \rangle = \delta_{ij} = \langle e_i, e_j \rangle \qquad \text{for all } 1 \le i, j \le n.
+\]
+Every $v \in V$ is a linear combination of $e_1, \dots, e_n$, and the inner product is linear in the first argument. Hence, $\langle v, T^*(Te_j) \rangle = \langle v, e_j \rangle$ for all $v \in V$. By \cref{lem:basic_properties_inner_prod} \textbf{(c)}, it follows that $T^*(Te_j) = e_j$. Therefore, the linear maps $T^* \circ T$ and $\id_V$ have the same values on a basis, and they are equal.
 
-The remaining implications are left as exercises, as Prof. Biran indicates (see \cref{exc:isometry_remaining_implications}).
+\textbf{(f) implies (a).} For all $v, w \in V$, we have $\langle Tv, Tw \rangle = \langle v, T^*(Tw) \rangle = \langle v, w \rangle$.
+
+\textbf{(e), (f) and (g) are equivalent.} Statement \textbf{(g)} implies \textbf{(e)} and \textbf{(f)}. Conversely, let \textbf{(f)} hold. If $Tv = 0$, then $v = T^*(Tv) = 0$. Hence, $T$ is injective, and since $V$ is finite-di\-men\-sional, $T$ is an isomorphism by \cref{cor:equal_dim_iso}. We compose both sides of $T^* \circ T = \id_V$ with $T^{-1}$ and obtain $T^* = T^{-1}$, which is \textbf{(g)}. If \textbf{(e)} holds, then the same argument for $T^*$ instead of $T$ shows that $T^*$ is an isomorphism with the inverse map $T$. This also yields \textbf{(g)}.
+
+\textbf{(e) and (h) are equivalent.} We have already proved that \textbf{(a)} and \textbf{(f)} are equivalent for every endomorphism of $V$, in particular for $T^*$. Since $(T^*)^* = T$, this means that $T^*$ is a linear isometry if and only if $T \circ T^* = \id_V$.
 \end{proof}
 
-% Creator: Opus 5
-\begin{ainote}
-In the handwritten notes, this proof is labeled as proving \textbf{(d)} $\implies$ \textbf{(e)}. However, the first part actually proves \textbf{(d)} $\implies$ \textbf{(f)} (which is $T^* \circ T = \id_V$), from which \textbf{(e)} is then deduced. We have clarified the steps here.
-\end{ainote}
+By \textbf{(e)} and \textbf{(f)}, orthogonal and unitary endomorphisms are normal. If $K = \mathbb{C}$, then the Spectral Theorem applies to them: for every unitary endomorphism, $V$ has an orthonormal basis that consists of eigenvectors. For $K = \mathbb{R}$, this is not true. For example, the rotation by $90^\circ$ has no eigenvectors in $\mathbb{R}^2$.
 
-% Extractor: Opus 5.5
-\begin{exercise}[The Remaining Implications of the Characterization of Isometries]
-\label{exc:isometry_remaining_implications}
-This is the part of the proof of \cref{thm:isometry_equivalences} that Prof. Biran leaves as an exercise. Prove the implications \textbf{(a)} $\implies$ \textbf{(b)}, \textbf{(c)} $\implies$ \textbf{(d)} and \textbf{(e)} $\implies$ \textbf{(g)} $\implies$ \textbf{(f)} $\implies$ \textbf{(a)}, and the equivalence \textbf{(e)} $\iff$ \textbf{(h)}. Together with the implications proved above, they make all eight statements equivalent.
-\exsol{sol:isometry_remaining_implications}
-\end{exercise}
-% Extractor: Gemini 3.1 Pro
+\begin{example}[An Isometry That Is Not Surjective]
+\label{ex:shift_isometry}
+In \cref{thm:isometry_equivalences}, we need that $V$ is finite-di\-men\-sional. Let $V$ be the space of all sequences $x = (x_1, x_2, x_3, \dots)$ of real numbers with only finitely many non-zero entries, with the scalar product $\langle x, y \rangle := x_1 y_1 + x_2 y_2 + \dots$ (this sum is finite). The map
+\[
+S \colon V \to V, \qquad S(x_1, x_2, x_3, \dots) := (0, x_1, x_2, \dots)
+\]
+is a linear isometry. But $S$ is not surjective, because all sequences in its image begin with $0$.
+\end{example}
 
-% The notes give this heading and the classification below headings of their own,
-% but they go on numbering the results 25.a.3, ..., 25.a.10, and the source has no
-% 25.b at all. Hence subsections: as \section they printed as "Section 25.b" and
-% "Section 25.c", contradicting every theorem number inside them (cf. ch. 23.a).
 \subsection{Orthogonal and Unitary Matrices}
 
-\noindent
-Back to matrices. Recall that:
-\begin{itemize}
-    \item $A \in \M_{n \times n}(\mathbb{R})$ is orthogonal if $A\transp A = I \iff AA\transp = I \iff A^{-1} = A\transp$. The set of such matrices is $\Orth(n)$.
-    \item $A \in \M_{n \times n}(\mathbb{C})$ is unitary if $A^* A = I \iff AA^* = I \iff A^{-1} = A^*$. The set of such matrices is $\Unit(n)$.
-\end{itemize}
+In \cref{def:orthogonal_unitary_matrices}, we have defined orthogonal and unitary matrices by means of their columns. Now, we see what these matrices mean: they are the matrices of the linear isometries.
 
-% Prop. (25.a.3)
-\begin{proposition}[Matrix Representation of Isometries]
+% Prop. 25.a.3
+\begin{proposition}[Isometries and Their Matrices]
 \label{prop:orth_unitary_matrix_rep}
-Let $V$ be an $n$-di\-men\-sional inner product space over $\mathbb{R}$ (resp. $\mathbb{C}$). Let $\mathcal{B}$ be an orthonormal basis for $V$, and let $T \in \End(V)$. Then, $T$ is orthogonal (resp. unitary) if and only if $[T]_{\mathcal{B}}^{\mathcal{B}} \in \Orth(n)$ (resp. $[T]_{\mathcal{B}}^{\mathcal{B}} \in \Unit(n)$).
+Let $V$ be finite-di\-men\-sional with $n := \dim V \ge 1$, let $\mathcal{B}$ be an orthonormal basis of $V$, and let $T \in \End(V)$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item If $K = \mathbb{R}$, then $T$ is orthogonal if and only if $[T]_{\mathcal{B}}^{\mathcal{B}} \in \Orth(n)$.
+    \item If $K = \mathbb{C}$, then $T$ is unitary if and only if $[T]_{\mathcal{B}}^{\mathcal{B}} \in \Unit(n)$.
+\end{enumerate}
 \end{proposition}
 
 \begin{proof}
-This is left as an exercise, see \cref{exc:orth_unitary_matrix_rep}.
+Let $A := [T]_{\mathcal{B}}^{\mathcal{B}}$. By \cref{prop:matrix_representation_adjoint}, $A^*$ is the matrix of $T^*$ with respect to $\mathcal{B}$, because $\mathcal{B}$ is orthonormal. Hence, $A^* A$ is the matrix of $T^* \circ T$, and so $T^* \circ T = \id_V$ if and only if $A^* A = I_n$. By \cref{thm:isometry_equivalences}, the first equation means that $T$ is a linear isometry. By \cref{lem:char_orthogonal_matrices,lem:char_unitary_matrices}, the second equation means that $A$ is orthogonal or unitary, respectively.
 \end{proof}
 
-% Extractor: Opus 5
-\begin{exercise}[Isometries versus Orthogonal and Unitary Matrices]
-\label{exc:orth_unitary_matrix_rep}
-This is the step Prof. Biran marks with \qt{Exc.} in the proof of \cref{prop:orth_unitary_matrix_rep}. Let $\mathcal{B}$ be an orthonormal basis for $V$ and let $T \in \End(V)$. Show that $T$ is orthogonal (resp. unitary) if and only if $[T]_{\mathcal{B}}^{\mathcal{B}} \in \Orth(n)$ (resp. $[T]_{\mathcal{B}}^{\mathcal{B}} \in \Unit(n)$). (The point is that $\mathcal{B}$ is orthonormal, so that \cref{prop:matrix_representation_adjoint} applies and turns the adjoint map $T^*$ into the conjugate transpose of the representation matrix.)
-\exsol{sol:orth_unitary_matrix_rep}
-\end{exercise}
-% Extractor: Gemini 3.1 Pro
+We apply this to the standard basis of $K^n$: the linear isometries from $\mathbb{R}^n$ to itself are the maps $T_A$ with $A \in \Orth(n)$, and the linear isometries from $\mathbb{C}^n$ to itself are the maps $T_A$ with $A \in \Unit(n)$.
 
-% Creator: Opus 5
-% Stated in running prose, then cited in words by the proof of
-% cor:2d_isometry_matrix ("the computation following prop:orth_unitary_matrix_rep")
-% and used again by prop:classification_o3_minus_so3, which needs det A = -1 for
-% A outside SO(3). Unnumbered, to leave 25.a.1--25.a.10 intact; the sentences
-% below are the transcript's, verbatim.
-\begin{proposition*}[Determinant of an Orthogonal or Unitary Matrix]
+\begin{aiproposition}[Determinant of an Orthogonal or Unitary Matrix]
 \label{prop:det_orth_unit_matrices}
-% Extractor: Gemini 3.1 Pro
-Note that for all $A \in \Orth(n)$, we have $\det(A) = \pm 1$. Similarly, for all $A \in \Unit(n)$, we have $|\det(A)| = 1$. (Note that $\det(A) \in \mathbb{C}$).
-\end{proposition*}
+For all $A \in \Orth(n)$, we have $\det(A) = 1$ or $\det(A) = -1$. For all $A \in \Unit(n)$, the complex number $\det(A)$ satisfies $|\det(A)| = 1$.
+\end{aiproposition}
 
 \begin{proof}
-Indeed, by \cref{thm:det_multiplicative,thm:det_transpose},
-\[ 1 = \det(I) = \det(AA\transp) = \det(A) \cdot \det(A\transp) = \det(A) \cdot \det(A) = \det(A)^2. \]
-
-Similarly, by the same two results,
-\[ 1 = \det(AA^*) = \det(A) \cdot \det(\overline{A}\transp) = \det(A) \cdot \det(\overline{A}) = \det(A) \cdot \overline{\det(A)} = |\det(A)|^2. \]
-% Creator: Opus 5
-Both chains open with $A A\transp = I_n$, resp. $A A^* = I_n$, which is \cref{lem:char_orthogonal_matrices} \textbf{(c)}, resp. \cref{lem:char_unitary_matrices} \textbf{(c)}. The fourth equality of the second chain is $\det(\overline{A}) = \overline{\det(A)}$, which holds because the Leibniz formula of \cref{thm:unique_det} writes $\det$ as a sum of products of entries and complex conjugation respects both sums and products.
+Let $A \in \Unit(n)$. By the Leibniz formula, we have $\det(\overline{A}) = \overline{\det(A)}$, because the conjugation of complex numbers is compatible with sums and products. Since $A^* = \overline{A}\transp$, we obtain
+\[
+1 = \det(I_n) = \det(A A^*) = \det(A) \cdot \det(\overline{A}\transp) = \det(A) \cdot \overline{\det(A)} = |\det(A)|^2.
+\]
+Hence, $|\det(A)| = 1$. If $A \in \Orth(n)$, then $1 = \det(A A\transp) = \det(A)^2$ in the same way. This means that $\det(A) = \pm 1$.
 \end{proof}
-% Extractor: Gemini 3.1 Pro
 
-% Def. (25.a.4)
-\begin{definition}[Special Orthogonal and Unitary Groups]
+This fits together with the geometric meaning of the determinant. An isometry does not change areas and volumes, so the factor $|\det(A)|$ must be $1$ (\cref{rem:det_area_factor}). The matrices with $\det(A) = 1$ have a special name.
+
+% Def. 25.a.4
+\begin{definition}[Special Orthogonal and Special Unitary Group]
 \label{def:special_groups}
-\defterm{special orthogonal group}\defterm{special unitary group}
-We define the following subsets:
+The sets
 \begin{align*}
-    \SOrth(n) &:= \{ A \in \Orth(n) \mid \det(A) = 1 \} \subseteq \Orth(n) \subseteq \GL_n(\mathbb{R}), \\
-    \SUnit(n) &:= \{ A \in \Unit(n) \mid \det(A) = 1 \} \subseteq \Unit(n) \subseteq \GL_n(\mathbb{C}).
+\SOrth(n) &:= \{A \in \Orth(n) \mid \det(A) = 1\} \subseteq \Orth(n) \subseteq \GL_n(\mathbb{R}) \qquad \text{and} \\
+\SUnit(n) &:= \{A \in \Unit(n) \mid \det(A) = 1\} \subseteq \Unit(n) \subseteq \GL_n(\mathbb{C})
 \end{align*}
+are called the \newterm{special orthogonal group} and the \newterm{special unitary group}. The sets $\Orth(n)$ and $\Unit(n)$ are called the \newterm{orthogonal group} and the \newterm{unitary group}.
 \end{definition}
 
-% Prop. (25.a.5)
+The following proposition explains the word \qt{group}.
+
+% Prop. 25.a.5
 \begin{proposition}[Group Properties]
 \label{prop:group_properties}
-Let $G$ be any of the sets $\Orth(n), \SOrth(n), \Unit(n)$, or $\SUnit(n)$. Then:
-\begin{enumerate}
-    \item $I_n \in G$.
-    \item For all $A, B \in G$, $A \cdot B \in G$.
-    \item For all $A \in G$, $A^{-1} \in G$.
-\end{enumerate}
-\end{proposition}
-
-\begin{proof}
-This is left as an exercise, see \cref{exc:group_properties}.
-\end{proof}
-
-% Extractor: Opus 5
-\begin{exercise}[The Four Sets are Groups]
-\label{exc:group_properties}
-This is the claim Prof. Biran circles with \qt{Exc.} Prove the three statements of \cref{prop:group_properties} for each of $\Orth(n)$, $\SOrth(n)$, $\Unit(n)$, and $\SUnit(n)$. Together with the associativity of matrix multiplication, they say precisely that each of these four sets is a group, and hence a subgroup of $\GL_n(\mathbb{R})$ resp. $\GL_n(\mathbb{C})$.
-\exsol{sol:group_properties}
-\end{exercise}
-% Extractor: Gemini 3.1 Pro
-
-\subsection{Classification of the Elements of \texorpdfstring{$\Orth(2)$, $\Orth(3)$}{O(2), O(3)}, etc.}
-
-% Lemma. (25.a.6)
-\begin{lemma}[Eigenvalues of Orthogonal Matrices]
-\label{lem:eigenvalues_orthogonal}
-Let $A \in \Orth(n)$. If $\lambda$ is a real eigenvalue of $A$, then $\lambda = \pm 1$.
-\end{lemma}
-
-\begin{proof}
-Suppose $Av = \lambda v$, where $0 \neq v \in \mathbb{R}^n$. Since the standard basis $\mathcal{E}_n$ of $\mathbb{R}^n$ is orthonormal and represents $T_A$ by $A$ itself ($[T_A]_{\mathcal{E}_n}^{\mathcal{E}_n} = A$, by the Proposition on \cpageref{prop:columns_of_representation_matrix}), \cref{prop:orth_unitary_matrix_rep} shows that $T_A$ is an isometry, and therefore, it preserves the standard scalar product. Then:
-\[ \langle v, v \rangle = \langle Av, Av \rangle = \langle \lambda v, \lambda v \rangle = \lambda^2 \langle v, v \rangle. \]
-As $v \neq 0$, we have $\langle v, v \rangle \neq 0$, which implies $\lambda^2 = 1$, and therefore $\lambda = \pm 1$.
-\end{proof}
-
-% Prop. (25.a.7)
-\begin{proposition}[Classification of $\Orth(2)$]
-\label{prop:classification_o2}
-Let $A \in \Orth(2)$.
-\begin{enumerate}
-    \item If $\det A = 1$, then there exists $\theta \in [0, 2\pi)$ such that 
-    \[ A = \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix} := R_\theta. \]
-    The map $T_A \colon \mathbb{R}^2 \to \mathbb{R}^2$ is an anti-clockwise rotation by an angle $\theta$.
-    
-    \item If $\det A = -1$, then there exists a basis $\mathcal{B} := (v_1, v_2)$ for $\mathbb{R}^2$ such that $T_A \colon \mathbb{R}^2 \to \mathbb{R}^2$ has the following representation matrix in the basis $\mathcal{B}$:
-    \begin{equation}
-        [T_A]_{\mathcal{B}}^{\mathcal{B}} = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}. \label{eq:reflection_matrix}
-    \end{equation}
-    In other words, $T_A$ performs a reflection with respect to the line $\ell := \Sp(v_1)$.
-    Moreover, there exists $\theta \in [0, 2\pi)$ such that
-    \[ A = \begin{pmatrix} \cos\theta & \sin\theta \\ \sin\theta & -\cos\theta \end{pmatrix} = R_\theta \cdot \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}. \]
-    The basis $\mathcal{B}$ for which \eqref{eq:reflection_matrix} holds is given by 
-    \[ v_1 = \begin{pmatrix} \cos\left(\frac{\theta}{2}\right) \\ \sin\left(\frac{\theta}{2}\right) \end{pmatrix}, \quad v_2 = \begin{pmatrix} \cos\left(\frac{\theta}{2} + \frac{\pi}{2}\right) \\ \sin\left(\frac{\theta}{2} + \frac{\pi}{2}\right) \end{pmatrix}. \]
-\end{enumerate}
-\end{proposition}
-
-\begin{center}
-\begin{minipage}{0.45\textwidth}
-\centering
-\begin{tikzpicture}[scale=1.5]
-    \draw[->, gray] (-0.5, 0) -- (2, 0);
-    \draw[->, gray] (0, -0.5) -- (0, 2);
-    \draw[->, thick, blue] (0,0) -- (1.5, 0.5) node[right] {$v$};
-    \draw[->, thick, green!60!black] (0,0) -- (1.0, 1.5) node[right] {$Tv$};
-    \draw[->, red, thick] (0.5, 0.16) arc (18.4:56.3:0.5);
-    \node[red] at (0.6, 0.45) {$\theta$};
-\end{tikzpicture}
-\end{minipage}
-\begin{minipage}{0.45\textwidth}
-\centering
-\begin{tikzpicture}[scale=1.5]
-    \draw[->, gray] (-1.5, 0) -- (1.5, 0);
-    \draw[->, gray] (0, -1.5) -- (0, 1.5);
-    \draw[thick, purple] (-1, -0.5) -- (1.5, 0.75) node[right] {$\ell$};
-    \draw[thick, red] (-0.75, 1.5) -- (0.75, -1.5) node[right] {$\ell^\perp$};
-    \draw[->, thick, blue] (0,0) -- (0.5, 1.2) node[above] {$v$};
-    \draw[->, thick, green!60!black] (0,0) -- (1.3, -0.4) node[below] {$Tv$};
-    \draw[dashed, gray] (0.5, 1.2) -- (1.3, -0.4);
-\end{tikzpicture}
-\end{minipage}
-\end{center}
-
-\begin{proof}
-Note that if $v \in \mathbb{R}^2$ has $\|v\| = 1$, then there exists $\theta \in [0, 2\pi)$ such that $v = \left(\begin{smallmatrix} \cos\theta \\ \sin\theta \end{smallmatrix}\right)$.
-
-Now, let
-\[
-    A = \begin{pmatrix} | & | \\ u_1 & u_2 \\ | & | \end{pmatrix} \in \Orth(2).
-\]
-Since $A$ is orthogonal, its columns form an orthonormal basis by \cref{def:orthogonal_unitary_matrices}. Thus, $\|u_1\| = 1$, which implies $u_1 = \left(\begin{smallmatrix} \cos\theta \\ \sin\theta \end{smallmatrix}\right)$ for some $\theta \in [0, 2\pi)$. 
-We also have $u_1 \perp u_2$ and $\|u_2\| = 1$. 
-
-By \cref{cor:dim_orthogonal_complement}, the orthogonal complement of $u_1$ is a line, and the vector displayed below does lie on it, since $\langle \left(\begin{smallmatrix} \cos\theta \\ \sin\theta \end{smallmatrix}\right), \left(\begin{smallmatrix} -\sin\theta \\ \cos\theta \end{smallmatrix}\right) \rangle = -\cos\theta\sin\theta + \sin\theta\cos\theta = 0$ and it is non-zero. Hence:
-\[ \begin{pmatrix} \cos\theta \\ \sin\theta \end{pmatrix}^\perp = \Sp \begin{pmatrix} \cos(\theta + \frac{\pi}{2}) \\ \sin(\theta + \frac{\pi}{2}) \end{pmatrix} = \Sp \begin{pmatrix} -\sin\theta \\ \cos\theta \end{pmatrix}. \]
-Within the space $\Sp\left(\begin{smallmatrix} -\sin\theta \\ \cos\theta \end{smallmatrix}\right)$, there are precisely two elements with norm $1$, namely:
-\[ u_2' = \begin{pmatrix} -\sin\theta \\ \cos\theta \end{pmatrix}, \quad u_2'' = \begin{pmatrix} \sin\theta \\ -\cos\theta \end{pmatrix}. \]
-
-\begin{center}
-\begin{tikzpicture}[scale=2]
-    \draw[thick] (0,0) circle (1cm);
-    \draw[->, gray] (-1.2, 0) -- (1.2, 0);
-    \draw[->, gray] (0, -1.2) -- (0, 1.2);
-    
-    \coordinate (U1) at (0.866, 0.5);
-    \coordinate (U2P) at (-0.5, 0.866);
-    \coordinate (U2PP) at (0.5, -0.866);
-    
-    \draw[->, thick, blue] (0,0) -- (U1) node[right] {$u_1$};
-    \draw[->, thick, green!60!black] (0,0) -- (U2P) node[above left] {$u_2'$};
-    \draw[->, thick, green!60!black] (0,0) -- (U2PP) node[below right] {$u_2''$};
-    
-    \draw[dashed, blue] (U1) -- (0.866, 0) node[midway, right] {$\sin\theta$};
-    \draw[dashed, blue] (0,0) -- (0.866, 0) node[midway, below] {$\cos\theta$};
-    
-    \draw[->, red] (0.3, 0) arc (0:30:0.3);
-    \node[red] at (0.4, 0.1) {$\theta$};
-    
-    \draw[->, red] (0.2, 0) arc (0:120:0.2);
-    \node[red] at (0.0, 0.3) {$\theta + \frac{\pi}{2}$};
-\end{tikzpicture}
-\end{center}
-
-If $u_2 = u_2'$, then $A = \left(\begin{smallmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{smallmatrix}\right) = R_\theta$, and $\det A = 1$.
-
-If $u_2 = u_2''$, then $A = \left(\begin{smallmatrix} \cos\theta & \sin\theta \\ \sin\theta & -\cos\theta \end{smallmatrix}\right) = R_\theta \cdot \left(\begin{smallmatrix} 1 & 0 \\ 0 & -1 \end{smallmatrix}\right)$, and $\det A = -1$.
-
-In the second case, a direct calculation shows that $v_1 = \left(\begin{smallmatrix} \cos(\frac{\theta}{2}) \\ \sin(\frac{\theta}{2}) \end{smallmatrix}\right)$ and $v_2 = \left(\begin{smallmatrix} \cos(\frac{\theta}{2} + \frac{\pi}{2}) \\ \sin(\frac{\theta}{2} + \frac{\pi}{2}) \end{smallmatrix}\right)$ are eigenvectors of $A$ for the eigenvalues $\lambda_1 = 1$ and $\lambda_2 = -1$, respectively.
-
-% Creator: Opus 5
-Let us carry that calculation out. For any $\varphi \in \mathbb{R}$, the angle-subtraction identities give
-\[
-    A \begin{pmatrix} \cos\varphi \\ \sin\varphi \end{pmatrix}
-    = \begin{pmatrix} \cos\theta \cos\varphi + \sin\theta \sin\varphi \\ \sin\theta \cos\varphi - \cos\theta \sin\varphi \end{pmatrix}
-    = \begin{pmatrix} \cos(\theta - \varphi) \\ \sin(\theta - \varphi) \end{pmatrix}.
-\]
-For $v_1$ we have $\varphi = \frac{\theta}{2}$, hence $\theta - \varphi = \frac{\theta}{2} = \varphi$, and therefore, $Av_1 = v_1$. For $v_2$ we have $\varphi = \frac{\theta}{2} + \frac{\pi}{2}$, hence $\theta - \varphi = \frac{\theta}{2} - \frac{\pi}{2} = \varphi - \pi$, and since $\cos(\varphi - \pi) = -\cos\varphi$ and $\sin(\varphi - \pi) = -\sin\varphi$, this yields $Av_2 = -v_2$.
-
-Finally, $\|v_1\| = \|v_2\| = 1$, and
-\[ \langle v_1, v_2 \rangle = \cos\left(\tfrac{\theta}{2}\right)\cos\left(\tfrac{\theta}{2} + \tfrac{\pi}{2}\right) + \sin\left(\tfrac{\theta}{2}\right)\sin\left(\tfrac{\theta}{2} + \tfrac{\pi}{2}\right) = \cos\left(-\tfrac{\pi}{2}\right) = 0, \]
-and therefore, the basis $\mathcal{B} = (v_1, v_2)$ appearing in statement \textbf{(b)} is in fact an \emph{orthonormal} basis. This sharpening is what \cref{cor:2d_isometry_matrix} below relies on.
-% Extractor: Gemini 3.1 Pro
-\end{proof}
-
-\begin{summary}[Structure of $\Orth(2)$]
-$\SOrth(2) =$ rotations. \\
-$\Orth(2) \setminus \SOrth(2) =$ reflections.
-\end{summary}
-
-% Cor. (25.a.8)
-\begin{corollary}[Canonical Form of 2D Isometries]
-\label{cor:2d_isometry_matrix}
-Let $V$ be a 2-di\-men\-sional Euclidean space and $T \colon V \to V$ a linear isometry. Then $\det(T) = \pm 1$. 
-Moreover, there exists an orthonormal basis $\mathcal{B}$ for $V$ such that:
-\begin{enumerate}
-    \item If $\det(T) = 1$, then $[T]_{\mathcal{B}}^{\mathcal{B}} = R_\theta$.
-    \item If $\det(T) = -1$, then $[T]_{\mathcal{B}}^{\mathcal{B}} = \left(\begin{smallmatrix} 1 & 0 \\ 0 & -1 \end{smallmatrix}\right)$.
-\end{enumerate}
-\end{corollary}
-
-% Creator: Opus 5
-\begin{proof}
-The notes state this corollary without proof, so we supply the short argument; it is nothing more than \cref{prop:classification_o2} transported from $\mathbb{R}^2$ to $V$ along a coordinate map.
-
-By \cref{cor:orthonormal_basis_exists}, $V$ admits an orthonormal basis $\mathcal{C} := (c_1, c_2)$. Put $A := [T]_{\mathcal{C}}^{\mathcal{C}}$. Since $T$ is an isometry and $\mathcal{C}$ is orthonormal, \cref{prop:orth_unitary_matrix_rep} gives $A \in \Orth(2)$, and by \cref{cor:det_endomorphism} together with the Proposition on \cpageref{prop:det_orth_unit_matrices}, we obtain $\det(T) = \det(A) = \pm 1$.
-
-Consider the coordinate map $\Phi \colon V \to \mathbb{R}^2$, $\Phi(w) := [w]_{\mathcal{C}}$. Because $\mathcal{C}$ is orthonormal, $\Phi$ is itself a linear isometry: it preserves the norm by \cref{ailem:norm_in_orthonormal_basis} \textbf{(a)}, and the polarization argument proving \textbf{(b)} $\implies$ \textbf{(a)} in \cref{thm:isometry_equivalences} never uses that the two spaces coincide, so it recovers the scalar product here as well. By construction, $\Phi \circ T = T_A \circ \Phi$. Consequently, if $(v_1, v_2)$ is an orthonormal basis for $\mathbb{R}^2$, then $\mathcal{B} := (\Phi^{-1}(v_1), \Phi^{-1}(v_2))$ is an orthonormal basis for $V$ with $[T]_{\mathcal{B}}^{\mathcal{B}} = [T_A]_{(v_1, v_2)}^{(v_1, v_2)}$.
-
+Let $G$ be one of the sets $\Orth(n)$, $\SOrth(n)$, $\Unit(n)$ and $\SUnit(n)$.
 \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item If $\det(T) = 1$, then $\det A = 1$, so $A = R_\theta$ for some $\theta \in [0, 2\pi)$ by \cref{prop:classification_o2}. Here we may take $(v_1, v_2)$ to be the standard basis of $\mathbb{R}^2$, that is, $\mathcal{B} := \mathcal{C}$, and then $[T]_{\mathcal{B}}^{\mathcal{B}} = A = R_\theta$.
-    \item If $\det(T) = -1$, then $\det A = -1$, so \cref{prop:classification_o2} supplies a basis $(v_1, v_2)$ for $\mathbb{R}^2$ with $[T_A]_{(v_1, v_2)}^{(v_1, v_2)} = \left(\begin{smallmatrix} 1 & 0 \\ 0 & -1 \end{smallmatrix}\right)$; by the calculation at the end of its proof, this basis is orthonormal. Transporting it back gives an orthonormal basis $\mathcal{B}$ for $V$ with $[T]_{\mathcal{B}}^{\mathcal{B}} = \left(\begin{smallmatrix} 1 & 0 \\ 0 & -1 \end{smallmatrix}\right)$.
-\end{enumerate}
-\end{proof}
-% Extractor: Gemini 3.1 Pro
-
-% Prop. (25.a.9)
-\begin{proposition}[Classification of $\SOrth(3)$]
-\label{prop:classification_so3}
-Let $A \in \SOrth(3)$. Then $1$ is an eigenvalue of $A$. 
-Moreover, there exists an orthonormal basis $\mathcal{B} := (v_1, v_2, v_3)$ and $\theta \in [0, 2\pi)$ such that
-\[ [T_A]_{\mathcal{B}}^{\mathcal{B}} = \begin{pmatrix} 1 & 0 & 0 \\ 0 & \cos\theta & -\sin\theta \\ 0 & \sin\theta & \cos\theta \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & R_\theta \end{pmatrix}. \]
-So, $T_A$ is a rotation with angle $\theta$ around the axis $\Sp(v_1)$. Moreover:
-\begin{enumerate}
-    \item If $-1$ is an eigenvalue of $A$, then $\theta = \pi$, hence
-    \[ [T_A]_{\mathcal{B}}^{\mathcal{B}} = \begin{pmatrix} 1 & 0 & 0 \\ 0 & -1 & 0 \\ 0 & 0 & -1 \end{pmatrix}. \]
-    \item If $-1$ is \emph{not} an eigenvalue of $A$ (which is true if and only if $1$ is the only real eigenvalue), then $\theta \neq \pi$.
+    \item We have $I_n \in G$.
+    \item For all $A, B \in G$, we have $A \cdot B \in G$.
+    \item For all $A \in G$, we have $A^{-1} \in G$.
 \end{enumerate}
 \end{proposition}
 
-\begin{center}
-\begin{tikzpicture}[scale=1.5]
-    % Plane
-    \draw[thick] (-1,-0.5) -- (1,-0.5) -- (1.5, 0.5) -- (-0.5, 0.5) -- cycle;
-    \node at (-0.8, 0) {$\Sp(v_2, v_3)$};
-    
-    % Axis v1
-    \draw[->, thick, green!60!black] (0.5, 0) -- (1.2, 1.2) node[right] {$v_1$};
-    \draw[dashed, green!60!black] (0, -0.8) -- (0.5, 0);
-    
-    % Right angle
-    \draw (0.5, 0.15) -- (0.65, 0.25) -- (0.75, 0.1);
-    
-    % Rotation arrow
-    \draw[->, thick, blue] (1.1, 0.9) arc (135:405:0.2 and 0.1);
-    \node at (0.5, -0.8) {Rotation};
-\end{tikzpicture}
-\end{center}
-
 \begin{proof}
-The characteristic polynomial $P_A(x)$ of $A$ is a polynomial of degree $3$ with real coefficients. By a theorem from analysis (the Intermediate Value Theorem), every polynomial of odd degree with real coefficients has a real zero, so there exists $\lambda \in \mathbb{R}$ with $P_A(\lambda) = 0$. This implies that $A$ has at least one real eigenvalue, by \cref{aiprop:eigenvalue_iff_root}.
-By \cref{lem:eigenvalues_orthogonal}, $\lambda = \pm 1$.
-
-Let $v_1 \in \mathbb{R}^3$ be an eigenvector of $\lambda$. By normalizing it if necessary, we may assume $\|v_1\| = 1$. Consider the subspace
-\[ L := v_1^\perp = \{v \in \mathbb{R}^3 \mid v \perp v_1\}. \]
-Since $A$ is orthogonal, we have $A \cdot v \in L$ for all $v \in L$ (i.e., $T_A(L) \subseteq L$, meaning $L$ is invariant under $T_A$).
-Indeed, if $v \in L$, this implies $0 = \langle v, v_1 \rangle$. Because $A \in \Orth(3)$, the map $T_A$ preserves the scalar product by \cref{prop:orth_unitary_matrix_rep}, and therefore,
-\[ 0 = \langle v, v_1 \rangle = \langle Av, Av_1 \rangle = \langle Av, \pm v_1 \rangle = \pm \langle Av, v_1 \rangle, \]
-which implies that $Av \in L$.
-
-By \cref{thm:orthogonal_complement_finite_dim}, we also have $\mathbb{R}^3 = \Sp(v_1) \oplus L$, hence $\dim L = 2$ by \cref{cor:dim_orthogonal_complement}.
-Now, $T_A|_L \colon L \to L$ is a linear isometry.
-% Creator: Opus 5
-(Indeed, $T_A$ preserves the standard scalar product of $\mathbb{R}^3$ by \cref{prop:orth_unitary_matrix_rep}, hence so does its restriction to $L$, and that restriction is well defined as a map $L \to L$ precisely because of the invariance just established).
-% Extractor: Gemini 3.1 Pro
-Let $\mathcal{L} = (w_1, w_2)$ be an orthonormal basis for $L$. By \cref{prop:orth_unitary_matrix_rep}, the representation matrix is $Q := [T_A|_L]_{\mathcal{L}}^{\mathcal{L}} \in \Orth(2)$.
-
-\textbf{Case (a):} $\lambda = 1$. Take the basis $\mathcal{B} := (v_1, w_1, w_2)$. Then
-\[ [T_A]_{\mathcal{B}}^{\mathcal{B}} = \begin{pmatrix} 1 & 0 & 0 \\ 0 & \multicolumn{2}{c}{\multirow{2}{*}{$Q$}} \\ 0 & & \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & Q \end{pmatrix}. \]
-Now, by \cref{cor:det_endomorphism,prop:block_matrix}, $1 = \det A = \det(T_A) = 1 \cdot \det(Q)$, which implies $\det Q = 1$. 
-So, $Q \in \SOrth(2)$. By \cref{prop:classification_o2}, there exists $\theta \in [0, 2\pi)$ such that $Q = R_\theta$.
-Thus,
-\[ [T_A]_{\mathcal{B}}^{\mathcal{B}} = \begin{pmatrix} 1 & 0 \\ 0 & R_\theta \end{pmatrix}. \]
-
-\textbf{Case (b):} $\lambda = -1$. By the same argument as in case \textbf{(a)}, we get that $1 = \det A = (-1) \cdot \det(T_A|_L)$, which implies $\det(T_A|_L) = -1$. By \cref{cor:2d_isometry_matrix}, there exists an orthonormal basis $\mathcal{L} = (w_1, w_2)$ for $L$ such that $[T_A|_L]_{\mathcal{L}}^{\mathcal{L}} = \left(\begin{smallmatrix} 1 & 0 \\ 0 & -1 \end{smallmatrix}\right)$.
-Take $\mathcal{B}' := (v_1, w_1, w_2)$. Then
-\[ [T_A]_{\mathcal{B}'}^{\mathcal{B}'} = \begin{pmatrix} -1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & -1 \end{pmatrix}. \]
-And for the reordered basis $\mathcal{B} := (w_1, v_1, w_2)$, we have 
-\[ [T_A]_{\mathcal{B}}^{\mathcal{B}} = \begin{pmatrix} 1 & 0 & 0 \\ 0 & -1 & 0 \\ 0 & 0 & -1 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & R_\pi \end{pmatrix}. \]
-Note that in case \textbf{(b)} too, $1$ is an eigenvalue of $A$ (corresponding to the eigenvector $w_1$).
-
-% Creator: Opus 5
-It remains to read off the two supplementary statements from these cases. For \textbf{(a)}, suppose $-1$ is an eigenvalue of $A$. Then we are free to take $\lambda := -1$ as the real eigenvalue chosen at the start of the proof, which puts us in case \textbf{(b)}; that case produced an orthonormal basis with $[T_A]_{\mathcal{B}}^{\mathcal{B}} = \left(\begin{smallmatrix} 1 & 0 \\ 0 & R_\pi \end{smallmatrix}\right)$, that is, $\theta = \pi$. For \textbf{(b)}, we argue by contraposition: if $\theta = \pi$, then
-\[ [T_A]_{\mathcal{B}}^{\mathcal{B}} = \begin{pmatrix} 1 & 0 & 0 \\ 0 & -1 & 0 \\ 0 & 0 & -1 \end{pmatrix}, \]
-which is a diagonal matrix carrying $-1$ on its diagonal. Since $A$ and $[T_A]_{\mathcal{B}}^{\mathcal{B}}$ are similar, they have the same eigenvalues, so $-1$ is an eigenvalue of $A$.
-% Extractor: Gemini 3.1 Pro
+Orthogonal and unitary matrices are the matrices with $A^* A = I_n$ over $\mathbb{R}$ and over $\mathbb{C}$, respectively. For $G = \SOrth(n)$ and $G = \SUnit(n)$, we also have to check the determinant.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item We have $I_n^* \cdot I_n = I_n$ and $\det(I_n) = 1$.
+    \item We have $(AB)^* (AB) = B^* A^* A B = B^* B = I_n$. If $\det(A) = \det(B) = 1$, then $\det(AB) = \det(A) \cdot \det(B) = 1$.
+    \item Since $A^{-1} = A^*$ and $(A^*)^* = A$, we have $(A^{-1})^* A^{-1} = A A^* = I_n$. If $\det(A) = 1$, then $\det(A^{-1}) = \frac{1}{\det(A)} = 1$. \qedhere
+\end{enumerate}
 \end{proof}
 
-% Extractor: Opus 5
-\begin{exercise}[Equivalence of Eigenvalue Conditions for \texorpdfstring{$\SOrth(3)$}{SO(3)} Rotations]
-\label{exc:why_only_real_eigenvalue}
-Prof. Biran annotates the parenthesis in \cref{prop:classification_so3} \textbf{(b)} with a \qt{why?}. Justify it: for $A \in \SOrth(3)$, show that $-1$ is not an eigenvalue of $A$ if and only if $1$ is the only real eigenvalue of $A$.
-\exsol{sol:why_only_real_eigenvalue}
-\end{exercise}
-
-\begin{exercise}[3D Rotation Matrix, Axis, and Angle]
-  \label{exc:rotation_matrix_axis_angle}
-  Consider the real matrix
-  \[
-  A := \frac{1}{3} \begin{pmatrix} 2 & -2 & 1 \\ -1 & -2 & -2 \\ 2 & 1 & -2 \end{pmatrix} \in \M_{3 \times 3}(\mathbb{R}).
-  \]
-  \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item Show that $A \in \SOrth(3)$, i.e., $A$ is orthogonal and $\det(A) = 1$.
-    \item Determine the axis of rotation $\Sp(v_1)$ and the rotation angle $\theta \in [0, \pi]$ of the linear isometry $T_A \colon \mathbb{R}^3 \to \mathbb{R}^3$.
-  \end{enumerate}
-  \exhint[Hint (Y. St\"aubli)]{(a) Compute $A\transp A = I_3$ and evaluate $\det(A) = 1$ using the Sarrus rule or expansion along a row.
-  (b) The rotation axis corresponds to the eigenspace $\Eig_A(1) = \ker(A - I_3)$. Solving $(A - I_3)v = 0$ gives $\Eig_A(1) = \Sp\big((-3, 1, -1)\transp\big)$, so the normalized axis vector is $v_1 = \frac{1}{\sqrt{11}}(-3, 1, -1)\transp$ (or its negative).
-  By \cref{prop:classification_so3}, $A$ is orthogonally similar to $\diag(1, R_\theta)$, so $\Tr(A) = 1 + 2\cos\theta$. From the matrix, $\Tr(A) = \frac{1}{3}(2 - 2 - 2) = -\frac{2}{3}$. Thus, $1 + 2\cos\theta = -\frac{2}{3} \implies \cos\theta = -\frac{5}{6}$, giving $\theta = \arccos(-5/6) \approx 146.44^\circ$.}
-  \exinfo{Problem Sheet 26, Problem 2.}
-\exsol{sol:rotation_matrix_axis_angle}
-\end{exercise}
+Since the multiplication of matrices is associative, $G$ together with this multiplication is a group in the sense of \cref{def:group}. In the language of maps, the proposition says that the composition of two isometries and the inverse map of an isometry are isometries again.
 
 \begin{exercise}[Trace of an Orthogonal Endomorphism]
-  \label{exc:trace_orthogonal_endomorphism}
-  Let $V$ be an $n$-dimensional Euclidean vector space and let $f \in \End(V)$ be an orthogonal endomorphism. Prove that
-  \[
-  |\Tr(f)| \le n.
-  \]
-  For which orthogonal endomorphisms $f$ does equality hold?
-  \exhint[Hint (Y. St\"aubli)]{Let $\mathcal{B}$ be an orthonormal basis of $V$. Then $A := [f]_{\mathcal{B}}^{\mathcal{B}} \in \Orth(n)$. By the real classification of isometries (or passing to $\mathbb{C}$), the eigenvalues of $A$ are complex numbers $\lambda_j$ with $|\lambda_j| = 1$. Thus, $|\Tr(f)| = |\sum_{j=1}^n \lambda_j| \le \sum_{j=1}^n |\lambda_j| = n$ by the triangle inequality.
-  Equality $|\Tr(f)| = n$ holds if and only if all eigenvalues $\lambda_j$ lie on the same ray in $\mathbb{C}$ and have modulus $1$, which forces $\lambda_1 = \dots = \lambda_n = 1$ (so $f = \id_V$) or $\lambda_1 = \dots = \lambda_n = -1$ (so $f = -\id_V$).}
-  \exinfo{Problem Sheet 26, Problem 5.}
+\label{exc:trace_orthogonal_endomorphism}
+Let $V$ be a Euclidean space with $n := \dim V \ge 1$, and let $f \in \End(V)$ be orthogonal. Prove that $|\Tr(f)| \le n$. For which orthogonal endomorphisms $f$ do we have $|\Tr(f)| = n$?
+\exhint[Hint]{How large can the entries of an orthogonal matrix be?}
+\exinfo{Problem Sheet 26, Problem 5.}
 \exsol{sol:trace_orthogonal_endomorphism}
 \end{exercise}
 
-\begin{exercise}[\texorpdfstring{$\SOrth(3)$}{SO(3)} Rotations Mapping Two-Dimensional Subspaces]
-  \label{exc:so3_rotations_subspaces}
-  Let $E_1, E_2 \subset \mathbb{R}^3$ be two-dimensional subspaces. Describe the set of all rotations $T \in \SOrth(3)$ such that $T(E_1) = E_2$ in terms of orthonormal bases of $E_1$ and $E_2$.
-  \exhint[Official Hint]{First consider $E_1 = E_2 = \Sp(e_1, e_2)$. Since $T \in \SOrth(3)$ preserves orthogonal complements, $T(\Sp(e_3)) = \Sp(e_3)$, so $T(e_3) = \pm e_3$. If $T(e_3) = e_3$, then $T|_{E_1} \in \SOrth(2)$ is a 2D rotation $R_\theta$. If $T(e_3) = -e_3$, $\det(T) = 1$ forces $\det(T|_{E_1}) = -1$, so $T|_{E_1}$ is a reflection in $E_1$.
-  For general $E_1, E_2$, choose rotations $M_1, M_2 \in \SOrth(3)$ mapping $\Sp(e_1, e_2)$ to $E_1$ and $E_2$ respectively. Then all rotations taking $E_1$ to $E_2$ are of the form $T = M_2 \circ D \circ M_1^{-1}$, where $D \in \SOrth(3)$ stabilizes $\Sp(e_1, e_2)$.}
-  \exinfo{Problem Sheet 26, Problem 6.}
-\exsol{sol:so3_rotations_subspaces}
-\end{exercise}
-% Extractor: Gemini 3.1 Pro
+\subsection{Rotations and Reflections of the Plane}
 
-% Prop. (25.a.10)
-\begin{proposition}[Classification of $\Orth(3) \setminus \SOrth(3)$]
-\label{prop:classification_o3_minus_so3}
-Let $A \in \Orth(3) \setminus \SOrth(3)$. Then there exists an orthonormal basis $\mathcal{B} := (v_1, v_2, v_3)$ for $\mathbb{R}^3$ such that 
-\[ [T_A]_{\mathcal{B}}^{\mathcal{B}} = \begin{pmatrix} -1 & 0 & 0 \\ 0 & \cos\theta & -\sin\theta \\ 0 & \sin\theta & \cos\theta \end{pmatrix} = \begin{pmatrix} -1 & 0 \\ 0 & R_\theta \end{pmatrix} \]
-for some $\theta \in [0, 2\pi)$. (So $T_A$ does a rotation by $\theta$ around $\Sp(v_1)$, followed by a reflection with respect to $\Sp(v_2, v_3)$).
+Which maps $T_A$ belong to the orthogonal matrices $A$? We answer this question for $n = 2$ and $n = 3$. In both cases, the eigenvalues of $A$ are important.
+
+% Lemma 25.a.6
+\begin{lemma}[Eigenvalues of Orthogonal Matrices]
+\label{lem:eigenvalues_orthogonal}
+Let $A \in \Orth(n)$. If $\lambda \in \mathbb{R}$ is an eigenvalue of $A$, then $\lambda = 1$ or $\lambda = -1$.
+\end{lemma}
+
+\begin{proof}
+Let $v \in \mathbb{R}^n$ be an eigenvector for $\lambda$. Since $T_A$ is a linear isometry, we have $\|v\| = \|Av\| = \|\lambda v\| = |\lambda| \cdot \|v\|$. Since $\|v\| \ne 0$, it follows that $|\lambda| = 1$.
+\end{proof}
+
+In the same way, every eigenvalue $\lambda \in \mathbb{C}$ of a unitary matrix satisfies $|\lambda| = 1$.
+
+In the plane, we know two kinds of linear isometries. The first kind are the rotations around the origin (\cref{fig:rotation_reflection} \textbf{(a)}). The counterclockwise \newterm{rotation} by the angle $\theta \in \mathbb{R}$ sends $e_1$ to $(\cos\theta, \sin\theta)$ and $e_2$ to $(-\sin\theta, \cos\theta)$. Hence, its matrix is
+\begin{equation}
+\label{eq:rotation_matrix}
+R_\theta := \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}, \qquad \text{and} \qquad \det(R_\theta) = \cos^2\theta + \sin^2\theta = 1.
+\end{equation}
+
+The second kind are the reflections. They exist in every inner product space: if $U \subseteq V$ is a finite-di\-men\-sional linear subspace, then the \newterm{reflection} in $U$ is the endomorphism of $V$ that maps every $u \in U$ to itself and every $w \in U^\perp$ to $-w$. Since $V = U \oplus U^\perp$, there is exactly one such map, namely $u + w \mapsto u - w$. In the plane, we reflect in a line $\ell$ through the origin (\cref{fig:rotation_reflection} \textbf{(b)}).
+
+\begin{figure}[ht!]
+    \centering
+    \begin{subfigure}[b]{0.46\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=1.25, >={Stealth[length=2.2mm]}, font=\small]
+            \draw[->, gray] (-0.9,0) -- (2.2,0);
+            \draw[->, gray] (0,-0.9) -- (0,2.1);
+            \draw[->, ThemeSecondary, very thick] (0,0) -- (15:1.8) node[right] {$v$};
+            \draw[->, ThemeGreen, very thick] (0,0) -- (70:1.8) node[above right] {$R_\theta v$};
+            \draw[->, ThemeAccent, thick] (15:0.75) arc (15:70:0.75);
+            \node[ThemeAccent] at (42:0.98) {$\theta$};
+            \fill (0,0) circle (1.4pt);
+        \end{tikzpicture}
+        \caption{A rotation}
+        \label{fig:rotation_plane}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.46\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=1.25, >={Stealth[length=2.2mm]}, font=\small]
+            \draw[->, gray] (-0.9,0) -- (2.2,0);
+            \draw[->, gray] (0,-0.9) -- (0,2.1);
+            \draw[ThemeAccent, thick] (205:0.9) -- (25:2.3) node[right] {$\ell$};
+            \draw[->, ThemeSecondary, very thick] (0,0) -- (70:1.8) node[above right] {$v = u + w$};
+            \draw[->, ThemeGreen, very thick] (0,0) -- (-20:1.8) node[below] {$u - w$};
+            \draw[dashed, gray] (70:1.8) -- (-20:1.8);
+            \draw[->, ThemeAccent, very thick] (0,0) -- (25:1.273);
+            \node[ThemeAccent] at (12:0.95) {$u$};
+            \fill (0,0) circle (1.4pt);
+        \end{tikzpicture}
+        \caption{A reflection}
+        \label{fig:reflection_plane}
+    \end{subfigure}
+    \caption{The two kinds of linear isometries of the plane.}
+    \label{fig:rotation_reflection}
+\end{figure}
+
+The following proposition says that there are no other linear isometries of the plane and that we can recognize the two kinds by their determinants.
+
+% Prop. 25.a.7
+\begin{proposition}[Classification of $\Orth(2)$]
+\label{prop:classification_o2}
+Let $A \in \Orth(2)$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item If $\det(A) = 1$, then there is a $\theta \in [0, 2\pi)$ with $A = R_\theta$. In this case, $T_A$ is the counterclockwise rotation by the angle $\theta$.
+    \item If $\det(A) = -1$, then there is a $\theta \in [0, 2\pi)$ with
+    \[
+    A = \begin{pmatrix} \cos\theta & \sin\theta \\ \sin\theta & -\cos\theta \end{pmatrix} = R_\theta \cdot \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}.
+    \]
+    The vectors
+    \[
+    v_1 := \begin{pmatrix} \cos \frac{\theta}{2} \\[1mm] \sin \frac{\theta}{2} \end{pmatrix} \qquad \text{and} \qquad v_2 := \begin{pmatrix} \cos \left( \frac{\theta}{2} + \frac{\pi}{2} \right) \\[1mm] \sin \left( \frac{\theta}{2} + \frac{\pi}{2} \right) \end{pmatrix}
+    \]
+    form an orthonormal basis $\mathcal{B}$ of $\mathbb{R}^2$ with
+    \begin{equation}
+    \label{eq:reflection_matrix}
+    [T_A]_{\mathcal{B}}^{\mathcal{B}} = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}.
+    \end{equation}
+    Hence, $T_A$ is the reflection in the line $\ell := \Sp(v_1)$.
+\end{enumerate}
 \end{proposition}
 
 \begin{proof}
-Let $A' := -A = (-I) \cdot A$. Since $-I \in \Orth(3)$, \cref{prop:group_properties} gives $A' \in \Orth(3)$, and by \cref{thm:det_multiplicative}, $\det A' = \det(-I) \cdot \det A = (-1)^3 \cdot \det A = (-1) \cdot (-1) = 1$ (the last step because $\det A = \pm 1$ by the Proposition on \cpageref{prop:det_orth_unit_matrices}, while $\det A \neq 1$ since $A \notin \SOrth(3)$).
-This implies $A' \in \SOrth(3)$. By \cref{prop:classification_so3}, there exists an orthonormal basis $\mathcal{B}$ for $\mathbb{R}^3$, and $\theta' \in [0, 2\pi)$, such that $[T_{A'}]_{\mathcal{B}}^{\mathcal{B}} = \left(\begin{smallmatrix} 1 & 0 \\ 0 & R_{\theta'} \end{smallmatrix}\right)$. 
-This implies:
-\begin{align*}
-    [T_A]_{\mathcal{B}}^{\mathcal{B}} &= [-\id_{\mathbb{R}^3}]_{\mathcal{B}}^{\mathcal{B}} \cdot [T_{A'}]_{\mathcal{B}}^{\mathcal{B}} \\
-    &= -I \cdot \begin{pmatrix} 1 & 0 \\ 0 & R_{\theta'} \end{pmatrix} \\
-    &= \begin{pmatrix} -1 & 0 \\ 0 & -R_{\theta'} \end{pmatrix} \\
-    &= \begin{pmatrix} -1 & 0 \\ 0 & R_\theta \end{pmatrix},
-\end{align*}
-where $\theta = (\theta' + \pi) \pmod{2\pi}$. 
-(Note that $-R_{\theta'} = R_\pi \circ R_{\theta'} = R_{\theta' + \pi}$).
+Let $u_1$ and $u_2$ be the columns of $A$. They form an orthonormal basis of $\mathbb{R}^2$. Since $\|u_1\| = 1$, the vector $u_1$ lies on the unit circle, and so $u_1 = (\cos\theta, \sin\theta)$ for some $\theta \in [0, 2\pi)$. The vector $u_2$ is orthogonal to $u_1$, so it lies on the line that is generated by $(-\sin\theta, \cos\theta)$. On this line, there are only two vectors with the norm $1$ (\cref{fig:second_column}). Hence,
+\[
+u_2 = \begin{pmatrix} -\sin\theta \\ \cos\theta \end{pmatrix} \qquad \text{or} \qquad u_2 = \begin{pmatrix} \sin\theta \\ -\cos\theta \end{pmatrix}.
+\]
+In the first case, we have $A = R_\theta$ and $\det(A) = 1$. In the second case, $A$ has the form in \textbf{(b)}, and $\det(A) = -\cos^2\theta - \sin^2\theta = -1$. This proves \textbf{(a)} and the first part of \textbf{(b)}.
+
+Now, let $\det(A) = -1$, and let $\varphi \in \mathbb{R}$. By the addition theorems for the cosine and the sine, we have
+\[
+\begin{pmatrix} \cos\theta & \sin\theta \\ \sin\theta & -\cos\theta \end{pmatrix} \begin{pmatrix} \cos\varphi \\ \sin\varphi \end{pmatrix} = \begin{pmatrix} \cos\theta \cos\varphi + \sin\theta \sin\varphi \\ \sin\theta \cos\varphi - \cos\theta \sin\varphi \end{pmatrix} = \begin{pmatrix} \cos(\theta - \varphi) \\ \sin(\theta - \varphi) \end{pmatrix}.
+\]
+In other words, $T_A$ maps the point of the unit circle with the angle $\varphi$ to the point with the angle $\theta - \varphi$. For $\varphi = \frac{\theta}{2}$, this is the same point, and so $Av_1 = v_1$. For $\varphi = \frac{\theta}{2} + \frac{\pi}{2}$, we have $\theta - \varphi = \varphi - \pi$. This is the opposite point of the circle, and so $Av_2 = -v_2$. This yields \eqref{eq:reflection_matrix}. The angle between $v_1$ and $v_2$ is $\frac{\pi}{2}$, and both vectors have the norm $1$. Hence, they form an orthonormal basis.
 \end{proof}
 
-% --- Problem Sheet 27, Problems 4 to 6 (B-05 of the full-book review) ---------------
-% Integrated by Opus 5. Sheet 27 is one of the two sheets that had not been worked into
-% the book; its problems 4 to 6 belong here, with the isometries of R^3, and problems 1
-% to 3 are in ch. 27 with the bilinear forms.
+\begin{figure}[ht!]
+    \centering
+    \begin{tikzpicture}[scale=1.5, >={Stealth[length=2.2mm]}, font=\small]
+        \draw[->, gray] (-1.5,0) -- (1.7,0);
+        \draw[->, gray] (0,-1.3) -- (0,1.4);
+        \draw[ThemeSecondary!70] (0,0) circle (1);
+        \draw[dashed, gray] (-60:1.35) -- (120:1.35);
+        \draw[->, ThemeSecondary, very thick] (0,0) -- (30:1) node[above right] {$u_1 = (\cos\theta, \sin\theta)$};
+        \draw[->, ThemeGreen, very thick] (0,0) -- (120:1) node[left=1mm] {$(-\sin\theta, \cos\theta)$};
+        \draw[->, ThemeGreen, very thick] (0,0) -- (-60:1) node[right=1mm] {$(\sin\theta, -\cos\theta)$};
+        \draw[->, ThemeAccent, thick] (0.42,0) arc (0:30:0.42);
+        \node[ThemeAccent] at (14:0.6) {$\theta$};
+        \fill (0,0) circle (1.2pt);
+    \end{tikzpicture}
+    \caption{The first column $u_1$ of an orthogonal $2 \times 2$ matrix is a point on the unit circle. Then only two vectors are possible for the second column.}
+    \label{fig:second_column}
+\end{figure}
 
-\begin{exercise}[The Axis and the Angle of an Arbitrary Rotation]
-  \label{exc:so3_axis_angle_general}
-  Let
-  \[
-      A = \begin{pmatrix} a_{11} & a_{12} & a_{13} \\ a_{21} & a_{22} & a_{23} \\ a_{31} & a_{32} & a_{33} \end{pmatrix} \in \SOrth(3), \qquad A \ne I_3 .
-  \]
-  \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item Show that $1$ is an eigenvalue of $A$.
-    \item Determine explicitly a vector that generates the axis of rotation of $A$, written out in the entries $a_{ij}$.
-    \item Let $\theta \in [0, \pi]$ be the angle of rotation belonging to $A$. Show that
-    \[
-        \cos \theta = \frac{\Tr(A) - 1}{2} .
-    \]
-  \end{enumerate}
-  \exhint[Hint (Y. St\"aubli)]{\textbf{(b)} The axis is the eigenspace for the eigenvalue $1$, that is, $\ker(A - I_3)$. Since $A \ne I_3$, that kernel is one-dimensional, so the axis is determined up to a scalar, and the vectors in it are exactly the vectors orthogonal to the rows of $A - I_3$.}
-  \exinfo{Problem Sheet 27, Problem 4.}
+Hence, $\SOrth(2)$ consists of the rotations, and $\Orth(2) \setminus \SOrth(2)$ consists of the reflections in the lines through the origin. For example, the matrix
+\[
+A := \frac{1}{5} \begin{pmatrix} 3 & 4 \\ 4 & -3 \end{pmatrix}
+\]
+is orthogonal with $\det(A) = -1$. Hence, it describes a reflection. The line $\ell$ is the eigenspace for the eigenvalue $1$, and we find $\ell = \Sp(2, 1)$.
+
+The same classification holds for every Euclidean plane.
+
+% Cor. 25.a.8
+\begin{corollary}[Isometries of a Euclidean Plane]
+\label{cor:2d_isometry_matrix}
+Let $V$ be a Euclidean space with $\dim V = 2$, and let $T \in \End(V)$ be orthogonal. Then $\det(T) = 1$ or $\det(T) = -1$, and there is an orthonormal basis $\mathcal{B}$ of $V$ with the following property.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item If $\det(T) = 1$, then $[T]_{\mathcal{B}}^{\mathcal{B}} = R_\theta$ for some $\theta \in [0, 2\pi)$.
+    \item If $\det(T) = -1$, then $[T]_{\mathcal{B}}^{\mathcal{B}} = \left( \begin{smallmatrix} 1 & 0 \\ 0 & -1 \end{smallmatrix} \right)$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Let $\mathcal{C}$ be an orthonormal basis of $V$, and let $A := [T]_{\mathcal{C}}^{\mathcal{C}}$. By \cref{prop:orth_unitary_matrix_rep}, we have $A \in \Orth(2)$, and so $\det(T) = \det(A) = \pm 1$ by \cref{prop:det_orth_unit_matrices}.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item If $\det(A) = 1$, then $A = R_\theta$ by \cref{prop:classification_o2}, and we can choose $\mathcal{B} := \mathcal{C}$.
+    \item If $\det(A) = -1$, then \cref{prop:classification_o2} yields an orthonormal basis $v_1, v_2$ of $\mathbb{R}^2$ with $Av_1 = v_1$ and $Av_2 = -v_2$. Let $b_1, b_2 \in V$ be the vectors with the coordinate vectors $[b_1]_{\mathcal{C}} = v_1$ and $[b_2]_{\mathcal{C}} = v_2$. By \cref{ailem:norm_in_orthonormal_basis} \textbf{(a)}, they form an orthonormal basis $\mathcal{B}$ of $V$. Moreover, $[Tb_1]_{\mathcal{C}} = Av_1 = [b_1]_{\mathcal{C}}$ and $[Tb_2]_{\mathcal{C}} = Av_2 = -[b_2]_{\mathcal{C}}$. Hence, $Tb_1 = b_1$ and $Tb_2 = -b_2$. \qedhere
+\end{enumerate}
+\end{proof}
+
+The angle $\theta$ in \textbf{(a)} depends on the basis. If we interchange the two vectors of $\mathcal{B}$, then the matrix $R_\theta$ becomes $R_{-\theta}$. The reason is that in a plane without coordinates, nobody can say which direction of rotation is \qt{counterclockwise}.
+
+\subsection{Rotations of Space}
+
+Now, we turn to three-di\-men\-sional space. The next result is the statement about the ball from the beginning of this chapter.
+
+% Prop. 25.a.9
+\begin{proposition}[Classification of $\SOrth(3)$]
+\label{prop:classification_so3}
+Let $A \in \SOrth(3)$. Then $1$ is an eigenvalue of $A$. Moreover, there are an orthonormal basis $\mathcal{B} = (v_1, v_2, v_3)$ of $\mathbb{R}^3$ and a $\theta \in [0, 2\pi)$ such that
+\[
+[T_A]_{\mathcal{B}}^{\mathcal{B}} = \begin{pmatrix} 1 & 0 & 0 \\ 0 & \cos\theta & -\sin\theta \\ 0 & \sin\theta & \cos\theta \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & R_\theta \end{pmatrix}.
+\]
+This means that $T_A$ is the rotation by the angle $\theta$ about the axis $\Sp(v_1)$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item If $-1$ is an eigenvalue of $A$, then $\theta = \pi$, that is, $[T_A]_{\mathcal{B}}^{\mathcal{B}} = \diag(1, -1, -1)$.
+    \item If $-1$ is not an eigenvalue of $A$ (or, equivalently, if $1$ is the only real eigenvalue of $A$), then $\theta \ne \pi$.
+\end{enumerate}
+\end{proposition}
+
+The line $\Sp(v_1)$ is called the \newterm{axis of rotation}. All its vectors stay fixed. In the plane $\Sp(v_2, v_3)$, which is orthogonal to the axis, $T_A$ is a rotation by the angle $\theta$, as in \cref{fig:rotation_space}.
+
+\begin{figure}[ht!]
+    \centering
+    \begin{tikzpicture}[scale=1.25, >={Stealth[length=2.2mm]}, font=\small, x={(0.85cm,0.22cm)}, y={(-0.62cm,0.36cm)}, z={(0cm,0.95cm)}]
+        \fill[ThemeSecondary!12] (-1.7,-1.7,0) -- (1.7,-1.7,0) -- (1.7,1.7,0) -- (-1.7,1.7,0) -- cycle;
+        \draw[ThemeSecondary!60] (-1.7,-1.7,0) -- (1.7,-1.7,0) -- (1.7,1.7,0) -- (-1.7,1.7,0) -- cycle;
+        \node[ThemeSecondary, right] at (1.7,-1.6,0) {$\Sp(v_2, v_3)$};
+        \draw[ThemeAccent] (0,0,-0.9) -- (0,0,2.5);
+        \draw[->, very thick, ThemeAccent] (0,0,0) -- (0,0,1) node[left] {$v_1$};
+        \draw[->, thick, ThemeSecondary] (0,0,0) -- (1,0,0) node[below right] {$v_2$};
+        \draw[->, thick, ThemeSecondary] (0,0,0) -- (0,1,0) node[below left] {$v_3$};
+        \draw[gray, dashed] plot[domain=0:360, samples=73, variable=\t] ({1.35*cos(\t)},{1.35*sin(\t)},{1.9});
+        \draw[->, very thick, ThemeGreen] (0,0,0) -- ({1.35*cos(-65)},{1.35*sin(-65)},{1.9}) node[right] {$v$};
+        \draw[->, very thick, ThemeGreen] (0,0,0) -- ({1.35*cos(25)},{1.35*sin(25)},{1.9}) node[above right] {$T_A(v)$};
+        \draw[->, thick, ThemePurple] plot[domain=-55:15, samples=25, variable=\t] ({1.35*cos(\t)},{1.35*sin(\t)},{1.9});
+        \node[ThemePurple] at ({1.72*cos(-20)},{1.72*sin(-20)},{1.9}) {$\theta$};
+        \fill (0,0,0) circle (1.4pt);
+    \end{tikzpicture}
+    \caption{A rotation by the angle $\theta$ about the axis $\Sp(v_1)$. Every vector keeps its distance from the plane $\Sp(v_2, v_3)$.}
+    \label{fig:rotation_space}
+\end{figure}
+
+\begin{proof}
+\textbf{The axis.} We have $A A\transp = I_3$ and $\det(A) = 1$. Hence,
+\begin{align*}
+\det(A - I_3) &= \det(A - A A\transp) = \det(A) \cdot \det(I_3 - A\transp) = \det \left( (I_3 - A)\transp \right) \\
+&= \det(I_3 - A) = (-1)^3 \cdot \det(A - I_3) = -\det(A - I_3).
+\end{align*}
+Therefore, $\det(A - I_3) = 0$, and so $1$ is an eigenvalue of $A$. (Here, it is important that $3$ is an odd number.) Let $v_1$ be an eigenvector for the eigenvalue $1$ with $\|v_1\| = 1$.
+
+\textbf{The orthogonal plane.} Let $L := v_1^\perp$. By \cref{cor:dim_orthogonal_complement}, we have $\dim L = 2$. The map $T_A$ is a linear isometry with $Av_1 = v_1$. Hence, for every $v \in L$, we have
+\[
+\langle Av, v_1 \rangle = \langle Av, Av_1 \rangle = \langle v, v_1 \rangle = 0,
+\]
+and so $Av \in L$. Therefore, $L$ is $T_A$-invariant, and the restriction $S := T_A|_L$ is an orthogonal endomorphism of the plane $L$. For every orthonormal basis $v_2, v_3$ of $L$, the list $\mathcal{B} := (v_1, v_2, v_3)$ is an orthonormal basis of $\mathbb{R}^3$, and
+\[
+[T_A]_{\mathcal{B}}^{\mathcal{B}} = \begin{pmatrix} 1 & 0 \\ 0 & Q \end{pmatrix},
+\]
+where $Q$ is the matrix of $S$ with respect to $(v_2, v_3)$. By \cref{prop:block_matrix}, we have $\det(S) = \det(Q) = \det(A) = 1$. By \cref{cor:2d_isometry_matrix} \textbf{(a)}, we can choose the basis $v_2, v_3$ in such a way that $Q = R_\theta$ for some $\theta \in [0, 2\pi)$.
+
+\textbf{The eigenvalue $-1$.} The characteristic polynomial of $A$ is $P_A(x) = (1 - x) \cdot \left( (\cos\theta - x)^2 + \sin^2\theta \right)$. Hence,
+\[
+P_A(-1) = 2 \cdot \left( \cos^2\theta + 2 \cos\theta + 1 + \sin^2\theta \right) = 4 \cdot (1 + \cos\theta).
+\]
+Hence, $-1$ is an eigenvalue of $A$ if and only if $\cos\theta = -1$, that is, $\theta = \pi$. By \cref{lem:eigenvalues_orthogonal}, $1$ and $-1$ are the only possible real eigenvalues. Since $1$ is always an eigenvalue, $-1$ is not an eigenvalue if and only if $1$ is the only real eigenvalue.
+\end{proof}
+
+If we turn a ball several times, then the result is described by a product of matrices in $\SOrth(3)$. By \cref{prop:group_properties}, this product lies in $\SOrth(3)$ again, and so it describes one single rotation. This also yields the \newterm{football theorem}: a ball lies on the center spot at the beginning of both halves of a football match. Then there are two points on its surface that are at the same place both times. Indeed, we choose the center of the ball as the origin. Whatever has happened to the ball, the distances between its points have not changed. By \cref{exc:distance_preserving_maps}, the new position is described by a linear isometry $T$. Its determinant is $1$, because the ball moves continuously and the determinant cannot jump from $1$ to $-1$. Hence, $T$ is a rotation, and the two points of the surface on the axis are fixed.
+
+How do we find the angle of a rotation? We do not have to calculate the whole basis $\mathcal{B}$.
+
+\begin{aicorollary}[The Angle of a Rotation, beyond the lecture]
+\label{aicor:angle_of_rotation}
+Let $A \in \SOrth(3)$, and let $\theta$ be as in \cref{prop:classification_so3}. Then
+\[
+\Tr(A) = 1 + 2 \cos\theta, \qquad \text{that is,} \qquad \cos\theta = \frac{\Tr(A) - 1}{2}.
+\]
+\end{aicorollary}
+
+\begin{proof}
+The matrices $A$ and $[T_A]_{\mathcal{B}}^{\mathcal{B}}$ are similar, so they have the same trace (\cref{lem:properties_trace} \textbf{(b)}). The trace of the second matrix is $1 + \cos\theta + \cos\theta$.
+\end{proof}
+
+The trace yields the cosine of $\theta$, but it does not distinguish the angles $\theta$ and $2\pi - \theta$. This is not a mistake: with respect to the basis $(-v_1, v_3, v_2)$, the same map has the angle $2\pi - \theta$, because we look at the plane from the other side. For this reason, we can always choose the axis in such a way that $\theta \in [0, \pi]$.
+
+\begin{example}[A Rotation of the Cube]
+\label{ex:rotation_of_cube}
+The matrix
+\[
+A := \begin{pmatrix} 0 & 0 & 1 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix}
+\]
+maps $e_1$ to $e_2$, $e_2$ to $e_3$, and $e_3$ to $e_1$. Its columns form an orthonormal basis, and $\det(A) = 1$. Hence, $T_A$ is a rotation. The vector $(1, 1, 1)$ is fixed, so it generates the axis. Since $\Tr(A) = 0$, we have $\cos\theta = -\frac{1}{2}$, and so $\theta = \frac{2\pi}{3}$, which is an angle of $120^\circ$. We can see this if we hold a cube at two opposite corners and turn it: after a third of a full turn, the cube looks the same as before. In agreement with this, we have $A^3 = I_3$.
+\end{example}
+
+\begin{exercise}[Axis and Angle of a Rotation]
+\label{exc:rotation_matrix_axis_angle}
+We consider the matrix
+\[
+A := \frac{1}{3} \begin{pmatrix} 2 & -2 & 1 \\ -1 & -2 & -2 \\ 2 & 1 & -2 \end{pmatrix} \in \M_{3 \times 3}(\mathbb{R}).
+\]
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Show that $A$ is orthogonal and that $\det(A) = 1$.
+    \item Determine the axis and the angle $\theta \in [0, \pi]$ of the rotation $T_A$.
+\end{enumerate}
+\exhint[Hint (Y. St\"aubli)]{For \textbf{(b)}, the axis is the eigenspace for the eigenvalue $1$. The trace yields the angle.}
+\exinfo{Problem Sheet 26, Problem 2.}
+\exsol{sol:rotation_matrix_axis_angle}
+\end{exercise}
+
+\begin{exercise}[A Formula for the Axis]
+\label{exc:so3_axis_angle_general}
+Let $A = (a_{ij}) \in \SOrth(3)$ with $A \ne I_3$. Find a formula that expresses a generating vector of the axis of rotation by the entries of $A$.
+\exhint[Hint]{Which matrix does the endomorphism $T_A + (T_A)^*$ have with respect to the basis $\mathcal{B}$ from \cref{prop:classification_so3}?}
+\exinfo{Problem Sheet 27, Problem 4. Its other parts are contained in \cref{prop:classification_so3} and \cref{aicor:angle_of_rotation}.}
 \exsol{sol:so3_axis_angle_general}
 \end{exercise}
 
 \begin{exercise}[The Trace of a Rotation]
-  \label{exc:so3_trace_bounds}
-  Let $A \in \SOrth(3)$, that is, $A\transp A = I_3$ and $\det(A) = 1$.
-  \begin{enumerate}[label=\textbf{(\alph*)}]
+\label{exc:so3_trace_bounds}
+Let $A \in \SOrth(3)$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
     \item Prove that $-1 \le \Tr(A) \le 3$.
     \item Show that $\Tr(A) = 3$ if and only if $A = I_3$.
     \item Show that $\Tr(A) = -1$ if and only if $A$ is a rotation by the angle $\pi$.
-  \end{enumerate}
-  \exinfo{Problem Sheet 27, Problem 5.}
+\end{enumerate}
+\exinfo{Problem Sheet 27, Problem 5.}
 \exsol{sol:so3_trace_bounds}
 \end{exercise}
 
+\begin{exercise}[Rotations That Map One Plane to Another]
+\label{exc:so3_rotations_subspaces}
+Let $E_1, E_2 \subseteq \mathbb{R}^3$ be two-di\-men\-sional linear subspaces. Describe all matrices $T \in \SOrth(3)$ that map $E_1$ to $E_2$, by means of orthonormal bases of $E_1$ and $E_2$.
+\exhint[Official Hint]{Begin with the case $E_1 = E_2 = \Sp(e_1, e_2)$.}
+\exinfo{Problem Sheet 26, Problem 6.}
+\exsol{sol:so3_rotations_subspaces}
+\end{exercise}
+
+It remains to consider the matrices in $\Orth(3)$ whose determinant is $-1$.
+
+% Prop. 25.a.10
+\begin{proposition}[Classification of $\Orth(3) \setminus \SOrth(3)$]
+\label{prop:classification_o3_minus_so3}
+Let $A \in \Orth(3) \setminus \SOrth(3)$. Then there are an orthonormal basis $\mathcal{B} = (v_1, v_2, v_3)$ of $\mathbb{R}^3$ and a $\theta \in [0, 2\pi)$ such that
+\[
+[T_A]_{\mathcal{B}}^{\mathcal{B}} = \begin{pmatrix} -1 & 0 & 0 \\ 0 & \cos\theta & -\sin\theta \\ 0 & \sin\theta & \cos\theta \end{pmatrix} = \begin{pmatrix} -1 & 0 \\ 0 & R_\theta \end{pmatrix}.
+\]
+This means that $T_A$ is a rotation by the angle $\theta$ about the axis $\Sp(v_1)$, followed by the reflection in the plane $\Sp(v_2, v_3)$.
+\end{proposition}
+
+\begin{proof}
+By \cref{prop:det_orth_unit_matrices}, we have $\det(A) = -1$. We consider the matrix $A' := -A$. It is orthogonal, and $\det(A') = (-1)^3 \cdot \det(A) = 1$, so $A' \in \SOrth(3)$. By \cref{prop:classification_so3}, there are an orthonormal basis $\mathcal{B}$ and an angle $\theta'$ such that
+\[
+[T_A]_{\mathcal{B}}^{\mathcal{B}} = -[T_{A'}]_{\mathcal{B}}^{\mathcal{B}} = -\begin{pmatrix} 1 & 0 \\ 0 & R_{\theta'} \end{pmatrix} = \begin{pmatrix} -1 & 0 \\ 0 & -R_{\theta'} \end{pmatrix}.
+\]
+Since $\cos(\theta' + \pi) = -\cos\theta'$ and $\sin(\theta' + \pi) = -\sin\theta'$, we have $-R_{\theta'} = R_{\theta' + \pi}$. If $\theta' + \pi < 2\pi$, then we choose $\theta := \theta' + \pi$. Otherwise, we choose $\theta := \theta' - \pi$. In both cases, $-R_{\theta'} = R_\theta$.
+\end{proof}
+
+For $\theta = 0$, the map $T_A$ is the reflection in the plane $\Sp(v_2, v_3)$. For $\theta = \pi$, it is the map $v \mapsto -v$. Together, we have found all linear isometries of the plane and of space.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{ll}
+\hline
+Set of matrices & The maps $T_A$ \\
+\hline
+$\SOrth(2)$ & rotations around the origin \\
+$\Orth(2) \setminus \SOrth(2)$ & reflections in a line through the origin \\
+$\SOrth(3)$ & rotations about an axis through the origin \\
+$\Orth(3) \setminus \SOrth(3)$ & rotations about an axis through the origin, followed by the \\
+& reflection in the plane that is orthogonal to the axis \\
+\hline
+\end{tabular}
+\end{center}
+
+Every reflection has the determinant $-1$, so the composition of two reflections has the determinant $1$. In space, it must be a rotation. The next exercise determines its axis and its angle. We can observe this in front of two mirrors that form a right angle: we see ourselves rotated by $180^\circ$, and not as in an ordinary mirror.
+
 \begin{exercise}[The Composition of Two Reflections]
-  \label{exc:composition_two_reflections}
-  Let $P_1, P_2 \subseteq \mathbb{R}^3$ be two distinct planes through the origin and, for $i = 1, 2$, let $\sigma_i \colon \mathbb{R}^3 \to \mathbb{R}^3$ be the reflection in the plane $P_i$. Let $\theta \in (0, \pi/2]$ be the angle between the two planes, by which is meant the angle between their normal vectors.
-  \begin{enumerate}[label=\textbf{(\alph*)}]
-    \item Show that the composition $T := \sigma_2 \circ \sigma_1$ is orthogonal and orientation preserving, that is, $\det(T) = 1$.
-    \item Show that every vector of the line $L := P_1 \cap P_2$ is fixed by $T$.
-    \item Prove that $T$ is a rotation about the axis $L$, and determine its angle explicitly in terms of $\theta$.
-  \end{enumerate}
-  \exhint[Hint (Y. St\"aubli)]{\textbf{(a)} Orientation preserving means $\det(T) = 1$; why? \textbf{(b)} Each $\sigma_i$ fixes every vector of $P_i$. \textbf{(c)} Choose an orthonormal basis $(e_1, e_2, e_3)$ with $L = \Sp(e_3)$ and $L^{\perp} = \Sp(e_1, e_2)$, where $e_1$ spans $L^{\perp} \cap P_1$. In that basis both reflections fix $e_3$ and their action on $L^{\perp}$ can be written out explicitly; the composition should come out as the rotation of $L^{\perp}$ by $2\theta$.}
-  \exinfo{Problem Sheet 27, Problem 6.}
+\label{exc:composition_two_reflections}
+Let $P_1, P_2 \subseteq \mathbb{R}^3$ be two different planes through the origin, and for $i \in \{1, 2\}$, let $\sigma_i \colon \mathbb{R}^3 \to \mathbb{R}^3$ be the reflection in $P_i$. Let $\theta \in \left( 0, \frac{\pi}{2} \right]$ be the angle between the two planes, that is, the angle between suitable normal vectors of $P_1$ and $P_2$.
+\begin{enumerate}[label=\textbf{(\alph*)}]
+    \item Show that $T := \sigma_2 \circ \sigma_1$ is an orthogonal endomorphism with $\det(T) = 1$.
+    \item Show that $T$ fixes every vector of $L := P_1 \cap P_2$.
+    \item Show that $T$ is a rotation about the axis $L$, and determine its angle.
+\end{enumerate}
+\exhint[Hint (Y. St\"aubli)]{For \textbf{(c)}, choose an orthonormal basis $e_1, e_2, e_3$ of $\mathbb{R}^3$ with $L = \Sp(e_3)$ and $e_1 \in P_1$. Describe the two reflections in the plane $L^\perp = \Sp(e_1, e_2)$.}
+\exinfo{Problem Sheet 27, Problem 6.}
 \exsol{sol:composition_two_reflections}
 \end{exercise}
 
-% Creator: Gemini 3.1 Pro
-\subsection{Solutions to the Exercises}
-\label{sec:solutions_isometries}
+\subsection{Higher Dimensions}
 
-% Creator: Opus 5.5
-\begin{exercisesolution}[Proof of \cref{exc:isometry_remaining_implications}]
-\label{sol:isometry_remaining_implications}
-Throughout, $V$ is finite-di\-men\-sional, say $\dim V = n$, and $T \in \End(V)$.
+What do the linear isometries look like in dimension $4$ or $100$? Nothing new happens. Every orthogonal endomorphism is composed of rotations of planes and reflections, and these planes and lines are orthogonal to each other. The proof uses the Spectral Theorem over $\mathbb{R}$.
 
-\textbf{(a)} $\implies$ \textbf{(b)}: For every $v \in V$, $\|Tv\|^2 = \langle Tv, Tv \rangle = \langle v, v \rangle = \|v\|^2$, and since norms are non-negative, $\|Tv\| = \|v\|$.
+\begin{aitheorem}[Normal Form of Orthogonal Endomorphisms, beyond the lecture]
+\label{aithm:normal_form_orthogonal}
+Let $V$ be a finite-di\-men\-sional Euclidean space with $V \ne \{0\}$, and let $T \in \End(V)$ be orthogonal. Then $V$ has an orthonormal basis $\mathcal{B}$ such that
+\[
+[T]_{\mathcal{B}}^{\mathcal{B}} = \begin{pmatrix} D_1 & & \\ & \ddots & \\ & & D_r \end{pmatrix}
+\]
+is a block diagonal matrix, where each block $D_k$ is one of the $1 \times 1$ matrices $(1)$ and $(-1)$ or a rotation matrix $R_\theta \in \SOrth(2)$.
+\end{aitheorem}
 
-\textbf{(c)} $\implies$ \textbf{(d)}: By \cref{cor:orthonormal_basis_exists}, $V$ has an orthonormal basis $\mathcal{B} = (e_1, \dots, e_n)$. By \textbf{(c)}, $Te_1, \dots, Te_n$ is an orthonormal system, hence linearly independent by \cref{thm:properties_orthogonal_systems} \textbf{(a)}. As a list of $n = \dim V$ linearly independent vectors, it is a basis of $V$ by \cref{thm:basis_equivalent_characterizations}, and therefore an orthonormal basis.
+\begin{proof}
+\textbf{A small invariant subspace.} We show first that there is a $T$-invariant linear subspace $U \subseteq V$ with $\dim U = 1$ or $\dim U = 2$. The endomorphism $T + T^*$ is self-adjoint, because $(T + T^*)^* = T^* + T$. By \cref{thm:spectral_thm_r}, it has an eigenvector $v$ for an eigenvalue $\lambda \in \mathbb{R}$. Since $T^* = T^{-1}$, this means that $Tv + T^{-1}v = \lambda v$. We apply $T$ and obtain $T(Tv) = \lambda \cdot Tv - v$. Therefore, $U := \Sp(v, Tv)$ is $T$-invariant.
 
-\textbf{(e)} $\implies$ \textbf{(g)}: Assume $T \circ T^* = \id_V$. If $T^* v = 0$, then $v = T(T^* v) = 0$, so $T^*$ is injective, and since $V$ is finite-di\-men\-sional, $T^*$ is an isomorphism by \cref{cor:equal_dim_iso}. Composing $T \circ T^* = \id_V$ with $(T^*)^{-1}$ from the right gives $T = (T^*)^{-1}$. Hence, $T$ is invertible and $T^{-1} = T^*$.
+\textbf{The orthogonal complement.} Since $T$ is injective, we have $\dim T(U) = \dim U$, and so $T(U) = U$. Let $w \in U^\perp$ and $u \in U$. Then $u = Tu'$ for some $u' \in U$, and $\langle Tw, u \rangle = \langle Tw, Tu' \rangle = \langle w, u' \rangle = 0$. Hence, $Tw \in U^\perp$. Therefore, $U^\perp$ is $T$-invariant as well.
 
-\textbf{(g)} $\implies$ \textbf{(f)}: $T^* \circ T = T^{-1} \circ T = \id_V$.
+\textbf{Induction on $\dim V$.} The restriction $T|_U$ is an orthogonal endomorphism of $U$. If $\dim U = 1$, then its matrix is $(1)$ or $(-1)$ by \cref{lem:eigenvalues_orthogonal}. If $\dim U = 2$, then by \cref{cor:2d_isometry_matrix}, $U$ has an orthonormal basis for which the matrix is $R_\theta$ or consists of the blocks $(1)$ and $(-1)$. If $U = V$, we are done. Otherwise, we have $\dim U^\perp < \dim V$. By the induction hypothesis, $U^\perp$ has an orthonormal basis for which the matrix of $T|_{U^\perp}$ has the desired form. Since $V = U \oplus U^\perp$, the two orthonormal bases together form an orthonormal basis of $V$ with the desired property.
+\end{proof}
 
-\textbf{(f)} $\implies$ \textbf{(a)}: For all $v, w \in V$, the defining property \eqref{eq:adjoint_property} of the adjoint gives $\langle Tv, Tw \rangle = \langle v, T^*(Tw) \rangle = \langle v, w \rangle$.
+Two blocks $(-1)$ can be combined to one block $R_\pi$. For $\dim V = 3$, we obtain \cref{prop:classification_so3,prop:classification_o3_minus_so3} again.
 
-With the implications proved in the text, this closes the cycle \textbf{(a)} $\implies$ \textbf{(c)} $\implies$ \textbf{(d)} $\implies$ \textbf{(e)} $\implies$ \textbf{(g)} $\implies$ \textbf{(f)} $\implies$ \textbf{(a)}, and \textbf{(b)} joins it through \textbf{(a)} $\iff$ \textbf{(b)}.
-
-\textbf{(e)} $\iff$ \textbf{(h)}: The equivalence \textbf{(a)} $\iff$ \textbf{(f)} now holds for every endomorphism of $V$, in particular for $T^*$. Since $(T^*)^* = T$ (\cref{lem:properties_adjoint_map} \textbf{(d)}), it says that $T^*$ is an isometry if and only if $T \circ T^* = (T^*)^* \circ T^* = \id_V$, which is \textbf{(e)}.
-\end{exercisesolution}
-% Creator: Gemini 3.1 Pro
-
-\begin{exercisesolution}[Proof of \cref{prop:orth_unitary_matrix_rep}]
-\label{sol:orth_unitary_matrix_rep}
-Let $\mathcal{B} = (e_1, \dots, e_n)$ be an orthonormal basis for $V$. 
-First, suppose $T$ is an orthogonal (resp. unitary) endomorphism. By \cref{thm:isometry_equivalences}, $T \circ T^* = \id_V$ and $T^* \circ T = \id_V$. 
-Taking the representation matrix with respect to $\mathcal{B}$, we have:
-\[ [T^* \circ T]_{\mathcal{B}}^{\mathcal{B}} = [\id_V]_{\mathcal{B}}^{\mathcal{B}} = I_n. \]
-By the properties of representation matrices (the composition rule, the Proposition on \cpageref{prop:representation_matrix_of_composition}), this splits into $[T^*]_{\mathcal{B}}^{\mathcal{B}} \cdot [T]_{\mathcal{B}}^{\mathcal{B}} = I_n$. Since $\mathcal{B}$ is an orthonormal basis, \cref{prop:matrix_representation_adjoint} gives $[T^*]_{\mathcal{B}}^{\mathcal{B}} = \left([T]_{\mathcal{B}}^{\mathcal{B}}\right)^*$. 
-Thus, $\left([T]_{\mathcal{B}}^{\mathcal{B}}\right)^* \cdot [T]_{\mathcal{B}}^{\mathcal{B}} = I_n$, which by \cref{lem:char_orthogonal_matrices} (resp. \cref{lem:char_unitary_matrices}) means that the matrix $[T]_{\mathcal{B}}^{\mathcal{B}}$ is orthogonal (resp. unitary).
-
-Conversely, assume that $A := [T]_{\mathcal{B}}^{\mathcal{B}}$ is orthogonal (resp. unitary). This means $A^* A = I_n$. 
-Again because $\mathcal{B}$ is an orthonormal basis, \cref{prop:matrix_representation_adjoint} yields $A^* = \left([T]_{\mathcal{B}}^{\mathcal{B}}\right)^* = [T^*]_{\mathcal{B}}^{\mathcal{B}}$. 
-Substituting this back yields $[T^*]_{\mathcal{B}}^{\mathcal{B}} \cdot [T]_{\mathcal{B}}^{\mathcal{B}} = I_n$, and therefore $[T^* \circ T]_{\mathcal{B}}^{\mathcal{B}} = [\id_V]_{\mathcal{B}}^{\mathcal{B}}$. This implies the maps are equal (by \cref{thm:homomorphism_isomorphism}), so $T^* \circ T = \id_V$. By \cref{thm:isometry_equivalences}, this guarantees $T$ is an isometry.
-\end{exercisesolution}
-
-\begin{exercisesolution}[Proof of \cref{prop:group_properties}]
-\label{sol:group_properties}
-We will prove this generically for $G = \Unit(n)$ and $G = \SUnit(n)$ (the real cases are identical, replacing the conjugate transpose $^*$ with the transpose $\transp$).
-\begin{enumerate}[label=\textbf{(\alph*)}]
-    \item The identity matrix $I_n$ satisfies $I_n^* \cdot I_n = I_n \cdot I_n = I_n$, so $I_n \in \Unit(n)$. Furthermore, $\det(I_n) = 1$, so $I_n \in \SUnit(n)$.
-    
-    \item Let $A, B \in \Unit(n)$. We evaluate $(AB)^* (AB) = (B^* A^*) (AB) = B^* (A^* A) B$. Since $A \in \Unit(n)$, $A^* A = I_n$, so this reduces to $B^* I_n B = B^* B$. Since $B \in \Unit(n)$, $B^* B = I_n$. Thus, $AB \in \Unit(n)$. 
-    If additionally $A, B \in \SUnit(n)$, then by \cref{thm:det_multiplicative}, $\det(AB) = \det(A)\det(B) = 1 \cdot 1 = 1$, so $AB \in \SUnit(n)$.
-    
-    \item Let $A \in \Unit(n)$. This implies $A^* A = I_n$, meaning $A^{-1} = A^*$. We check if $A^{-1}$ is unitary: $(A^{-1})^* A^{-1} = (A^*)^* A^* = A A^* = I_n$. Thus, $A^{-1} \in \Unit(n)$. 
-    If additionally $A \in \SUnit(n)$, then by \cref{cor:det_inverse}, $\det(A^{-1}) = \frac{1}{\det(A)} = \frac{1}{1} = 1$, so $A^{-1} \in \SUnit(n)$.
-\end{enumerate}
-\end{exercisesolution}
-
-% Creator: Opus 5
-\begin{exercisesolution}[Proof of \cref{exc:why_only_real_eigenvalue}]
-\label{sol:why_only_real_eigenvalue}
-Let $A \in \SOrth(3)$. Two facts about the real eigenvalues of $A$ are already available. First, $\SOrth(3) \subseteq \Orth(3)$, so by \cref{lem:eigenvalues_orthogonal} every real eigenvalue of $A$ equals $1$ or $-1$. Second, by the first assertion of \cref{prop:classification_so3}, the value $1$ \emph{is} an eigenvalue of $A$. Taken together, the set of real eigenvalues of $A$ is either $\{1\}$ or $\{1, -1\}$, and no other possibility occurs.
-
-Now suppose $-1$ is not an eigenvalue of $A$. Then the set of real eigenvalues cannot be $\{1, -1\}$, so it equals $\{1\}$, which says exactly that $1$ is the only real eigenvalue of $A$.
-
-Conversely, suppose $1$ is the only real eigenvalue of $A$. Since $-1$ is a real number different from $1$, it cannot be an eigenvalue of $A$.
-
-Note that the first assertion of \cref{prop:classification_so3} is what makes the equivalence work: without it, an orthogonal matrix could a priori have $-1$ as its only real eigenvalue, and then both conditions would fail simultaneously for the wrong reason.
-\end{exercisesolution}
+\begin{lookback}
+A linear isometry preserves the inner product, and so it preserves lengths, distances and angles. An endomorphism $T$ of a finite-di\-men\-sional inner product space is an isometry if and only if $T^* = T^{-1}$, and its matrix with respect to an orthonormal basis is then orthogonal or unitary. The determinant of an orthogonal matrix is $1$ or $-1$, and for $n = 2$ and $n = 3$, it decides whether the map is a rotation or contains a reflection. In the next chapter, we consider arbitrary linear maps between inner product spaces. We will see that each of them is composed of isometries and a map that stretches the space in orthogonal directions.
+\end{lookback}
 
 \input{content/25-isometries-solutions.tex}
-% Creator: Opus 5
-\begin{ainote}
-Two things this chapter uses constantly arrive in the notes as passing remarks.
-The names \newterm{orthogonal endomorphism} and \newterm{unitary endomorphism}
-are introduced in a single sentence between 25.a.2 and 25.a.3, although
-\cref{prop:orth_unitary_matrix_rep}, \cref{lem:eigenvalues_orthogonal},
-\cref{cor:2d_isometry_matrix} and both exercises rest on them; they are given
-the Definition on \cpageref{def:orthogonal_unitary_endomorphism}. And
-$\det A = \pm 1$ for $A \in \Orth(n)$, with $|\det A| = 1$ for $A \in \Unit(n)$,
-is a paragraph of running prose that \cref{cor:2d_isometry_matrix} then has to
-appeal to; it becomes the Proposition on
-\cpageref{prop:det_orth_unit_matrices}, with that paragraph as its proof. Both
-are unnumbered, so 25.a.1--25.a.10 keep Prof. Biran's numbers.
-
-One step in the chapter deserves care. The implication \textbf{(b)}
-$\implies$ \textbf{(a)} of \cref{thm:isometry_equivalences} runs through a
-polarization identity, and the theorem is asserted over $\mathbb{R}$ and over
-$\mathbb{C}$ alike. The Euclidean identity of \cref{exc:polarization}
-\textbf{(a)} settles the real half only; the complex half needs the Hermitian
-identity of \cref{exc:polarization} \textbf{(b)}, whose extra conjugation is
-precisely what the real version has no room for. The proof says which one it is
-using at each turn.
-\end{ainote}
-
-
